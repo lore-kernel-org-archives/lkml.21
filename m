@@ -1,74 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.238.129.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798800433;
-	b=mYJUP/my/4Q2QoQZBgJjRQuEOAvAQllAYgHj3PRfz1wPi1I+mesp2bwaNtMw0uJS8Mve
-	 f/RRyhxvyHeMvsh+/HMEKgdmesAwV4gc2pPT5LJRYKsgck75KPb8dd/yI7nknAVtHpfip
-	 MeJA3IOTkDhml+yU+eTg5H4y3FzhiDD6yWj/lobVGMQ3zh7013h+hn+nt7hx6g+NCwLi7
-	 uQ03nuH5/8iu0jRRS44Ul3SUG5RVNeVWQhpRJMfKm7YSgJZDCu7LpnLURbegklR/duA0Q
-	 MwQLuCp2YAPnUYtDsOvKFs4vnNACXgVcohdUcddycG2EVELJ6LJVMkK/UFsMmpabNew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798800433;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2qPzCTpKf8Fa3XvY1UrK8hCpxnbRZmqjMiXmiZy1gtQ=;
-	b=uT68KCGDONYFzR2JMWTq6zs8hjiBuk2csv6FOK0PCx3ymdbvmmy63mFBNpyMb9YNhG39
-	 y31KKAN0OAMOHGfG9OUoDpXiyZS6X0rZaXp3zMm6BuB1WCqFSNdWATYNFr82mHNjeKJP1
-	 UgeBUGDtutA4QGUJ9MdxWkK/yUM+/fHZl7O9hUJVaM8bbFuwlFPDQy37bMk5bsoh2okUd
-	 Dng/IhQCsFECAq50+rSn9mQsbYAwxVIpjplKmmBUMK2E51Suw2/MILdfRy9ARSKdueKg+
-	 ut9T2ikCPkn58QM0Qv0tvmILKRbOJS5sj0AbwuHQFyj+pwzOPL628/TfVx14bw0ceYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schinagl.nl;
-	spf=pass smtp.mailfrom=schinagl.nl;
-	dkim=fail reason="signature verification failed" header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=seyARyoh;
-	arc=none smtp.remote-ip=185.238.129.13
-Received: from 7of9.schinagl.nl (7of9.schinagl.nl [185.238.129.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798800670;
+	b=4oh3JNNH8V2u4/V+/vyBnX9Le7RhebKXAjrtN0ZSZAApQ62tRhgMCtRTdXdDUOuOMh4P
+	 ncxy3qpzleemzU/UF6z33iw6swnfZdJv1CXMHcKQo2OsgzTzgRgrovXvOLw4keE+8HKJz
+	 5CuYEF0jVptc+9aQWH6WCPzUDzNEAAwHzPR0Uqi7hsFPqY21y7MDU06p+lktUWe7ecRdS
+	 yS1uVyK4QTPcJy3TfagZACVneVd8fDN1WzIjFlU53p+omd1KVCxFUpTP/ozEulfcRccoL
+	 ZeK3vFzPt9NDk8NDe1c/r3cWGml4vCc92V6PmO2rFxu+2sclAZKH+byaRUA5SfJaU/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798800670;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Content-Type;
+	bh=NvJFH9exeEpld+A/gDc+c5zifsQbOw/CxOWAvwGAVmA=;
+	b=244r11xUZN+Aw9HDfOTXeoVATkdzPwZ7VpeUcDNii0Hq8skwaIOlJlcewzv8vzI1YRPP
+	 vUfHEZA2oFaKIAC3rOF77SmtGJMJDwXOtCDGbaWB5O76wkYkDqAG+cEWRDdXskwyDOdJn
+	 7joH4nb8bfcQ79CxeLdwSF7oDBNofKPo8dfIm/kpabDgQwmXGr5XHQLnhTpNlAVH60ZiM
+	 2b5gYWa/7Rtf3No2IT+/X228duprWU9dTes8aETiHiNF5Gx4p21F2ZDwQjzpLVyGggLWr
+	 vyvpXQ1qTT/vt200NvIJzl4YtqxZphDl7mPvszr+MxJps4J+WSJxeDQIxByBuEs6Kjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="s1dmD/ID";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37EA2606A68F;
-	Fri,  1 Jan 2027 10:47:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37EA2606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=schinagl.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schinagl.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413AE606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 10:51:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 413AE606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=seyARyoh
-Received: from localhost (7of9.are-b.org [127.0.0.1])
-	by 7of9.schinagl.nl (Postfix) with ESMTP id 9BB7322E1AD4;
-	Fri,  1 Jan 2027 11:47:11 +0100 (CET)
-X-Virus-Scanned: amavisd-new at schinagl.nl
-Received: from 7of9.schinagl.nl ([127.0.0.1])
-	by localhost (7of9.schinagl.nl [127.0.0.1]) (amavisd-new, port 10026)
-	with LMTP id E1xggoI2nJ-H; Fri,  1 Jan 2027 11:47:09 +0100 (CET)
-Received: from dovecot.schinagl.nl (riley.are-b.org [10.2.12.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(Client CN "dovecot.schinagl.nl", Issuer "dovecot.schinagl.nl" (not verified))
-	by 7of9.schinagl.nl (Postfix) with ESMTPSA id AEF7522E1ACD;
-	Fri,  1 Jan 2027 11:47:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schinagl.nl; s=mail-9296dc5e;
-	t=1798800429;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=feUvLcND957wLBkA7j3XwD5PsovGLKogJfYNKChwqoA=;
-	b=seyARyohJSW/tAuxWYXJ/OZl0/MagrSZAEEZPYRKXLidk427eV1+GJ7Ilm3o5q8UG26Grs
-	5VqNTifNE4Cs0PvFY7y5CQCCWtxUtv3N8fCvMMF3kHbmy0f8QCEUvzydlZm2dUdn0agG89
-	glRnRGG49VyKhabEr05QLpkEZaojVYjTLGb8NWy/inS9Gd7dyJ8nXd+GAQ9DMzdrCTRFQa
-	z0bvvUnGTcZ9BPEu2nOqTC3PtnTjKl1X+fLi1UmgrTbgQlmEqvEx9BVv6jNiAE3WfAWDU9
-	gmU+wLs8B4a5k3Is5bM5KKzVt4pdhaVnu3jGpwcPOH9Eij5qXCGHwdpu/FZjSw==
-From: Oliver Schinagl <oliver+list@schinagl.nl>
-To: Mathias Nyman <mathias.nyman@intel.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: oliver@schinagl.nl,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] usb: xhci-pci: Power off Apple SD card reader across system sleep
-Date: Fri,  1 Jan 2027 11:46:59 +0100
-Message-ID: <6d711c113bc1d138719bf2f70e86b1317a0d51b5.1798759649.git.oliver@schinagl.nl>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <cover.1798759649.git.oliver@schinagl.nl>
-References: <cover.1798759649.git.oliver@schinagl.nl>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s1dmD/ID
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8688eee9e57so602057a34.3
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 02:51:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798800669; cv=none;
+        d=google.com; s=arc-20260327;
+        b=h+v85R2j+SpUybvp1X0SAV8aeQPQbI0ZvwrtCSE1hOzLOYbA0nkE+eJgvfEEqoOI+t
+         RKCTr+R85M/tl/ZLPGoB6ZjnIJRKUx/YV9+loB9FzIfSJg6Br3ewgE90LzJbOtUcEEGQ
+         rfYKkJEtF7bDY5znRk1R6jKw0ypUR7U+BscsuWVkPUqnmOuBZc+W2CAEMTrpqILvzdG4
+         ffozWh2tkqLBE3IU4/8cHOC9giW7LfX5QhPkBzzLV2X7Tm8aTSVI4SyxeOLLlfGdGzw5
+         ntxSjf3yDeKhT0DPXYSFac/Leoj7sn+h1DuEeBz+5W8bYG99j7sNrgEFl+jCG9J3C0xO
+         /Yzw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=NvJFH9exeEpld+A/gDc+c5zifsQbOw/CxOWAvwGAVmA=;
+        fh=CLLYSzwsKVIMmRgMXb/eyVClwHpCex+wUasn8UsNwr0=;
+        b=k5ytUWG2FzdQhBP+JX//lyvqlWhSFXgVQLNL3dgVnXLwF5p9aoZBOhVrKY87rcwWeF
+         UQ5Hg2XEHsGnT2BHJMEOX2qGYsjiOepstLnHAzqIrSp8zI6E9em3piLJvB7+VOJRnOc9
+         US+Uu26rQpT0CHf6pPhaFrtybZmMfskxt88iCfTQo2Ykl2r8UtxVpkv00HTWf3kpeio+
+         NPveP90rWzp/3UGMwd2wttT/sNK2CUocz/LWw5XoXkP2LvdrqOl2l4dHVKvU/3zf8m0S
+         ZHeqE9OPR/7v5oSGotgx6wMMQJVUyGdjHShjM/mT+2REq+lCGp1buXkcOBTuC/yegdUo
+         /nwg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798800669; x=1799405469; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=NvJFH9exeEpld+A/gDc+c5zifsQbOw/CxOWAvwGAVmA=;
+        b=s1dmD/IDxn3KD4ETslaxlGeBEFhzK5ZzkhSXkLI3w7ajUsqnS+UMaEgvQL0plt6g1G
+         ETBaU0eCTQfkWva+zDmCO7+m0EZo9cE1DkNvfiJHfRAdx6Ex3kJS4WtQLrkUuG0LH2bo
+         +q8y+E/p00ZCBAKbGKeWg5gjrBksFxmQ8VtsiBF7wapSyulsvnfcS0K+z4NdyD3YqnXP
+         OfCqXfrcEABuPlr5Z9UQl8vku5lAwXqBEc9owvWmLJGymKLTR5Mohe+Wf6GaBa1bZNQ6
+         wDctv2NYwCicZnIjTRzJID8lAd2BapptPrmYipKFp7BddQzzHPqwAY/7pD7+GQxvO422
+         Vw0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798800669; x=1799405469;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NvJFH9exeEpld+A/gDc+c5zifsQbOw/CxOWAvwGAVmA=;
+        b=a+olfc+KFaL4gmE+oSeSuE5znsW5QxfEYg8cBA2rBxPJdIUTGLpO6xn+56Q7FiiWi6
+         Ja/8RLaoojw1F68KnkRG4d5ZwH0xWSlduGgt7lF6uYRxwf6um/o0y+Oc2iX7K/D54E4p
+         DLawoeFuNCK23oipERrSZ8f0Nt3ongy1T5aRVAEVs9Twxw0lJxXSjYu+/fbyr7A57IZO
+         AVxaE1gdOxTa42FAksSldeDkq3Ya2whCU9o8HElRT6k6zB9MeIUfdPlFZ4AvNqVuldqR
+         /neBw8DTKHKAkiQ+CtAbhkdODIDw9+nnjtPE357frUTGkakXC4AbCv5XuY2ejx04d43X
+         yV8w==
+X-Forwarded-Encrypted: i=1; AL+hErFnrlAvfLcUgAgHTxAQ8Z87o6s4+EVQWTGl0V9QM9H/P0zCeNDX97vcV1XXjifO91kRqXlsFQajbGag4MY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESzsiNqn5BzwV3p8/5KwJ3EBYvatQ2WJdqkVL+cMwlLGFJja89
+	jFGQOUDxDt/jWshgYxJ97xt25o95N2huI/Sh9N46dg1REfdKGcA0WxhUWy4FJ9FnFnnwX+LtACy
+	sudH7ocRF+XuRQyAlPIldhgJ/j7g8otU=
+X-Gm-Gg: AZFdTZf3ngXiO9eEkS7yo+kpbmLixIbtEPuhoH31UxMpm7zE6CNoiJwHbwYE/hf1THd
+	MWDSbP2Ej5DvSZCHBHrk8pM9LaYRJXso2QU1Y0jdrgC+BxsNXQ6n5NtAHD8Xi626F5i/wEuQwvc
+	wyzwGMKuFl/rryelgBXAE5b7Nq5tqUAB9gcOh08OEBK+Psjo/YSnG2dI9zRRETVDbApCd3QWeR+
+	c6Avfj0agzdtLfvXFM1n/bZC4+IAjQ7Ufl2jxpVZ6Ee3p7qXGtmAAKzrJxdoAiom5sONRWQwvy7
+	TO2TTTLE205uBNHV/DwPeTpSxFm/tWl/qQBJplmz08bygS0FI6qlYNC0L5rUA3DGYOnN+zhS0m1
+	val2Ho3aPpWQTU8V2TX8SnBczurzf1poWYlCDFL7SLSgPRrwUy+Nys+XvbBFyQhj2MsVohI+HF4
+	tm0d6+Agx3dxm9baDbWck=
+X-Received: by 2002:a05:6820:3383:20b0:72b:2fc8:135f with SMTP id
+ 006d021491bc7-73ac40f79a1mr17462747eaf.28.1798800669175; Fri, 01 Jan 2027
+ 02:51:09 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,223 +102,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+From: Marcus Lous <picasothedealer.com@gmail.com>
+Date: Fri, 1 Jan 2027 13:50:58 +0300
+X-Gm-Features: Aa3M54qq8UKawBUIy88pTC0ZL2MhFVsW_DKzDmSYZ81gGQwcNDiROyWDOvxpFYM
+Message-ID: <CANqvuYEZBCX6zQ7E1b8-egdx4epUd+H5MsZWoaADSDecVAe2ig@mail.gmail.com>
+Subject: Re: [syzbot] [dm?] WARNING in mod_delayed_work_on (3)
+To: syzbot+bac178fcfc683634f829@syzkaller.appspotmail.com, 
+	syzkaller-bugs@googlegroups.com, dm-devel@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Oliver Schinagl <oliver@schinagl.nl>
+Hi,
 
-The internal USB3 SD card reader (05ac:8406) of Broadwell-era MacBooks
-(tested on a MacBookPro12,1) does not survive S3 if it stays powered:
-its root port enters Compliance Mode on resume, a warm reset retrains
-it back into Compliance, and the reader is gone until a power cycle.
+This looks fixed in mainline by commit 414d5e62cc15.
 
-The firmware switches the reader's power through the vendor ACPI
-method SPWR on the xHCI device, but only calls it from _PS3/_PS0 when
-_OSI("Darwin") is false. Linux answers _OSI("Darwin") on all Apple
-hardware, so the reader is never powered off.
+I tested it in a VM (x86_64) with these commands:
 
-Call SPWR(0) after the controller is suspended for system suspend and
-for the hibernation poweroff phase, and SPWR(1) before it is resumed,
-only if it was switched off. The reader then resumes normally. Runtime
-suspend leaves the reader powered so card insertion is still detected,
-and so does hibernation freeze, so the reader is not disturbed while
-the image is created.
+  dmsetup create t --table "0 8 zero"
+  dmsetup load t --table "0 8 multipath 0 0 0 0"
+  dmsetup resume t
+  dmsetup remove t
 
-With wakeup enabled, the root hub arms wake on disconnect on connected
-ports, and switching the reader off then wakes the system right away.
-Clear wake on disconnect on built-in USB3 ports, those that ACPI _PLD
-marks as not user visible, before suspending the controller. This also
-covers a reader whose USB device was removed while the port is still
-connected.
+v7.4, without the fix: the load succeeds and I get the same three
+workqueue warnings as in the report.
 
-Restoring from hibernation has the same problem: the boot kernel leaves
-the reader powered when it hands over, and it does not come back after
-the restored kernel resets the controller. Power cycle it there. SPWR
-only toggles a GPIO; an immediate off/on was enough in testing, a short
-delay is added as a margin.
+f69035c81d74, with the fix: the load is rejected with "can't change
+device type (old=1 vs new=2) after initial table load" and there are
+no warnings.
 
-Signed-off-by: Oliver Schinagl <oliver@schinagl.nl>
----
- drivers/usb/host/xhci-pci.c | 89 +++++++++++++++++++++++++++++++++++++
- drivers/usb/host/xhci.h     |  3 ++
- 2 files changed, 92 insertions(+)
+#syz fix: dm table: don't inherit live table's type for request-based tables
 
-diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
-index d28be95..f50accd 100644
---- a/drivers/usb/host/xhci-pci.c
-+++ b/drivers/usb/host/xhci-pci.c
-@@ -12,9 +12,11 @@
- #include <linux/slab.h>
- #include <linux/module.h>
- #include <linux/acpi.h>
-+#include <linux/delay.h>
- #include <linux/reset.h>
- #include <linux/suspend.h>
- #include <linux/bitfield.h>
-+#include <linux/platform_data/x86/apple.h>
-=20
- #include "xhci.h"
- #include "xhci-trace.h"
-@@ -254,6 +256,63 @@ static int xhci_pci_reinit(struct xhci_hcd *xhci, st=
-ruct pci_dev *pdev)
- 	return 0;
- }
-=20
-+#ifdef CONFIG_ACPI
-+static bool xhci_apple_has_sdcard_power(struct pci_dev *pdev)
-+{
-+	return acpi_has_method(ACPI_HANDLE(&pdev->dev), "SPWR");
-+}
-+
-+static void xhci_apple_sdcard_power(struct pci_dev *pdev, bool on)
-+{
-+	acpi_status status;
-+
-+	status =3D acpi_execute_simple_method(ACPI_HANDLE(&pdev->dev), "SPWR", =
-on);
-+	if (ACPI_FAILURE(status))
-+		dev_warn(&pdev->dev, "failed to switch SD card reader %s\n",
-+			 on ? "on" : "off");
-+}
-+
-+/* Powering off the SD card reader triggers wake on disconnect */
-+static void xhci_apple_sdcard_disable_wake(struct xhci_hcd *xhci,
-+					   struct pci_dev *pdev)
-+{
-+	struct xhci_hub *rhub =3D &xhci->usb3_rhub;
-+	struct acpi_device *rh, *adev;
-+	struct acpi_pld_info *pld;
-+	unsigned long flags;
-+	bool visible;
-+	u32 portsc;
-+
-+	rh =3D acpi_find_child_device(ACPI_COMPANION(&pdev->dev), 0, false);
-+	if (!rh)
-+		return;
-+
-+	for (int i =3D 0; i < rhub->num_ports; i++) {
-+		adev =3D acpi_find_child_by_adr(rh, rhub->ports[i]->hw_portnum + 1);
-+		if (!adev ||
-+		    !acpi_get_physical_device_location(adev->handle, &pld))
-+			continue;
-+		visible =3D pld->user_visible;
-+		ACPI_FREE(pld);
-+		if (visible)
-+			continue;
-+
-+		spin_lock_irqsave(&xhci->lock, flags);
-+		portsc =3D xhci_portsc_readl(rhub->ports[i]);
-+		portsc =3D xhci_port_state_to_neutral(portsc);
-+		portsc &=3D ~PORT_WKDISC_E;
-+		xhci_portsc_writel(rhub->ports[i], portsc);
-+		xhci_portsc_readl(rhub->ports[i]);
-+		spin_unlock_irqrestore(&xhci->lock, flags);
-+	}
-+}
-+#else
-+static inline bool xhci_apple_has_sdcard_power(struct pci_dev *pdev) { r=
-eturn false; }
-+static inline void xhci_apple_sdcard_power(struct pci_dev *pdev, bool on=
-) { }
-+static inline void xhci_apple_sdcard_disable_wake(struct xhci_hcd *xhci,
-+						  struct pci_dev *pdev) { }
-+#endif
-+
- static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
- {
- 	struct pci_dev                  *pdev =3D to_pci_dev(dev);
-@@ -374,6 +433,11 @@ static void xhci_pci_quirks(struct device *dev, stru=
-ct xhci_hcd *xhci)
- 		xhci->quirks |=3D XHCI_SPURIOUS_REBOOT;
- 		xhci->quirks |=3D XHCI_SPURIOUS_WAKEUP;
- 	}
-+	/* Apple internal SD card reader hangs if left powered across S3 */
-+	if (pdev->vendor =3D=3D PCI_VENDOR_ID_INTEL &&
-+	    x86_apple_machine &&
-+	    xhci_apple_has_sdcard_power(pdev))
-+		xhci->quirks |=3D XHCI_APPLE_SDCARD_POWER;
- 	if (pdev->vendor =3D=3D PCI_VENDOR_ID_INTEL &&
- 		(pdev->device =3D=3D PCI_DEVICE_ID_INTEL_SUNRISEPOINT_LP_XHCI ||
- 		 pdev->device =3D=3D PCI_DEVICE_ID_INTEL_SUNRISEPOINT_H_XHCI ||
-@@ -870,8 +934,13 @@ static int xhci_pci_suspend(struct usb_hcd *hcd, pm_=
-message_t msg,
- {
- 	struct xhci_hcd	*xhci =3D hcd_to_xhci(hcd);
- 	struct pci_dev		*pdev =3D to_pci_dev(hcd->self.controller);
-+	bool			sdcard_off;
- 	int			ret;
-=20
-+	/* Runtime suspend and freeze leave the reader powered */
-+	sdcard_off =3D (xhci->quirks & XHCI_APPLE_SDCARD_POWER) &&
-+		     msg.event =3D=3D PM_EVENT_SUSPEND;
-+
- 	/*
- 	 * Systems with the TI redriver that loses port status change events
- 	 * need to have the registers polled during D3, so avoid D3cold.
-@@ -895,6 +964,9 @@ static int xhci_pci_suspend(struct usb_hcd *hcd, pm_m=
-essage_t msg,
- 	if (xhci->quirks & XHCI_DISABLE_SPARSE)
- 		xhci_sparse_control_quirk(hcd);
-=20
-+	if (sdcard_off && HCD_HW_ACCESSIBLE(hcd))
-+		xhci_apple_sdcard_disable_wake(xhci, pdev);
-+
- 	ret =3D xhci_suspend(xhci, do_wakeup);
-=20
- 	/* synchronize irq when using MSI-X */
-@@ -903,6 +975,11 @@ static int xhci_pci_suspend(struct usb_hcd *hcd, pm_=
-message_t msg,
- 	if (ret && (xhci->quirks & XHCI_SSIC_PORT_UNUSED))
- 		xhci_ssic_port_unused_quirk(hcd, false);
-=20
-+	if (!ret && sdcard_off) {
-+		xhci_apple_sdcard_power(pdev, false);
-+		xhci->apple_sdcard_off =3D true;
-+	}
-+
- 	return ret;
- }
-=20
-@@ -942,6 +1019,18 @@ static int xhci_pci_resume(struct usb_hcd *hcd, pm_=
-message_t msg)
- 	if (xhci->quirks & XHCI_PME_STUCK_QUIRK)
- 		xhci_pme_quirk(hcd);
-=20
-+	if (xhci->quirks & XHCI_APPLE_SDCARD_POWER) {
-+		/* Left powered by the boot kernel: power cycle the reader */
-+		if (power_lost) {
-+			xhci_apple_sdcard_power(pdev, false);
-+			msleep(50);
-+		}
-+		if (power_lost || xhci->apple_sdcard_off) {
-+			xhci_apple_sdcard_power(pdev, true);
-+			xhci->apple_sdcard_off =3D false;
-+		}
-+	}
-+
- 	return xhci_resume(xhci, power_lost, is_auto_resume);
- }
-=20
-diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index 09fb487..810ac0c 100644
---- a/drivers/usb/host/xhci.h
-+++ b/drivers/usb/host/xhci.h
-@@ -1652,6 +1652,7 @@ struct xhci_hcd {
- #define XHCI_CDNS_SCTX_QUIRK	BIT_ULL(48)
- #define XHCI_ETRON_HOST	BIT_ULL(49)
- #define XHCI_LIMIT_ENDPOINT_INTERVAL_9 BIT_ULL(50)
-+#define XHCI_APPLE_SDCARD_POWER	BIT_ULL(51)
-=20
- 	unsigned int		num_active_eps;
- 	unsigned int		limit_active_eps;
-@@ -1665,6 +1666,8 @@ struct xhci_hcd {
- 	/* Indicates that omitting hcd is supported if root hub has no ports */
- 	unsigned		allow_single_roothub:1;
- 	unsigned		portsc_tunnel_reporting:1;
-+	/* Apple SD card reader powered off by xhci_pci_suspend() */
-+	bool			apple_sdcard_off;
- 	/* cached extended protocol port capabilities */
- 	struct xhci_port_cap	*port_caps;
- 	unsigned int		num_port_caps;
---=20
-2.98.0
-
+Thanks,
+Kirubel Yonas
