@@ -1,97 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818742;
-	b=QpqksY+0bXNrHklZu0M+liQPxOIQgZ68G0AjQgI3EE2BqgRsASFWFuD+VulIGzRzruyN
-	 UqzZ9HzrI8ReEUpm0ff9kCy4zZy7Jkdi8egdrDciyD7HN24aauub2O2WgWVdwAVibtWT7
-	 7OQTbRi8UuvZOxw7Z3zvbNWgfwgQ/lCK/+dMjEtTAXu/O2+SvEJjQvftwaf4hrlJjg7s8
-	 SzbL630d9F5up1+Eita9qWNrEjnacymtO3Y7goJtxaAu4YWdR+VCxfUz57plryGdx7m/y
-	 kQZonT35EhqthQb4s+GVB8jNVCl0wSLQ+feYz1zWw5mOq7n1uPcosfgU3Bvn2g2k00Q==
+	t=1798818737;
+	b=rWGFHaivl8ZuEjB67dgIydnhef1U24oSYZ8lUV1KQAJFgUyyYijMP8IbugZUmJgFZsLY
+	 d5YxzghUSpBRJIJP8hAAjKW3R/Hw1dZpCtDTJ3Qu6dYrqn6vG0bDRKYlJLZrVIYzPxHms
+	 TGGc9yI7eiCxQQVYTfSe4ZT3W3SlWmuXoywqAhUGvLshG55EIU1sgtmMT/gdxXgL978f6
+	 bIf97RJpV/5l8ubN15qOcNGwTOXKEmFoNQGzHTewrh9fNoa0h76yzHCDkiMU6kkcu/SfN
+	 +8v2fLmaKEzA/ucWjjxvejVxa6Jcfe4uAkWNfkFkdoCIVlncu/vShrNTmvVZBcrnpQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818742;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:X-Flectar-Submission-ID:From:Subject:To:Cc:In-Reply-To:
-	 References:Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=MjpY3nALkFM9RoAb9ooLFOdZgM6b8IA61OvARKpq28M=;
-	b=teKsCpulJXNXaVl+zw+/r6keIzJbcVSJAyG8Qe9FVkHzaCPGt5N0144VvdBFnSnaJ+zX
-	 UdG6Cnf29Zam1Lu23QouIQCUZEq7L6jK7mdw4qu+qYFljJhTGmK3jV+u3csFsMNfAjHLn
-	 76VlNhHhL2xvP0YH5lnNn5hAvgv93yzi5DO8i867E3T4EMH1gt1trfVhBsI8RaDhHr3HQ
-	 pYtBWtvJGh9Wo3xvmBblXrwMog/4M8fCgSGfjOkElPd4DzoOt7IVBX0Mp1FFVjhH4RntS
-	 7l1AkMOpxrpTJeK4JwlE6drTpPu3DN+7zSqIPRi7gWtaLa5+XYASrvI9zTuhWhD2Rhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818737;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ATQY8J/Pm0ZUe66PP80DwtfdEuRugQq6cJ1yEJzK6bA=;
+	b=KSEEu9aimM/8DePkDKTjcjDyunf65rnn+ljKzFaN65xUq++dyue20M7pUZxcra6l2URy
+	 96Y9waoUPvT35TkfVjNnUDUw1hsXN3XYRWFUInwLWrghCskVgJlhbaQGilykuLgkXOyCi
+	 ikewtW+RI489aphWBJKgPuUDhrtjV1QyJknYLp5hA1aU3ZNq0AIs8W5XaXCR7SxgT3TyD
+	 ouiqww95I4j3wmodt0qkS5W9ln5FlwtqpamCqsdfqCog3I6YPI1982zf3ZZibJi2fviGB
+	 ZUx+H4a9vOMBjo+glkC9hRNFlhBB5lbM8p4PL20PcxIAxf1QPOM1S0KER8rNrMKAaVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="KB8/VJyy";
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IKkJiM52;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A186A606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 15:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A186A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD8C606A31F;
+	Fri,  1 Jan 2027 15:52:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=KB8/VJyy
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1a3c08d6928so10586789c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 07:52:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798818740; x=1799423540; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:references
-         :in-reply-to:cc:to:subject:from:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MjpY3nALkFM9RoAb9ooLFOdZgM6b8IA61OvARKpq28M=;
-        b=KB8/VJyyAYBuCxw03oZQA4xWUkO8BjCUWjpELJ6mmj5sOcd37Lii9QcQJoW+ThS/TT
-         kgQCbAMRH0qzO3cR4Js8ol6LgzqC+ullyVDH06EdoDcyBUNTQFKLORsDkB45Gci4mBJx
-         nhZYT7cZt/EfYWXRHPYy71OBG5g8snsyxfWPfPn6NokXr0Ziifhs8YuokHrBa0UB3sVv
-         kB4irrk895S7ZtDZWuRkelHKiMlmhjzjV51EptxPyx9lKJh2XgEHMQFnMi0SoUOoOXQk
-         f7CgkwhosbKN5BMBqXXiv2bzZdT3/KTHVIYtLT4Zt1tKCaN2HkQUM+2XBwQW8pwOdOwd
-         o2Ww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798818740; x=1799423540;
-        h=content-transfer-encoding:content-type:mime-version:date:references
-         :in-reply-to:cc:to:subject:from:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MjpY3nALkFM9RoAb9ooLFOdZgM6b8IA61OvARKpq28M=;
-        b=tXO4/9gd9Fkg4L3o83IFJLonuTtEfhks9VfjykrjbSO5o8rMf4FxLKB+1FXtYpwJzU
-         ikW0m+Ca3jGeO5p2TatzHtZk0qapeuDttBwmYLW2EsGyqcHeobb3BqfR6P8pV35gYpC+
-         geRq0H/7qhaaLGMj1o3kBdNOfd6T9w0nXoJe+h/W9XcqWiNpvB4XYs3ch6t95vaRqjst
-         3PkoI0XB8ds7wnMLNDZBWqO7ymEiCtyV9irGYLTY6qeQ0tL4V7Z/FnkjWMeEujSlbBsj
-         4OSlunDJwY23nOePLT7AcnA/Kc2QFvY1p53sSQDjuBxZJXcGoc7mpO+P4SgO2s2wn5Kv
-         ETug==
-X-Forwarded-Encrypted: i=1; AL+hErGQAIlpzRnZSo26mTx1qrQafvvbYcYtcup7nQ9exKrSI9l0HNoN1NhwjEEuhhXmL3ahypBptSiPILKAcZw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGarELGZF+rcioRaJ7LXM4GU0JyOtAOsFxlUiZi274dkDTa1rx
-	yNL+/i+brBuJtOwNdmECuge3qOqas52H0Y4hwvCnK+FLtnM064CerMVaUZoE7RcKkLf7uwJRvz1
-	PGCemL+o=
-X-Gm-Gg: AZFdTZeqMMYdPI4xRLV2TgDSBMJU1z8ihck3s0WyEEaIu9Dk44VeWkKWiHVnPc9ipx2
-	L6BwcDVml8/8yLoLWL3DYTJhYVGKQUrQYpsdKVWQy5aS8r66LLMSv7FREoTwT7O4hmjs1/hHm3Q
-	apkZUGldPMUC/TOr27gDHqahsunGWcJ6F9EgM4fWhRfv4MOsSXddINwXMpW/Bzv1rxI561s8NiL
-	UzKhbO0AhCUXXbArnIn1JyTsPxHicz27b5WFPdmirI1Z7CNUfOh/twHnhYFJTDIzM3fBOqMuEkQ
-	B9uzpDLxSxryb3SON9COkr1JmjRKbiG2Ky+mi/91wiwNSr+jsxs7tGXoXTDkUgiAt5oJSThDwEc
-	4sUI8pa3cnMxZbMisoZGIR4BaTm5CxQhFItkt48AVNuRLg0q05jTNvxdID17zhuzwUs42gIOz11
-	tVQgZ4T62hh874D/4Tmf/3t6Z+VOo+GQQyIR1ml3GMR34z4nEL6juHnygy/RKaZHqhCVe566Z+Z
-	JksQparUc8aleywWdEypY5eo6ijYLBEok8cPrgJc7hPIZ3zIHoBsaifHq4y/12oWtJwGHFdc4Zb
-	k+3+W1AOCbg4/exW9MAyTPsel8O/79lvQg2cI5fK4BEggIq6M7MqJQIRi1lnnJU8/k0LwrFgeZp
-	jFelkeomqR3jiYRs4/hVM2N25csZEv4rgodhtBmDUKvxWM4EyGAu3jJ96CVtWQXwdssq+
-X-Received: by 2002:a05:701a:cbd6:10b0:1b8:fd6c:9cf1 with SMTP id a92af1059eb24-1c9b5bfb285mr28507147c88.6.1798818740548;
-        Fri, 01 Jan 2027 07:52:20 -0800 (PST)
-Received: from flectar.local ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm113493958c88.12.2027.01.01.07.52.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 07:52:19 -0800 (PST)
-Message-ID: <1hvketqnebue184eh5oygalrui@kernel.dk>
-X-Flectar-Submission-ID: 1hvketqnebue184eh5oygalrui@kernel.dk
-From: <axboe@kernel.dk>
-Subject: Re: [PATCH v3] nvme: use XArray for namespace lookup in nvme_find_get_ns()
-To: "Cao Kai" <ck@hitmux.com>
-Cc: "Keith Busch" <kbusch@kernel.org>, "Christoph Hellwig" <hch@lst.de>, 
-	"Sagi Grimberg" <sagi@grimberg.me>, <linux-nvme@lists.infradead.org>, 
-	<linux-kernel@vger.kernel.org>
-In-Reply-To: <20270101150729.837996-1-ck@hitmux.com>
-References: <20270101150729.837996-1-ck@hitmux.com>
-Date: Fri, 1 Jan 2027 15:52:18 +0000
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IKkJiM52
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0A051F000C4;
+	Fri,  1 Jan 2027 15:52:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798818737;
+	bh=ATQY8J/Pm0ZUe66PP80DwtfdEuRugQq6cJ1yEJzK6bA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IKkJiM52zqt5ynd2ZcTRhD3e4DyfL5e1rjgvQZVSFfnzBuCODb40PYZAEgd+dqid8
+	 2jam3EsfGdC/uXS3Gt6bV5m+wlWcn/mLtI3qnIJH2897XiYd24q5kx9EluHdgnWb5n
+	 dpMUH16bEePqVpy8ywiAzdSebRvbEeKONNZ2G6h0=
+Date: Fri, 1 Jan 2027 16:52:49 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] USB: core: add smp_mb__after_atomic() in
+ usb_hcd_submit_urb()
+Message-ID: <2027010157-fineness-trapdoor-177f@gregkh>
+References: <179881814723.715276.8723031187317976496@otcaix.iscas.ac.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,18 +53,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"; format="flowed"; delsp="no"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179881814723.715276.8723031187317976496@otcaix.iscas.ac.cn>
 
-On Fri, Jan 1, 2027 at 8:07 AM, Cao Kai <ck@hitmux.com> wrote:
+On Fri, Jan 01, 2027 at 11:42:27PM +0800, Yang Wang wrote:
+> usb_hcd_submit_urb() increments urb->use_count with a relaxed
+> atomic_inc() and omits smp_mb__after_atomic() before
+> usb_hcd_link_urb_to_ep() checks atomic_read(&urb->reject) under
+> spin_lock(&hcd_urb_list_lock). On ARM64 and RISC-V with queued
+> spinlocks, spin_lock() is acquire-only, so the increment of
+> urb->use_count can reorder past the load of urb->reject. Root-hub
+> submissions and zero-length/PIO transfers also skip map_urb_for_dma().
+> 
+> usb_poison_urb() and usb_kill_urb() both execute
+> atomic_inc(&urb->reject); smp_mb__after_atomic();, unlink under the
+> separate hcd_urb_unlink_lock, and check atomic_read(&urb->use_count) ==
+> 0 on wait_event()'s fast path. Without the matching barrier after
+> atomic_inc(&urb->use_count), either call can observe use_count == 0 and
+> return while the URB is still linked and active, breaking its
+> idle-on-return contract and risking UAF.
+> 
+> Add smp_mb__after_atomic() immediately after atomic_inc(&urb->use_count)
+> in usb_hcd_submit_urb(), matching the existing barriers on the submit
+> error path, __usb_hcd_giveback_urb(), usb_kill_urb(), and
+> usb_poison_urb().
+> 
+> Fixes: 9a9bf406df3c ("USB: separate out endpoint queue management and DMA mapping routines")
+> Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+> ---
+> Verified against torvalds/linux 4282ca8931bb and checked under an
+> AArch64 ordering model (before: submit sees reject==0 while poison/kill
+> sees use_count==0; after: prevented). Not run on ARM64 or RISC-V USB
+> hardware.
+> diff --git a/drivers/usb/core/hcd.c b/drivers/usb/core/hcd.c
+> index 7869403..445ba3f 100644
+> --- a/drivers/usb/core/hcd.c
+> +++ b/drivers/usb/core/hcd.c
+> @@ -1523,6 +1523,8 @@ int usb_hcd_submit_urb (struct urb *urb, gfp_t mem_flags)
+>  	 */
+>  	usb_get_urb(urb);
+>  	atomic_inc(&urb->use_count);
+> +	/* Order use_count increment before reject check; pairs with usb_{kill,poison}_urb(). */
+> +	smp_mb__after_atomic();
 
-Will you STOP resending every few hours? Jfc... And fix your
-commit message, it's crazy long and unreadable.
+This feels wrong, are you saying that after every single atomic_inc()
+call you have to make a call to smp_mb__after_atomic()?  If so, then
+why not:
 
-Christoph/Keith, let's get a 24h embargo configured for sashiko
-so these LLM submissions don't just respin within minutes of
-a sashiko review. That's what I do for io-uring and linux-block,
-because otherwise you end up with noise like this.
+>  	atomic_inc(&urb->dev->urbnum);
 
--- 
-Jens Axboe
+Add it right here :)
+
+How did your tool find and test this?
+
+thanks,
+
+greg k-h
