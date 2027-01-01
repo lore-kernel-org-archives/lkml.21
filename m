@@ -1,93 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798772500;
-	b=T6/grqyr/So66Ntkog2auEXINB/Vcch4Kwp4vuvgPeyW425UHmv+C+EdZOwir0AZb995
-	 Kvv7R61W8a4nP2pwI51682rx2GKt53s3+KChr8YNQOT4Dt3ZBA9pGQ00i2BxIuBbCD4Cv
-	 /cwLC1zL0/io5BjBWXts4cTnI6DJERoO+kQ71g+1Jj/1zn4tj4jnbETcAQmcD284Xcx/p
-	 UVboVVNKfYgcQ82Dbmribya0GvytRKu7kuLUOGVNsq4A+hdH5zPWlJgqCREJAYcN9YMuF
-	 +CwUE+povNk4ZOI7wwCwkNfPMnAcvgESoYjm/v8eeo9DWk8OctAGYf1kT9mrw5DkV8w==
+	t=1798772584;
+	b=onu+LCWZcLqKqyZKa3OLndolo9gNun1I+TXn6KpS8AXN1WAuykCuyhMrOM60uXu+XTZK
+	 zFwyRc/xfnlvt2VVTwMMBiSPlEUOarRrdj2PLem7uFOJwBcoe8Go6Q/VAgRXZ4Hm/NAl2
+	 9Pf7o4MqzV6oU5KftRqWk9b3jzSWKw3iwOf55Ba+fruyTekLvzZjPQbtpaPudvX4vGxPG
+	 3bcm/PBENBBzt3MOfcADwdLzazQrs1yIi1cAYKzdC+5AsdlDiTU/hPUUujruBmoaJnM+R
+	 K3boQ5ZZxOwKsj9EIS6Clsk04CvyYEJurn6lkaUPn4WxhAdafuakDKIHpVW1J0EeGTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798772500;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dgCBADYnD/r9C6cFZt9Nc1NpVBtOj0nZvRkYEKPkodA=;
-	b=pXofxmAdOJVJ4NZJrbosKgdVNNYIRc+jLy1wXl1Awv/2vmkMfz8GpMaQcEX5BcjZBcFh
-	 x9Z7jcaTTbhfrs0wshrS2NOfX7VBYy/1zYTKapK6hDBvC9zVmM7TS9sXzQ/BhkhfyDpju
-	 1vaQUQfzo7L60sK2IxoRS6SWN1SB5OCuNST8wyPqQc3r432wPRk0cwjNtsMe3ByjV9Mb7
-	 10LtobT5KUM6WFgvvmghYw+dg2YvHJtaYnXrVo95yaaPJK8ZHVDcATs2ZObDK7HAJHq57
-	 lSzqTM4doFJ8j0RUBch9JFscb83NWDlbQip5Lwst+kqHnVRDyMfciHAgLLpOwBmPcug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798772584;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=k/3+U5LU2geC+ccRKyUCkN4lLgroHJR1Y8gNhwu+ObQ=;
+	b=PrnX6DweKpmBYJ7bYpYRhtRFy9ONxfe1LsHe8RqCb/cripF7AR8rUd4FagKgIv65xkWh
+	 kxGczCGhHuJez5cUnE2/Gi7EBCAkZzokiXQnGiQq0HvFOwe/tiO/3RhtLWAJj8f0cGETS
+	 kohaKig8iNxpuEMoDBaNbkrtcsAhcgMmF1hzRhxw5L8aBoQst9RIJIS3K+Izf4eHb23vg
+	 QCf29OaNdCz5HpOGnJ7Qaw00QkVGjPqFGQEnJcQ/zOWEnz6uSMjCPiJMQ+uBlqqT2G9ka
+	 hJdAjeDErIyBV29MH1eglkCO3sT6MC0Z7oYZFa3gKL9b7ugxyYVhsfR1LH7CGH668wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NP6SINYP;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JsSuAe7C;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E571B606A685
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:01:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E571B606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F004606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:03:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F004606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NP6SINYP
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f720af013eso55618515ad.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 19:01:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798772499; x=1799377299; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dgCBADYnD/r9C6cFZt9Nc1NpVBtOj0nZvRkYEKPkodA=;
-        b=NP6SINYPT26kj5cKHik0aNWHmWCKO/xTvEqkviF00YmhYTTKPF88kifr2hWcqS2ZRa
-         r0Z2/4JdViSdBp1+FKxqBTvRAyPt9DC5pj3bHiisXVJqP86b3D4G8j1I5e2sf1LQr5P/
-         M4PL5QWFO6ci0nTh1A8KbOLDyNz1j5ikiKzKyQMFzx2fRCahUjx+7XgG16UCpYQnzN/J
-         fblz2evi6flkhkL/dGJHIC7lseoC5CH/c+n0cYeeGEzFlLuzeyBmR16TOfvaKu2ptEif
-         bwfTkYxdruc+Xb2CJ9H+qHihjY18bug75XwjwGeysUarS65N9gAOq9A7V2tXSCtXvZ8o
-         8KPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798772499; x=1799377299;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dgCBADYnD/r9C6cFZt9Nc1NpVBtOj0nZvRkYEKPkodA=;
-        b=dTOKG7tPnN5xsFvNPz6nAAVo8GCxbfsmnW06NwNqIFrZwMuEla3j4SwBF4nXh+kmCF
-         MeMKwHfgy1/ufSv/6JZpqOkivGpzeYGMRzGQ/1F8V8VKNLZlVZnR4lKc4zkX4Q3lyNNZ
-         unktR1M+DUk2cwem0rcSiBQtKaAPwGEPDXV4edg5aT1xASp0SAZHs2gsSI578PGV/ggR
-         kSQAaeuGY+BPd5dDJik92gRzmZkLdcZGzexVi+MvjiuTa/j92gzuldr5unllQzzRGSlz
-         ZY5k16BojpWT+GgEn0Ie+K9WbRhpytZkCyIfHYGmhKw8pFDFD5TQlts3VigM4i7bAR1E
-         X+XA==
-X-Forwarded-Encrypted: i=1; AL+hErHS5/mvTXVwYPGlHc85AdU+HtsUb9DwvCGDtT40+AGP69IluY9mZBv1TGcF1FmOF4X1MhAN8BXkTcEW/VI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYbuP4RIuFjGApn1jbllb79y8fulUlnndPe28pF3wAOqbZ1Edz
-	EuGRtmHACLHAGN+u7Q1DHPD1J2orkRsaFPCZ2tQ1SuAb/UeOPgiPkPM=
-X-Gm-Gg: AZFdTZec6xqsC68LT/FLgikUGTwp6Kt+4ydXDwlIkFn+GHP60DaveS5P27Qv4VnO5jr
-	D8Icyf0hPb3o6rCCAyq9tBkemo5V/tfxHAN1kfVrS3B2GjGIDddtc1+UQXe9m99MYB786N7zHNo
-	6w+ANN72X41D+YARCLuicaKOns1lT2SJQNLTA+BuKfv58CESf9FbTP5RkuTkWCaIb6tlMJz0ZzS
-	qWP2KE1g0dcDQPEhbDaKE2dEuJyZh09+47mqGpCI/FHt0eKHl6BvPhxauV5ah6fdXuczpNaQOae
-	CwVwJOI4AgT150KIcCuRPuRggHWHmZhjTJP+D3xlFzpmSA9SY8D4nUej0Uf+4kbFHeluPD5MUaU
-	TGbHD201odo8abcqOMvs5OJr12iy1SbfqIaRJuHGyy4lwHqQtA5TbweZkYGhNPgBrkF7VGJh6yl
-	fyB8AR9ZMbcQMhs6afxqr7p8egt6alFqh1mbN5bycJR4yc2V0+PGdc/yR+e9c/Dud/yBszTod/y
-	U7yYxof2kAaV+L5hy7o025KvoJbcnrgYc9kxy/FgOka5TTl5twetUlHDmVvYuiisujJVLBUTeM6
-	tMzcvOVjCXthbxMZ5O3fkY+kbOAU0wZRD0xtXLKnQvHwQjaVL7rCDkeqFRSXUazbpt5hlqgTPLz
-	uHHYgwBT6/NR2n8V6
-X-Received: by 2002:a17:903:1b6d:b0:2ef:d46a:aa2b with SMTP id d9443c01a7336-2f772140fcdmr219855385ad.38.1798772499099;
-        Thu, 31 Dec 2026 19:01:39 -0800 (PST)
-Received: from localhost.localdomain ([103.175.98.14])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f749003e7fsm229540095ad.64.2026.12.31.19.01.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 19:01:38 -0800 (PST)
-From: dangyuyan <dangyuyan0427@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>,
-	Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuyan Dang <dangyuyan0427@gmail.com>
-Subject: [BUG] io_uring/mock_file: kernel BUG and hard-IRQ NULL pointer dereference on sync read/write with rw_delay_ns > 0
-Date: Fri,  1 Jan 2027 11:01:25 +0800
-Message-Id: <20270101030125.77-1-dangyuyan0427@gmail.com>
-X-Mailer: git-send-email 2.39.2.windows.1
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JsSuAe7C
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVNVlxW2331912;
+	Fri, 1 Jan 2027 03:02:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=k/3+U5
+	LU2geC+ccRKyUCkN4lLgroHJR1Y8gNhwu+ObQ=; b=JsSuAe7CFO+4Sn/Sn/T72u
+	s38DUezSWnvmQWs6D1W7LkYY2DEhU+pTgnU8FFaEQVcz5ZOKBWCWRFmeYnirgfvF
+	5zrhP5FWmZBQk/I6FFDpMhlwe1sLrRxJ1cykF9FGaoxZRmtWGYT+2XkKTK6jv2wZ
+	hpH8HNJKAJPtJVGNQoolcu1AUcXNadAT8KHoSuUPSjRBImg8RsXpTvZfTtzDqTSY
+	IDNLDMjRGJP4Ye0NxoWFzZjfbs/ZDDpJRFzYTQMxYrc3HgWgY1EWdAPDToT+//Wm
+	10uQRzFCX8X8svjNIIjeUAGLYaFSpfzJ1i00H/u5+Hk3m2db+gfCfFRQjHidEoHw
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt5a4m1du-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 03:02:54 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVNJWHZ1390680;
+	Fri, 1 Jan 2027 03:02:53 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jvpquqtkp-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 03:02:53 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 70132qVM18678502
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 1 Jan 2027 03:02:52 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id BE521580CC;
+	Fri,  1 Jan 2027 03:02:52 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 551B7580CD;
+	Fri,  1 Jan 2027 03:02:49 +0000 (GMT)
+Received: from [9.124.217.165] (unknown [9.124.217.165])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  1 Jan 2027 03:02:48 +0000 (GMT)
+Message-ID: <07908855-0fef-43a9-ba2a-5e27b2caf35e@linux.ibm.com>
+Date: Fri, 1 Jan 2027 08:32:47 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,201 +85,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] irqchip/gic-v3-its: Release LPIs with unused PCI device
+ MSI domains
+To: Marc Zyngier <maz@kernel.org>, Zhuowen Chen <siakmun@amazon.com>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Radu Rendec <radu@rendec.net>, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org, nh-open-source@amazon.com
+References: <20261231012016.76912-1-siakmun@amazon.com>
+ <87o6a1fldy.wl-maz@kernel.org>
+Content-Language: en-US
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+In-Reply-To: <87o6a1fldy.wl-maz@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAxMSBTYWx0ZWRfXx6EEft1FORxl
+ vUQ0YN/2tKTAIJb14kWKFuU2aN9fNPefC7kaYx28tSFdU2wTwtkwVlXxSsZyIf145rxPbgrMQ+v
+ uY4p2Oh7XBPi8+7ICjVXNW21wnCIrN6xkl3e3JVl3n7PJQVJ/7nOix0/DkwwsNSJNoisWpp5xsU
+ 7xhRkK69BXeMgjsp+sK1oZUf8YT/FzahRNRvvMacL7S+bjCv9yBFfeY2jnoPSwN5lbtKx1yfIGm
+ /4mOdJGUqA8x9ia/EVnn/12u1HQDqWJUNG6xmZMeNlxPqk0xUouXe+CyIkQJwZizd1VtxwIKxod
+ K3pCBfNhg+F4bzjMUf6KejxwPgRP7IgaviHNFeVzuRRfRnxvf6EqHxemU9N4QVjAMK1oLFl9Fn4
+ KRtDWhjCcvthHyyL/j7sBYjJvJEMx3XrOQjVTzA3es+NJ+d/M9/iW+YhmhhypIO9Zp/gmjYwNfa
+ zvOU8BM6gDsNGsovW+g==
+X-Proofpoint-GUID: hinVzzLa_EcutR_4nQHBU86O426TlZ4r
+X-Authority-Analysis: v=2.4 cv=epNKXYpX c=1 sm=1 tr=0 ts=6b37175e cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22
+ a=vggBfdFIAAAA:8 a=ewfDf8hqEKdKegqj-p4A:9 a=QEXdDO2ut3YA:10
+ a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-ORIG-GUID: hinVzzLa_EcutR_4nQHBU86O426TlZ4r
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAxMSBTYWx0ZWRfXwafkJ4Jkzni2
+ m6y/o/6VZcpPyllUOYh4aw5uaPmMjgqdd/xXYYL1lbTCxHqwbWcBA50871uoekUvpa5q+Cxz3ks
+ D9DMLRi5OOze/KUv5Q9Nz3gkF/gtoGs=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_07,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 lowpriorityscore=0 phishscore=0 suspectscore=0 bulkscore=0
+ impostorscore=0 clxscore=1011 adultscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010011
 
-From: Yuyan Dang <dangyuyan0427@gmail.com>
 
-Hi io_uring maintainers,
 
-While fuzzing /dev/io_uring_mock on Linux 7.3.10, I found a deterministic
-crash (kernel BUG in new_sync_read()/new_sync_write() followed by a hard-IRQ
-NULL function pointer jump / stack UAF in io_mock_rw_timer_expired()) when
-performing synchronous read() or write() on a mock file created with
-rw_delay_ns > 0.
+On 31/12/26 10:16 PM, Marc Zyngier wrote:
+> On Thu, 31 Dec 2026 01:20:15 +0000,
+> Zhuowen Chen<siakmun@amazon.com> wrote:
+>> The ITS driver allocates the LPIs for the complete MSI/MSI-X table of a PCI
+>> device when the per-device MSI domain is created and releases them when the
+>> domain is torn down. PCI/MSI normally retains the domain after the vectors
+>> are disabled, so a device which stays bound to its driver holds on to its
+>> LPIs even when it is unused.
+>>
+>> When many VFs are bound to vfio-pci and assigned to guests one after the
+>> other, this exhausts the LPI space and further VFs can't get interrupts.
+>>
+>> Require the removal of unused MSI device domains for the GICv3 ITS, so that
+>> the LPIs are released when MSI/MSI-X is disabled. That was also the case
+>> before the ITS driver was converted to the .msi_teardown() callback.
+>>
+>> GICv5 allocates LPIs per interrupt and is not affected.
+> Is there any scheme other than allocating one LPI per interrupt?
+> </eyeroll>
+> 
+>> Fixes: 713335b6ee29 ("irqchip/gic-v3-its: Implement .msi_teardown() callback")
+> How can this Fixes: tag be accurate, given that the quoted commit is
+> not doing anything on its own? It merely introduces a helper that, at
+> that particular point, is unused.
+> 
+> Irrespective of that, how is that not breaking the nvme issue reported
+> in this commit changelog?
 
-Root Cause
-==========
-In io_uring/mock_file.c, io_mock_read_iter() and io_mock_write_iter() call
-io_mock_delay_rw(iocb, len) whenever mf->rw_delay_ns != 0 without checking
-is_sync_kiocb(iocb):
+With MSI_FLAG_REMOVE_UNUSED_DOMAIN, the PCI/MSI core removes the device 
+domain itself after all vectors have been freed, rather than just 
+tearing down the ITS device while retaining the domain.
 
-    static ssize_t io_mock_read_iter(struct kiocb *iocb, struct iov_iter *to)
-    {
-        ...
-        nr_zeroed = iov_iter_zero(len, to);
-        if (!mf->rw_delay_ns || nr_zeroed != len)
-            return nr_zeroed;
+The subsequent allocation should therefore create a new device domain 
+and invoke .msi_prepare() again with a fresh allocation context.
 
-        return io_mock_delay_rw(iocb, len);
-    }
+I think this differs from the original issue where the ITS device was 
+torn down while the MSI domain remained instantiated.
 
-    static ssize_t io_mock_write_iter(struct kiocb *iocb, struct iov_iter *from)
-    {
-        ...
-        if (!mf->rw_delay_ns) {
-            iov_iter_advance(from, len);
-            return len;
-        }
+However, it would be good to validate the native NVMe initialization 
+path, particularly the transition from the initial single-vector 
+allocation to the multivector allocation, along with repeated controller 
+resets.
 
-        return io_mock_delay_rw(iocb, len);
-    }
+Thanks,
+Narayana Murty.
+> 
+> 	M.
 
-When userspace invokes synchronous read()/write()/pread64()/pwrite64() on
-the mock fd:
-1. new_sync_read() / new_sync_write() allocates `struct kiocb` on the kernel
-   stack with `ki_complete == NULL` (is_sync_kiocb(iocb) == true).
-2. io_mock_delay_rw() stores that on-stack `iocb` pointer into `mio->iocb`,
-   arms an hrtimer (`io_mock_rw_timer_expired`), and returns `-EIOCBQUEUED`.
-3. new_sync_read() / new_sync_write() immediately hits
-   `BUG_ON(ret == -EIOCBQUEUED)` at fs/read_write.c:496 (or :598).
-4. Once `rw_delay_ns` expires in hard IRQ (`hrtimer_interrupt`),
-   io_mock_rw_timer_expired() writes to the on-stack `iocb->private` and
-   invokes `iocb->ki_complete(iocb, mio->res)`, jumping to `RIP: 0x0`
-   (`Kernel panic - not syncing: Fatal exception in interrupt`).
-
-(As an aside, io_mock_rw_timer_expired() also calls kfree(mio) directly
-from hard-IRQ hrtimer context.)
-
-Kernel Log (Linux 7.3.10)
-=========================
-[  156.506787][ T9362] ------------[ cut here ]------------
-[  156.506857][ T9362] kernel BUG at fs/read_write.c:496!
-[  156.507201][    C1] BUG: kernel NULL pointer dereference, address: 0000000000000000
-[  156.510121][    C1] #PF: supervisor instruction fetch in kernel mode
-[  156.510121][    C1] #PF: error_code(0x0010) - not-present page
-[  156.510121][    C1] Oops: Oops: 0010 [#1] SMP KASAN NOPTI
-[  156.510121][    C1] CPU: 1 UID: 0 PID: 9362 Comm: repro Tainted: G                 N  7.3.10 #1 PREEMPT(full)
-[  156.510121][    C1] Tainted: [N]=TEST
-[  156.510121][    C1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-[  156.510121][    C1] RIP: 0010:0x0
-[  156.510121][    C1] Call Trace:
-[  156.510121][    C1]  <IRQ>
-[  156.510121][    C1]  io_mock_rw_timer_expired+0xa5/0xe0
-[  156.510121][    C1]  __hrtimer_run_queues+0x182/0xa20
-[  156.510121][    C1]  hrtimer_interrupt+0x43c/0xa40
-[  156.510121][    C1]  __sysvec_apic_timer_interrupt+0x10d/0x460
-[  156.510121][    C1]  sysvec_apic_timer_interrupt+0xa3/0xc0
-[  156.510121][    C1]  </IRQ>
-[  156.510121][    C1]  <TASK>
-[  156.510121][    C1]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
-[  156.510121][    C1] RIP: 0010:do_error_trap+0xe8/0x240
-[  156.510121][    C1]  handle_invalid_op+0x34/0x40
-[  156.510121][    C1]  exc_invalid_op+0x5d/0x80
-[  156.510121][    C1]  asm_exc_invalid_op+0x1a/0x20
-[  156.510121][    C1] RIP: 0010:vfs_read+0xa58/0xc70
-[  156.510121][    C1]  ksys_read+0x121/0x240
-[  156.510121][    C1]  do_syscall_64+0x112/0x740
-[  156.510121][    C1]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-[  156.510121][    C1]  </TASK>
-[  156.510121][    C1] Kernel panic - not syncing: Fatal exception in interrupt
-
-Minimal Reproducer
-==================
-Compile with `gcc -O2 -o repro repro_mock_sync_rw.c` and run as root (with
-CONFIG_IO_URING_MOCK_FILE=y):
-
-```c
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <linux/io_uring.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/mman.h>
-#include <sys/syscall.h>
-#include <unistd.h>
-
-#ifndef IORING_OP_URING_CMD
-#define IORING_OP_URING_CMD 46
-#endif
-#define IORING_MOCK_MGR_CMD_CREATE 1
-
-struct io_uring_mock_create {
-    uint32_t out_fd;
-    uint32_t flags;
-    uint64_t file_size;
-    uint64_t rw_delay_ns;
-    uint64_t __resv[13];
-};
-
-static int sys_io_uring_setup(unsigned entries, struct io_uring_params *p)
-{
-    return syscall(__NR_io_uring_setup, entries, p);
-}
-
-static int sys_io_uring_enter(int fd, unsigned to_submit, unsigned min_complete, unsigned flags)
-{
-    return syscall(__NR_io_uring_enter, fd, to_submit, min_complete, flags, NULL, 0);
-}
-
-int main(void)
-{
-    int mgr_fd = open("/dev/io_uring_mock", O_RDWR);
-    if (mgr_fd < 0) {
-        perror("open(/dev/io_uring_mock)");
-        return 1;
-    }
-
-    struct io_uring_params p;
-    memset(&p, 0, sizeof(p));
-    int ring_fd = sys_io_uring_setup(8, &p);
-    if (ring_fd < 0) {
-        perror("io_uring_setup");
-        return 1;
-    }
-
-    size_t sq_sz = p.sq_off.array + p.sq_entries * sizeof(uint32_t);
-    size_t cq_sz = p.cq_off.cqes + p.cq_entries * sizeof(struct io_uring_cqe);
-    if (cq_sz > sq_sz)
-        sq_sz = cq_sz;
-
-    void *sq_ptr = mmap(NULL, sq_sz, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE,
-                        ring_fd, IORING_OFF_SQ_RING);
-    struct io_uring_sqe *sqes = mmap(NULL, p.sq_entries * sizeof(struct io_uring_sqe),
-                                     PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE,
-                                     ring_fd, IORING_OFF_SQES);
-    if (sq_ptr == MAP_FAILED || sqes == MAP_FAILED) {
-        perror("mmap");
-        return 1;
-    }
-
-    struct io_uring_mock_create mc;
-    memset(&mc, 0, sizeof(mc));
-    mc.file_size = 4096;
-    mc.rw_delay_ns = 1000000; /* 1 ms async delay */
-
-    struct io_uring_sqe *sqe = &sqes[0];
-    memset(sqe, 0, sizeof(*sqe));
-    sqe->opcode = IORING_OP_URING_CMD;
-    sqe->fd = mgr_fd;
-    sqe->off = IORING_MOCK_MGR_CMD_CREATE; /* cmd_op shares union with off */
-    sqe->addr = (uint64_t)(uintptr_t)&mc;
-    sqe->len = sizeof(mc);
-
-    uint32_t *sq_array = (uint32_t *)((char *)sq_ptr + p.sq_off.array);
-    uint32_t *sq_tail = (uint32_t *)((char *)sq_ptr + p.sq_off.tail);
-    sq_array[0] = 0;
-    __sync_synchronize();
-    *sq_tail = 1;
-
-    int ret = sys_io_uring_enter(ring_fd, 1, 1, IORING_ENTER_GETEVENTS);
-    if (ret < 0) {
-        perror("io_uring_enter");
-        return 1;
-    }
-
-    struct io_uring_cqe *cqe = (struct io_uring_cqe *)((char *)sq_ptr + p.cq_off.cqes);
-    if (cqe->res < 0)
-        return 1;
-
-    char buf[16];
-    read(mc.out_fd, buf, sizeof(buf));
-    usleep(50000);
-    return 0;
-}
-```
-
-Best regards,
-Yuyan Dang
