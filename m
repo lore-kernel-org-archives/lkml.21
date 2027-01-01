@@ -1,87 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798798405;
-	b=JHglwfsO9BZYB5Z4xtI2Nyy2pgBT14vDkyWfqEa0Em/fXHJXYEJSiSv9CSeCCwmEJ305
-	 +EZA0LQWjiy2CTUF0iBH+yI1Lvyb/TO5xWizzOkVEJcyEbsEBojd8hwv+22bOt3B4YOpj
-	 Of8FWbIeUOe8dsE1eKMN2VpB82m3CJ3XJ6be8i79qJmfcsLho1ApaxgzrAU51y0K4Ogm3
-	 +U3DGb07EqP1L5p7kRmrn+QkNJ+ossSqZwJnrjHqkEfIY5Z5/d4MDnNcQH40djyleGgty
-	 U3PFsJYkvSDN0WKRjCcLafUmMCpws200LgMeD3wnm5FtaBOAr7Dy2jEo63QdizgJnYw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798405;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
-	 X-OQ-MSGID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ja7mT3G3P71y8UmXwjhuQMiphvk26Z9RBROLrdOlEro=;
-	b=TuU4ZctliL/WjoiwIQ7MQ34zivKNU3So1v/cIxow5oBIPbX8FT0u6VV3EDxE0A6UkkQc
-	 gIpOy053dy9PjKCYHoHOyrWa3L2CkghogiDWbhSFbIqvt6Tu+q8Aqnd+oTrWOMTLpSgq5
-	 BrUxjhF9FCE6XSGH5Pub9ZOVoCOdFcqfrE0+PSmxBxE2NZb/rcE/go97ovXUaT5+tVj1r
-	 npPRoMI+TCtrQ65iEJXSYoWzFUWvixLQXg1yN/E64+8bpN0wuWb35ZbWY7V6J6ae45INR
-	 uxZ7LwYi4/zx8JzAWT24qucO3/KnkUQjrSToMPR+XdLl5y8L9E/91oN3qIqGsqqdDHA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=CDOzeGAS;
-	arc=none smtp.remote-ip=162.62.58.69
-Received: from out162-62-58-69.mail.qq.com (out162-62-58-69.mail.qq.com [162.62.58.69])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798798480;
+	b=XPa8Ymrydo2aI/I4OYE4WwxpNp0qdPBRjuyJ9AJV+Z0AdhMgLs4c+lWLU2bRyu230wvJ
+	 W4P9JgO6MPfAAdFGvc5lsKwge4zoueAOpGM9e0zR95RWiJ+ntI3LJdecnqER1+8+AjIDK
+	 da+3KGY7/VIacbtIqCLkp5V7fqFrENqiRkYgxCN0cVjnoN6trp0sGS/D3S/xUXTvwVxrt
+	 hp0VZe/SmGysI8xMmVTMc+cImQtyvzdpY1khhCXj/+sCALznim7RstvdE+o0K3VsIpxRZ
+	 LVmW+SwB9CkgQb0aXhc+UQEuusVREGxgWF+8el6rm8QgcreB8xlvYG4TVgJuGiUGiCA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798480;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jC87hc9qluQMxjD04KMbfPzesa3ADoatAtV+b6NZSTo=;
+	b=ERR39lX03pyWJMMEyJkjBa9jGTjWBY6QU4sb/frr7zjMLCp4ADHI5DTdRSGpS1M2MkQc
+	 yXZG8PQULIijbZGcEwSTAoxTxYrDWvP3yvrFbzhYWr+lrDofY2QE0KSlbWZhWFV8s3a8M
+	 lMjycAdz84PqqXk0ewWtiM4540Tw6ENJoYYoBsshMY9UMoEtAyvlNUIu+5P8DQwoWx0h2
+	 MwxSRExN0d+wsoRicrrpJd9LlsdllFYqH2s6lADLhvfKAm2RdmgqaryyLP7wTXPO3Gsp0
+	 QJBiveUx0f83CohnNFmS/ZLdkg82NDS0hjx3OLsRQhLUpoZMH7gB9jL1tuongKNmKtw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHmVOrb1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB27606A689;
-	Fri,  1 Jan 2027 10:13:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BB27606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C3B606A690;
+	Fri,  1 Jan 2027 10:14:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=CDOzeGAS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798798392;
-	bh=ja7mT3G3P71y8UmXwjhuQMiphvk26Z9RBROLrdOlEro=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CDOzeGASKQUxFk3K/fBLuOswh+TlM0ARf1qeqOReHLGfGNIrjFzbQRQtF5QYSxSmX
-	 d3Sc8a9blI0u9KxCEwuipYERgnE0Cu7TguOxlIoKeixqy9/1anaTUbbWS+1osKnp9J
-	 GtZ9Fktdc4fpLBSMIWdexKwliAweZPvU3O+kCFHQ=
-Received: from [10.66.65.112] ([183.222.218.120])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 3488F815; Fri, 01 Jan 2027 18:13:08 +0800
-X-QQ-mid: xmsmtpt1798798388ti6c3xieg
-Message-ID: <tencent_B0B9599744017303A1706652EA3613ED6709@qq.com>
-X-QQ-XMAILINFO: Mi9y8J8807RSIBpvujX9xfvnAi+KipwsATUAMXkxmniS3XU96nu2ScQzS+jeKc
-	 c5CW5XqT1WG4MVrWuo46iPwoijFjS1fgBbpmuGyNZ/bhNy5TT1D8zIZhVmJLNOlQrdC6gs0Eow84
-	 iL1AsRnjES2L1/9qncHZt5b9rY7R09V5xGo+MQscHzTZMeyup7cldrfmGcO756/nHvwX0BCiTgQG
-	 zRtOTHME2LOGVUQEN7D3MVAKzV9F/sVrGmgTbNFBK1BI5o9ly5/nJU1CxbQYCD+BAWm10G07ZM49
-	 v2bvPiwYlNSBgVnD43e10Cp8o1aHbbaFRXWMuMYFMH18D0vrnh/Ve4z3YDZSs1BmaX0rXnyNOtRw
-	 FdOtp/FKWA6+7M2TRmwjDusErdPloUzpzcwBzvx6AFMl3EEPcYE9OkutkCCNlsbwwrKsgsujboJ6
-	 uTbva3DZCNzeBNAfCZKsokbM4GpQhNI74fU6z9yXiOjy0a8yxLAFc1FRx9C/46sMSsOXEWjRI3HU
-	 31UoEWqJ3z0aFAXLTZYtPd8FODrbi+DVgmfWtqbIucyQcWs/2LTN3mBQLa22pqxxBMMcCP7lHtnS
-	 J87GDESYHabO5f850LbsGyk2JeYOG373P2N7XCW6Vqjltu0Yyo4jVl0iPeLgcfdzsLhsngkPl5vQ
-	 NnIV42QWjyT63Ju+/bn+bRMRdT/Opy9cV+MwaHBDGwyYeS0OIzrzwT3Ja/WLj0UMKo+0+X+FS7iP
-	 gZ4RKG3fulta6YrbsmGrFGU93FnP4agQjCZE28tu3Inv5jyEH7fTDvBFU8pcweErWZeU0Vi0nU3i
-	 f1VNm+lE8TnLydcZ+SdZvJyw1ZNnMCusjN+TvljmVWwRQMjdq99QfLeWigcxQ4z+1t50ghcQo7oI
-	 STl9yvvckDz/fqBCchAdckQ30+gdEDNrr5SDjNqMibHkutzUrFv23IGvvsZUZ7difsvCEI/YplIS
-	 NktAtf1Y2UpwqAcKTN+rhgqHa//MOfiaHgqEUWOZKJcL3k9nQ3mfx9nWiI6nHoC4iDYQgeYDYZ9h
-	 UU5IIUENf+HVy6Z0SGj7rWLHCZs6LcNxKGVvC13/tsXwLBRLlzE2zNXR6rqBi2sOkA8bpv8O7J+M
-	 5vGaW9b5lBIceDrbU=
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-USESPAMBG: true
-From: Jelasin <captainai@foxmail.com>
-To: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- linux-mm@kvack.org
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Nico Pache <nico.pache@linux.dev>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org, Pedro Falcato <pfalcato@suse.de>
-Subject: [PATCH v2] mm/khugepaged: fix bufferless folio left behind on
- collapse rollback
-Date: Fri, 01 Jan 2027 02:12:58 -0800
-X-OQ-MSGID: <179879837867.651977.13446003817428253347@foxmail.com>
-In-Reply-To: <sashiko-outbox-293872@kernel.org>
-References: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
- <sashiko-outbox-293872@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHmVOrb1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798798479;
+	b=A9zaJMeHGKiORFLI6hnL4UTxnrthEuOTE/Q+PSqr7vxrcVyLDdZIX147a69qdrned6J8
+	 gn1OwmHKpwUg0nf6dw9oUatpEy3+jB6r9gV1X/73HhbRj4Byd1wNmGRLZXKlfMC1TCXWc
+	 8VbJsvgNqiGw1r2WvODx3aUb3H5AAQtRTU97DZoKMWfsabtJ5HJLaMaJk7CNmbNA0efTP
+	 qDUnqzWysy33jKZ5W3sL7+u2gU2qMgNUpFIdf5C8qoAPhdAG+Q1DSW0SBGUvhAUDv8TC8
+	 fAcLSyR21Fhjs/dJDqmUDL2gwAqqJ+8lYmPe2sB6l28nyEowcr850S9de3EW+LUY0kA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798798479;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jC87hc9qluQMxjD04KMbfPzesa3ADoatAtV+b6NZSTo=;
+	b=k9CZHV1XyzrVY58kHdkWQixu2QQEwHMLNiHPy3+BS3ZvJA/rELiV0vyrl+sJI3HY9s9o
+	 DMsE0vM7xi56CPNqUaFNxM7x+XzVCalfL382EGn0LojuIc59p8/cJytteuESEtuuHiiyR
+	 vKeJneSKjUkA5P6A6vfRMenxI5FwDdzMzrjgu6MVTNv0Io7VThzaEjHmJmpnIjSEjkQT0
+	 O7napwBmve9Uz1ncDztAAy0dVQZJ8z8EaFo5HZDueimwoj+5QlKIFTxTtLLnvct4Iq3r8
+	 WIdJk9TwH5lOi/TW2fRuNL8v4oDXg+0B8xby3tFNqgg8dpaueVics1kAOLdU38J6Tew==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 439371F000D2;
+	Fri,  1 Jan 2027 10:14:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798798479;
+	bh=jC87hc9qluQMxjD04KMbfPzesa3ADoatAtV+b6NZSTo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XHmVOrb1Bk9JzTwOXVN2LPSp2DDFk9ZDZTM4AX6bAAUC9futRCiKgssNM/7BKqEaS
+	 RgpPu0zc/g1UotouQJM8tHu8T1SFwyZyZIykKWCTI4F+Kk+BCnUwBzHCf3OknvqdZo
+	 mr5mrfMYy30fg5SfeBMlu+fcHA9EHiUwXeWxYvwJ0mPdcMfw8lCNg/BGz08nr2tH/o
+	 acLnpApjJN+UofNBJa0VB7UpEPB00ewRW9eKTQMyIiW4l3zMBpo1dqm5J9zB3k+A0r
+	 R/6vYtTJh4tEXpKFkokWN0EHDHGtO9eeEaWDpHGJ70nxwHxtwLK7aR7TLS7jL8dH+B
+	 oh/HXK04nwQhA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BE22B5505E;
+	Fri,  1 Jan 2027 10:14:38 +0000 (UTC)
+From: Albert Wong via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
+Date: Fri, 01 Jan 2027 18:14:25 +0800
+Subject: [PATCH 3/3] riscv: dts: canaan: k230: Add SAR ADC node
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,145 +82,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-k230-adc-v1-v1-3-44bda47fdd35@yosoro.hk>
+References: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
+In-Reply-To: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
+To: Albert Wong <nanami@yosoro.hk>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Conor Dooley <conor@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798798472; l=968;
+ i=nanami@yosoro.hk; h=from:subject:message-id;
+ bh=PXHi3RMJkfuMuKxLoddXpkbJ753KIKKLhfdkJAagTeM=;
+ b=tWlBKqxa4eqgHhWBpnWcXXS5aKKK858O8V+P384fqdTHRjH2BZonZSrHaXAnw61rh/Xa05tZa
+ UmlYYUPiO/eAzZDFrwwCSkWhPDiga2NI9aWsJ9/+sju8+pBE25Irk+Q
+X-Developer-Key: i=nanami@yosoro.hk; a=ed25519;
+ pk=547Q2jsqEWm9bjQGtAn/OBVUeMr6sXvlFoaDP8VMPnc=
+X-Endpoint-Received: by B4 Relay for nanami@yosoro.hk/default with
+ auth_id=1742
+X-Original-From: Albert Wong <nanami@yosoro.hk>
+Reply-To: nanami@yosoro.hk
+Content-Transfer-Encoding: 7bit
 
-collapse_file() calls filemap_release_folio() on each folio before
-try_to_unmap() and before checking folio_ref_count().  For buffer-head
-filesystems such as ext4, filemap_release_folio() detaches the
-buffer_heads via try_to_free_buffers() and clears the folio dirty bit.
+From: Albert Wong <nanami@yosoro.hk>
 
-If a folio has an unexpected reference, for example a GUP pin acquired
-by process_vm_writev() racing with MADV_COLLAPSE, the refcount check
-fails with SCAN_PAGE_COUNT and collapse_file() rolls back.  The folio
-is put back into the page cache, but its buffer_heads are already gone.
-When the GUP pin is released, unpin_user_pages_dirty_lock() calls
-folio_mark_dirty(), which reaches ext4_dirty_folio() and triggers
-WARN_ON_ONCE(!folio_buffers(folio)).  With panic_on_warn disabled,
-ext4 writeback later drops the dirty folio with a "page ... does not
-have buffers attached" warning, losing the data written through the
-GUP pin.
+Add the low-speed SAR ADC node (adc@9140d000) to the Canaan Kendryte
+K230 SoC Device Tree.
 
-Fix this by unmapping the folio and verifying that it has no unexpected
-references while its private data is still attached, then releasing the
-private data.  The expected reference count includes the private data
-reference.
-
-Private data can also be detached asynchronously without the folio
-lock, for example by NFS commit completion.  If that happens between
-reading the private-data state and checking folio_ref_count(), the
-private-data reference can disappear and mask an extra reference such
-as a GUP pin.  Re-check after the private data has been released, or
-was detached asynchronously, that no private data remains attached and
-that only the expected base references remain.
-
-Skip dropping and reacquiring the mapping xa_lock when
-filemap_release_folio() has nothing to release.  The post-release
-re-check still runs unconditionally because asynchronous private-data
-detachment can make folio_needs_release() false while invalidating the
-earlier reference-count observation.
-
-Fixes: 1b6444331beb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
-Signed-off-by: Jelasin <captainai@foxmail.com>
+Signed-off-by: Albert Wong <nanami@yosoro.hk>
 ---
-Hi David and Sashiko,
+ arch/riscv/boot/dts/canaan/k230.dtsi | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Thank you for the review.  I was not aware that Pedro is already looking
-into this and related issues; if an existing series covers this, please
-let me know and I'll rebase or drop this patch.
-
-Changes in v2:
-- Re-check folio_has_attached_private() and the exact base folio refcount
-  after releasing private data to close the asynchronous NFS private-data
-  detachment race.
-- Guard the xa_lock drop/reacquire and filemap_release_folio() call with
-  folio_needs_release() to avoid an unnecessary xa_lock bounce.
-
- mm/khugepaged.c | 53 ++++++++++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 46 insertions(+), 7 deletions(-)
-
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index d0a07f8..29def51 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -2458,12 +2458,6 @@ retry:
- 			goto out_unlock;
- 		}
- 
--		if (!filemap_release_folio(folio, GFP_KERNEL)) {
--			result = SCAN_PAGE_HAS_PRIVATE;
--			folio_putback_lru(folio);
--			goto out_unlock;
--		}
--
- 		if (folio_mapped(folio))
- 			try_to_unmap(folio,
- 					TTU_IGNORE_MLOCK | TTU_BATCH_FLUSH);
-@@ -2477,13 +2471,17 @@ retry:
- 		 *  - we hold a pin on it;
- 		 *  - nr_pages reference from page cache;
- 		 *  - one from lru_isolate_folio;
-+		 * In addition, private data attached to the folio (e.g.,
-+		 * buffer_heads) holds one reference.
- 		 * If those are the only references, then any new usage
- 		 * of the folio will have to fetch it from the page
- 		 * cache. That requires locking the folio to handle
- 		 * truncate, so any new usage will be blocked until we
- 		 * unlock folio after collapse/during rollback.
- 		 */
--		if (folio_ref_count(folio) != 2 + folio_nr_pages(folio)) {
-+		if (folio_ref_count(folio) !=
-+		    2 + folio_nr_pages(folio) +
-+		    folio_has_attached_private(folio)) {
- 			result = SCAN_PAGE_COUNT;
- 			xas_unlock_irq(&xas);
- 			folio_putback_lru(folio);
-@@ -2511,6 +2509,47 @@ retry:
- 			goto out_unlock;
- 		}
- 
-+		/*
-+		 * Release filesystem private data (e.g., buffer_heads) only
-+		 * after verifying that the folio is unmapped and has no
-+		 * unexpected references. filemap_release_folio() may drop
-+		 * buffer_heads and clear the folio dirty bit, which is not
-+		 * reversible; doing that before try_to_unmap() and the
-+		 * refcount check can leave a bufferless folio in the page
-+		 * cache if we later have to roll back.
-+		 *
-+		 * Avoid bouncing xa_lock when there is nothing to release
-+		 * (e.g., shmem folios and file folios without private data).
-+		 */
-+		if (folio_needs_release(folio)) {
-+			xas_unlock_irq(&xas);
-+			if (!filemap_release_folio(folio, GFP_KERNEL)) {
-+				result = SCAN_PAGE_HAS_PRIVATE;
-+				folio_putback_lru(folio);
-+				goto out_unlock;
-+			}
-+			xas_lock_irq(&xas);
-+		}
+diff --git a/arch/riscv/boot/dts/canaan/k230.dtsi b/arch/riscv/boot/dts/canaan/k230.dtsi
+index 6dcb628a9..ba82f3c98 100644
+--- a/arch/riscv/boot/dts/canaan/k230.dtsi
++++ b/arch/riscv/boot/dts/canaan/k230.dtsi
+@@ -163,5 +163,19 @@ uart4: serial@91404000 {
+ 			resets = <&rst RST_UART4>;
+ 			status = "disabled";
+ 		};
 +
-+		/*
-+		 * Private data can be detached asynchronously without the
-+		 * folio lock (e.g., by NFS commit completion), so the
-+		 * private-data reference accounted for above may have gone
-+		 * away before filemap_release_folio() ran. If that masked an
-+		 * extra reference (e.g., a GUP pin), collapsing the folio
-+		 * would orphan the pinned folio. Re-check after private data
-+		 * has been released (or was detached asynchronously) that no
-+		 * private data is still attached and only the expected base
-+		 * references remain.
-+		 */
-+		if (folio_has_attached_private(folio) ||
-+		    folio_ref_count(folio) != 2 + folio_nr_pages(folio)) {
-+			result = SCAN_PAGE_COUNT;
-+			xas_unlock_irq(&xas);
-+			folio_putback_lru(folio);
-+			goto out_unlock;
-+		}
++		adc: adc@9140d000 {
++			compatible = "canaan,k230-adc";
++			reg = <0x0 0x9140d000 0x0 0x1000>;
++			clocks = <&sysclk K230_LS_ADC_APB_GATE>,
++				 <&sysclk K230_LS_ADC_RATE>;
++			clock-names = "apb", "adc";
++			resets = <&rst RST_ADC_APB>,
++				 <&rst RST_ADC>;
++			reset-names = "apb", "adc";
++			#io-channel-cells = <1>;
 +
- 		/*
- 		 * Accumulate the folios that are being collapsed.
- 		 */
++			status = "disabled";
++		};
+ 	};
+ };
+
 -- 
-2.98.0
+2.56.1
+
 
