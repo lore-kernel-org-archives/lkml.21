@@ -1,68 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798780611;
-	b=CscHME5W576LvM8d0O8U3pv9oq16cEppFeZ5676ucz7/g8ee7eUAFb7lCar7HT2TInTO
-	 8oxZ4z4UOZsJOrEEmxXpgEpWZ2IBHXA1gklCQsThN4QSfVcNxEsR+27bFZNSxUsP2iAt4
-	 wNimeeTnWE/TNOJqGZxlEiwVeGF+rQAagMWVAOMTzfk62gdbf8qbM2LhqdbpaNr8cWG3r
-	 4QT9cytpCZ52wyRuMFcLpzDqieGB2Ch/J5zxerWs2uGm4Txmp5oUlSdA0JhlKusARBIgV
-	 SlFlTjVCboz3jPeoOEtbK8gG3kM4iQw/TZXgWRDWCrtUGTpHLLi52vvXeK/680ZOfiw==
+	t=1798780734;
+	b=P0DeuYwKj8QTdEi3E7wbm39liS/FJlYSz5Sjx7VNmZRYCPkjjlxgikgtgg8v4pFQs+r2
+	 ys6Su6bxiZkJ3HYb7bGNDK4ha2NHt5E2ZOigE92G29x6iIxEyYD2rTbC+7QGf0Ici3Wcs
+	 keOvzj62lPSBtxxH6QGudBT3uIWNKYrjTjgO+CI6qiI3Q+doHeBKi+OIABgOrch552wus
+	 GY3ew40VhgbEhzk3L9iO3a4uOQw3hXnJ5niIx2CVQ05wcr+LXdB+IAsQICTA/P99PX5KN
+	 peOedXsP8CMcCfyHFVmD7Q9YDsLe6ec7e0VdnG+yXCf6ANIk7QxlOYDqU74623Bsj6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798780611;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Virus-Scanned:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Feedback-ID:X-SES-Outgoing;
-	bh=K4VtVtYhSPxP0We0zkncD0HlqR106vL6sfkyglULqpY=;
-	b=o5st1SM3Cqvm4/mmI8DCFEmCaiVCNOtWdJUWyKzDzsFXwWoIC2oi6+Y4VA7e3qpszLlH
-	 Mv6K+2G29w9I/Ioukh3YQ7yQc36yrCn5q1j/1uCkIynKB5vHUYUYBJWYu/FHSkPGVdAV6
-	 hWhwQzQdugNXLSYuhqTR3WO3cWpMez32Wx5NX1mwX450vr1KT21bijh+6RPwTSISDCoQh
-	 szW7yhtjwswwL8Ed9c++ev3yylCCU0APkv+lIc+wQMT5TlQJBVwh9pLBIM+k4a57ueXc+
-	 Oa8rTOUS6xGcCmIknkLiDFeKmvOBD94NtLCN7mkkpxBgiyKxDNmg9m88MBT6It03prA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798780734;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vXA7vQmw5HsxknSRgTF388Q9BMj6yt8F17+bdLTtysE=;
+	b=sU0YM3CT5ALdZLyMEY2sr6E0DZIhy+r2BXosC82CrXCYvPc7lsQvDJW49u0TqNqwNudx
+	 aba5TqJaZIIaFTHqUffGBdghjpvLnOZFtPupZLwfIs02x8pJhEdkux0d3rcT8jc7QuCZq
+	 xg89aAYbt15rb42a+fNus02evf/HbNzO4pI+8gmEl6kA0A9e5+jiVRt9f6D+wQm8pbdVK
+	 ACQHRFEDFHgocMFA/T2uqaKl0IB7iDOLQO2jbR43xQNpKMIvpMjYsH4cq+3pNHDkI9xvz
+	 csTzZ205Ea153hdx3Qv6VHbt5YW1t1rlR7QZmiJ5RZdXXQdLHkp2lmt1km8bDhyA1+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=retsim.com;
-	spf=pass smtp.mailfrom=us-west-2.amazonses.com;
-	dkim=pass header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=KV5VK6Yl;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=tn6UyKDn;
-	arc=none smtp.remote-ip=54.240.27.38
-Received: from a27-38.smtp-out.us-west-2.amazonses.com (a27-38.smtp-out.us-west-2.amazonses.com [54.240.27.38])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nvh6kRGh;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4133A606A31F;
-	Fri,  1 Jan 2027 05:16:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4133A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=retsim.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=us-west-2.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE5CF606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 05:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE5CF606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=KV5VK6Yl;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=tn6UyKDn
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=abaygg6onarqet2uti4t4yyiczbpngnf; d=retsim.com; t=1798780610;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=K4VtVtYhSPxP0We0zkncD0HlqR106vL6sfkyglULqpY=;
-	b=KV5VK6YlxoOhk1JQBVgggT54PtT18T99IPa3IRXEQkQz62EFFXgTsqKfZ8CePzCr
-	tei+a2cwT3dpFTIdP/TG1a1S8BHvV3JX7D+3ZEz/ZbWjKmr807CuiFh46z4XOMbpN+1
-	uCX+0wvLQWpa1rj990oGkR4XHKXEV3MczCIDxSHs=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798780610;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:Feedback-ID;
-	bh=K4VtVtYhSPxP0We0zkncD0HlqR106vL6sfkyglULqpY=;
-	b=tn6UyKDn4Y8Z/EbIjOPbT60hRXAPJHKNv1x3IBx8R9xPrgh85JuYsmcOGPFx4dkK
-	LwpXTeWTl4qWXAYA544iw2TY6reRM/PjBfpP4hdDafaQxqUBKI0y9f6v+bZ/sobyHC5
-	yAiLmpBO3OFdP6Ebin6rdAFjkZsA3ZbM2cZznqzk=
-X-Virus-Scanned: Debian amavis at 
-From: Lewis Lakerink <lewis@retsim.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Lewis Lakerink <lewis@retsim.com>, Oder Chiou <oder_chiou@realtek.com>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Derek Fang <derek.fang@realtek.com>, linux-sound@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/3] ASoC: codecs: rt5682s: Don't reset the codec when the card goes away
-Date: Fri, 1 Jan 2027 05:16:50 +0000
-Message-ID: <010101a2cfade846-28b641d7-b6eb-440f-9817-762845f9b8e0-000000@us-west-2.amazonses.com>
-X-Mailer: git-send-email 2.53.0.697.g625c4fb2daa
-In-Reply-To: <sashiko-outbox-294499@kernel.org>
-References: <20270101-upstream-rt5682s-card-rebind-v1-0-795f0f015a4a@retsim.com> <20270101-upstream-rt5682s-card-rebind-v1-2-795f0f015a4a@retsim.com> <sashiko-outbox-294499@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nvh6kRGh
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3678f64d078so3091607eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 21:18:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798780733; x=1799385533; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vXA7vQmw5HsxknSRgTF388Q9BMj6yt8F17+bdLTtysE=;
+        b=Nvh6kRGhmrjzmhrsi0DjRK32D9bJlVw9S8wOownstf7Si12Hv5o9oxwl7E34GOvoCA
+         6TuP/xllAJ7Ce/We22ip3ALJw6B3eComvhp/QNnMYZFrOce2WakKLa1Oi9hm/LmcdGfG
+         fCD8MhFLiRFVv9ElAIo8KsDrtkY8TxjQsvqBZrgAZJIwmarcc3XyUwyA5jTF/W28nx65
+         nTDgLbBjEXcm5OoWUFIUPF9HWU9QRbOfoWUUalq2zlNSCmkXpvSTWa7dAHWA4U8Po5IH
+         LTpbO0B+I2SGlvdYPB1Yfqa6wbiZK83LVW2Jh0wo11/evh8Br6+tp+yy8HynZaBOQhF2
+         PfTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798780733; x=1799385533;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vXA7vQmw5HsxknSRgTF388Q9BMj6yt8F17+bdLTtysE=;
+        b=dOeMSGlNO0gcjPzJ73bgTwNfQKcfVCC/9fZQ/QwflxWZUMMxxTzgy2ehJTC7pkB1vE
+         CkD4qDPQ+koLTNj39nP8olVRpyOOMMy4Htaxke60T0tj4s0RO3U0PTyFRVUp51ZoZPLe
+         QsbBIYvqYpvHkAvi4hsPmFpJDK29ot7bdip1Bc0WsK80rvoiiuZO5LIDGFRN3ifZdl7u
+         TNpxtC/csork9DaiueHY9qHAQAIpLsw5IeQDEoUbQE8ctKGgmXHUk3f8NoRR0XdjhGVI
+         Mvckhz1LZtN6qvJgHE8TdF7HK2lIZAjhcLWWAK99t8G+sOMXEr/9mmjcBbkV6jUGuCrY
+         expw==
+X-Forwarded-Encrypted: i=1; AL+hErFAS0JhiHzsRRxpIjBnrJ79g1L4hLIPWfADl9Tg6PaX5CFPn9rN6PMhYhl++B8FZkYwmFFw3InwCwcEfF4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/s102UnWxc+Rg0hxX6K0+QJJk195EXC7ePjJzrIttQTZqsAVM
+	3S+3dq2Dw16K0oUL+cmN4LWXslDIJDeRWLringFZPOlpVXmX1p2l/XUQ
+X-Gm-Gg: AZFdTZfJvz5dQlfUADsDULRYOjbUqQ4NbDj/9kbqxHz6hEGiA7F7L50F+9+h6bLTt8u
+	ATbOOV82RvR1LOkF6SHZdxkefZ5FfTvdDctN7wqjZyAw1DbB1kgV7hcCmBTIlbMXd+Xi9NS1YuK
+	q3L6UgINSi4bQbO5lmrlSoBqDK6uO6eB9VBmP/AlDMwAb9dP8I0Pox74ZFPVCqqXcUKAikq9mur
+	86GvwRJBxgSE6SL2lBMm/EdK0DNOzMIW8879T1phzshD+tJThI24hKWy2LRg7qHdEVb1EH7ls8E
+	s+am4PNknDV4iE37YSFyOvZ+y9azSUoSeC5IsjUCNRxNL3kp83w4ro9P5hzDIVTFdzAOFr+j+wj
+	rq93qG2Y/khggfUu6ojOxw9EjmZbRPvmbdMFRNkAXf9wgW3QUJ+89eT8ipyg27BTqeEpKuPbHCS
+	yf88XMaro6bgA6iH3HNP/2ggxfyqSRr9DfFI51zGHFoOTjDdwNy+spRcmb84hKssW/cUC2Tv4O7
+	HVYfVb7WS4RvwpoFGLds6Y6/mk1fUdbLwnuq/krjqaprJqHG5re6UDRkM4rNZFg96kN997IjAPD
+	1j67ZBWZGd2tIiJ1Cy20wb35DCGlyIA8XvXjc1poLUxjBt8qfhaMRPBw8V3yZv52N00iAf5Cew+
+	lsfQ=
+X-Received: by 2002:a05:7300:3084:b0:386:b3e6:e741 with SMTP id 5a478bee46e88-38b27906c26mr47212622eec.26.1798780732616;
+        Thu, 31 Dec 2026 21:18:52 -0800 (PST)
+Received: from fedora ([103.120.31.122])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm83451201eec.29.2026.12.31.21.18.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 21:18:52 -0800 (PST)
+From: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+To: Luis Chamberlain <mcgrof@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	zhoumin <teczm@foxmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Arjan van de Ven <arjan@linux.intel.com>,
+	Ming Lei <ming.lei@canonical.com>
+Cc: driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+Subject: [PATCH v2 0/2] firmware_loader: Fix recursive lock in dev_cache_fw_image()
+Date: Fri,  1 Jan 2027 10:48:35 +0530
+Message-ID: <20270101051837.150966-1-ankitkhushwaha.linux@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,38 +105,48 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Feedback-ID: ::1.us-west-2.jZ+gdeR9TqNTaB6Dq50UPG8S0IjuYZETsFsi7SlhF6Q=:AmazonSES
-X-SES-Outgoing: 2027.01.01-54.240.27.38
 
-On Fri, 01 Jan 2027 04:33:02 +0000, sashiko-bot@kernel.org wrote:
-> Can these regmap_update_bits() calls undo the hardware reset performed in
-> rt5682s_i2c_remove()?
+device_cache_fw_images() iterates over dpm_list by
+dpm_for_each_dev(), and its callback dev_cache_fw_image() schedules
+__async_dev_cache_fw_image() using async_schedule_domain() ->
+async_schedule_node_domain().
 
-Yes. I checked this on an MT8196 Chromebook by unbinding the codec
-driver while the card was still bound, and then reading the registers
-over i2c. With this patch, one register wasn't at its reset value with
-nothing plugged in, and five weren't with a headset plugged in. With the
-v7.4 driver they were all reset.
+However async_schedule_node_domain() falls back to executing
+the callback synchronously when its GFP_ATOMIC async_entry
+allocation fails or pending entries exceed MAX_WORK (32768).
 
-In v2 I'll make the regmap cache-only after the reset in
-rt5682s_i2c_remove(). I tried that, and they're all reset again.
+callback trace -
+	device_cache_fw_images()
+	dpm_for_each_dev() -> locks dpm_list_mtx
+	dev_cache_fw_image()
+	__async_dev_cache_fw_image()
+	cache_firmware()
+	request_firmware()
+	_request_firmware()
+	firmware_fallback_sysfs()
+	fw_load_from_user_helper() -> acquires umhelper_sem
+	fw_load_sysfs_fallback()
+	device_add()
+	device_pm_add() -> again tries to lock dpm_list_mtx
 
-> Can an in-flight rt5682s_irq() thread still re-queue jack_detect_work
-> after this cancel_delayed_work_sync() returns?
+Since the current thread already holds dpm_list_mtx, this results
+in a recursive locking deadlock.
 
-Yes, but I only got it to happen by waking the IRQ thread during
-rt5682s_remove() and holding it up on purpose. The same thing happens
-with the v7.4 driver. I'll add synchronize_irq() before the last cancel
-in v2.
+Fix this by introducing and using async_schedule_domain_nocall(), which
+fails to invoke the argument function synchronously, when it cannot
+be scheduled for asynchronous execution.
 
-> This problem wasn't introduced by this patch, but rt5682s_suspend() just
-> below cancels these two works in the opposite order [1], allowing
-> jack_detect_work to be revived during suspend.
+Ankit Khushwaha (2):
+  async: Introduce async_schedule_domain_nocall()
+  firmware_loader: Fix recursive lock in dev_cache_fw_image()
 
-That looks right, but it was there before this series, so I'll leave it
-out.
+ drivers/base/firmware_loader/main.c | 12 ++++++++----
+ include/linux/async.h               |  2 ++
+ kernel/async.c                      | 28 ++++++++++++++++++++++++++++
+ 3 files changed, 38 insertions(+), 4 deletions(-)
 
-I'll wait for other feedback before I send v2.
 
-Thanks,
-Lewis
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+--
+2.56.1
+
