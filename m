@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.107
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798835400;
-	b=g0oYOePxRTYPEMzgssjcZjyB4glNxDdJFc4uYeqvDb/G78L59MEaQC1WcSQD18zJ4oLk
-	 fQ91/kpqnQevQ7gyn34aznSlHjln+fsYP5/tyTG5hRGbbuFFT5sHzlQOlwLOYGeuVhLqy
-	 r/8a2KzF8mLt8Hw/A4vDkFpDbxu0QYwIvm3HaLHmXL939b8bsVL7FUyrRxHUUkaOG6rEz
-	 /+Uf2gqSYiydBv74XDSK54j0emqNz1cheYSNbsYHf80ZmH+FH1KnKohiBijyvA2pgpE9O
-	 o1hNUhzzD2oVXjY51+KuoXqogd90DQuKyJYVXaKoVJZZ4kdKFyZFU6aBlJLrUwvoNOg==
+	t=1798835402;
+	b=qOUGZ3JfQzYZflKpqmF4ClIC6WD/VSvkkVddWp8Pp0rAXnHJza0vyE/9k+BYVdP2HaZH
+	 Fh1V+Dzhn4iMfMpDRq4RY12ChZM1M2UOgVc0NtiQQQWTIJPXJh91u5X9O+5QRMQNvLTN5
+	 vTOH+18hTmrESyFqRpbE5NMEmPBar6WjsW/S8K3bOjqOaMs50nkQpWVGClQIX/5jD3N4K
+	 K8UpKnBwz1SlUT4tMyMmhVSzv9xf5yd4GZOiO1Xj2fS9Cr54BhHWQ9UiUxh1BRoT9335Q
+	 BatWeXi4Ap5dF0Cc/lqDLfGuNUeWXVNutUYanPzNmCSE6usx84+tTEF5NnruNeKbGWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798835400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798835402;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=ys9rJK7zYvBjnYzNIJ+RTFdVfHsxVjKyVhKMLUiIzl4=;
-	b=AeQ/3tuiSMvGgBDdqsCsUYXLE+74YUk7TwuSvZHpKQFFuFZ8ea0R9+aPKc6O2KwkvDIg
-	 s1jf3aeeCqMfxPatJkM9b5JKIF0F7FBXC9k77+qEF90wxR5SHk0+OiPkYh2ezLzOQLGxM
-	 /e3FPxO6WvOIuU+i3830JmExtMrhpi3FHUZv61tpob4Gj6vAZ7Z6f+yW4xOrBELmtYg/n
-	 wBYRwsS3c574RsqPH8E2FHbbFk0WGhjvELSn3vQ8QwQJi0qZbWd8UaxH8as47DQpLzaDB
-	 ZjwuX9J/Wkk88YDwvgUKGTBgkwnIRvgTpVHDaDnWfIBekIqy2e/o7XlJTerK7j1wn4Q==
+	bh=8M+eyTrJWuSisr0XIQv1QZKoywVO29vxzqzagCG+ycc=;
+	b=pOdEYccvWWoDl9GAuS+Mjh24VDiglM7G9mXb6BbAxRsh2Odlejris1FroR67sKxwXBYN
+	 4wQJXvvsELc7qGk2q+hDfOLzhkn6OO+CKjCzJ1IWSwWcIb6KvNk58zAiEGdd6MIaAYF39
+	 stvfDYdhjlyMW328BH9sP9SsfNHFDRuu/VZCzL4ePVeT2Su2aUQBBnoJOv2A5nuLIKOST
+	 mL3d1ACroL5uCGeDOsLc2CqlXmS2uGPvQYBsbiLvig6JAQ0cfs9Y43nIW3tJHvSa135Jy
+	 eazbfi2jLiW1dz0ULZjRDMtaRlWhREOg73VBcmL5b2nmMh8zr/6+NAWwR1vfiqR5UFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=reusswig.codes;
 	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b="QA6TNI/4";
-	arc=none smtp.remote-ip=185.70.43.170
-Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=KIn2e5Yt;
+	arc=none smtp.remote-ip=109.224.244.107
+Received: from mail-244107.protonmail.ch (mail-244107.protonmail.ch [109.224.244.107])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FBEA606A68C;
-	Fri,  1 Jan 2027 20:29:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FBEA606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7FF0606A690;
+	Fri,  1 Jan 2027 20:30:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7FF0606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=QA6TNI/4
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=KIn2e5Yt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1798835396; x=1799094596;
-	bh=ys9rJK7zYvBjnYzNIJ+RTFdVfHsxVjKyVhKMLUiIzl4=;
+	s=protonmail3; t=1798835399; x=1799094599;
+	bh=8M+eyTrJWuSisr0XIQv1QZKoywVO29vxzqzagCG+ycc=;
 	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=QA6TNI/48DvAOm/Fdulkhoovc1gz4IDu/zNs58hpGUKDLFAGE7mfGYC0YORJYbIu4
-	 8pVP7r5u0XSepqR9aVfYu+H3PvXp7mJ89gvAJvjr2qGqImcleC6YXN05XrmXMYipx4
-	 0caeV/so7eEtaw9uEU3BeWj8tkYoRAR6sJF9LSmdsY1U87bo3NeW0rB1h7WKTxz+ix
-	 oq0/G8ibg0Jgwp4gB/fs/gU9B4TGwvi21XNhi9YGnrEMQ4YVr7c1wEvR+ZQrLaiFtY
-	 1BLKgn0zjACz6GcRku8O31DLvgw+mxRrB2KqLf4xPFkFdamD0MwSfqcrtSSa5pgDtR
-	 yu+lYIbWwkMvg==
-X-Pm-Submission-Id: 4k1FmG5mXCz1DDKv
+	b=KIn2e5Ytg5/TBRPjID0yQcg+Up929GB/MrxAgj30VFUnY60CzEVLo/Ay+EKLbVFJ8
+	 d+TV3SVBgZntmYVbeib1pXYUgmJGDDFszLWNTShwpIMEa+7ne3O6Ucz0z4n6+WydHl
+	 zLhNZS3TmKaEG4gV3LPKoRXF+YZ9FHbxgd74dvhin0RNrqYKB+vT7x/P9nwrDQFxG8
+	 lYM1BbmGa+d2ehqRGxXdvpGt3fZXN18hOOHwhrOplGZ5X6cLtq2lG51EyxR40PwmBG
+	 rDcxQup423gyeFJI8C6ok3uo8k+XwaIVP+KGNUBoBKugzcvNAAj76Nultm8216tYLe
+	 +k9txUe6pbSag==
+X-Pm-Submission-Id: 4k1FmK5B45z1DDLg
 From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Fri, 01 Jan 2027 21:29:00 +0100
-Subject: [PATCH v3 01/12] KVM: nVMX: Allow CET entry/exit controls with
- enlightened VMCS
+Date: Fri, 01 Jan 2027 21:29:01 +0100
+Subject: [PATCH v3 02/12] KVM: x86/mmu: Simplify protect_clean_gpte() and
+ fold it into its callers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-nested-sss-v3-1-ec62e7267cd1@reusswig.codes>
+Message-Id: <20270101-nested-sss-v3-2-ec62e7267cd1@reusswig.codes>
 References: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
 In-Reply-To: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
 To: Sean Christopherson <seanjc@google.com>, 
@@ -79,198 +79,136 @@ Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Nathan Sawyer <nathan@nathan2.com>, 
  =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8022; i=dennis@reusswig.codes;
- h=from:subject:message-id; bh=T9LiE7GoVwVVN5qiE9BxcdzfYXW9bQxTWv1dEfO6zm4=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAyvKRQFuoAW3XkaKIk3hIF1/ZhkySRctmubU
- 0YFK3fj2+KJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMrwAKCRBgbnKEZUxr
- ghOuD/4kP9Rmk6U8kqnaGS0Z8m36ghCx94SCAuxZV8LtjbjyInZ7rTyp6JgWhdYXBIfQuf+xCdS
- GAG+Z+BnUXFVFCTBo7zB3Awk9WA5i9h6bbIpMnewsENR7bPtMLZ20/DtC2KQleDpe1b/3tH2fnh
- dAGQS5KzYXoTJkpd5DZXXZjdaV4K7Rqx6rih2p2Nira0tYJFck+r0VlwC6ceo9DLK8YDSbCTEaR
- Oh6uppHqUXmfebXpXhoMif1mQ1Hs1u6VpMJLH7Wk4n5pzxY1SNazUGBCamza765X+Of+6S06mJ8
- IRqjhuIlB7NnYrJdoGTZoJaCDikCJPTWHzUEM2pK+Uz+tCuKleKJu17K6/HDkHiUC5NGehFnZCx
- AFTfR9QUTfYUHUh0aveu8oRWBA7zFsSg2ztMxB0yyiLikLLxIr/dkx9/fh/+hK7TF8aHj7fZV7J
- LtPbzAcMr08HzzoQuixDFXggQAeGoToKYC09fxs3k/tG2TD/CMp1kV26ENTi+CQjdkco3Mwphfi
- Fbad7U+ARPEm88GnvP3YvwFoSFuiiRMgIbyY6OAskHSE3wF6p1p/9ZosBM/QaN6rGzxMSnDxwMx
- KdEbvCnZXcgnkCpVEzmYNIfVMZMDoXVF1ffD6KASF+YDFANRuPp5XFFSl2l3edbWn2cRCHD7jfh
- cePF0LKSH9fy2Tg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4294; i=dennis@reusswig.codes;
+ h=from:subject:message-id; bh=oOOaHSHZlb2YoB9icK+zS5ky/BfxwSYr0lu4Xib5gyU=;
+ b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAyxPzx/YHraepSQFDvrCpMr8qqusmYKK1nBo
+ CLrRH4OUW+JAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMsQAKCRBgbnKEZUxr
+ gpYQD/9zReLxn0EHpljY64Pz5CATDwzb5T8gLfjkAt8SPk1S7cdmbBxmOsCOxQHvnLJfRy2ybNl
+ 94uN69dYtOK+/eE5mODLoFQinYeasbaeOels3U1UT28AgGNQ0jaVs3A6rKyEfyVuW41TPHE/w7u
+ bRg6sXsTAsueRxIc7nADhEcQTAVnYn+WAVKNLK81yzFjObsZQaJJHbA4mOUEpcW7Y+DIzXUTXNJ
+ oATcJvyxXbwv0xYJEz6QxKZA7q2kYpugCbfyrqAjDV5OcW+lDPyyra8q8MW5/abpp36FqJCTVJZ
+ BI9XO3yU0ojzM+/hIbjwH0bG9SaQtaeMzVKyKWBhAE5P0jWFcmTRQe9jftwXYJk9heZ4++vvkGX
+ +Pb9UqDxzW3psQZ1vgqT1y1DJcf6WlYG4L1E6tw1hFiIwQdVsXLHaei1FED8oAltwBboTdnwmfl
+ lJXCoTEhMwAju4HDultm/hiKbh6gOgG798r+UN4hoAsgQ3m9sf4bunZS5tm2Ea2ZGQA734BeBko
+ ygnWLjyMfPqGpazHQNKia9uBWI1+t7U1ofoNCSh47l86MASyDpi9sNwJzSrFmO/y9enyOaxcM7F
+ k8clwilx1BjQyrJ+4ZgBfS+zwqleM5vGOBw0ZinyzDS4mkR53ehjT97MY/Q2dhhM+kSUICzjljx
+ TktflGE5mmkfNfA==
 X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
  fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-Since commit 55a71224bd90 ("KVM: nVMX: allow MBEC with EVMCS"), L1 is
-offered mode-based execute control also when it uses the enlightened
-VMCS.  Windows Hyper-V then enables CET for its guests and needs the
-VM-entry and VM-exit controls that load CET state.  With eVMCS,
-nested_evmcs_filter_control_msr() hides them from L1, because they are
-missing from EVMCS1_SUPPORTED_VMENTRY_CTRL and
-EVMCS1_SUPPORTED_VMEXIT_CTRL, and the CET fields of the eVMCS are
-neither in vmcs_field_to_evmcs_1[] nor copied to and from vmcs12.
+FNAME(protect_clean_gpte) removes ACC_WRITE_MASK from the access of a
+leaf gPTE whose Dirty flag is clear, so that the first write to the page
+faults and KVM can set the flag.  It calculates the mask with shifts,
+which only works because PT_WRITABLE_MASK and ACC_WRITE_MASK have the
+same value.
 
-Add the CET fields (GUEST_S_CET, GUEST_SSP, GUEST_INTR_SSP_TABLE,
-HOST_S_CET, HOST_SSP, HOST_INTR_SSP_TABLE) to the field table, using
-the clean-field groups of the entries that were commented out, copy
-them in copy_enlightened_to_vmcs12() and the guest fields back in
-copy_vmcs12_to_enlightened(), and allow the two controls.
+Write the condition out in FNAME(walk_addr_generic).  Move the code that
+FNAME(prefetch_gpte) and FNAME(sync_spte) have in common into
+FNAME(sp_gpte_access), which returns the access for the SPTE of a leaf
+gPTE.  Supervisor shadow-stack control for nested EPT will clear a
+second access bit in these two places.
 
-This alone does not make Windows boot: Hyper-V also needs supervisor
-shadow-stack control for nested EPT, which is added later in this
-series.
+No functional change intended.
 
-Fixes: 55a71224bd90 ("KVM: nVMX: allow MBEC with EVMCS")
-Reported-by: Panayotis Katsaloulis <panayotis@panayotis.com>
-Closes: https://lore.kernel.org/kvm/58dcd595e3187d335e103a042d196cb7@panayotis.com/
-Tested-by: Panayotis Katsaloulis <panayotis@panayotis.com>
+Suggested-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
 ---
- arch/x86/kvm/vmx/hyperv_evmcs.c | 24 ++++++++++++------------
- arch/x86/kvm/vmx/hyperv_evmcs.h |  6 ++++--
- arch/x86/kvm/vmx/nested.c       | 31 +++++++++++++------------------
- 3 files changed, 29 insertions(+), 32 deletions(-)
+ arch/x86/kvm/mmu/paging_tmpl.h | 47 +++++++++++++++++++-----------------------
+ 1 file changed, 21 insertions(+), 26 deletions(-)
 
-diff --git a/arch/x86/kvm/vmx/hyperv_evmcs.c b/arch/x86/kvm/vmx/hyperv_evmcs.c
-index cc728c9a3de5..f00e4edf1e6c 100644
---- a/arch/x86/kvm/vmx/hyperv_evmcs.c
-+++ b/arch/x86/kvm/vmx/hyperv_evmcs.c
-@@ -128,23 +128,23 @@ const struct evmcs_field vmcs_field_to_evmcs_1[] = {
- 		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_CONTROL_GRP2),
- 	EVMCS1_FIELD(TSC_MULTIPLIER, tsc_multiplier,
- 		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_CONTROL_GRP2),
-+	EVMCS1_FIELD(GUEST_S_CET, guest_ia32_s_cet,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
-+	EVMCS1_FIELD(GUEST_SSP, guest_ssp,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_BASIC),
-+	EVMCS1_FIELD(GUEST_INTR_SSP_TABLE, guest_ia32_int_ssp_table_addr,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
-+	EVMCS1_FIELD(HOST_S_CET, host_ia32_s_cet,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
-+	EVMCS1_FIELD(HOST_SSP, host_ssp,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
-+	EVMCS1_FIELD(HOST_INTR_SSP_TABLE, host_ia32_int_ssp_table_addr,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
- 	/*
- 	 * Not used by KVM:
- 	 *
--	 * EVMCS1_FIELD(0x00006828, guest_ia32_s_cet,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
--	 * EVMCS1_FIELD(0x0000682A, guest_ssp,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_BASIC),
--	 * EVMCS1_FIELD(0x0000682C, guest_ia32_int_ssp_table_addr,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
- 	 * EVMCS1_FIELD(0x00002816, guest_ia32_lbr_ctl,
- 	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
--	 * EVMCS1_FIELD(0x00006C18, host_ia32_s_cet,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
--	 * EVMCS1_FIELD(0x00006C1A, host_ssp,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
--	 * EVMCS1_FIELD(0x00006C1C, host_ia32_int_ssp_table_addr,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
- 	 */
+diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmpl.h
+index 939a10fc1110..f953314efc25 100644
+--- a/arch/x86/kvm/mmu/paging_tmpl.h
++++ b/arch/x86/kvm/mmu/paging_tmpl.h
+@@ -106,24 +106,6 @@ static gfn_t gpte_to_gfn_lvl(pt_element_t gpte, int lvl)
+ 	return (gpte & PT_LVL_ADDR_MASK(lvl)) >> PAGE_SHIFT;
+ }
  
- 	/* 64 bit read only */
-diff --git a/arch/x86/kvm/vmx/hyperv_evmcs.h b/arch/x86/kvm/vmx/hyperv_evmcs.h
-index 052b62b8ed8e..a6e9210e4fa5 100644
---- a/arch/x86/kvm/vmx/hyperv_evmcs.h
-+++ b/arch/x86/kvm/vmx/hyperv_evmcs.h
-@@ -104,7 +104,8 @@
- 	 VM_EXIT_LOAD_IA32_EFER |					\
- 	 VM_EXIT_CLEAR_BNDCFGS |					\
- 	 VM_EXIT_PT_CONCEAL_PIP |					\
--	 VM_EXIT_CLEAR_IA32_RTIT_CTL)
-+	 VM_EXIT_CLEAR_IA32_RTIT_CTL |					\
-+	 VM_EXIT_LOAD_CET_STATE)
+-static inline void FNAME(protect_clean_gpte)(struct kvm_pagewalk *w, unsigned *access,
+-					     unsigned gpte)
+-{
+-	unsigned mask;
+-
+-	/* dirty bit is not supported, so no need to track it */
+-	if (!PT_HAVE_ACCESSED_DIRTY(w))
+-		return;
+-
+-	BUILD_BUG_ON(PT_WRITABLE_MASK != ACC_WRITE_MASK);
+-
+-	mask = (unsigned)~ACC_WRITE_MASK;
+-	/* Allow write access to dirty gptes */
+-	mask |= (gpte >> (PT_GUEST_DIRTY_SHIFT - PT_WRITABLE_SHIFT)) &
+-		PT_WRITABLE_MASK;
+-	*access &= mask;
+-}
+-
+ static inline int FNAME(is_present_gpte)(struct kvm_pagewalk *w,
+ 					 unsigned long pte)
+ {
+@@ -207,6 +189,19 @@ static inline unsigned FNAME(gpte_access)(u64 gpte)
+ 	return access;
+ }
  
- #define EVMCS1_SUPPORTED_VMENTRY_CTRL					\
- 	(VM_ENTRY_ALWAYSON_WITHOUT_TRUE_MSR |				\
-@@ -115,7 +116,8 @@
- 	 VM_ENTRY_LOAD_IA32_EFER |					\
- 	 VM_ENTRY_LOAD_BNDCFGS |					\
- 	 VM_ENTRY_PT_CONCEAL_PIP |					\
--	 VM_ENTRY_LOAD_IA32_RTIT_CTL)
-+	 VM_ENTRY_LOAD_IA32_RTIT_CTL |					\
-+	 VM_ENTRY_LOAD_CET_STATE)
- 
- #define EVMCS1_SUPPORTED_VMFUNC (0)
- 
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index d0e09d59c416..1a3a30608ea9 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -1730,10 +1730,7 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
- 		vmcs12->guest_rflags = evmcs->guest_rflags;
- 		vmcs12->guest_interruptibility_info =
- 			evmcs->guest_interruptibility_info;
--		/*
--		 * Not present in struct vmcs12:
--		 * vmcs12->guest_ssp = evmcs->guest_ssp;
--		 */
-+		vmcs12->guest_ssp = evmcs->guest_ssp;
- 	}
- 
- 	if (unlikely(!(hv_clean_fields &
-@@ -1781,12 +1778,9 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
- 		vmcs12->host_gs_selector = evmcs->host_gs_selector;
- 		vmcs12->host_tr_selector = evmcs->host_tr_selector;
- 		vmcs12->host_ia32_perf_global_ctrl = evmcs->host_ia32_perf_global_ctrl;
--		/*
--		 * Not present in struct vmcs12:
--		 * vmcs12->host_ia32_s_cet = evmcs->host_ia32_s_cet;
--		 * vmcs12->host_ssp = evmcs->host_ssp;
--		 * vmcs12->host_ia32_int_ssp_table_addr = evmcs->host_ia32_int_ssp_table_addr;
--		 */
-+		vmcs12->host_s_cet = evmcs->host_ia32_s_cet;
-+		vmcs12->host_ssp = evmcs->host_ssp;
-+		vmcs12->host_ssp_tbl = evmcs->host_ia32_int_ssp_table_addr;
- 	}
- 
- 	if (unlikely(!(hv_clean_fields &
-@@ -1904,11 +1898,11 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
- 		vmcs12->guest_activity_state = evmcs->guest_activity_state;
- 		vmcs12->guest_sysenter_cs = evmcs->guest_sysenter_cs;
- 		vmcs12->guest_ia32_perf_global_ctrl = evmcs->guest_ia32_perf_global_ctrl;
-+		vmcs12->guest_s_cet = evmcs->guest_ia32_s_cet;
-+		vmcs12->guest_ssp_tbl = evmcs->guest_ia32_int_ssp_table_addr;
- 		/*
- 		 * Not present in struct vmcs12:
--		 * vmcs12->guest_ia32_s_cet = evmcs->guest_ia32_s_cet;
- 		 * vmcs12->guest_ia32_lbr_ctl = evmcs->guest_ia32_lbr_ctl;
--		 * vmcs12->guest_ia32_int_ssp_table_addr = evmcs->guest_ia32_int_ssp_table_addr;
- 		 */
- 	}
- 
-@@ -2018,6 +2012,9 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
- 	 * evmcs->vm_entry_msr_load_count = vmcs12->vm_entry_msr_load_count;
- 	 * evmcs->guest_ia32_perf_global_ctrl = vmcs12->guest_ia32_perf_global_ctrl;
- 	 * evmcs->host_ia32_perf_global_ctrl = vmcs12->host_ia32_perf_global_ctrl;
-+	 * evmcs->host_ia32_s_cet = vmcs12->host_s_cet;
-+	 * evmcs->host_ssp = vmcs12->host_ssp;
-+	 * evmcs->host_ia32_int_ssp_table_addr = vmcs12->host_ssp_tbl;
- 	 * evmcs->encls_exiting_bitmap = vmcs12->encls_exiting_bitmap;
- 	 * evmcs->tsc_multiplier = vmcs12->tsc_multiplier;
- 	 *
-@@ -2026,13 +2023,7 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
- 	 * evmcs->exit_io_instruction_esi = vmcs12->exit_io_instruction_esi;
- 	 * evmcs->exit_io_instruction_edi = vmcs12->exit_io_instruction_edi;
- 	 * evmcs->exit_io_instruction_eip = vmcs12->exit_io_instruction_eip;
--	 * evmcs->host_ia32_s_cet = vmcs12->host_ia32_s_cet;
--	 * evmcs->host_ssp = vmcs12->host_ssp;
--	 * evmcs->host_ia32_int_ssp_table_addr = vmcs12->host_ia32_int_ssp_table_addr;
--	 * evmcs->guest_ia32_s_cet = vmcs12->guest_ia32_s_cet;
- 	 * evmcs->guest_ia32_lbr_ctl = vmcs12->guest_ia32_lbr_ctl;
--	 * evmcs->guest_ia32_int_ssp_table_addr = vmcs12->guest_ia32_int_ssp_table_addr;
--	 * evmcs->guest_ssp = vmcs12->guest_ssp;
- 	 */
- 
- 	evmcs->guest_es_selector = vmcs12->guest_es_selector;
-@@ -2126,6 +2117,10 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
- 
- 	evmcs->guest_bndcfgs = vmcs12->guest_bndcfgs;
- 
-+	evmcs->guest_ia32_s_cet = vmcs12->guest_s_cet;
-+	evmcs->guest_ssp = vmcs12->guest_ssp;
-+	evmcs->guest_ia32_int_ssp_table_addr = vmcs12->guest_ssp_tbl;
++/* Return the ACC_*_MASK flags for the SPTE of @gpte, a leaf gPTE that @sp shadows. */
++static inline unsigned int FNAME(sp_gpte_access)(struct kvm_pagewalk *w,
++						 struct kvm_mmu_page *sp, u64 gpte)
++{
++	unsigned int access = sp->role.access & FNAME(gpte_access)(gpte);
 +
- 	return;
- #else /* CONFIG_KVM_HYPERV */
- 	KVM_BUG_ON(1, vmx->vcpu.kvm);
++	/* The first write to a clean gPTE must fault so that KVM sets the Dirty flag. */
++	if (PT_HAVE_ACCESSED_DIRTY(w) && !(gpte & PT_GUEST_DIRTY_MASK))
++		access &= ~ACC_WRITE_MASK;
++
++	return access;
++}
++
+ static int FNAME(update_accessed_dirty_bits)(struct kvm_vcpu *vcpu,
+ 					     struct kvm_pagewalk *w,
+ 					     struct guest_walker *walker,
+@@ -472,9 +467,11 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
+ 
+ 	walker->gfn = real_gpa >> PAGE_SHIFT;
+ 
+-	if (!write_fault)
+-		FNAME(protect_clean_gpte)(w, &walker->pte_access, pte);
+-	else
++	if (!write_fault) {
++		/* The first write to a clean gPTE must fault so that KVM sets the Dirty flag. */
++		if (have_ad && !(pte & PT_GUEST_DIRTY_MASK))
++			walker->pte_access &= ~ACC_WRITE_MASK;
++	} else {
+ 		/*
+ 		 * On a write fault, fold the dirty bit into accessed_dirty.
+ 		 * For modes without A/D bits support accessed_dirty will be
+@@ -482,6 +479,7 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
+ 		 */
+ 		accessed_dirty &= pte >>
+ 			(PT_GUEST_DIRTY_SHIFT - PT_GUEST_ACCESSED_SHIFT);
++	}
+ 
+ 	if (unlikely(!accessed_dirty)) {
+ 		ret = FNAME(update_accessed_dirty_bits)(vcpu, w, walker,
+@@ -589,8 +587,7 @@ FNAME(prefetch_gpte)(struct kvm_vcpu *vcpu, struct kvm_mmu_page *sp,
+ 		return false;
+ 
+ 	gfn = gpte_to_gfn(gpte);
+-	pte_access = sp->role.access & FNAME(gpte_access)(gpte);
+-	FNAME(protect_clean_gpte)(vcpu->arch.mmu->w, &pte_access, gpte);
++	pte_access = FNAME(sp_gpte_access)(vcpu->arch.mmu->w, sp, gpte);
+ 
+ 	return kvm_mmu_prefetch_sptes(vcpu, gfn, spte, 1, pte_access);
+ }
+@@ -970,9 +967,7 @@ static int FNAME(sync_spte)(struct kvm_vcpu *vcpu, struct kvm_mmu_page *sp, int
+ 		return 1;
+ 
+ 	gfn = gpte_to_gfn(gpte);
+-	pte_access = sp->role.access;
+-	pte_access &= FNAME(gpte_access)(gpte);
+-	FNAME(protect_clean_gpte)(vcpu->arch.mmu->w, &pte_access, gpte);
++	pte_access = FNAME(sp_gpte_access)(vcpu->arch.mmu->w, sp, gpte);
+ 
+ 	if (sync_mmio_spte(vcpu, &sp->spt[i], gfn, pte_access))
+ 		return 0;
 
 -- 
 2.53.0
