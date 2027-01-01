@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798807931;
-	b=3m5M3LqDxwl8Nxyj7/Z3ciLK2lREEcfnp4q5zvv03c+m/xLhySUgiWSOdi/PqcLOU/fV
-	 pinJ76wublaZf39+xJLkN1VNVkyGXsRkPCQ67BiNZH/O6u2luDwCE7DMPX+Ngy7XF4irx
-	 q4b0bRjkK6IT6qJQr0qOFpatTa546zxTsWpVI83//jLR+XlE5ahu7gcfl1yPBtpeSGa5K
-	 oIZykRSI5aC0QcXlWmJWFJREhrsJFEgVW/fEQdume7hp7x4vnS3/+vHo6D/daNz2WjkOi
-	 jkFE5cm59sTaftBIOoBaRoiPLU1yP2vMpK8sth7gG3YcYNH1mtIIgZArM3Wr04k71ug==
+	t=1798808190;
+	b=5oiJOKVJU8LbTvP/R8Uoh8SWAAh4xXzSsqihwukL4AybNmMJ4er7vbpauXa2tEP9M0pj
+	 BbkP4OaH7nRlroCPl1VepGVk62aZGeiysUnGWGDzfUF7FRZ92vf3nIy+UzpuL4r1WE0Nh
+	 iNP5uycMDC4Bal+9+1exKtJQbPNcNJaya0IjGWRFlWT5a+4O0J4vYBjm//hKWqz3sjSha
+	 SioLgyA8vL7w7b6tDqwdl6TmClx3lDBdmZb4FALLum1ocBBfAE2YnUppFdw+ErbzZ4+vm
+	 dWueGEJriHNB3Vgh9ZqyTD1Yh18R5UtrpVkLEz3kab9cX9wzDM7U1sZmP7iukltNBtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798807931;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798808190;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=Qy2VhhLsy2RJ/eybnEqja9QTRAS3UWYBIeJbZXjrywI=;
-	b=JKxVnZ8dkP+Gf+BGZZuK3saJ8y2CqtSeZfZY+GpQEv9EtPgvbJpPQOYMP5/CEYuXBTdz
-	 ItwDebpq2g/EAzs6pDBQYr+A2DjhvFLf/nXldoFH1TjpF194EDBHhFTKQrA0eExug6B6b
-	 JdVPYO5jD6Tq4aJrjLXWfEh2Hxc5LyTc7N8GZtPNfZzA31L39nzGTYelvuSpDFOOOo/nz
-	 Y1qluyRuYrBUJXcrvS6jVUC8YL/70jajVaq+exK87fjPGjA4Rqy9acu4y6+OVmmeAYpNl
-	 aY++MqLmfTnl050mJaB0aipRLjq7Dk5+qznkrDBKk7pUzq2Hhi5gpfDleWS4uy3KNug==
+	bh=Kc6OC8MuIttukBMuLc5ZE295T6CTcSy++8AseHGRgPo=;
+	b=GVrKBXJJ4ZhvxlRwa1RxCGuQr0ztkUITSNTymtG5zzBoU0u+tw7Oq1CMHWvmqtfNlo2v
+	 lvAVku704f0+p1+Rt7nBqpjJH5FVanuDuCS3m5jwAjimGxEEJAhF6PqF2s4HuJX+6IfWF
+	 rTnuH91Y3QGa4NlG/yT7gCTb2IuVD30y6EZwAtQ3k3kv7Bi1C6uihm/HY64Wl5vGs+z/7
+	 M1wrmV6Ru8Hrx3Ki08f8OqBabX2zX2MlC6EUYhFEyALmk7JA/gAoJsNawKq2WyugOj4D+
+	 pkdkCr1p5bOAF4FIQFJ9nYsS9oC+qCmYsJJvrhLMYL1QlWXO/cfl9RPQ4SNu+LfVRig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cuc.edu.cn;
 	spf=pass smtp.mailfrom=cuc.edu.cn;
-	dkim=pass header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=Q6IGA2uo;
+	dkim=pass header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=G3UbztM3;
 	arc=none smtp.remote-ip=45.254.49.198
 Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8C5606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:52:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA8C5606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2A2606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:56:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D2A2606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cuc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cuc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=Q6IGA2uo
+	dkim=pass (1024-bit key) header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=G3UbztM3
 Received: from zyh-syzfuzzing.b903.lab (unknown [36.112.162.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72f381149;
-	Fri, 1 Jan 2027 20:52:00 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72f38d841;
+	Fri, 1 Jan 2027 20:56:25 +0800 (GMT+08:00)
 From: Yihuai Zhang <ptilopsis@cuc.edu.cn>
 To: Alexander Aring <aahringo@redhat.com>,
 	David Teigland <teigland@redhat.com>
 Cc: gfs2@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Yihuai Zhang <ptilopsis@cuc.edu.cn>
-Subject: [PATCH] dlm: validate target nodeid membership in dlm_user_purge
-Date: Fri,  1 Jan 2027 12:52:00 +0000
-Message-Id: <20270101125200.903293-1-ptilopsis@cuc.edu.cn>
+Subject: [PATCH] dlm: avoid WARN_ON on invalid userspace lock conversion arguments
+Date: Fri,  1 Jan 2027 12:56:25 +0000
+Message-Id: <20270101125625.903761-1-ptilopsis@cuc.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -56,33 +56,33 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2d14e9fd803a2kunmd26638f8aec4b
+X-HM-Tid: 0aa2d152ac3103a2kunmf502a2dbaee86
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGk8dVkwZHUwZGB5DGkJIH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlITVVKSklVSk1JVUlJTllXWRYaDxIVHRRZQVlPS0hVSktISk
-	5MTlVKS0tVSkJLS1kG
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQkNJVk9OTB5PH0NJHxpPHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlITVVKSklVSk1JVUlJTllXWRYaDxIVHRRZQVlPS0hVSktJSE
+	5DQ1VKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=Q6IGA2uoIyjmD8CNYUEdH0qyEAycUQKSoZUqdlka8N8DRnn1Qx9lO7Aevr0eAsNqT0AoVSitaJP0OnvUAoh/wt/YB4+cvyqiE6WrudQZFvIY+15a83tTU8DDWdN+mQxgriDqi/2Qr89CxsDk4L5Y+ItGINHjIYllHr+g7vycblI=; s=default; c=relaxed/relaxed; d=cuc.edu.cn; v=1;
-	bh=Qy2VhhLsy2RJ/eybnEqja9QTRAS3UWYBIeJbZXjrywI=;
+	b=G3UbztM3i0z9GbkdEvJvGqVG6EpaMwRGWm9yK8XUIguE2Hy7yv7okZf9evbgfBi7HTM6kHB//AEjANDrfNqk6cHXxuYnXo927WEkkEBARFu4uFcmrSRuC5GpFp2avYck+ZJsnX83d4L9mX18ycl0/Vxr+XHJ9M97XNZwXWYkIFw=; s=default; c=relaxed/relaxed; d=cuc.edu.cn; v=1;
+	bh=Kc6OC8MuIttukBMuLc5ZE295T6CTcSy++8AseHGRgPo=;
 	h=date:mime-version:subject:message-id:from;
 
-When userspace issues a DLM_USER_PURGE command on a lockspace device
-with a non-zero nodeid different from dlm_our_nodeid(), dlm_user_purge()
-immediately calls send_purge() without holding dlm_lock_recovery(ls) or
-checking whether nodeid is a valid member of the lockspace.
+Commit 9ac8ba46a701 ("fs: dlm: handle -EINVAL as log_error()") added
+WARN_ON(1) to the -EINVAL path in validate_lock_args() to catch buggy
+in-kernel DLM callers.
 
-Passing an arbitrary unconfigured nodeid from userspace reaches
-dlm_midcomms_get_mhandle(), where nodeid2node() returns NULL and hits
-WARN_ON_ONCE(!node) (panicking under panic_on_warn=1). Sending the
-remote purge outside dlm_lock_recovery(ls) also lacks synchronization
-with concurrent lockspace member recovery.
+However, userspace lock conversions via dlm_user_convert() also flow
+into validate_lock_args() once the rsb is locked, where DLM_LKF_QUECVT
+compatibility against lkb->lkb_grmode is checked via
+__quecvt_compat_matrix. Any userspace caller holding a lock can send a
+DLM_LKF_CONVERT | DLM_LKF_QUECVT request with an incompatible target
+mode and directly trigger WARN_ON(1) (panicking the kernel when
+panic_on_warn=1 is set).
 
-Reject negative nodeids up front, hold dlm_lock_recovery(ls) across both
-branches of dlm_user_purge(), and verify dlm_is_member(ls, nodeid)
-before calling send_purge(), returning -EINVAL for non-member nodes.
+Restrict the WARN_ON(1) and log_error() in validate_lock_args() to
+in-kernel locks (!DLM_DFL_USER_BIT).
 
-Fixes: 8499137d4ef1 ("[DLM] add orphan purging code (1/2)")
+Fixes: 9ac8ba46a701 ("fs: dlm: handle -EINVAL as log_error()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
 ---
@@ -91,48 +91,44 @@ An LLM assistant was used to help minimize the standalone C reproducer
 and draft the fix/changelog; all changes were manually reviewed and
 verified in QEMU/KVM by the author (reproducer available upon request):
 
-  WARNING: fs/dlm/midcomms.c:1013 at dlm_midcomms_get_mhandle+0x4be/0x680
+  WARNING: fs/dlm/lock.c:2875 at validate_lock_args+0x391/0xb80
   Call Trace:
    <TASK>
-   dlm_user_purge+0x5f5/0xc70
-   device_write+0x138f/0x1f90
-   vfs_write+0x2b1/0x1140
-   ksys_write+0x121/0x240
-   do_syscall_64+0x126/0x700
+   convert_lock+0xf6/0x1a0
+   dlm_user_convert+0x403/0x670
+   device_write+0x17db/0x1f90
    </TASK>
 
- fs/dlm/lock.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ fs/dlm/lock.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
-index c715e171bab7..a945f043e1a3 100644
+index c715e17..3fa6f17 100644
 --- a/fs/dlm/lock.c
 +++ b/fs/dlm/lock.c
-@@ -6270,16 +6270,22 @@ int dlm_user_purge(struct dlm_ls *ls, struct dlm_user_proc *proc,
- {
- 	int error = 0;
- 
-+	if (nodeid < 0)
-+		return -EINVAL;
-+
-+	dlm_lock_recovery(ls);
- 	if (nodeid && (nodeid != dlm_our_nodeid())) {
--		error = send_purge(ls, nodeid, pid);
-+		if (!dlm_is_member(ls, nodeid))
-+			error = -EINVAL;
-+		else
-+			error = send_purge(ls, nodeid, pid);
- 	} else {
--		dlm_lock_recovery(ls);
- 		if (pid == current->pid)
- 			purge_proc_locks(ls, proc);
- 		else
- 			do_purge(ls, nodeid, pid);
--		dlm_unlock_recovery(ls);
- 	}
-+	dlm_unlock_recovery(ls);
- 	return error;
- }
- 
+@@ -2871,12 +2871,16 @@ static int validate_lock_args(struct dlm_ls *ls, struct dlm_lkb *lkb,
+ 	case 0:
+ 		break;
+ 	case -EINVAL:
+-		/* annoy the user because dlm usage is wrong */
+-		WARN_ON(1);
+-		log_error(ls, "%s %d %x %x %x %d %d", __func__,
+-			  rv, lkb->lkb_id, dlm_iflags_val(lkb), args->flags,
+-			  lkb->lkb_status, lkb->lkb_wait_type);
+-		break;
++		if (!test_bit(DLM_DFL_USER_BIT, &lkb->lkb_dflags)) {
++			/* annoy the user because dlm usage is wrong */
++			WARN_ON(1);
++			log_error(ls, "%s %d %x %x %x %d %d", __func__,
++				  rv, lkb->lkb_id, dlm_iflags_val(lkb),
++				  args->flags, lkb->lkb_status,
++				  lkb->lkb_wait_type);
++			break;
++		}
++		fallthrough;
+ 	default:
+ 		log_debug(ls, "%s %d %x %x %x %d %d", __func__,
+ 			  rv, lkb->lkb_id, dlm_iflags_val(lkb), args->flags,
 -- 
 2.34.1
+
