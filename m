@@ -1,67 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.120
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798800755;
-	b=KUZyNkQm8BUxL9VfbFmSpbwG4BvkC+DlDH4hY3X22V6xIyuLqEpA88y/fCnrrZWo57HJ
-	 hkOWkq+39gwxXTKORpFdmtTb3BAMsc+EEhXL4CANg+GB2TGlHXAvHKmMcZI0bUgW92iKV
-	 5X291uFYtvAbP7WYuQECer69ETvaDmYlWym5MkZSpdQDo0AuTonPZyAY2z5nCLnVo9Y+L
-	 15NR3Wsez6e2hK6gDv4uYktTdF0vAy0nEQ6vf+rxkcpGOW9VqvZsCUPW32oAlnhUenlbK
-	 BY4+AmjFs2Fv6X8Dx4xL4/nk5UzQLwvh3HnhG4zY3Ah4P1QcGxqLxvX9q9RIRbpgsKw==
+	t=1798800762;
+	b=FpFCJ+XJagfyaT6lXkQ09nst8yJPzVlbWzCdHAcaIzGTdf5Dwck/P9uukAuyY6KQ9g2j
+	 72YuTCb9ZWq8NxJUV0zzqLe6asiYajYDFU/oa9ThVwAMdC3mrnk1FyAbv3ooRjSb8CWIS
+	 3VnvnlF6RVwc75/L5igrfyFvLuhgBjvsukdKRfK6ReDTSXbaBNWUZvd3klxBHSKQrppLN
+	 IbAtfdLW1gP0EguMJrkVzPYXmvb0B2SjAXMC1t6rMCH8ERLzDpYrfJlPhf6GH/GlUI0e5
+	 pvvmOdhAe2KG4yM+aHiBcGhtWxv6omazxbrC+45Hr2XhN/sAJEGg5NUQqN3VkUyaxAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798800755;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pQiBLPxiQO6Cbk4eE7ind2ZI4xZca6N3QEa8nQG5ias=;
-	b=KhlL9dwPk2HgdH/AzRoXDXKSOG89R3qeeHJStaMDxOiD10YHMO+RjFyifgQjC3GLbURN
-	 1aCIjVqsXM6SHm9ZdOk/4RK17ly2zfglbJJFDiroRbAFlI89Jt5foWG+UKtHfW7EFTqEz
-	 3fOBk7hy4C7u6VxqEb5lc9nKYSpJqHYu47IyZzLAhmi5sXHtCaCk+Krd3HNdoqyvJEJvx
-	 er7vJil1xqMwed2euK86kybyc5icIifOhUCK0xN70xzB3KBQPSXSO6b5Nyp6V4B0C+kfE
-	 EjKGZ4QxscR0Jw37AKf4roP/nXSaD9wlFLnfBTfRqkGnB0CM0PSoaZgUjl1UVTj42DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798800762;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=h68Q3T0Zco2F02s8yD0yCQUK+8OLoGnp5oIqobtVACg=;
+	b=AM85RI2ZUKhUNPJn7nXEJxqavdHjJXZFnHD5T6CqKSj+mMqK+w6fvkHjeJswwZmOu41f
+	 e0pCt7CAby5yudXMVwtNdW0PrPfgB7ePvslo8gZn7TXMxNXEtOvq8oxAxw4P0507LLRSw
+	 nR25cGgYE4l5MtpVDmtLBzObwz96ZopTZ6e3KeSogru4Yt1rQB4XsekF3ujBjDZYEDFoB
+	 mBUZNCYXyPuJCtciCsOuKd72IKhCNu0et4YOhGY66VHbKNegBgH4ovVn+f9OtS+xPi03b
+	 /uy832wFsYCZVXCinvT7fUgy5DgdbiR9cy/IfJihP3bMb8XDAYOgZWoChYz8B+WC+MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EXgOUFOi;
-	arc=none smtp.remote-ip=95.215.58.98
-Received: from out-98.mta1.migadu.com (out-98.mta1.migadu.com [95.215.58.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="RH/sIZ14";
+	arc=none smtp.remote-ip=79.135.106.120
+Received: from mail-106120.protonmail.ch (mail-106120.protonmail.ch [79.135.106.120])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9637E606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 10:52:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9637E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5D8606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 10:52:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC5D8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EXgOUFOi
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=pQiBLPxiQO6Cbk4eE7ind2ZI4xZca6N3QEa8nQG5ias=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798800752; v=1; x=1799405552;
- b=EXgOUFOiRMRDItrwyMMNI0idAKStowtz5orek2QetjGyQB9ZeX7P98NN1jnJQkoY9R2f2H91
- aMVWxnpzPj3pxrVTOZdc3hRwscfNxw0ezM78qnanZO+KrEEj0gI/V2CtRp5r6FgFx+Xu6Ch0vhr
- bnm8W40KpenIqtQpSV3BOCBM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 121007e03d8cd060;
-	Fri, 01 Jan 2027 10:52:32 +0000
-X-Mizu-Trace-ID: 121007e03d8cd060
-X-Migadu-Flow: FLOW_OUT
-From: Sreeraj S Kurup <sreeraj.kurup@linux.dev>
-To: sreeraj.kurup@linux.dev,
-	hare@suse.de,
-	hch@lst.de,
-	kbusch@kernel.org,
-	kch@nvidia.com,
-	sagi@grimberg.me
-Cc: linux-kernel@vger.kernel.org,
-	linux-nvme@lists.infradead.org
-Subject: Re: [PATCH] nvmet-auth: fix authentication failure handling
-Date: Fri,  1 Jan 2027 10:52:12 +0000
-Message-ID: <20270101105212.3401-1-sreeraj.kurup@linux.dev>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20270101101506.2861-1-sreeraj.kurup@linux.dev>
-References: <20270101101506.2861-1-sreeraj.kurup@linux.dev>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RH/sIZ14
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798800759; x=1799059959;
+	bh=h68Q3T0Zco2F02s8yD0yCQUK+8OLoGnp5oIqobtVACg=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=RH/sIZ14TZA+7umt95Qfot53xBcOLGval+XxPgCVvhk1TlwHMPC6h5VuKYB0ofYA8
+	 RVMvj0yMReE7VIb0T8F+1QMhcDb4FJZKXw2gLxE9376xnM5cl2W5vfAXcb8NQutkaz
+	 vEtD1HuyLNAsytZMZudIaEV78z8y1g5BLHuuXQcIxEVnK1jpRSvzdD4DPqmlbLMPGU
+	 vVzmkRKcvdpFe+UylHidqXgYscFXeqw7i29UQSc+2+7L+Yp9x8P7Q/qqJ6xugCCe/L
+	 kDj+yovli+1HFKgAqkqVeSWmKcyMgNPlG8U8PaXhyOzJ51T05pn2Aw03c11l0uzDM5
+	 s/3wReP3JQMIw==
+Date: Fri, 01 Jan 2027 10:52:34 +0000
+To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 06/10] dt-bindings: timer: mediatek: Add MT6763 system timer
+Message-ID: <IcWoDwlSK0cxkJtRpCLX7xAy9s7yOY3gGoEbPbNs-NnfrRpx94oGjUUMAVyZbB4i-lCGV2v-VCCjQR9MDUYiR9VgdsQb5XGq_wbEEMeK0d8=@protonmail.com>
+In-Reply-To: <20261231-mt6763-initial-v1-6-5511d03af302@erikinkinen.fi>
+References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi> <20261231-mt6763-initial-v1-6-5511d03af302@erikinkinen.fi>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: badf2d3ad72eb31b57d9dd4d9a94ecb5e6dcd701
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,13 +64,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Friday, January 1st, 2027 at 1:46 AM, Erik Inkinen <erik.inkinen@erikink=
+inen.fi> wrote:
 
-As suggested by Sahiko, I have sent v2 of the patch with the "Fixes:" trailer added.
+> The 13 MHz system timer on MT6763 uses the same register layout as
+> MT6765. Document the SoC-specific compatible with the MT6765 fallback.
+>=20
+> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+> ---
+>=20
+> The MediaTek timer binding uses both -timer (MT8183) and -systimer
+> (MT8365) for system timers. I used the more common -timer suffix for
+> the MT6763 system timer at 0x10017000.
+>=20
+> MT6763 also has a general-purpose timer at 0x10008000. On MT6795,
+> -timer identifies the general-purpose timer and -systimer identifies
+> the system timer. Would you prefer that convention here?
 
-Reference: https://lore.kernel.org/lkml/20270101104314.3157-1-sreeraj.kurup@linux.dev/
+There are 3 types of timers:
+APXGPT (the oldest one with 6 timers inside)
+SYST (since mt676x)
+CPUXGPT (also named XGPT or CPUX, since mt6595)
+
+The -systimer on mt6795 is CPUXGPT timer. mt6763 (and almost every 67xx)
+has all 3 timer blocks, but in reality you need only SYST for cpuidle
+wakeups. APXGPT can't raise per-CPU interrupts and CPUXGPT is managed
+by secure firmware.
+
+-timer suffix is fine here.
+Reviewed-by: Roman Vivchar <rva333@protonmail.com>
 
 Best regards,
-Sreeraj
+Roman
