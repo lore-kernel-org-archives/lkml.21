@@ -1,108 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798801514;
-	b=CVjpIKbSwsZzvR3szz9ThhriMtgm4DAOg6SQ8dR1+yQmsVVS1Pt1+p5eXtHpEmxy9VBG
-	 +oAqnS12JLrkMeT6yCuRTcoaYeLzwhc3y2CQ4XpsBJA0tZ8Ribf7amSoaTqZjBIJiWGJP
-	 9hlDuREWsbTR1rRTPB8mr3BhY0ZpsjGoG/G+7Y0ELyccILZI+W8JKRB9QIF4ZQ1AodyTR
-	 GYTLuGjRTIWsyqqULFxtWpvihC/RgEWpWGYeKDscLIuqX+ipqgpuD1suAf5vtosNy392Z
-	 X5vo8Q8APRVre9R/IYIIg6wIOksjZbgKsQf4VLt5rWbjKUe4B0QeHranQ4/2VL69U3g==
+	t=1798803162;
+	b=11hDtIUq6X7q5M3epT92wqflF6RDRz6InNdeSEhnTA0EojNdHjotDPVhZ9Oh9WUsthue
+	 w7sLQiabOsz/xXpRPSrhG3skjXvyJ9wCllsYPjzVrle7FZAxakEQ/t4VB6ohniCyf7m4c
+	 eIiG7JiukalLIwncPKvLg/KFsck1NGKLR0Rk2uRStnccB+NqZUFGXC3f8X2ebMsIkduq7
+	 SIKV0v9FkdZOmIyasKDwRH4gQotI02wrPb44/wqm05+zBYXUDcbIszguI5EWm/Gx6JXdB
+	 UF8MdLFTrvhEI57039nEDTneQPJkJi0pX6P5w78fqqTfEZWyL7M0Wjxc1wgXsQ8b2Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798801514;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798803162;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Q5upaRT71hnlE6clwzEnQtJ7bozDkQC+zBImBf9UOs8=;
-	b=oQbY+xRO9ExOAgALHblU/uQXM0rfAlJlzInftfi0GrGYCqczsJkjmZBMQm+cHQJcvOIO
-	 y63vDFZn74c2sXXz7SQwcgfLHNYY4yv8t1YX26wZdDGwdSpdGWMSJDOcH4I9rIDPZv30q
-	 xirewjAePrK1f3SBbj9FyNB7WhJ73HuwQ8vdc8Otk2ENknvVGyi04PvkbsuBspuMBg489
-	 bjRO3QIll9Dl9yO2PdB3pV7+SFt/qxP0yBtd1/r4Qu3c4lXDxf0U8wAOp47jHG1Qa+xg/
-	 4DoEqGlzQVN18qNgvwN594Nv03mKnCc7MrNnupmp17Jh8t2HQ9lBsliKeQvP+dUyRvQ==
+	bh=wdP44yJo5DZHLZE6WSy/Imy6GcAvswMLVToyZ7aOb6o=;
+	b=T6VnHCSiZPMM6bwrVhyvlQBzK3EOKQWD42nTBH46LjELRllGn/lsXIJfJLV6XdGD5r5g
+	 Tj9idPZf88DWHJ+hi7KkKDLUqwCC2E3QLmIsPsbpYVpfNSIfeDyJZnZDR2gBaUPl1gptd
+	 6AM7GYgloDD48tlfjdK5b5nOIBRy0oerqc0HQUd6deb5YqJXFdA92S2U66tAZQTfnHyw8
+	 e8VEtWa2VI7Oc51kpm6uprfn0kdgnkJSu18A4g7FHrdVXIqyfBe1AVm/VIGUiqPLiQ79Z
+	 dCd91w9ZnOyAlROUyVuJtlSTK972QK/CUSl5HMJw9BeEuLKd8rY2InolGrq8vRBaryw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEBh2Oqx;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gGXrFhJX;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46275606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 11:05:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46275606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17FF7606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 11:32:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17FF7606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEBh2Oqx
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so73730725e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 03:05:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gGXrFhJX
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f7470ce351so80492875ad.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 03:32:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798801512; x=1799406312; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798803161; x=1799407961; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q5upaRT71hnlE6clwzEnQtJ7bozDkQC+zBImBf9UOs8=;
-        b=oEBh2OqxnMLIKu4zRh7EneqmzXfrFD8lV30wSGqJDaYEiZwi6rVmeMikth4yUNBITA
-         x6hs8sqvd30k7c0Bt6slyfaHNUB4ogTr+2hpDr8VKK7VQjD0JxLjiMgM+NGsQFb7p+ys
-         ha+S9n7GwD1w4fFclQ/qRYj5sPASmmS4mJdWmuI19CHMEs+PX4VkHT5nyBPGe3h4oixx
-         vnN3r2ypCyzbX+C8NcevGKVBdiLcJkbuOPPuTNoFYcOsY/WpbcgMbOh7sl+cN3JWWNcZ
-         GjlKfHg/WQW4sHLuOu4kLGbywqw5tLYza8XV8ooXLVTi1HQJilSTWbtvJfv++jPypV4f
-         ChZw==
+        bh=wdP44yJo5DZHLZE6WSy/Imy6GcAvswMLVToyZ7aOb6o=;
+        b=gGXrFhJXC0kJuKG6tCGYuE7i3RfDO+TSztQdeAfpq0PWAHWNr/Ilib+gmV4/rtXbpC
+         0bZsYDOcPWqQbNovEKrtoDmYaO42bxhQcV1PpD9/YLUmSGhrNqQZIY7UnfbE9tbJ55ac
+         I4m0c/WHgQVAGvVQ9lJRAvynFsQ/XkbXBcDwf78aSggejewx2vsOOa9NixS+Xkg46+Il
+         zXiGOqTY51VA/Wwz6X1pAzvp0SaQOSuiKx3M03/2zIQ/npEaZuZwlEjpLbh6s5njdzx/
+         NIyg4dO/UYd/qUJZ5kOoyIvtHZ5VV5cQPvrF93gCBgRmMvN9LNVubm8aVQqjOkdwznDe
+         v8ZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798801512; x=1799406312;
+        d=1e100.net; s=20260707; t=1798803161; x=1799407961;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Q5upaRT71hnlE6clwzEnQtJ7bozDkQC+zBImBf9UOs8=;
-        b=XYgDjdF2IZktP1SM2x5FAq3TGC8oVFCghUge+iECiq80KQFDe+dX1VxprM+glsciUH
-         l6MCBje4AdMmqbCe/nfC4Ex3zqxZ3Ngbq7/Kw4bzyqfUhaK0L79PHKAc32UH9/z1+E4n
-         xpsygRVFRPQfA3chkvGSXu5M/kP/oiSW6TZZzezzCwl8cnigggSNgqcUibiKrhcuuN8F
-         Ep8KspvFlhXKqBlNx38cZP3EMPin+Go6ST/eyB7bKCwBEizBvkn1/5/lu0Ns7XY68Ob1
-         bLANPfxzuGfvmXVKBn6qYFXR+n0al6xZeH5E3BvdFP4vRgaNnOl9z8vws7fHtiIAKLSX
-         j6og==
-X-Forwarded-Encrypted: i=1; AL+hErH/5ea2z0D8mcR9pFwg4xgXVmqVtRVv3DPD9F12+WXoAbOf33He9GkY5q8MIWKRyPp7ANzocNmdCOZwpeg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZbcGOVJRGXROO+y+RaQzPPciiaYEoaMBlmaUegYvxdfNm5Upi
-	urNmCKfO/zo7bxC1/fAh9z6Co9O1fj4TClN8PKWCln/AFs7Mt1qAlq18
-X-Gm-Gg: AZFdTZe96cISSn4+sIjhXZe3oaM/llotOoztUqEqfePaoomc9nLrIzbteCfMzqIDGDB
-	1X2Y4QzjDelle/o8FDWiOVpzW+7rgeADltmFAktr+4fqK/Dluy+yyrtXq3Wu9OMl13aR1QdyFCc
-	0u50DMah5NIyNLZL6AbtYs1YswE1blzuhVnuBvSECQPpCkEK+pWarh3t10U7cJ/0GRmdULd3wPf
-	yEOl75+tUqLqKkZnbeBX5jszhtvrCLC9MFBGCFd1360Lv4DPBcUq49yjhDzctzTW/h2B07Me8tB
-	2aHLsIUyx2sExQxDVEOdtXDBmvU5EsnTBjRyuDYScBNy5TNiet1N8hanFTSnISSCeLoDT0IIN+u
-	2uXoHSB2mouoqqYe5slTIP7Njb80NbVGs901DjyEE1KidmjS1JxMw8ZMtNMGgES8bnbuVOtgUMr
-	oSn304Xw+UO+aq3klR33LK/KARvXspGp6iPGSDthOV/WTAJh0wtgVHNdhJHJ7EYFkZhdYYaxKI0
-	P340xuvyx4rCahKEEvwazQXhHNTajHvMkobFGN3WmWpIHHMZr83MdbR2cJxgRmyKtTk1XuvlVax
-	J5uZY3tcRKdMrbI25UR1+C30LdD0GplBZqtv5ZgPWZ+fumaVLxKu1L3RVXFP7Sk48oULSRwhbNE
-	ZmqwV8SaV7d26NP9yFPqqGH6BtMy67HZlsq+CILrr74oT/hU3ScKYUOV558BjunAbrA/m8Q//nG
-	0Y6pAYSuUvjp4v5VOZsoIVehhUyEiqR6I=
-X-Received: by 2002:a05:600d:650f:20b0:4bd:972f:d351 with SMTP id 5b1f17b1804b1-4bdcf891513mr310939865e9.7.1798801512231;
-        Fri, 01 Jan 2027 03:05:12 -0800 (PST)
-Received: from expensify-bounty-vm.epromvcn.oraclevcn.com ([130.61.113.139])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm1196072695e9.3.2027.01.01.03.05.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 03:05:12 -0800 (PST)
-From: Ahmed Mohamed Sabri <ahmedsabri85@gmail.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Kees Cook <kees@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Daniel Micay <danielmicay@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-hardening@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-doc@vger.kernel.org,
+        bh=wdP44yJo5DZHLZE6WSy/Imy6GcAvswMLVToyZ7aOb6o=;
+        b=PX+EPepYY8UmiWLR6EIWh7cK4p2iTsgu3nmS8z5wA6SHVBH6c3mNTe25nIWnfzADjh
+         gS4tKbULW8yDQ+5xtBSjaLtdwf3dnurUuT3SLsL/pBrWf4vrGeZNL8xGy6DBdLcGt7kH
+         1csejUfq1dfbUZIcF9baEd5X0QQhfyRy0GRTZoOwM2l6kk5LrRDSgIFCpwUQd6Cvy/WP
+         7k5Tg+40FetNG+G2493dpNyFq6vshJ23qosYQYo8qklVDLdx0TCK8+R0eb23Uc1GvNYS
+         pILh5On7z0SDjlTMO6bVD7iEZZk9ZnUVXo1W80bqQ7H/pxsCJrOUc/RbcjrJJqHs5ISD
+         41rA==
+X-Forwarded-Encrypted: i=1; AL+hErEReA/hDWinso3fTDIQloFocrsvOuVCQFSDKRMATlLsYbEMd8I6tIOale/18uHAaYKu5PkswBAZeHN5v7M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/XnLsULOV0xk2SwYRmF31ww8q/M2iQPbrIDzWdJOhZOSm5LOX
+	PVAIGT9nSKQJFEVTyGoZcd5Wxf3uUoQV2bVnBQSK8JmFTN4xY62lRxj1tPOA5qXxF7c=
+X-Gm-Gg: AZFdTZekz7GLa9p/7UAHNoRJdovF+s9VQTxVDcHPPUZJFrxLPTXeI/LXTfISfNYgr6u
+	SftoJXoB3KG+640rdDAt15RaLUI0WOQb+lnAq6ij0o3xvh0Cb595+v79o1Lsgx/L8Sr+wA6+6jr
+	k/6fOzs9QeJ2l4c6XXx0R5ooZNofwzOwPhHfBUEC6qApo/inbC3R/heeYcMSRmI+G2Byx/yZiDO
+	FSlgQ97Dhf2e0yc9e61WX7qkJ/zUK2VKPvMafk3CYLIaY4QvmAqTRhrhB+NE76WTogbCr7g1VX+
+	lbyraNsCq13z2QPnu2fA+mjG623VwnA/P9Ka1xGAbxHjaXn0J4AKMFi8jjimh9inTr3mt4TJDeK
+	z0o0t484u7OAz7yJRpJZQsAM+94xoyRzJhpHz5hj/7H4mifl+DzrVw40CA8XRLG44tLqrLgETe2
+	mnzX+TWeOFYe/MWbeM83lGV8yR7pXGDRNGkm08jqTP0LzV1JMNV3tbvN3bynRi955MPg9GSiYYl
+	yguG+QCmOj1qzQolyeR3SwAG6GYvVnRMHvhnJ4WuQvxMXBLD39BMLSjgvTqTmYbWZaiN8tAgz2W
+	V9uaScPdknUQmBfb6h+EJ/WUtJnP1f6y15GrcLjtisYaCujvfvRn2vNNmC1BsbMP1gj0btKKMpX
+	hAV2MVD/6qC4ytYs1w9+6
+X-Received: by 2002:a17:903:2285:b0:2f0:6a92:721d with SMTP id d9443c01a7336-2f772375286mr284610255ad.36.1798803161315;
+        Fri, 01 Jan 2027 03:32:41 -0800 (PST)
+Received: from localhost (60-248-16-127.hinet-ip.hinet.net. [60.248.16.127])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623aa64sm28245751b3a.10.2027.01.01.03.32.39
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 01 Jan 2027 03:32:40 -0800 (PST)
+From: Chiachih Wu <wuchiachih@gmail.com>
+To: Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>
+Cc: linux-f2fs-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] arm64: let stack randomization follow vm.mmap_rnd_bits
-Date: Fri,  1 Jan 2027 11:05:11 +0000
-Message-ID: <20270101110511.2901389-1-ahmedsabri85@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH] f2fs: fix to not free an in-use nid due to duplicate NAT journal entries
+Date: Fri,  1 Jan 2027 19:32:37 +0800
+Message-Id: <20270101113237.93070-1-wuchiachih@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,123 +98,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The top of the user stack is randomized by a fixed 18 bits of 4K pages
-(1GB), while the mmap base and the PIE load address follow
-vm.mmap_rnd_bits. With 48-bit and 52-bit VA that is 28 bits of 4K pages by
-default since commit ac9de62b1902 ("arm64: raise default
-ARCH_MMAP_RND_BITS for 48-bit and 52-bit VA"), so the stack has 1024 times
-fewer possible positions than the mappings around it, and raising the
-sysctl does not help.
+On a corrupted image, the NAT journal of the current checkpoint can
+contain more than one entry for the same nid. f2fs does not handle such
+entries consistently:
 
-Use mmap_rnd_bits for native tasks. Its minimum is 18, 16 or 14 bits for
-4K, 16K and 64K pages, the same as the fixed mask, so no configuration
-loses entropy.
+- f2fs_lookup_journal_in_cursum(), used to look up a node address,
+  returns the first entry of a nid.
+- scan_curseg_cache(), used to build the free nid list, processes all
+  the entries, so the last one takes effect.
 
-mmap_base() reserves the whole stack range. At the maximum value the stack
-and mmap would each take one eighth of the address space, and mmap_base()
-could fall below the highest PIE load address and leave brk() no room.
-Stay two bits below the maximum to keep mmap_base() above PIE. One bit
-would also do, but leaves only 1.3GB between them with 36-bit VA; two
-leave 3.3GB. The one exception is 16K pages with 52-bit VA, where the two
-ranges already overlap at the maximum today. The defaults are not affected
-by this limit.
+If they disagree, a nid which is in use can be added to the free nid
+list. Once it is allocated again, the new node replaces the existing
+one, and the file or directory which owned the nid is lost, without any
+error reported at that time.
 
-The cost is address space: mmap_base() is about 1TB lower at 28 bits and
-8TB lower at the maximum, out of 256TB. With 39-bit VA it is at most 16GB
-out of 512GB. Compat tasks keep the fixed 8MB, because their address
-space is small.
+Let scan_curseg_cache() skip a free entry if it is not the first one of
+its nid, so that it agrees with the lookup, and set SBI_NEED_FSCK.
 
-Daniel Micay wrote a similar change for linux-hardened in 2017, linked in
-the issue below. It has no limit at the maximum and also covers compat
-tasks.
+The bug was found by fuzzing with Papora. Claude Opus 5.6, an AI
+assistant, was used to analyze it and to write this fix and changelog.
+The fix was tested with a reproducer on x86_64 (QEMU) and UML.
 
-Tested with 4K pages under QEMU, by reading the [stack] line of
-/proc/self/maps in 250 (48-bit VA) and 120 (39-bit VA) new processes per
-setting. Random stack bits:
-
-                            before   after
-  48-bit VA, 18 bits        18       18
-  48-bit VA, 28 (default)   18       28
-  48-bit VA, 33 (maximum)   18       31
-  39-bit VA, 18 (default)   18       18
-  39-bit VA, 24 (maximum)   18       22
-
-32-bit programs keep 11 bits, and no stack randomization is done with
-randomize_va_space=0. A program that uses brk, large mmaps, a deep stack
-and threads still works, also when built with AddressSanitizer or
-ThreadSanitizer on 48-bit VA at the default. ThreadSanitizer from GCC 13
-fails at 33 bits with and without this patch. Other page sizes were only
-compiled.
-
-An AI assistant (Claude) wrote the patch, this text and the tests, working
-from the KSPP issue.
-
-Suggested-by: Daniel Micay <danielmicay@gmail.com>
-Link: https://github.com/KSPP/linux/issues/279
-Signed-off-by: Ahmed Mohamed Sabri <ahmedsabri85@gmail.com>
+Fixes: e05df3b115e7 ("f2fs: add node operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chiachih Wu <wuchiachih@gmail.com>
 ---
-Not addressed: mmap_base() and randomize_stack_top() each read the
-sysctl. If root raises it during an exec, the stack of that one program
-can end up below the gap that mmap_base() reserved for it.
-arch_mmap_rnd() reads the sysctl the same way.
+Reproduced, and the fix tested, on f2fs dev at ec4bfec84a86 (x86_64 in
+QEMU, 2 CPUs) and on mainline at a79543c10 (UML). Not tested on real
+hardware.
 
-KSPP #279 also asks for x86_64. This patch is arm64 only.
+xfstests on f2fs dev at ec4bfec84a86 (UML, 3 GB devices, default mkfs
+options), quick generic tests and the f2fs tests, 678 in total: 387 pass,
+284 do not apply to f2fs or this setup, 7 fail (generic/131, 398, 571,
+603, 689, 786 and 787). The results are the same without and with the
+patch. generic/615 was left out.
 
- Documentation/admin-guide/sysctl/vm.rst |  3 +++
- arch/arm64/include/asm/elf.h            | 13 ++++++++++---
- 2 files changed, 13 insertions(+), 3 deletions(-)
+A reproducer is available for the maintainers on request.
 
-diff --git a/Documentation/admin-guide/sysctl/vm.rst b/Documentation/admin-guide/sysctl/vm.rst
-index 18dd0ac9e..a2dc844c6 100644
---- a/Documentation/admin-guide/sysctl/vm.rst
-+++ b/Documentation/admin-guide/sysctl/vm.rst
-@@ -610,6 +610,9 @@ resulting from mmap allocations on architectures which support
- tuning address space randomization.  This value will be bounded
- by the architecture's minimum and maximum supported values.
+ fs/f2fs/node.c | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/fs/f2fs/node.c b/fs/f2fs/node.c
+index 3ddf5d7ad..7f4cfe691 100644
+--- a/fs/f2fs/node.c
++++ b/fs/f2fs/node.c
+@@ -2543,13 +2543,29 @@ static void scan_curseg_cache(struct f2fs_sb_info *sbi)
+ 	for (i = 0; i < nats_in_cursum(journal); i++) {
+ 		block_t addr;
+ 		nid_t nid;
++		int first;
  
-+On arm64, this value also selects the number of bits used to randomize
-+the stack of native tasks, up to two bits below the maximum.
+ 		addr = le32_to_cpu(nat_in_journal(journal, i).block_addr);
+ 		nid = le32_to_cpu(nid_in_journal(journal, i));
+-		if (addr == NULL_ADDR)
+-			add_free_nid(sbi, nid, true, false);
+-		else
++		if (addr != NULL_ADDR) {
+ 			remove_free_nid(sbi, nid);
++			continue;
++		}
 +
- This value can be changed after boot using the
- /proc/sys/vm/mmap_rnd_bits tunable
- 
-diff --git a/arch/arm64/include/asm/elf.h b/arch/arm64/include/asm/elf.h
-index 5a0bd3d38..fe78c38ed 100644
---- a/arch/arm64/include/asm/elf.h
-+++ b/arch/arm64/include/asm/elf.h
-@@ -131,6 +131,7 @@
- #include <linux/bug.h>
- #include <linux/errno.h>
- #include <linux/fs.h>
-+#include <linux/minmax.h>
- #include <linux/types.h>
- #include <asm/processor.h> /* for signal_minsigstksz, used by ARCH_DLINFO */
- 
-@@ -178,13 +179,19 @@ struct linux_binprm;
- extern int arch_setup_additional_pages(struct linux_binprm *bprm,
- 				       int uses_interp);
- 
--/* 1GB of VA */
-+/*
-+ * Native tasks follow vm.mmap_rnd_bits, whose minimum gives 1GB of VA. Stay two
-+ * bits below its maximum, so that mmap_base() remains above the highest PIE
-+ * load address (except at the maximum with 16K pages and 52-bit VA).
-+ */
-+#define STACK_RND_BITS			min(mmap_rnd_bits, mmap_rnd_bits_max - 2)
-+
- #ifdef CONFIG_COMPAT
- #define STACK_RND_MASK			(test_thread_flag(TIF_32BIT) ? \
- 						0x7ff >> (PAGE_SHIFT - 12) : \
--						0x3ffff >> (PAGE_SHIFT - 12))
-+						(1UL << STACK_RND_BITS) - 1)
- #else
--#define STACK_RND_MASK			(0x3ffff >> (PAGE_SHIFT - 12))
-+#define STACK_RND_MASK			((1UL << STACK_RND_BITS) - 1)
- #endif
- 
- #define COMPAT_ELF_PLATFORM		("v8l")
-
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
++		/*
++		 * NAT lookups use the first journal entry of a nid. If this is
++		 * a later one, the nid may well be in use: do not free it.
++		 */
++		first = f2fs_lookup_journal_in_cursum(sbi, journal,
++						      NAT_JOURNAL, nid, 0);
++		if (unlikely(first != i)) {
++			f2fs_warn_ratelimited(sbi,
++					      "duplicate NAT journal entry for nid %u, run fsck to fix.",
++					      nid);
++			set_sbi_flag(sbi, SBI_NEED_FSCK);
++			continue;
++		}
++		add_free_nid(sbi, nid, true, false);
+ 	}
+ 	up_read(&curseg->journal_rwsem);
+ }
 -- 
 2.43.0
 
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
