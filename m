@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762861;
-	b=bwFJtD4/FWwFuCDeNJjAJJOs9cj4TCyRH8bOANlziS3dfkfnbMmdmpaJR6cxpIqL9Mln
-	 rDibPt+Gbc/RSK7PvBDGezhL7XsC2UsY5nzvXb9w1rqV3FEx2DvI5g0i5fEx6AdSXSILw
-	 o7HYYCNZnff5ACLhOJ6+jrMvo6KzLcijUJkIhjHQ0khojb3yWoG+G2DqpfwSHGjo1nC+x
-	 btPPK9weQ3ln4qMFugxN0lia+du764aojwD5xz8rMg/QIN8GMqgbS0sIXgCyVUhIk2RCN
-	 aeye4m8A8vIgNnp4h7Yn/EisRNPgl6T8WkzgV/gQvR3qb4lQanF9nNWOolppFUhEiIQ==
+	t=1798762881;
+	b=Fn2xCLI5ArPEG2zp5CBMuq/tdt5R7w7G0kjM8wk4Z3gY+wh/o0OAkeSQoOqO/Kh3+GPA
+	 N3qOYP7FRvt4RoGJZyFNUJH3qF33shga0LEPJvuPF6BDM7Jl5AtYidin+PKTDNs/PAgmc
+	 odIoXuCjhLXq545BYWEh9xjItgFk+Q178qgLQNc6WOphnQIJiO1/3vCyFpPlvlhRdgoQU
+	 EF1OIUrs5hp0uENOdCU3c8B5h4WleyhLbm1G9eSUoOTg98zmPcuTpdRYC0EDwOe/XYhiY
+	 ZErTrJ3Mjv0/CqGGDnPj9rduuHuqFrQcs70wzMjSFZ0xGr7+NxOmYbRKG/Cfq2+I+FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762881;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=CX5kkh5JODU/BJDqja2J+oZfoEu4pYkQhiyN0soXYsA=;
-	b=qy+hTTLxNgxP34k4lPVhtypvDkkqoIWhVAdNyNUPUtVuhMvBqDiWtCH69cJq8BKz8v3V
-	 FAeq6ovM+4+zMgPMBxvmMwnBIyfzkpzPWUREmQGubHbifkWq03/Gamomt7kkVufm0NZ04
-	 D6zKBiiYcL3hxG7ukXzuU0O7PGKYawdOtMwiLJj2jtXhYUkK/nyE1hAZ6VHu9wsKVDXtf
-	 RlfGijKzaM9116CZoZDa6PVe8X4P4pH/+wiO3TfVRRjP5wZeFSNAFZyOo71qLJip9l1qG
-	 zWo12+gvw2dWVvDzWrh55u5qKm+rtC0YCy2lN7NxtFYtirS1IVWCAgo81uopTnKXPnQ==
+	bh=mXj1ZeZGQNPkf4k/HEeGG7uJZZVyQxB7mXX74rOpFas=;
+	b=DX86ZxD1h/XGshZ4rIKLOp+lozfItV+2ckFMIlqs4f9t8sk7xC6Kd5MbMmYJp3IdAnZz
+	 i8DQR/vLvBkbBBQy3l9R+jvPHKyautp/H7ReeQmlRfYo9KwkOjdmWY7EcFwaBhRyFn1wO
+	 HjvpIPHdcEZfyHOMOUShg0q6yRamnMqwEiPJL6swiENpq+xGclgz3H7q65MrdZiZ2mzbO
+	 HuGKvgTXj5zGCY0CmDtiEYc+nNtTmzEKu/G41jl29Z9LjEkAvmIHfM/kqQPt3Cvvbzqpo
+	 3qUfWnKy0yxF2JReqUbKV87mV9N9iNUM7+YwoqzevihQMWKCkL4/OgkQuBXzxIkcgsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="N9/9ZcxR";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ydCn+Tkl;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2296A606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:21:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2296A606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A54606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:21:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04A54606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N9/9ZcxR
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so27153535e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:21:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ydCn+Tkl
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so4685597f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:21:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762860; x=1799367660; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1798762879; x=1799367679; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=CX5kkh5JODU/BJDqja2J+oZfoEu4pYkQhiyN0soXYsA=;
-        b=N9/9ZcxRrLR7h4nCyjOtE4fBWRZK5+RBy+cgALxD3yrSza0QJQtMPq75nxCFnTt5gq
-         rPx6EFuV7Zx8Hb6IR71DSX3IXuJacnqA5ZH1xHntODk8Hns9dqUGikaP1ksTtBImMjS1
-         HAlC1tn5eRh494FhF3lblL2ZSicRhOnU5x4u/VGUVcgDOOsAiglMyLlUv0RQBGwKErah
-         oFa4gTXRaQMDtOps3WH6wrHWRrXUEVUx7beKsstsnMKDexGay+DDazvg1PjUApu8gk+x
-         XfQYX2EtqonDQQ+W5BQ8zQlZSvRMocsgwnPd0xjQLOdK4XRlsYhcCMj91C3shpmgjonM
-         sHLw==
+        bh=mXj1ZeZGQNPkf4k/HEeGG7uJZZVyQxB7mXX74rOpFas=;
+        b=ydCn+TklMiaqqtwinVgZ/xjl7/NE80Glt+I0in737MSNEO1kcLPgkYDK18WIwyLNkH
+         aA6QHAvjuV0DSMiAY3i+rLnNd4p6rgNwoS8Lhif44zZ3aWCjDJKpLEnsVP5ouIYZzG5+
+         jQbx12p4PhbOWr6Svs8tzLHm9aEsMzoIvyRmsMk+ZYPdxaqsvgoE/64/jeHpyjZywsE2
+         wqGSiARQ2sJxR87+UicnJvpgpxrLf5AnOzKsKKZMPVoBBQYnpWxQpCSHh3AYw/g7mKKI
+         uxPKIjaxGUFkE7j6C1LOab7kzkojaxSU/4CCLUTkIYtwk/HiHB4WjrtG2ugWRXwWJ6kf
+         2bdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762860; x=1799367660;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=CX5kkh5JODU/BJDqja2J+oZfoEu4pYkQhiyN0soXYsA=;
-        b=XTOufCqO8KUOVx4BeuLcYvLtiJ3hddLPGMwfZlBcxXDVs5morXAkuMp29GLIwruKXA
-         pgue9xl3ORh+9TdJ9rZRoiyUdoOgd/o5VbNYBDapetiwj+Wd1KRvCeSL5Injyuhh1IZO
-         BXlJUJCQFFDFrhK4CkU8x2TMn1lymDg2j9bNZZ0ir+p/lLhkVRQ7sr4C8pQFBTRu/Asb
-         TQE/5GBtlKVYiJoKXbFlRK0yRRsyOt9RPx9mN/KUrU5fK8Jr1k0wkb6kitDr30D7/yuy
-         Q/ahiCpBB5Gnn83PDOvuijVf+OKXgwUoUB7aJ5WPUnPQsJelaiTrcQr/HpmWOuPy1VUe
-         DHYQ==
-X-Forwarded-Encrypted: i=1; AL+hErHvFIqTZihObxaty4yLokMrpVRYyjW+ibcOK/UrMPfuNSBMm4XrnZUFxbUsVULe3ySgodpKpht4zjTcLHw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGysSmQR7O6tZJRemKUIiuUIuYOw3Sx+H0MH+VX4EQQmfBYu/Bx
-	O42poKbxLavK/H36VDviiPUcxm++jt4qr1FjsV7GFapoMIeCbzvuwz9G0RYUL3FC
-X-Gm-Gg: AZFdTZcOWqEuPEE8uD/JNQd6fX5PeBaFQQukOAzbuU+rMgd4rMc9aP71tojpNZA/gLB
-	Jx9IZQUUS047iHVgetdikCQv2WTVhoOtRHe6fIdDcExh3vd0Sa0I/vmdA5mt0Nn0jPnHoNbob4m
-	m92XauBxi+3ArlISiQeVjd7zlII9yeJnFAnPaj1IW4taoK5RPmErgNOrP5KIMhx8JL8FrfWuSzH
-	y55SEbODkkE2ffpcUCeIjUnMXAtpn5ytOUXXhL2DFeYsUxan8kZl7CQbWK/kqWnc5LRvSlj3E6D
-	DAl2Ns05DNKIK+Pxmy4MRh9DsH2LBM0Ce3UN0EQHHPiW53HHTx0W9XQZcUOGGR8UCymatc+fzg4
-	k0wYJONNDO8aULgqvi2vCl6sfhYdG/DPmi6pYuI3UxAqblfnWuVSOHK5n6/ACmw6LI+RmrNeMPc
-	SyUcdFTv7nFp2ysEawGu9YYd1SOobw3z7vaoCJErGSeCMNqLJIq91SdyjXCwL5LV5WfNm34ULCC
-	n2xBIwO1HTaIadc3UkjRl0brBdJqYCngLofQJEVAF2XmHAwqoLOEoC/zqdEjr+Jd/STBOGWrbxC
-	ZUllBRVg/NZFEYibsRCFdKCmLoRBzcFaWWKPeTtFyuoXF8u6RG6qHIZvFw==
-X-Received: by 2002:a05:600d:8:b0:4bd:8751:8a59 with SMTP id 5b1f17b1804b1-4bdcf8ab6b1mr347482875e9.18.1798762859584;
-        Thu, 31 Dec 2026 16:20:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798762879; x=1799367679;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mXj1ZeZGQNPkf4k/HEeGG7uJZZVyQxB7mXX74rOpFas=;
+        b=uoknxL2h4no51KoM7q2PlVzQW+fyS2ODP7TFGGuyMlCsONDb9fhtR4dkpKVhnIY2Kz
+         To9zkXQB2pIV/Krig7Na5IjdQsNICEbq6CW3YBCZEnx5kiglICQA+Dzw0JuXkSDu1Uad
+         GiqYPIBVJc0pGAYoTDoVVXP/gUrYaTaFqmSj8vfxWz5ltQYJ1RSNYpWSa7s3Hi8SAG72
+         l1g8Nc850qWAtkKWZuhU2P/FiP2jYNF1Y0ay8a8deZf93qyPn+YpL1n5MCSIJkol868V
+         Mn9AEAnKCHXmUcMHnagfhXXB7aS96158H/4psY8j0+ff7xROhsQ9ER8IMCof8gDFQ6Rk
+         wl7g==
+X-Forwarded-Encrypted: i=1; AL+hErFNZc02xq6q+v//RzPcbRk3gZOsQ+RpkDpJ7jhWoHHproO+Y0sZyXQI86KWnNVMcZhRVij/Fkvl0PSI9Ak=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGeXIznkB2JOb8ygbG2CzPVZHQ2YTokxT6ksQ0k9cYuFXYLJlCk
+	Z6TXABTY/gS4T9fn7dnq4E3krcOAkxI/CLG+x88u77+R3InsjoU7nNQT
+X-Gm-Gg: AZFdTZfD4+hsT6VToBSrErlcbaOXDpvbk/JG2zvQh6RCT/hhMzeYMxbCBZChDWj2bLi
+	vQJw9jiEluLoWpH09JYxwNmOki25lxCQJ4eEyfQIBgsbJ33JRHb4f2KQTI43KMFEVx0uK+cqQrN
+	0lwkBUlT2ntSsJBy6hvQUQka50K7vZXxWCQHrg5/qWIuvIp+64lDMz60BYHEj834O/fUF6E0Yxt
+	mHh0D6pvOZQOQ/4H/khRqVc8YKsxI/hMuDZQGCtsJTq1iZJg7W/4L7vgNRR/m6/InG8718rDTmS
+	PTYzJttTBLS8rD6IlAm52uDUQDxJU92UNbDDjnBvQJkPJ7YamivrgCgKNSfDF4a85X9MHV65LFG
+	EzAr0DBRGRp04mAxVVcNwhiZnNRxNPrq/yosMGD2df+KERjOjG4VdbKtQGuTTBN5Ylc32YpCEhf
+	3zTmC4HydJA/meLoq6zk2Dlpg59RuEZwK2cu/0Xh3JChfbwMqJpG+yc032PuzqkGkrpW6BicpWC
+	gCqQaOkRJ5yZ8Aj87vF/kxZvtAXM8HFN42DmWX5phABBsqUUKlcKBDqyvks91do236RXy4h0+GE
+	YzXOfZskXZ1BAcM9wysNmijoE2fXWVi24wR8TH8JfFKgisB3tEx0wJB0uc8F32FdAuK+0KJUlbR
+	2VYap
+X-Received: by 2002:a05:6000:288b:b0:4ef:905a:668a with SMTP id ffacd0b85a97d-4effe7c3c2bmr46155123f8f.49.1798762879407;
+        Thu, 31 Dec 2026 16:21:19 -0800 (PST)
 Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm830744775e9.1.2026.12.31.16.20.58
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef86d7efacsm72849226f8f.38.2026.12.31.16.21.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:20:59 -0800 (PST)
+        Thu, 31 Dec 2026 16:21:19 -0800 (PST)
 From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:20:54 +0300
-Subject: [PATCH] wifi: mac80211: Don't WARN when an AP's DBE capability
- comes without EHT
+Subject: [PATCH 0/2] drm/radeon: CS parser bounds fixes
+Date: Fri, 01 Jan 2027 03:21:11 +0300
+Message-Id: <20270101-radeon-reloc-idx-v1-0-2ccc54b3363c@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,72 +95,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-mac80211-uhr-dbe-warn-v1-1-558fac1f27bb@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMAyA4VchPduEjmSCr2I8dKNASZymAyUhv
- LtTj9/h/3fIYioZLtUOJi/N+kgFdKogTpxGQe2LwdXOk2sI7xzb2hHhOhn2QfDNljBw573QQP7
- MUNqnyaDb73u9/Z3XMEtcvjM4jg/ZtLHVeQAAAA==
-X-Change-ID: 20261231-mac80211-uhr-dbe-warn-ba966e1f167a
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAMBTG8VfRubayiZZXkQvbDo606QwpeXfD5
+ a+v739BRCaM0GQXMB4UKfgEmWdgp96PKMglgypULVUpBfcOgxeMS7BpO4V1RpdaV1oZA+m2Mg5
+ 0fsm2+x13M6Pd3g7c9wOqPXtPdAAAAA==
+X-Change-ID: 20261231-radeon-reloc-idx-cdb8388582bb
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762858; l=2135;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762878; l=1555;
  i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=x9uHdfVCwrmR+kssY1GkEiO6ng0ULs01fl33fA2tqnI=;
- b=KAlSP1CfXuwVEMSCfGIj95Gd8vVIeFRCHpt4kbUnQVHyXg0S4BLy7qkmYVpckT/ue1rvcnGc3
- NQkwI9xRWbyAdUwfvCTv6LSA9CFJ4zKscZ2BxTak47wQ0lA9G+ItJw+
+ bh=jGb7yQXdUpCqAy0HWaEkmzP5C6fZpRlYc4yEWrrxivs=;
+ b=yNawawxW7s/fPKGHEVthWScn9tmjqcwzVd2zSTVgYz72Q1wL3sh+KK4tEzt72js3GUltawghd
+ gd0J/xEn+ZnCqMp0eY11ueahzlfDGvMHZvngKGK5J3WYgQ4gxKRxxTH
 X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
  pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-ieee80211_uhr_cap_ie_to_sta_uhr_cap() warns when the AP advertises DBE
-but the station's EHT capabilities were not taken over. That can happen
-with valid-looking elements from the AP:
-ieee80211_eht_cap_ie_to_sta_eht_cap() returns early, without setting
-has_eht, when the PPE thresholds are larger than eht_ppe_thres (for
-example a PPE header with NSS 16 and five RU sizes), while the element
-passes ieee80211_eht_capa_size_ok() at parse time and the connection
-stays in UHR mode. An AP can then trigger the WARN at association, which
-with panic_on_warn takes the system down.
+Two missing bounds checks in the non-VM command stream checking, both
+reachable through the render node:
 
-Keep ignoring the DBE capability in that case, but without the WARN.
+1. Relocation indices are checked against the RELOCS chunk length in
+   dwords rather than the number of relocations set up from it, so a
+   chunk length that isn't a multiple of 4 gives an index one past the
+   relocation array (with length 1, a dereference of ZERO_SIZE_PTR).
+2. The r6xx-cayman async DMA parsers patch dwords after the packet
+   header without checking that the packet is complete.
 
-Fixes: 4a516bfadb48 ("wifi: mac80211: track APs UHR DBE capabilities")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
----
-An alternative would be to drop the connection out of UHR mode when the
-AP's EHT capabilities are rejected; I kept the change minimal. New in
-this merge window, so no stable tag.
+Neither overlaps with Zijie Zhao's pending "drm/radeon: Bound the IB
+size of non-VM command submissions", which is about the IB size
+computation itself.
 
 Based on current mainline (f69035c81d). Build-tested with LLVM=1 W=1 on
-x86_64. Not tested with real UHR hardware.
+x86_64. Not tested on hardware, no reproducer was run.
+
 ---
- net/mac80211/uhr.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Orkun Emin Sarı (2):
+      drm/radeon: Bound relocation indices by the number of relocations
+      drm/radeon: Check that async DMA packets fit in the IB
 
-diff --git a/net/mac80211/uhr.c b/net/mac80211/uhr.c
-index 80e02f5ccd..daa68aea9b 100644
---- a/net/mac80211/uhr.c
-+++ b/net/mac80211/uhr.c
-@@ -34,8 +34,12 @@ ieee80211_uhr_cap_ie_to_sta_uhr_cap(struct ieee80211_sub_if_data *sdata,
- 	if (!dbe)
- 		return;
- 
--	/* must have EHT as well, EHT function must be called first */
--	if (WARN_ON(!link_sta->pub->eht_cap.has_eht))
-+	/*
-+	 * Must have EHT as well, EHT function must be called first. The AP's
-+	 * EHT capabilities can still have been rejected there (e.g. for PPE
-+	 * thresholds that are too large), so this isn't a driver bug.
-+	 */
-+	if (!link_sta->pub->eht_cap.has_eht)
- 		return;
- 
- 	if (dbe->cap & IEEE80211_UHR_MAC_CAP_DBE_EHT_MCS_MAP_160_PRES) {
-
+ drivers/gpu/drm/radeon/evergreen_cs.c | 28 ++++++++++++++++++++++++++++
+ drivers/gpu/drm/radeon/r600.h         |  1 +
+ drivers/gpu/drm/radeon/r600_cs.c      | 31 +++++++++++++++++++++++++++++++
+ drivers/gpu/drm/radeon/radeon_cs.c    |  4 ++--
+ drivers/gpu/drm/radeon/radeon_uvd.c   |  6 ++----
+ drivers/gpu/drm/radeon/radeon_vce.c   |  6 ++----
+ 6 files changed, 66 insertions(+), 10 deletions(-)
 ---
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261231-mac80211-uhr-dbe-warn-ba966e1f167a
+change-id: 20261231-radeon-reloc-idx-cdb8388582bb
 
 Best regards,
 --  
