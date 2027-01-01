@@ -1,78 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798775317;
-	b=N/ddPCUn4JNC5Jj1VP8yGSylNfylEUmbGqDlQ/wjm4awfoiayCBjddWoPYpWRsO1rRCb
-	 PvQFTY4bANiHx4qCqOpzPMgsPiBPEMpcSz1ylijiz6UXaL5U1H8poAnJF96yLSPUdSjIb
-	 V+TLI8Kci7b0PA7JXcEInVzVQvp2u3X5ALH9yRCj07Lza2jt7Q8IsMcOsJNvoOERSlM1T
-	 zjGhRRKIZociz8yc9k5Y23H0FfnRuX6PoXGbC7zm69iVPlxGdIkIJ2+9J8j3/mL4pne6+
-	 hwjazZnWbXzOMgTOu9XTKNPeVVaeGIbDJfLrxXQ5WEoy7M598J0BwalwrxbaOd4WKmA==
+	t=1798775457;
+	b=oJQhwBqOk9UrxoorpMixCbfU8NgdBuGl4J2fUUlZSNMYdnwG7jKhmripweFF8ktkktCf
+	 r0AuSsa52qmOZJbMJpBDy5JtGSIxty6rEP4FGIdpy45QwXcNGe6LNQZj8lYrYvtLB4Z5B
+	 uWs6O8QbukwsvgKSpYCZVUH/a1g2YFPzVW4oXbyV6vs6sOOLH3WWpXHSIUjHddaDMcs7K
+	 rQ3UK4w2ek22UgMr0tL/uyioALcQtUBzD9/i+6D1D7QmkkPCuzAW1QypMe1UNeaAEpKd4
+	 FDvGq2sMeSGncSmejuba8kfFzMX4iJFRMY4UvvmwKixm3WNz4QXcXFp6lNrQe003aSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798775317;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=urnCeeMf51tsdOtmZ+uHxPu910XSp1kCCRsN17JbYJM=;
-	b=PRG7DL98CjK9M1+TER7/45l4or7M0eh/yLSJTt2AigTkpI/GbDZjDsjMwW9TIJb2ksvb
-	 kOp+Zv7hbaCvAPqYQmi7JNxUz115LSxNRLajpkaKtiUA17/2gPeGp1wu+cj+jv1gEYObr
-	 8PSGkuIO/5YJLB/X/Nx4nPc3MB+hK8uu/A4yaX3A4QVEMWGSundgTo8i80AQL6UymQ/VD
-	 OaqPb7MTLu39J4pmDCLTgNCl64Zfv3lmoPb1qFH9fFGZfw903vK9KO64u7alr0Qcs+hbT
-	 8lAdoN/f+IrW38BIu7MSGHn6MSbsU3AqPw15PRCtsmdcbxQvf0GaMvLoTqX546Dgs+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798775457;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kccXWxR/lHmuprxkrUDjAVwmFlBQSb7UwWBIKEJp4R0=;
+	b=TCI2a9QcLHG5pQ4ujYhNswRzYLeJ1kq9Ypo3ZrW2wBU4ski8KjmvC1rbU0wgULSjHZV8
+	 4BbQTWi5ac8OcBPhZHHBACvfbCgmmZ083UqWbeaan6UxbdKMW2Oq0MDu603mKD0V5uzTJ
+	 p0drQZXP6H0kGj0DhoTuFJrUFqi6hnyL8J2o4//JRw9IiS4tqNrD7T2f8hX4+7oPx4GNl
+	 VdVrbVtyqCKO8bxzZUV/m+O3ODX3/9rcuLvNVGBgYWksn77Tn74ssxdoeC4k0j4TL4WZS
+	 zGpAEV3EOsqqpvsXcsvTFCdkF7tVhyV4Agj5F1Ft7nyzChuLZA9ES6PQ2b9ebPcHf3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="lYw9Eda/";
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=eastwillow.dev;
+	spf=pass smtp.mailfrom=eastwillow.dev;
+	dkim=pass header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm2 header.b=FfMAz6iL;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FA4CPsZA;
+	arc=none smtp.remote-ip=202.12.124.139
+Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2314C606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:48:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2314C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69FF4606A686
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:50:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69FF4606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eastwillow.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eastwillow.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lYw9Eda/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798775317; x=1830311317;
-  h=date:from:to:cc:subject:message-id;
-  bh=urnCeeMf51tsdOtmZ+uHxPu910XSp1kCCRsN17JbYJM=;
-  b=lYw9Eda/CqHBgA2J8FzN++SQl7NknB4uV4HNF64gmdvLXzgM/RWwxG6z
-   F3mfAMxCI+10cCTZk/WPCyc8cILqo9in75JXCJjQkyvxNBF3IFF2greFB
-   Aa+aT5rlyoLe3ixcTB2oZNDECDDhMLYmrdbxPFhEDag76kotE7TzRXAn/
-   RZHPlwt1uwLwFG2Uc859pc9W5H9bOQM/IbvnG2EQr8izj34wq8EDIro6V
-   hQ4dsYEh6U0YHfXtbNtccxf1c5d+w5sbX9I4xMd6JiSo+uJ1+ejdzqOD1
-   loZpjcTXT5kvHu+Rbs4eGYEqrZytx8wRjZz0Mfy4xb6qY05ZCPs8y2Qki
-   g==;
-X-CSE-ConnectionGUID: VnjX638KQbye37/XslhOjw==
-X-CSE-MsgGUID: DBRX+59VSBCTmmVbvOsSog==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7552611"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7552611"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 19:48:36 -0800
-X-CSE-ConnectionGUID: qDg9jtXMSaeQEITCPMSc0Q==
-X-CSE-MsgGUID: 3V46l1WDT3Oy3QTYijWgvg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="21701089"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 31 Dec 2026 19:48:33 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjTd1-000000000n9-29uf;
-	Fri, 01 Jan 2027 03:48:31 +0000
-Date: Fri, 01 Jan 2027 04:47:48 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jiasheng Jiang <jiashengjiangcool@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- David Sterba <dsterba@suse.com>, Boris Burkov <boris@bur.io>
-Subject: fs/btrfs/block-group.c:3765:1-20:
- btrfs_maybe_reset_size_class() asserts &bg->lock is held but lacks
- __must_hold(&bg->lock) or __must_hold_shared(&bg->lock)
-Message-ID: <20270101044440.5ZvH64lP-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm2 header.b=FfMAz6iL;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FA4CPsZA
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailflow.stl.internal (Postfix) with ESMTP id 9BB351308F1E
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:50:56 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Thu, 31 Dec 2026 22:50:56 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eastwillow.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm2; t=1798775454; x=1798779054; bh=kccXWxR/lH
+	muprxkrUDjAVwmFlBQSb7UwWBIKEJp4R0=; b=FfMAz6iLmbqV9MsRi8ruCdw5zN
+	4qF+amtfIabFPnzWiZMHD5bGCcBb03hG3TqcqYfchV0q2uX1gIWO6GQtfZNtd5aR
+	/CSBLal6uN9nb0ElLfGzfjwA9imf52ZurF2aVUwHYxPqDm0Dy8kO4wApyS2DS4zf
+	fOhT+RluuicwwvBv4/u30k20MVYA2LuhKf1jjUVnID5db8ocBsHxkMsQlfULVFhk
+	FOESWYVioVVM5I19EHd6cciTfU/eBDUrwpgszdaL2Ob1hFHGEgBg+ngL8qDe6MfR
+	/ueWfrdtRqrKH+yCFJ7K0Xx4ZEuCiU3seL4sPfTwVD8I6YgxAhHG0OmB3vrw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798775454; x=1798779054; bh=kccXWxR/lHmuprxkrUDjAVwmFlBQSb7UwWB
+	IKEJp4R0=; b=FA4CPsZAC2oe+nkz8rjqCViwGRS9y3t7h5YXvxfH0PDS7NLIUZ3
+	yyaLdQ6JlGpsQ6n4KjtSrON/qhkkXBRO7fH96D923L5tiJnD/Af/CGwTenu+0EFw
+	WOxmT2OVwdpyAPPenEyllfj2ZCKbRM0Ee9XjNmUCXbuY7eGykKbWieuB3RhKHkLO
+	9gYDlBvR62HEbdfLmW409ly0HawZpKWbRupOG1Tmc1L0Jnu5BAE5TmZFRI3Bki6u
+	pgpIn1Fp/jIF1nA/GpEbQFBj2DEem8Z0f1AcWMM/J7Pz/5HaitMzxVv+IetuSMhv
+	fFY81MqxamR95R2qP8dXdhSXNHemGbgH4Qg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=eastwillow.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798775454; d=eastwillow.dev;
+	mf=PHl1dGlAZWFzdHdpbGxvdy5kZXY+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:OI2vLChyGpN13I/HvPEXp1MPTP4DaFmEatMRODMbf0/rQL2
+	0Z6uyIA8o12nk5aVKIIccGoVEDN5M7qOhyKC1G3Cy/7gYF72VVMkMNGEHbfq59g8
+	+3cEi/xmcTufnaxGnVDHCyk3s3gtZAMSTJL2tsEjByg3H0j8bRQtSDtESiKQQSRv
+	OEJaNtN8J1zrSmOeJz3k4nemHGf6LOWaC8gVpLo65ZkP98gK84FKGCjzAm71ejmK
+	1raDK41bJG1CePfjUSijm+36p00A9w8WTrnBBOs9mCmw9+CLrF67HmXnaOs5MpYB
+	Tv8RZycj4HIpDc/yIt56IIz6YCHbXMS3P4GyHxA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:2+tjUbwYg1oRoCnav2myPN+RybAHeW+H6Oa24JdGJK4=:3bAZ/CMSKh/HnsH9DdOvoruslVDyyQIZd/ywYCpELGI=;
+X-ME-Sender: <xms:niI3a1XBcyNaqrAwtTamurYQeq3rE032KhDBprJKy_2LjovCT48neQ>
+    <xme:niI3a2QdB5caoF5Jh-RwlKuY7PvbbAluCpLETU4BlefohYXT42DN20fAwRwCXYYaQ
+    TGSyczNp3fmDqAWoH3MQfUpxTb3I8udAJWSF54ycQ2Zb0_pFd4YtssA>
+X-ME-Received: <xmr:niI3a_kvVMp0Iu7pAiz3J06Z_yEyvRQIyAV6xqs0Xi1KrtemVB0gYgVo1749y1oUccg8cYL_DtwL6WWeks-WK46HaijYSiAeFO0MGy4>
+X-ME-Proxy-Cause: dmFkZTE4SFQekk84Ih5GxUQdXVxs8Lf8Zzp+QJbiCsnp5JWRT6IUI+/6VBIUEKZ/iuEZ8D
+    NlnHQAOtFlX8mPUzT1X/Hnz9hi2R4MEg/M970NAM+LPkGL7m0UOPti0xn0nsRMgF4peHsK
+    /TOcKFABfVj7T+X36AJ/MBm/l/cvBDBxwbBgtVnCdf2yoK3s8z3aF/WCZr/QZtwO2WGL8H
+    WNQlmv2q/WF8ywotZQ8YI19PmbC9R19oTQgOkVnn0ohQP5i1w7IApUXAoR5XJuZTuj//u2
+    fdNz9kv5eoms0OnDAMjvG1POkbAkaZnlO7V3aATtaG+cc4fADCWDqTGqgPA37OCt6l7PKf
+    8NVOCXHP4o9LMDCi2p9kdLIh7PHmf63IM1PAC6ESOWShbPgKhG9fnyWa51Db+yXLJoT7s9
+    aXz0iQpX2tH3YQvuv1RgF3C7GygrqJnUOiWo660kAhfkzdADPjMqOXK4GazAPSsn7aQa7M
+    7DdF2nPoG4A12Px30WnyS+N527m0QsGev/wyPAPicpU2xjJgw8/QO0VrUA+3WWVdnLoaLl
+    1SOvuzztf1T+2xZ5PJ9MrGXQOfQhMCYYVv9wV6otkMckUGaDTnmQoW3YiDKlREEAoCOn+h
+    tEDkQ9vUU9F8B3zBn4AM+IO/P27Oz5zf9nyIWWk+qhs6hoifsMsPIpQcVLFw
+X-ME-Proxy: <xmx:niI3a86Cy0LeGqheOp-rQNsEj1OWGuZmXzVkj7hsJt-qwNw_1_BwGA>
+    <xmx:niI3a1gh7vUY2COw2vFVNQWpqth11JbQCLdzxp-gNiOZ2BNy5xUe7g>
+    <xmx:niI3a5E94kMqRtkfUfNgJcSPyXMz5_zkIXWS7GARYEmOZkQJsM5DfA>
+    <xmx:niI3a7Q63T2NGOo9NjkL3mT2bTdA-TrVX0MjiweTPrhmUpOY3At3EA>
+    <xmx:niI3a-yjBDarv_GW7GvRRkirlNevGTcYW4IB69XrL194Kr-dMTixQQsD>
+Feedback-ID: i2ab64a9a:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 31 Dec 2026 22:50:51 -0500 (EST)
+From: Yu-Ti Kuo <yuti@eastwillow.dev>
+To: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>
+Cc: linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Marc Titinger <mtitinger@baylibre.com>
+Subject: [PATCH 0/3] iio: adc: ina2xx: Fix config/max_register and use regmap_fields
+Date: Fri,  1 Jan 2027 11:48:29 +0800
+Message-ID: <20270101034835.3000344-1-yuti@eastwillow.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,37 +124,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 5870ec7c8fe57a8b2c65005e5da5efc054faa3e6 btrfs: reset block group size class when it becomes empty
-date:   11 months ago
-config: riscv-randconfig-r2100-20261230 (https://download.01.org/0day-ci/archive/20270101/20270101044440.5ZvH64lP-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+This series fixes two register definitions in ina2xx-adc and converts
+the CONFIG register fields to regmap_fields:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 5870ec7c8fe5 ("btrfs: reset block group size class when it becomes empty")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101044440.5ZvH64lP-lkp@intel.com/
+- Patch 1 (Cc: stable): narrow INA2XX_MODE_MASK to GENMASK(2, 0) to
+  match CONFIG[2:0].
+- Patch 2 (Fixes:): set per-family max_register (0x05 for INA219/INA220,
+  0x07 for INA226/INA230/INA231/INA236).
+- Patch 3: convert INA2XX_CONFIG fields to regmap_fields, initialize
+  cached defaults directly in probe, and update cached state after
+  successful register writes.
 
-cocci warnings: (new ones prefixed by >>)
->> fs/btrfs/block-group.c:3765:1-20: btrfs_maybe_reset_size_class() asserts &bg->lock is held but lacks __must_hold(&bg->lock) or __must_hold_shared(&bg->lock)
-   fs/btrfs/block-group.c:4785:1-20: btrfs_use_block_group_size_class() asserts &bg->lock is held but lacks __must_hold(&bg->lock) or __must_hold_shared(&bg->lock); check prototype
-   fs/btrfs/block-group.c:700:1-20: load_block_group_size_class() asserts &caching_ctl->mutex is held but lacks __must_hold(&caching_ctl->mutex) or __must_hold_shared(&caching_ctl->mutex)
+Compiled with ARCH=arm64 W=1 (0 warnings) and tested on Orange Pi 5
+Plus (RK3588) i2c-5 with TI INA219 (0x40), INA226 (0x41), and INA236B
+(0x48).
 
-vim +3765 fs/btrfs/block-group.c
+Yu-Ti Kuo (3):
+  iio: adc: ina2xx: Fix power-down mode bitmask
+  iio: adc: ina2xx: Use per-chip max_register
+  iio: adc: ina2xx: Use regmap_fields for config
 
-  3762	
-  3763	static void btrfs_maybe_reset_size_class(struct btrfs_block_group *bg)
-  3764	{
-> 3765		lockdep_assert_held(&bg->lock);
-  3766		if (btrfs_block_group_should_use_size_class(bg) &&
-  3767		    bg->used == 0 && bg->reserved == 0)
-  3768			bg->size_class = BTRFS_BG_SZ_NONE;
-  3769	}
-  3770	
+ drivers/iio/adc/ina2xx-adc.c | 243 +++++++++++++++++++----------------
+ 1 file changed, 130 insertions(+), 113 deletions(-)
 
+
+base-commit: a999f037d999464714494a93d3c784a0b8014c43
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
