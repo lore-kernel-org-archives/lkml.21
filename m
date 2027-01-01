@@ -1,108 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798775573;
-	b=4DJw3PvtzZqf10NKSQXnaB9Oo6Ko+tYwge5NTigqD0+eRw8hzBzqKcGTdCncXrWVTiXJ
-	 re3ooMHXJVHaO/rBskS+h2G03I2HwEnttS0z3qU0Rjkx7EEB2kxhbM/M46Y5zBYNz/m3/
-	 wqW26znCa+OChhwNDXRSCW/jMMr5rC2OUMRq6GlSlbG4/PdLTfbiUXe13dUmUkY0N+aJC
-	 TNP4jV4MUXrowl528zMuVy8AMU5Dl1UHAMHRBXXoKXD/+Lz9D1ELHC8gYrC1uibL28muo
-	 O/paFPrg+CFPl3DgyXr9SIF9k5u/C704RM74WGxM7b+IJjMqlk0PLYmhNjAYSfWs//g==
+	t=1798775764;
+	b=IBayp4jB4JCQo3dkzUkyOGObsAQ0AL295sH+B22NtcOjSrXvTRmz/8YdFppyIlXxgqXg
+	 z2QD2uUBi4RK8iLD4F+pwvmDzkL06fAADIDky24JjytfK4tpGrmCB4Q3O0RMLC6RwOsRa
+	 tglSWmO+Ry7EEnZ5w01eGuRb5aihyz56pUVFHY5z6OYfgXfBHpHEoykiR/esmys4krGXr
+	 211YnHa22a5fKnizQ999DUG5lZxuxZl9yAp1oR1qRHnUyzSa94SccKtLKG1k0AHdrE241
+	 k7fivNG+40T2jkOhgJJcUSbZTL+kiuJdpuGQ63A6rmIV/7DYIrdXXfAbvaedOn6BboA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798775573;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798775764;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3bzbNYPyN/yCeY43umoJbb0b0n4Xx0cRAprvCWkItC0=;
-	b=3DNAn3WVVD6NFn1gXBgov/3TdgBKuWTfnwotu8NMev8fglSGnVOR9Js/tfSQNQEbK3AU
-	 R00uRjgB53lxJsRnNmkhZ+NyeRD/aizTlAD4FovbhpP+wiJaJsO56FDa0Oa8yCGULSQbW
-	 arb9taXSu93/sa4oNMIr75SpmRzzmrLlFwdkRncOLhJ6saqGZnOhoXFZdNrRWvVZ5gNxh
-	 H88hvt9aNf5bsICKjWEd/N+9ccXXmH6vMLDFA299kkXLOgjH0GFJawNVHkXm3fCw+whjT
-	 aQ+qTmRBWIvx3N0lg2+DAQW7ohlgfIwFJBvTxnXsJJOGpRGjCLP1WiUbj1ZggwGgwtA==
+	bh=8M0XxVXGIrfI3tYnBwCoyFAVH/GkaMeY0a0PAZ/Yzg8=;
+	b=leYcGTB39eGxisbxtqTQejnxOiPd/miFCgJHbwjx7w6LGSzvuIoXbbjex+PPEDL2QaA2
+	 0vhkbwP5PkuSZ66XSfIdQS9lwz1+Lt9t1r0RfESXdc9qACopOrP9CBY6cFvJtpvYYsuXJ
+	 XcNA+B5t9AIjl/1JRsJSXU/MbG2KPQl/YvBMimFHQZlW44jFhJh1sK11HG9c7zIYqo15Z
+	 t+LnknKRf8fyOlVOzaNpvxQZaTx28bMpjZ3cWQ+WL70idBqGjV/OYSnWFdlsd2ikTdi6m
+	 n407xN1r8iM+FR+jDnIrUHbHPT6+/5d+DdcFOtTSmbz8AaocyvpDzPqM7KLb+0rZzHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HxhbEZy4;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=oHWFpEz9;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FN4zrZth;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADD0606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:52:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AADD0606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E463A606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:56:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E463A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HxhbEZy4;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=oHWFpEz9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798775571;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3bzbNYPyN/yCeY43umoJbb0b0n4Xx0cRAprvCWkItC0=;
-	b=HxhbEZy41/nC5bKp9pBLShZXVWZP00HEMZGVazC78L2dL2bxRJjzJADM3hkXPKisrLkfLh
-	qjY7dv7/XEmsPHZv0+4Yvx6ucXZFY+9kGJA0VPaEBcTi7RpejwmQyHQOTXPVpvZoHKIfeN
-	4w03JCiktPEwR7phLwLFML6YDFqZMT4=
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com
- [209.85.215.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-446-cyzFCYPjPXiocaS8TJPyqA-1; Fri, 1 Jan 2027 03:52:49 +0000
-X-MC-Unique: cyzFCYPjPXiocaS8TJPyqA-1
-X-Mimecast-MFC-AGG-ID: cyzFCYPjPXiocaS8TJPyqA_1798775568
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce412136b8dso5209776a12.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 19:52:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FN4zrZth
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so3186627a12.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 19:56:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798775568; x=1799380368; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3bzbNYPyN/yCeY43umoJbb0b0n4Xx0cRAprvCWkItC0=;
-        b=oHWFpEz941PSxTmNK/1d5qj1QKggu15gyouSs8jKA2AvwX8bk7GN41DH3igv5QnWXq
-         ZCo4jGs/nDJL6GH0OfoyPjDqP4UV3vSm8xEjQkvkopz3JGZ0eNW5+Ob3Dq5uzcPKXtmb
-         U/9yMunfjkdQV/Our2E2H/I14X5yosvAA8fLI0/1iEr/Z7H6UY0eYZBEv23B7Yc9Kcsc
-         43aud2P9o0bFygsOXyL3b62R1XeT+3VDDZVWUnzDPac4RyRGJItPPp9TivW4ql7dXwGI
-         5YjYese2rgaXxcS+DWTUXCtXRmPyfgTnBzxKIhahdP/DHIOwU0Fv0nYD6aseD9ZLpkrW
-         ey4A==
+        d=gmail.com; s=20260707; t=1798775763; x=1799380563; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8M0XxVXGIrfI3tYnBwCoyFAVH/GkaMeY0a0PAZ/Yzg8=;
+        b=FN4zrZtho/qH6iAcp9G9Kloxls8/B5QrRhGrUc1l7gwGe4tB6bE/fMbn0KXA99eclC
+         C7doEFenhyh0DPhkw86yD4y/Z+CmO470+C1DKJYlRVYtHa4r7OD9wjMGy0SWcXRCX5qG
+         Y+vh+pgIMnhtE6VRf2+7sfxuNKdB+azYYeYW+SEHOwd4I8EwDSo9o15gQqXJreaA0GOd
+         ZFWAZZUEkNmYlpLO1xSwIgU4seJiNy8NYSJwUgwzt4PoUDzNMMFDKs+WN5/bVccXKu9C
+         J4qP/r/+6e0uLk9yhODlVtGApNVAB+N6SqbVHgzIeoi/M2vRlK6a4RDn5nptiZ0EX+iS
+         tbQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798775568; x=1799380368;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798775763; x=1799380563;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3bzbNYPyN/yCeY43umoJbb0b0n4Xx0cRAprvCWkItC0=;
-        b=EcAoSSYHvmIZuNSXez+hDLHXTwYl7j+CLOfnLr+rul0QtTvMwF13ey03vTOYshv8Xh
-         4N1+Av08hdHDQWvG2C9+Rd7ODmpr2mnBKKIY7oBrlVL9F6WzW59bNWAyzX8dUwBoE3y0
-         ZrPZdsYaCfuxhZfKKtDQkw7lHYmd/03vDZA6j9ELIDMOzXd/6x0FxEr35jE+LtE3XdUJ
-         Rly8ZcwwdUzhZ8u5n0QNLCE01Na/BAg03B1jRXA7G/eEm5albE6ke3bhrkwD13+i+s51
-         SLWyPsAn7Mx4WvornlrkHW8mTcQtHHt1gu8fAqcWbK9hAHG4+MmWBa3GeuDRmddsXoJi
-         pRBA==
-X-Forwarded-Encrypted: i=1; AL+hErH8ONNoUHrMKHGfYiviYZ6CzgeisAoLWSnpInjv3NZYhzDcfNfKPSDihY0nM2arDEPAE9P28rKhdD8XCK4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjnygwDTQSOU5lja4y+VrUKwkzGZmgGO/dC2sK6Bf0pGOf0HBa
-	bM51o5zlGAA6v6KM0faoQ2FnD6hFpbFgcjpAt7yHupTXjWSAR8zs+91PDIDKEsMRnZecMgVFkTU
-	kEc8bPrrCJY69sJExP/pRCggaZY7d3lsz1fEm8Gt8PCnS60dJQCYBOD/figSkkdPEVA==
-X-Gm-Gg: AZFdTZd+QukmadHx0X4zW4v9a2KoPEWEepeW0iTBF9WwpE+wvlYoAP7sRRBOgXKK6VU
-	koGXOJLX+VHs8ral4cE5dYP88+L7rNY2j7HV4cPwESUpCd1vzutjgjHgLIOt17he73D17B/FADt
-	5tGhAt10+Y6j08qgEJv1v8VU4YPDt7LV85GIxvcFxiHcNh+ikdOun1Q4HqG2Fd29eRz7cUzokuh
-	7NpMLAH7SwgHuAP/T+F77B/045MB0Kks/8sQvzlxKUa74MvNXaUC3xrOcDcWBm2Oe/ZHMb0YZ/C
-	Mepl+mljclz9oBi3TMASvQELgHn7nACWpQe5ETex8pK3pwDMPTYBUgUnMFgE+MNjk4mBkGelFiA
-	dqBaPLpAj1ZYnpcExkmljLuouWA/MB5h3JaF14NAMFYX50aTdNYk8cmVurMb4qNa02+qUdVxBxt
-	YA9PQyxQarPA/cKsaboGJsxFVil+Q6wpSnT3KHBCC5Kuoo3yS+mgeFMw==
-X-Received: by 2002:a05:6a00:6c85:b0:8e0:cc88:c39e with SMTP id d2e1a72fcca58-8f274c64e52mr22556690b3a.10.1798775568379;
-        Thu, 31 Dec 2026 19:52:48 -0800 (PST)
-X-Received: by 2002:a05:6a00:6c85:b0:8e0:cc88:c39e with SMTP id d2e1a72fcca58-8f274c64e52mr22556678b3a.10.1798775567964;
-        Thu, 31 Dec 2026 19:52:47 -0800 (PST)
-Received: from ?IPV6:2401:4900:1cc5:c01a:a412:b717:4b37:5af0? ([2401:4900:1cc5:c01a:a412:b717:4b37:5af0])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246273c8dsm27507499b3a.41.2026.12.31.19.52.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 19:52:47 -0800 (PST)
-Message-ID: <b3f4cc42-1452-4025-84e2-ee3bcce59b6a@redhat.com>
-Date: Fri, 1 Jan 2027 09:22:34 +0530
+        bh=8M0XxVXGIrfI3tYnBwCoyFAVH/GkaMeY0a0PAZ/Yzg8=;
+        b=PFkum9MicNiCAQ8gUbeoj2nWUWWXKlOAGNL2MwU5btGPZDD78fDOpof6SJG1LEZ3aX
+         bS8IRyNB5+vDaFStqVpEhOGPJsCJwuhfdxG4i54jdetBADhLR2z5EOqSIO8OA31nxZAE
+         SJ4BjaNBhn7R5EBBxLmv+nYhmrS4QRcegXhbppVb095gmk2aHOQ6NYQIYqq47FjWx5bC
+         2H9niCfDIPOfVb7rrgkp2Wu2zwdeTcET4FFO5/OW6uiJtYbcaPRZve8lQ6VpmzWUFyzj
+         9wq8DPH7E8fQvYB1DnTA0mF83BD6a9U44pLMkqBqvAEeQNE02WkEFIZ+n24E+jhksNXJ
+         Tqwg==
+X-Forwarded-Encrypted: i=1; AL+hErF5f81MYF/P3JLaZlxs+yD41s3IeeuNwnxvduRwSKh08e5HjtcXEgfoKhsZo4NEPMvW4o2ASemATkv+X6Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3eVeBv4tzqJmwWpRqrV+RhQuA0hUxouv5XcS1Xd/IkrO+l84Y
+	TKh8xWafM/EtAJaaoi7bkJJsR4f8iCkXkXP6fMBTGImJ5kABsD2y/B6b
+X-Gm-Gg: AZFdTZf5GWZc3sET9LEyjUKSscpxN5DOi8Id3VPd/D8KqXwxMFgz7g8VcKvry+IR36r
+	clWM8rWHuS6QIUq1ZwYQtZVct05eYLAfMILdoLTW4dO6B6ulfSydF7A7NPGNFsJqiuqPMku5faR
+	C0nAfw5syzIzV6hghE0jVn7P8uNS7J/zFEY6xi+MDewIvmcTZCMW6vSnmSxrgzbaQKGGyZCyE1Q
+	bi7kK0RxaU2ZoAn8lYWG2ehPwh3/oK0I3TM43GiTe2JO4N1yG6vNFHPfe546X/W6JpQxMEiBttT
+	Bzsu/lboTdNmGmu96OzIzhPYWs/7mYqRyTeNRyEVsOTrdo01AWu+slOiW81qtAidC/W9LpY8pNF
+	pMR1MCX9alva9nMgzp5b4kIzGj7TIpX+LYnBdZUwxZQrbqCPJljv6IlWpx6BNbSpccPvIKobfQw
+	6geMkZ7La+XgmDPpESZ5GozPBkH1GR4ye2kcMNhKkSTi2wooMW/l5yUJpMw0EMP4zVufT4mJ8A1
+	pzrrZjnoX5lY9meuEaehF4uuqOi3cFU9h3RDB/3x02xyJcF/9Wie3PccAlKLrLn7MuLBPVxYcI7
+	eWndm4p8eV98xmCYmaoFUf9naR0eXgGlbWu9079auJBDdpu1cGbxSmId59/t5Q4jA8tVxIauTsZ
+	rTbRS6i74fGDTDuY/PMPMSLDFQFa2DRjQrCuqBon6gFVt/G2JnZoUIYjXjR8LKkk=
+X-Received: by 2002:a05:6a20:2588:b0:41d:4e19:4575 with SMTP id adf61e73a8af0-430ddc0c863mr27494535637.38.1798775763009;
+        Thu, 31 Dec 2026 19:56:03 -0800 (PST)
+Received: from flipper.lan (2403-580b-35b2-8-d504-77eb-9968-ab9.ip6.aussiebb.net. [2403:580b:35b2:8:d504:77eb:9968:ab9])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4d735c5bcsm951355a12.29.2026.12.31.19.55.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 19:56:02 -0800 (PST)
+From: Kel Modderman <kelvmod@gmail.com>
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Shenghao Ding <shenghao-ding@ti.com>,
+	Kevin Lu <kevin-lu@ti.com>,
+	Baojun Xu <baojun.xu@ti.com>,
+	Sen Wang <sen@ti.com>,
+	Shan Rizvi <shan@rizvi.nu>,
+	Michael Coppola <m18coppola@gmail.com>
+Cc: Niranjan H Y <niranjan.hy@ti.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	jml <jml@carbonforge.ai>,
+	Matthew Schwartz <matthew.schwartz@linux.dev>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] ASoC: tas2783-sdw: use the EFI data of HP laptops
+Date: Fri,  1 Jan 2027 13:55:30 +1000
+Message-ID: <20270101035532.82702-1-kelvmod@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,80 +108,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] of: kexec: remove stale kho properties even
- without kho support
-To: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org,
- baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, rppt@kernel.org,
- saravanak@kernel.org
-Cc: devicetree@vger.kernel.org, graf@amazon.com, kexec@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, liveupdate@lists.linux.dev
-References: <20261230185325.3308678-1-tatashin@kernel.org>
- <20261230185325.3308678-4-tatashin@kernel.org>
-Content-Language: en-US
-From: Mukesh Pilaniya <mpilaniy@redhat.com>
-In-Reply-To: <20261230185325.3308678-4-tatashin@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Pasha,
+HP laptops keep the factory calibration and the speaker ID for their
+TAS2783 amps in EFI variables that the driver does not look for. Patch 1
+finds the calibration. Patch 2 reads the speaker ID, which selects the
+firmware file, as Michael and Shan proposed in [1].
 
-On 31/12/26 12:23 am, Pasha Tatashin wrote:
-> A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
-> properties in /chosen and can reuse the memory they describe. On the
-> next kexec it copies its boot FDT, but the code that removes those
-> properties is compiled out. A third kernel with kho enabled can then
-> try to revive state at addresses that no longer belong to the handover.
-> 
-> Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
-> new properties only when the current kernel supplies a handover.
-> 
-> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> Tested-by: Chris Down <chris@chrisdown.name>
-> ---
->  drivers/of/kexec.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
-> index bb4e0d9bfd38..e6ccc66df002 100644
-> --- a/drivers/of/kexec.c
-> +++ b/drivers/of/kexec.c
-> @@ -258,7 +258,6 @@ static inline int setup_ima_buffer(const struct kimage *image, void *fdt,
->  static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node)
->  {
->  	int ret = 0;
-> -#ifdef CONFIG_KEXEC_HANDOVER
->  	phys_addr_t fdt_mem = 0;
->  	phys_addr_t fdt_len = 0;
->  	phys_addr_t bootmem_arr = 0;
-phys_addr_t fdt_mem/fdt_len/bootmem_arr/bootmem_len are now
-unconditionally declared, but with CONFIG_KEXEC_HANDOVER=n the
-function returns early after fdt_delprop() without using them.
-This triggers -Wunused-variable and wastes stack previously
-elided by #ifdef. Move declarations after the IS_ENABLED() check
-or add __maybe_unused.
+Tested on an HP OmniBook X Flip 14-kc0xxx (board 8EA1, two amps on link
+0) with 7.4, commit 9d28c97118d8 ("ASoC: tas2783-sdw: use the BIOS
+speaker ID in the firmware name") and both patches. Both amps load
+8EA1-1-0-0x*.bin and take the calibration. Left and right sound balanced
+now. Before, I had local symlinks from the names the driver asks for to
+the 8EA1-0-0-0x*.bin files, and no calibration, and the right speaker
+sounded dull. That is by ear, and I did not test each patch alone.
 
-> @@ -271,6 +270,9 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
->  	if (ret && ret != -FDT_ERR_NOTFOUND)
->  		return ret;
->  
-> +	if (!IS_ENABLED(CONFIG_KEXEC_HANDOVER))
-> +		return 0;
-> +
->  	if (!image->kho.fdt || !image->kho.bootmem)
->  		return 0;
->  
-> @@ -288,7 +290,6 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
->  	ret = fdt_appendprop_addrrange(fdt, 0, chosen_node, "linux,kho-bootmem",
->  				       bootmem_arr, bootmem_len);
->  
-> -#endif /* CONFIG_KEXEC_HANDOVER */
->  	return ret;
->  }
->  
+Shan, Michael, a test on your 8EA2 and 8EA4 would help a lot. One 8EA2
+owner linked the files for ID 1 by hand on 7.3, and the bus of the amps
+stopped responding [2]. I do not see that on the 8EA1.
 
+One question for TI: is the digit in HPSpeakerID the SPKID of the
+firmware names? It fits on this laptop (see patch 2), but I found no
+document that says so, and others have asked too [2][3].
+
+cs_amp_get_vendor_spkid() reads the same variable. I did not use it,
+because this driver would then need the Cirrus library. I can change that
+if you prefer.
+
+jml sent a patch for the calibration of the same laptop in August [4],
+which was not applied. Patch 1 does the same with one table of names and
+GUIDs.
+
+Claude Code found the EFI variables, wrote both patches and their
+changelogs, and compared the calibration data with the firmware files. I
+read the patches, ran the kernels and did the listening.
+
+[1] https://lore.kernel.org/r/179591783778.39.11436211495652753233@rizvi.nu
+[2] https://bugzilla.kernel.org/show_bug.cgi?id=222079
+[3] https://github.com/thesofproject/linux/issues/5957
+[4] https://lore.kernel.org/r/20260824034153.50193-3-jml@carbonforge.ai
+
+Kel Modderman (2):
+  ASoC: tas2783-sdw: find the calibration data of HP laptops
+  ASoC: tas2783-sdw: read the speaker ID of HP laptops
+
+ sound/soc/codecs/tas2783-sdw.c | 41 +++++++++++++++++++++++++---------
+ 1 file changed, 31 insertions(+), 10 deletions(-)
+
+
+base-commit: d496a20e49f7b4fe3c376e9364d70e107600b9a4
 -- 
-Regards,
-Mukesh Pilaniya
+2.55.0
 
