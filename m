@@ -1,34 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798782388;
-	b=UO5ckfoOsbDa+MFcSiLbgl9b34u4fXorOCh6ZGm6mdViAvXbTyVEPw/o4yvhbCFS06OI
-	 SuRXqXsyqHh0Lchk6A2dRxTyM0QTACAGxCtwPcyjeRAQp/cIg1k2acJbJokj8K5dFV8uS
-	 EWTzAxTStKQ5nqo61+02Q+VU+tC12WIeHuUqHAtz5qHDJI4ZHWItFbOLVEFVYnO3rOuBY
-	 GXKO2ojwQ3u2bYa3KGnFBohBvL1VEozDRrL4PZ9iOZ7/p5K1rS5oe2F1vP38MnAbx5EqO
-	 PuUEBnoI5FQrMfOOsIwx862M2XIp63XxZORvIM2nhMHttrftZNsxZH1ggbDw5QzDh7w==
+	t=1798782400;
+	b=YZftyLrJy4zqseJdFCKeH6WD61Hacn8EXa9lrGwufYaEHSCA1zUvK45NDmvB7xa6r4mv
+	 z/UjLzwFEeb08tUlUTpeRSX6axdlXwUgxZcwLbcPq+FnptBzwIHGoD+HOt8vzz8wCz0fc
+	 U0QQQrwa7sGv64Oh6NIu6qFMRM8hr6RQBtUxoI2ObH13nHRHr7PN+z6A+8mqCy2b1UOSq
+	 gHMh7oz5bJ1OwyDTLcWtphUsS/QKP6NH6H+BF1a9PKEfBRs6BT0ZIvSg5j+gYch7jB/zL
+	 7Orsj9q+xMHNQHk/I++pfxgbNMP3a/VKfmWin0mLR3EKds/axrv8SJNjy2YJK8SjjAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798782388;
-	h=Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dXF5JkBuEIG4/YnIui4EnpwRzFXijlbiHsFAHbEyYDg=;
-	b=J5mWwhXRIatpAwLzIMblkBqcPQiRHiwmftlga2kBOmbazD1Kq/d44wKmAGtLAvB+2kiM
-	 C10CRbzmjdsL59DYYDwo+q1eiHQ0itYFU7WFJWw4KKGPkRNgafSkqICjwv0wJ0yUADijp
-	 9p6l2n3KMneHFo32tf5BdJyvDKy9XNsq5vz3j7v68Im/S/Pufs+xRXWLLJF6Pbzal7tvk
-	 6QgIqozFkaE1aKDG+zHcbXTJ9u4mv8gpa2nLD1CfEilOB0SZTwkxQSnCcrXS2MT8zX32V
-	 WiAVLSLyEvfJVWMIJZC06W1DXunagot2gSa4VUc36RDkQzyA8d1RIPzJjaMvF4noMuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798782400;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Envelope-From;
+	bh=cpQ/CdwONQvGBCRS34Hkq1sKm1dNTaNTjV4X+DZcwvk=;
+	b=oUw9rRhNYX4zwu1pjKgxd0dlT5aF+7IPFF0ydDr65bZHX2QESEVLh+cGlyOYenD3KB5W
+	 ihXkfHoC1L44rZ7RiKkSmsNOCzwmnKgMvIjtjSbV/quAuA0jfts726aat4AM7w5DluBf5
+	 f1Mu8IqspN3+rXjNeBoFNQJIHYHlDGIFUp8bnYUQ6kZijaXLrQSnY1Zv2AQj6s74JWJ9w
+	 SbwuTuOB0QUxharH98Sof6ixhe1v4iO1Nc2OQ64tEn9nG5b6IClMIhljNjEJ94W5Oh6eF
+	 xQD+iiawLre5mDXJKLKP1DlDDW4u4GCh1YnI++T9h6hNOHrvBid3q8gNb7/r05vadCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=eltavine.com;
+	spf=pass smtp.mailfrom=eltavine.com;
+	arc=none smtp.remote-ip=104.207.68.14
+Received: from out-93wp-a14.jellyfish.systems (out-93wp-a14.jellyfish.systems [104.207.68.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB3A606A31F;
-	Fri,  1 Jan 2027 05:46:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15EBC1F000C4;
-	Fri,  1 Jan 2027 05:46:25 +0000 (UTC)
-Message-ID: <9479ee04-9c5e-4e2e-aebd-94c6f9907517@linux-m68k.org>
-Date: Fri, 1 Jan 2027 15:46:23 +1000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFE2606A68C
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 05:46:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACFE2606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
+Received: from localhost.localdomain (unknown [64.118.140.61])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4k0t8q0S8bz8sWR;
+	Fri, 01 Jan 2027 05:46:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
+	s=spacemail; t=1798782381;
+	bh=cpQ/CdwONQvGBCRS34Hkq1sKm1dNTaNTjV4X+DZcwvk=;
+	h=From:To:Cc:Subject:Date:From;
+	b=nyYfszFjtLDn4W1rwJOpTq3GpAqFMJ4/7mjesAkqefLugHwbx/tFNuRCJPy2CSFyB
+	 NVFwiIoHN2v3Jh5kscGhV5K3XAV7ElZ09RZT7TRh/qio1hk5mbqCmukg8EENki74tI
+	 WBFmjaDftDhsFPldXneDobZjiJuJ4zL6cwvfrEpKAcWgnRUbwRVx3aGO5Q8kjn0q8u
+	 inWwuw8Jixy2K0BfjjWw2u8wdMnJFtYIwulo3aO+xu1oQ26QuASTaak4bGzbP5ZAuy
+	 m3kq/wbEXAZTxlQ5q7Z3YOzdvRwim8bus2dPXTnbMmCRCDhPq/q5d5pQ75S8wlxgYy
+	 qVTJQEQ9sVnhQ==
+From: eltavine <me@eltavine.com>
+To: Julia Lawall <Julia.Lawall@inria.fr>,
+	Nicolas Palix <nicolas.palix@imag.fr>,
+	Marco Elver <elver@google.com>
+Cc: Bart Van Assche <bvanassche@acm.org>,
+	cocci@inria.fr,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] coccinelle: locks: Handle lockdep_assert_held_once() like lockdep_assert_held()
+Date: Fri,  1 Jan 2027 13:46:16 +0800
+Message-ID: <20270101054616.14627-1-me@eltavine.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -38,99 +66,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/11] m68k: mcf54415: fix ColdFire edma-related issues
-To: Angelo Dureghello <angelo@kernel-space.org>,
- Geert Uytterhoeven <geert@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, Frank Li <Frank.Li@nxp.com>
-Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org,
- dmaengine@vger.kernel.org, imx@lists.linux.dev,
- Sashiko AI Review <sashiko-bot@kernel.org>
-References: <20261208-wip-ks-stmark2-dma-fix-v2-0-0256b3500e53@kernel-space.org>
-Content-Language: en-US
-From: Greg Ungerer <gerg@linux-m68k.org>
-In-Reply-To: <20261208-wip-ks-stmark2-dma-fix-v2-0-0256b3500e53@kernel-space.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: me@eltavine.com
 
-Hi Angelo,
+In include/linux/lockdep.h, both lockdep_assert_held() and
+lockdep_assert_held_once() test lockdep_is_held(l) != LOCK_STATE_NOT_HELD,
+which succeeds regardless of whether the lock is held exclusively or
+shared.
 
-On 9/12/26 06:35, Angelo Dureghello wrote:
-> Fix a group of Freescale ColdFire edma-related issues.
-> 
-> This patchset has been driven from the following error:
-> 
-> [ 5.520000] fsl-dspi fsl-dspi.0: DMA tx timeout
-> [ 5.520000] fsl-dspi fsl-dspi.0: DMA transfer failed
-> 
-> A sequence of issues was causing it:
-> - ColdFire mcf54415 dma support has been disabled since couldn't work
->   properly, due to the default ACR registers setup to have a fully
->   cacheable (non-coherent) DDR memory,
-> - as a consequence, fsl-dspi and other drivers using mcf-edma driver are
->   not working anymore (error above, and other similar),
-> - additionally, some other issues preventing edma driver to work has
->   been fixed (some reported by Sashiko, except for the last patch of the
->   serie).
->  
-> Together, some minor adjustments in the architecture (m68k) area has been
-> done for the proper "edma fix" purpose. 
-> 
-> Important note:
-> this patchset has been developed over (and depends from) the patch:
-> Greg Ungerer <gerg@linux-m68k.org>
-> m68k: coldfire: fix non-standard readX()/writeX() functions
-> 
-> Link: https://lore.kernel.org/all/20260907134037.1855408-4-gerg@linux-m68k.org/
-> Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
-> 
-> ---
-> Changes in v2:
-> - Split clock enable and id_table setup in 2 commits (now 7 and 8/11).
-> - Improve commit description in patch 10/11.
-> - Link to v1: https://patch.msgid.link/20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org
+However, missing_must_hold() in scripts/coccinelle/locks/must_hold.cocci
+only checks for lockdep_assert_held() when reporting both exclusive and
+shared annotation alternatives, letting lockdep_assert_held_once() fall
+through to the else branch and report only __must_hold():
 
-The ColdFire architecture parts (patches 1 through 6) look good to me,
-I see no issues. I am happy to apply those to m68knommu/for-next when
-this merge window closes.
+Before:
+  f() asserts l is held but lacks __must_hold(l)
 
-I am not so sure what route the dma specific changes take though.
+After:
+  f() asserts l is held but lacks __must_hold(l) or __must_hold_shared(l)
 
-Regards
-Greg
+Suggesting only __must_hold() for lockdep_assert_held_once() can mislead
+developers into annotating shared-lock paths as exclusive, causing
+context analysis warnings in callers. It also produces inconsistent
+diagnostics alongside lockdep_assert_held() on the same lock (e.g.,
+_mpam_read_partsel_reg() vs mpam_msc_read_idr() in
+drivers/resctrl/mpam_devices.c).
 
+Handle lockdep_assert_held_once() in the same branch as
+lockdep_assert_held(), consistent with the design principle discussed
+during the original review of must_hold.cocci.
 
-> ---
-> Angelo Dureghello (11):
->       m68k: add DMA global pool config
->       m68k: add DMA global pool setup
->       m68k: mcf54415: add defines for DMA global pool
->       m68k: mcf54415: add DMA global pool initialization
->       m68K: mcf54415: rename mcf edma clock name
->       m68k: mcf54415: align device name with clock name
->       dmaengine: mcf-edma: add platform device id_table
->       dmaengine: mcf-edma: enable module clock
->       dmaengine: mcf-edma: fix wrong BIT() usage on u64
->       dmaengine: mcf-edma: fix wrong error handling
->       dmaengine: fsl-edma: fix missing big-endian swap
-> 
->  arch/m68k/Kconfig.cpu            | 14 ++++++++++++++
->  arch/m68k/coldfire/Makefile      |  2 ++
->  arch/m68k/coldfire/device.c      |  2 +-
->  arch/m68k/coldfire/dma.c         | 30 ++++++++++++++++++++++++++++++
->  arch/m68k/coldfire/head.S        |  5 +++++
->  arch/m68k/coldfire/m5441x.c      | 11 +++++++++--
->  arch/m68k/include/asm/m54xxacr.h | 21 +++++++++++++++++----
->  arch/m68k/mm/kmap.c              |  5 +++++
->  drivers/dma/fsl-edma-common.h    |  6 +++---
->  drivers/dma/mcf-edma-main.c      | 39 ++++++++++++++++++++++-----------------
->  10 files changed, 108 insertions(+), 27 deletions(-)
-> ---
-> base-commit: 36d2d9084e75ecb2a4412766151856fab7a7686d
-> change-id: 20261201-wip-ks-stmark2-dma-fix-24a5931bf6d2
-> 
-> Best regards,
-> --  
-> Angelo Dureghello <angelo@kernel-space.org>
-> 
+Fixes: 88e55a447038 ("coccinelle: locks: Add must_hold.cocci")
+Link: https://lore.kernel.org/591a87fb-042e-417c-b9bd-32e3b9cb645f@acm.org/
+Signed-off-by: eltavine <me@eltavine.com>
+---
+ scripts/coccinelle/locks/must_hold.cocci | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/coccinelle/locks/must_hold.cocci b/scripts/coccinelle/locks/must_hold.cocci
+index a393d229d2..db515670c1 100644
+--- a/scripts/coccinelle/locks/must_hold.cocci
++++ b/scripts/coccinelle/locks/must_hold.cocci
+@@ -73,7 +73,7 @@ def missing_must_hold(f, a, E, pf, p):
+ 
+ 	if a == 'lockdep_assert_held_read':
+ 		want = "__must_hold_shared(%s)" % e
+-	elif a == 'lockdep_assert_held':
++	elif a in ('lockdep_assert_held', 'lockdep_assert_held_once'):
+ 		want = "__must_hold(%s) or __must_hold_shared(%s)" % (e, e)
+ 	else:
+ 		want = "__must_hold(%s)" % e
+
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+-- 
+2.43.0
 
