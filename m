@@ -1,55 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798800993;
-	b=ecrXHT08dfNsUgWz+jKBOAuxV7HaVWIRYiPxFw4Pho/y0lwW1VqrYNk4WYfHH4Z+Bmtg
-	 yySCXQC+KGyAfWw/6jVGOw6J0VdYuD4hSV7oqyzF7LeKnffJ2+n9IwnFKElCtkc+dINbU
-	 0GMhOpDO9QvQR3uPHtmbe1gxLyKEsrsWeMkWdzfay6hNP8JiXsfZMFI8qgt6KFX/HBOb2
-	 QoIL23hiNkmkPvyOX+1Z7546wtH3EeHNIonexxyt03OehpLDys+Zu03hbdxPUqOcixaoh
-	 aRruVxredPUrcErNSY7urP3hzIlZcmt5N0heF/i1Rc9dthd9Qi1uJWzc5df50chjLtg==
+	t=1798801013;
+	b=b7n6+i9KEq6S7rBTGrw+UJRjGP29k9flWtodkSVFJueIB2MAFKLMMSASwWB9XLwg8+F/
+	 oQeIfDq611zy3CPNERM8r+jnHaSVKO4i0fLWyK1Sx6HJG4Vo9dMC5ZiPbL+tUitM8XyR0
+	 aonmK0FJDfJHNNxSGAJ8w1ZWXDApCnK/Dlfh51VN/SkBhbEveET24fSmYz3e1G01FbcYv
+	 TqcY80mWZshrLu+alTfEGk/ydu1zjwlJt/ruNmKm3nAMHQiDr0VEgmHyBlqtlDmuSun+S
+	 z5nPnTPm0h9BIF86wg98D+NulmHptnz6yxM/sgcglFPjxmsPbuFuTpLAtamuQ5YvTrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798800993;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XYc3I38tiOJdTSZbaeaiZjXCJ8tmYPoeeUIBSBqjcOY=;
-	b=oRWYgmUR1Ibm7GiLa1x0c5dvaKf0/IL08PXwXTFI8KVX1ttVXI55HdYtH0HYBEFQTSsk
-	 fVL2lJCFXAXgB1R/jYKzzBf18xfzlpXiQPGbP5kEZzytZRKKz2WwhkKlXvGRPz/DLMzFY
-	 NPbGCjqgXmbVbHp8+mqnzHOaklUIkrdKBB1YMx61+/Zk7IuCIp2iigox6i2Q5F3++H7uy
-	 sqS4ZTzQlWsIhLhK9DbSKBsOIi4sxzFpK5vdwC2HJugJWv1Y24+WREnjnaGpQzXJhVUxG
-	 QCBwumWzoXgRqBu3e1vNwacyHZgzPHRQpkdjnn4fHSAA5yCOI8ydyItreT03QMD7fXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798801013;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ALMqs3X+4Iq8WffREEsajVo6QA3248fTiq0IcJiXzf4=;
+	b=fIvZrJ6jC80oQ0Ky2hZGgKElpVSx8yQ3faZVlhgDwF4bncUFPlLxKQr+jr1EGU+HA2/k
+	 THHWMka4VpF5EodXYROxTZTpEwR8uchNV9sVdy4HYGiWg6Dx6sX0dDtQi7kaM+3Fqxi8V
+	 ofJUGteifl185N5as6qmojoQlnRWDKmxLVCLNUaTImoAlhYV3+Zvv2QxM1JcTRYtfPW1p
+	 k20658CvBDag2YPDhM4tVj8oVzPQyhWyzHoCXbmj6f3bqpV0tPUsmpKR8w/YtR/a/1AAR
+	 zItob4BwiuS3IePAKCwjCidNvcor9g6fvJO2FxyN5UOgTlCHLGCteeoyD3r7ytMemHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McNNoUQZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYJ5HSK7;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06396606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 10:56:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 173A5606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 10:56:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 173A5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McNNoUQZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DA291F000D2
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 10:56:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798800992;
-	bh=XYc3I38tiOJdTSZbaeaiZjXCJ8tmYPoeeUIBSBqjcOY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=McNNoUQZ3iMLz2gPcFiRiQg0lPXihsh95MNthMH5SViwb666sErZsRzkdy9i5PYAk
-	 0p8VT5hIdHvyRn+ekeWlhB6aOpzZkvfFUYka8YdYiND7F8KXG7AqMxCUcssGZVUL86
-	 94hER90HA7dFk3X5QcnjVw46CCXCEMKDQ0X1y2BljfsQcDo4eKlgPHrpEC57yVVYcw
-	 n8j15zA/SusC5YX8BDmZWmFCqg5ynId5Ly+QZi+LmwG8eZx5do9FEZ0bXKt6TXR4ZZ
-	 BWW3tS8NaNe9gVBYibNJujjPEoKhCMQFIW4kKXyXdUGUlTLK71Rkm7lUQ42dv/2OCc
-	 S6HK6fcX6QyIQ==
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6d27e65e629so13772983a12.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 02:56:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFIcb3JNI+MrOT5tqMptbaJNXxT5cfLq2oRm85UZE/jW+rLjlcQtFB9Vt6D9JhsNmD3Wqr22iCZYo7cLhs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFy/AZ1xL6dyRtTZlNjxhNqz8fvCuJkTF1NTKIa+K3OkKxBCtfr
-	eFPNriAUImqHjqj1gtICWcf7atNd0d9p5RFyuGPAnylM6pghCR6I34+OXR6pvZpndv8d2cgHNAt
-	qJV8k55JuUl6Vtha+9GEjO1XS4iFjN3g=
-X-Received: by 2002:a05:6402:2709:b0:6d6:6770:99a2 with SMTP id
- 4fb4d7f45d1cf-6d667709cacmr12534429a12.27.1798800991311; Fri, 01 Jan 2027
- 02:56:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYJ5HSK7
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bf4c2d96e1so5564995e9.3
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 02:56:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798801010; x=1799405810; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ALMqs3X+4Iq8WffREEsajVo6QA3248fTiq0IcJiXzf4=;
+        b=RYJ5HSK7brH6+dQhqUk8o1Rhdlp4uAUXAxVI/uJ6XKRY3PrZkLzBgVudZjqgjU6t9J
+         vfKBe/Sd3HUndTIjzalbeEw0I0EWwBJgW+VEH9XA5XTA8Dq1OjeG9wKtQuqzgs4VYOFI
+         hACgHywJEqfJ8p5t9VleV2xoRqaiNTF4dywwBVuuVQm0Z7DExG6fjusBgn5tutyefIgK
+         isOU2NColm6eYbH67i9T/Dq8EfOWe0INsdF8myMUfliZZZLbZHdQeE5EyoNy900Lo76b
+         jYvZi8rDjq+LAEdXn8+NtH1kAlZv8ol5vfBtkSchEpgfenhhAJrPBI+lrxd4LZtvM0hK
+         ckWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798801010; x=1799405810;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ALMqs3X+4Iq8WffREEsajVo6QA3248fTiq0IcJiXzf4=;
+        b=zjQB3uL3f0GZkEiyJweJUgvItpmn90j/A/qyijK/lX9ndrfbzQspxQHS9sEdQ/fVhG
+         0k34dS7cVNOlr9Jm2rSpYZ0ugAly5esvFZ2JDHokUo36EQbE8IBcfhKLBxEVV4FTwpfA
+         ISqwLmzmKRAQga7XCY5LgSKJE2Dj+Bi/B8DsP+4ovEGng45dxSDcjjrMOE1qOevydF/y
+         Dp/fb8SWyUXkXKLXjke532P6p60uaanEBMqErzxkkXUJsE1sKZt2W7mwC5jcdb+e3vn3
+         02vbwXcAcHpGmUcywj3d4w54cFW85iYPPjaE5BOlek8oyku0F+4rYEjRv8lVIxY9qrz6
+         w0/w==
+X-Forwarded-Encrypted: i=1; AL+hErGWInyrT6gwAyjy9P58MJRFpXvt7lfC5J4qau68n06cg7gGHy2xnn7EMzgTSww4JlgfBc+1mP0ZvuYSJj0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHN7q5TlStTdM9Fm7YdB5vcFJinnNYGz/UOgpDKvpWwHD/OoVSD
+	kqw01nMGtUPkhtVQNL/uYO0o/9szjf6mkWqW7Xp6ekfOakxP93VIjybr
+X-Gm-Gg: AZFdTZfgdQZkYUuHBUAmXGh1IFm9btsVdd2QRNQSrbkTdCsFcYiiONpCBWkc/gsSxVE
+	B9Xa5FIC630fBmg+YevaB8gThHcxLuxVi8zbIAff7DL6Axc2ohT2UJvbzlbMx0XCzEBc6duJqJm
+	JdTZdxocUl5jaZNTib+tDlwqVzf1wwsrjKed2MvZkD2u2IiUdom3fsj3Q17udBE0epufsKYA/Tq
+	rvrvCYFvW5148Aa5VZoBET/nX5x8zfBe/KJ+VHA3YOsmZtRAuuqDqjtXlmmahzB9E5OogiyMVJF
+	WHQMEgYvnxyeS3MkzNpYeaAb1cL+w/kp8Wyl2nUKokHdy+XRQpi4RawhrGUkUZ015Rb5oEXxDmu
+	EJb+0hs7p223q7g2DQwLOC+0lPID8KJs5YCMGbz7ROA/kdZfSxyUvRH/rKjcSdn3Q6G819gqdmb
+	gUF0HLEIKLZnO6zOjH3XJVsZV6KIYlk1S7RJvQH/FVm9o3nXvJCIVmQDbAnGJknK1gVIlC1XiHv
+	sd8CFqIGUuCbNc2DVYlteIxmBUFmLSpIUZNEJtLljt/WPq8diZ9SAuPVGqg1mPtRb5/xrtbjorP
+	f1mj3owjWS3kpgXF5mw4LciGNLDtnNZ/yP08v6TBQ+exOynNY2xsWB4n6kCfnGprvkBDNU8w+DD
+	eoaiekhYupbM83McK4QfqZKpKYejI13uarWGubW9B3tKBrMScXMtpYwcU39VgqKK0MPcxwjeaBv
+	xFSBx2fEtUTLwJq/ngKcu5sfY=
+X-Received: by 2002:a05:600c:34c9:b0:4bf:4d6e:52ac with SMTP id 5b1f17b1804b1-4bf4d6e5336mr17775445e9.22.1798801010244;
+        Fri, 01 Jan 2027 02:56:50 -0800 (PST)
+Received: from lentagoniste ([2a01:e0a:d30:80d0:d4d7:dcd6:d4aa:c385])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm985594475e9.11.2027.01.01.02.56.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 02:56:49 -0800 (PST)
+From: Julien Barbot <julien.barbot@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dmitry.torokhov@gmail.com,
+	linux-input@vger.kernel.org,
+	Julien Barbot <julien.barbot@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] USB: core: quirks: Add RESET_RESUME quirk for SCUF Valor
+Date: Fri,  1 Jan 2027 11:56:03 +0100
+Message-ID: <20270101105603.9975-1-julien.barbot@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,112 +100,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com>
- <20261127185822.158216-9-mathieu.desnoyers@efficios.com> <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
- <ee333f31-f0c4-40a1-9a85-f58db3263818@efficios.com> <CAAhV-H4ybY_k2Erf1AQgOLXn0-MGSW5kosF+K3K2S7vuixtB0Q@mail.gmail.com>
- <054ad46a-46bd-4e04-8479-4bc3b19637fb@efficios.com> <CAAhV-H4fKNpx2UXiPXM=rLrgVkcx0zNWLPqArWoKQcRFa06hZg@mail.gmail.com>
- <f8422cad-3d83-4416-b391-292f996da156@efficios.com> <CAAhV-H4+R8gp2StKjwo5oyP5unpDBPJT04A4w3V6w+izOQOW_g@mail.gmail.com>
- <14808950-1d8a-4d47-835f-fbdee1280d15@efficios.com>
-In-Reply-To: <14808950-1d8a-4d47-835f-fbdee1280d15@efficios.com>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 1 Jan 2027 18:56:19 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H5wrB=8hv=isg1aNuc+uCe7sj0p_V6uoFyWdfe8XEOykA@mail.gmail.com>
-X-Gm-Features: Aa3M54r3nzWZsgeQqxF0IitUc1SJtI3_CL0wE37lloJc-2x93orGj0Mh3fKFxnE
-Message-ID: <CAAhV-H5wrB=8hv=isg1aNuc+uCe7sj0p_V6uoFyWdfe8XEOykA@mail.gmail.com>
-Subject: Re: [PATCH v2 08/16] LoongArch: membarrier: Add full memory barrier
- in switch_mm()
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	WANG Xuerui <kernel@xen0n.name>, "Paul E. McKenney" <paulmck@kernel.org>, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 25, 2026 at 12:53=E2=80=AFAM Mathieu Desnoyers
-<mathieu.desnoyers@efficios.com> wrote:
->
-> Hi Huacai,
->
-> On 2026-12-24, Huacai Chen wrote:
-> > I said that writing to PGDL/ASID has a weaker ibar, but I didn't say
-> > it doesn't have any barrieres. As I now understand, it implies "dbar
-> > 0b11100", while finish_task() implies "dbar 0b10010". So I think the
-> > "Writing PGDL/ASID + finish_task()" combination means "dbar 0b11100 +
-> > dbar 0b10010 =3D dbar 0b10000". And "dbar 0b10000" means smp_mb().
->
-> Thank you for explaining this. I agree that we are not in a hurry.
->
-> I don't think that two dbar hints can be combined like this. Here is
-> an example with two barriers from asm/barrier.h:
->
->   smp_rmb()   dbar 0b10101   earlier loads before later loads
->   smp_wmb()   dbar 0b11010   earlier stores before later stores
->
-> Combining the bits in the same way also gives 0b10000. But smp_rmb()
-> followed by smp_wmb() is not an smp_mb(). Neither of them orders an
-> earlier store before a later load.
+The Corsair SCUF Valor Wired Controller (1b1c:3a35) does not respond
+after a system resume. A USB reset makes it work again, so add
+USB_QUIRK_RESET_RESUME.
 
-Do you means
+Tested on Fedora 44 (7.3.11) with usbcore.quirks=1b1c:3a35:b. Buttons
+and rumble work after resume.
 
-write sth
-dbar 0b11100
-dbar 0b10010
-read sth
+An AI assistant (Claude) helped to write this patch. I reviewed it and
+tested the quirk on the hardware.
 
-can be reordered as
+Link: https://lore.kernel.org/r/fc41db3e6f8c500bfb72379fef5e91e0@gmail.com
+Cc: stable@vger.kernel.org
+Signed-off-by: Julien Barbot <julien.barbot@gmail.com>
+---
+ drivers/usb/core/quirks.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-dbar 0b11100
-read sth
-write sth
-dbar 0b10010
+diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
+index 20669ade1..dd2200a00 100644
+--- a/drivers/usb/core/quirks.c
++++ b/drivers/usb/core/quirks.c
+@@ -594,6 +594,9 @@ static const struct usb_device_id usb_quirk_list[] = {
+ 	{ USB_DEVICE(0x1b1c, 0x1b38), .driver_info = USB_QUIRK_DELAY_INIT |
+ 	  USB_QUIRK_DELAY_CTRL_MSG },
+ 
++	/* Corsair SCUF Valor does not respond after resume without a reset */
++	{ USB_DEVICE(0x1b1c, 0x3a35), .driver_info = USB_QUIRK_RESET_RESUME },
++
+ 	/* START BP-850k Printer */
+ 	{ USB_DEVICE(0x1bc3, 0x0003), .driver_info = USB_QUIRK_NO_SET_INTF },
+ 
 
-So smp_rmb() followed by smp_wmb() is not enough for this case? (In
-other words, these two dbars are full in the high level but have a
-hole inside).
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+-- 
+2.98.0
 
-I think read sth won't be before dbar 0b11100 and write sth won't be
-after dbar 0b10010.
-
-Huacai
-
->
-> membarrier needs exactly this order: the store to rq->curr before the
-> user-space loads. As I read the comment in asm/barrier.h, neither hint
-> gives it:
->
-> - "dbar 0b11100" (CSR writes) does not order earlier stores.
-> - "dbar 0b10010" (finish_task()) does not order later loads.
->
-> The CSR writes may do more than this hint says. Could you ask the chip
-> designers about the test below? It has the same CPUs as the example in
-> my previous mail. curr stands for rq->curr. curr and x are initially 0,
-> and on_cpu is initially 1:
->
->   CPU 0 (membarrier)         CPU 1 (context switch)
->   ------------------         ----------------------
->   x =3D 1                      curr =3D 1
->   dbar 0b10000               write PGDL
->   r0 =3D curr                  write ASID
->                              dbar 0b10010
->                              on_cpu =3D 0
->                              r1 =3D x
->
-> Does the architecture guarantee that r0 and r1 are never both 0, on
-> current and future processors?
->
-> - If yes, the context switch already has the order which membarrier
->   needs. I will then drop this patch, and add the comment in
->   atomic_update_pgd_asid() which we discussed.
-> - If no, membarrier needs the smp_mb(), and I will keep this patch.
->
-> I will wait for the answer before I send the next version of this
-> patch.
->
-> Thanks,
->
-> Mathieu
->
-> --
-> Mathieu Desnoyers
-> EfficiOS Inc.
-> https://www.efficios.com
