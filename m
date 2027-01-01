@@ -1,79 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798787799;
-	b=f63Z4lqUzYE1hlXpJWP1eu2g+JGTS/1GWu/rSZRUA0dw7ju+AsEP005aZDuoLbTJDOyj
-	 cUwPUV4cYP6swr0nt4Tfcjjp5sxLX+bTupmj0mskHsgzAjCAul3zpuWDXBIwX+RHEjz/t
-	 Nwc74Xf66JTpMi59LrNfhu4SfbN48DzLE0oSIXKp5RRPAl2E/C14Og+xk0juSjkNDcEKQ
-	 LsfLRG4mCDveSdYK85pEAQWqAZh4wAkneK2rFHzRKCWRNyj9fDVDwpuZrMUZ355f6EPPX
-	 6lzrtSvOBnf9ap5iRjuDG9LXznZhHZlWZyJ1CXK6BC1zn0yR5pssAPct32Q/K8/SQsg==
+	t=1798787806;
+	b=d3W99l5YD8+JytiC8pCrMYHC/nD+WEIUr9KfKPsF+t4WYt0819GNrRy9lRYdaB2Td1dw
+	 HJDAaDXQsu0YjGax8Grpy5saR9aWalzfmfahYbV02eOM7Gae5Awbrt3RK/coi7i0kXB9i
+	 RyDWBzLahFJ2GQEYn6cWVhMlWwfTcZvuqWpI+GfOUSw6ex8KR1gowNa4pBMcX2r7Olm1r
+	 4PJltZmOPL98kQuS9feeRl1JDdbvjElUNl9Mhlj1+NOAjMw3vKZt0uyOkD/bw/VKFzZ7V
+	 s/tWkFyj6u1bHC4inNpOi6z35ta4eCW//NUW/zx+KFD6PbzFdym7USS9Y/rPWW2yZmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798787799;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=40Vo/L98/37TykMz0sNEtQD7Ri4qDxfGI0BXK5IIquM=;
-	b=W/24HHqr6DzSHx81JeYTJSj3s654cMupWXgGRqRcK9k1Q/a9btKK5xZvIQVGIBDtPCvB
-	 LKu7l27T59/oyHUyT7A5Nm40zEcARuEFWr0iBzTd+oLGxmAKb5Ejj+/8rCZA7RXQ8zVuy
-	 Opcq2AVXbgXA7qzfoyOHhQOotV5tnxBdu53I3uD1+CcumwGe25Et/5rmoTzUdpVYwS5x5
-	 zWrEPOHmf375GA0vffnu/omomcm6pF9b9KIRukAWg1ibt9g4IlUUOH0L684K77vrAJjDv
-	 6emNOppZv+6H1DFnZDYlHFa5mUc0J2hrEEMqgj5Cz+c/Of9XDXMYopc6hL2WhiIVZNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798787806;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bRtifgFzCG2EsubUtv4NCV1Akan1/FKCx18DiihijgY=;
+	b=Ole/vq4AldDJ1puwEvnuZ+r8z9uMcayfHeqEOb/AbkMtdlMUY51M4zUouFOyz9qc4VNl
+	 DBdg7FCyU3gf1PEvmxSh8ed/nbXWcoKQ+iFfq/PaFMqaGKiv2oTrtSq/qZtfL4H3XXCOD
+	 yf3crabaCsnYdTuI8b16YLvHt5OmRDFWT+sgyP3EVVZbpau0C2HFJZRiR0lt/iY7F2aDV
+	 DBelNhxUcz7mPhcDLieEZ6S3E4UjozbUpApRVCel+0BKsM0LoZO+gKKD7QEgARsmj8lT7
+	 vrYzeAXNq/eukgdBg19kxb2jDcm78CNlya9mBhjkQ6Z4V734F7k1HexZw+Ijaltv/Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=haCxYTVb;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="v/0trFSO";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1362606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 07:16:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1362606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00BF0606A683;
+	Fri,  1 Jan 2027 07:16:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=haCxYTVb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798787799; x=1830323799;
-  h=date:from:to:cc:subject:message-id;
-  bh=sR+w05GL2R871EAPW/+PTnAuAvVB/6e49oTKCBYu0AQ=;
-  b=haCxYTVbYSos7gDv8QYQe+r92xXTLhdn9GE7afv8iRnmdaVPJR/jBAX1
-   kT4siMxnKVdsI59o8U9F5X5cH/5PAJoak8UE8mdOXEhUgjFx+x+dzq2Nv
-   ItE28e/Argt0p9O1NiuJ15Mn7USrRE+ri63O2OnedDb7degcrlLvSqrpC
-   jomnBMx4Ku/ueDzJxxiA6Maaoq6nJlooJ0MVrqFkaIeVnKMaotYB3/cSN
-   nqtRBptKLaEFVEJmED20QeR0YyZRbJMqCbOhITggvN16pApe1YawDlD0R
-   /W7DeV02Ca+IIdlARUHdzKX7L+SeAdwDNeuZOZKrrqMgaD1Ah/06XcTYc
-   g==;
-X-CSE-ConnectionGUID: tivJG9adTXGE2JGCD18gSQ==
-X-CSE-MsgGUID: G67As4i4SBujyc7mnSos6w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="2416433"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="2416433"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 23:16:39 -0800
-X-CSE-ConnectionGUID: V4j7pAW0QuKl3qM06idULQ==
-X-CSE-MsgGUID: rT3tb2g7QJGwaij8Z/CBAQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="22989337"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 31 Dec 2026 23:16:36 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjWsM-000000000qL-1bb5;
-	Fri, 01 Jan 2027 07:16:34 +0000
-Date: Fri, 01 Jan 2027 08:16:19 +0100
-From: kernel test robot <lkp@intel.com>
-To: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- mptcp@lists.linux.dev, matthieu.baerts@tessares.net,
- Jakub Kicinski <kuba@kernel.org>, Mat Martineau <martineau@kernel.org>
-Subject: net/mptcp/pm.c:142:1-20: mptcp_pm_announced_lookup() asserts
- &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or
- __must_hold_shared(&msk->pm.lock)
-Message-ID: <20270101080816.d0RibnB2-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v/0trFSO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10BF11F000D1;
+	Fri,  1 Jan 2027 07:16:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798787805;
+	bh=bRtifgFzCG2EsubUtv4NCV1Akan1/FKCx18DiihijgY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=v/0trFSOLBmo68QZqIWtyswqfrSFaSWkmlbV5Y2WTdWTDdz+8MjrseiIf2B89vQVK
+	 QZZd/aWC8DdgwYWXjJXPormsOmPZJ08KeG5uJpnK85s0MTSIrHx1JMyKkvFZL0Ozri
+	 oSTReMu48+LoJiZEwqS5kcuqLT31j6MMSFQ+ciuo=
+Date: Fri, 1 Jan 2027 08:16:31 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: rogue <walkerffx@gmail.com>
+Cc: linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [BUG] staging: static review findings in nvec, most, sm750fb,
+ and axis-fifo (7.4.0)
+Message-ID: <2027010158-error-bulge-5779@gregkh>
+References: <CAD1RACTYhH0CbpB36GoovS32kt9pdV8eiZ0kz9K48OVPcGL_Fw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,52 +52,21 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAD1RACTYhH0CbpB36GoovS32kt9pdV8eiZ0kz9K48OVPcGL_Fw@mail.gmail.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 7d4dacc8ccca8e40fcb5f2ece9ea3e502da1bd3f mptcp: pm: uniform announced addresses helpers
-date:   7 months ago
-config: m68k-randconfig-r2111-20270101 (https://download.01.org/0day-ci/archive/20270101/20270101080816.d0RibnB2-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 13.5.0
+On Fri, Jan 01, 2027 at 12:39:10PM +0530, rogue wrote:
+> Hello,
+> 
+> I ran a static source code review on four drivers under drivers/staging/
+> in torvalds/linux commit 4282ca8 (7.4.0) and have attached the full
+> report (linux_staging_bug_report.md) with exact line references, root
+> causes, and suggested fixes.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 7d4dacc8ccca ("mptcp: pm: uniform announced addresses helpers")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101080816.d0RibnB2-lkp@intel.com/
+Nice, but was this really all that helpful to anyone?  Please just send
+real fixes, we all have access to free tokens, no need for you to "burn"
+your own for no real result :(
 
-cocci warnings: (new ones prefixed by >>)
->> net/mptcp/pm.c:142:1-20: mptcp_pm_announced_lookup() asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or __must_hold_shared(&msk->pm.lock)
-   net/mptcp/pm.c:236:1-20: mptcp_pm_addr_send_ack_avoid_list() asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or __must_hold_shared(&msk->pm.lock)
->> net/mptcp/pm.c:441:1-20: mptcp_pm_announced_alloc() asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or __must_hold_shared(&msk->pm.lock); check prototype
-   net/mptcp/pm.c:500:1-20: mptcp_pm_announce_addr() asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or __must_hold_shared(&msk->pm.lock); check prototype
-
-vim +142 net/mptcp/pm.c
-
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  135) 
-350d76dd6e79468 Matthieu Baerts (NGI0  2026-06-05  136) static struct mptcp_pm_add_addr *
-7d4dacc8ccca8e4 Matthieu Baerts (NGI0  2026-06-05  137) mptcp_pm_announced_lookup(const struct mptcp_sock *msk,
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  138) 			  const struct mptcp_addr_info *addr)
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  139) {
-350d76dd6e79468 Matthieu Baerts (NGI0  2026-06-05  140) 	struct mptcp_pm_add_addr *entry;
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  141) 
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07 @142) 	lockdep_assert_held(&msk->pm.lock);
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  143) 
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  144) 	list_for_each_entry(entry, &msk->pm.anno_list, list) {
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  145) 		if (mptcp_addresses_equal(&entry->addr, addr, true))
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  146) 			return entry;
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  147) 	}
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  148) 
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  149) 	return NULL;
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  150) }
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  151) 
-
-:::::: The code at line 142 was first introduced by commit
-:::::: e4c28e3d5c09097b5ca7bc5690e01f48adb33811 mptcp: pm: move generic PM helpers to pm.c
-
-:::::: TO: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-:::::: CC: Jakub Kicinski <kuba@kernel.org>
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+greg k-h
