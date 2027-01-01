@@ -1,81 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798772584;
-	b=onu+LCWZcLqKqyZKa3OLndolo9gNun1I+TXn6KpS8AXN1WAuykCuyhMrOM60uXu+XTZK
-	 zFwyRc/xfnlvt2VVTwMMBiSPlEUOarRrdj2PLem7uFOJwBcoe8Go6Q/VAgRXZ4Hm/NAl2
-	 9Pf7o4MqzV6oU5KftRqWk9b3jzSWKw3iwOf55Ba+fruyTekLvzZjPQbtpaPudvX4vGxPG
-	 3bcm/PBENBBzt3MOfcADwdLzazQrs1yIi1cAYKzdC+5AsdlDiTU/hPUUujruBmoaJnM+R
-	 K3boQ5ZZxOwKsj9EIS6Clsk04CvyYEJurn6lkaUPn4WxhAdafuakDKIHpVW1J0EeGTA==
+	t=1798772796;
+	b=eQgLXdi5ElpG6/y/lyokmcwgSaFeD1gcc+HG+vFZR6Uh5G3sK+MDkS8TilHfSO6zNu/z
+	 hK//PGwVbeFc5+RtS4dyiXgtWhEUr4qY+B2XNaJu8Nd7pSW+fT5KR/9KmW3dLHwT5ubwq
+	 c1qvU6BBtWGI3mQCwrogkk4c6nU0uj9CkRV+RUFLCWbE385noq2HNydBVJipggCMxqHbK
+	 NC0MXiYp+qqFGLHqdIRmHsBoCpVSpCisDG7vGrucrXhcTFLZ/YMV6pw9YX5C12aiTSs3s
+	 rq2NNXfj10R211rhJpsq4pjEJFZI45NY7q6e9B1aMRGBmZg4e9wa0bsq1OzXcZWiJsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798772584;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=k/3+U5LU2geC+ccRKyUCkN4lLgroHJR1Y8gNhwu+ObQ=;
-	b=PrnX6DweKpmBYJ7bYpYRhtRFy9ONxfe1LsHe8RqCb/cripF7AR8rUd4FagKgIv65xkWh
-	 kxGczCGhHuJez5cUnE2/Gi7EBCAkZzokiXQnGiQq0HvFOwe/tiO/3RhtLWAJj8f0cGETS
-	 kohaKig8iNxpuEMoDBaNbkrtcsAhcgMmF1hzRhxw5L8aBoQst9RIJIS3K+Izf4eHb23vg
-	 QCf29OaNdCz5HpOGnJ7Qaw00QkVGjPqFGQEnJcQ/zOWEnz6uSMjCPiJMQ+uBlqqT2G9ka
-	 hJdAjeDErIyBV29MH1eglkCO3sT6MC0Z7oYZFa3gKL9b7ugxyYVhsfR1LH7CGH668wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798772796;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=UUX3gJJKVR+bQldZeFX4MK1yv1VV4lQG+obhaypGLx8=;
+	b=gkyOrwptUzak3RsM5537uOEY/+ijfANiPziuVcY+tI8dWNBmuat61Ot75u5AgkHm6MMA
+	 tPRQncGq0tOtTnvwYX0womhGRZlN7BToq/dSZT6fJ67VlbVwUw41NWqlbIA88KwYcIpcd
+	 jpPbmvR21OLkXrXl5Nh4lML13zRBKXLKS8o1Xzq4HCx3qMEY1X0kN85EzZzIXYFC/maqm
+	 xkhc4MVmh5b6w8ltQ9kXLtP59nY8TV0oTpID9PHZ3uwarMXRAUNYYcYNhKS5yMywVbUze
+	 H7ouR9SmP24Vmb/QpIvPLOg1gULySg1GCm3PCPIvcPYMt/phHeCKfpHEj5xif1P9XPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JsSuAe7C;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oEZSM6+2;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F004606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:03:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F004606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F9C606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:06:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23F9C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JsSuAe7C
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVNVlxW2331912;
-	Fri, 1 Jan 2027 03:02:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=k/3+U5
-	LU2geC+ccRKyUCkN4lLgroHJR1Y8gNhwu+ObQ=; b=JsSuAe7CFO+4Sn/Sn/T72u
-	s38DUezSWnvmQWs6D1W7LkYY2DEhU+pTgnU8FFaEQVcz5ZOKBWCWRFmeYnirgfvF
-	5zrhP5FWmZBQk/I6FFDpMhlwe1sLrRxJ1cykF9FGaoxZRmtWGYT+2XkKTK6jv2wZ
-	hpH8HNJKAJPtJVGNQoolcu1AUcXNadAT8KHoSuUPSjRBImg8RsXpTvZfTtzDqTSY
-	IDNLDMjRGJP4Ye0NxoWFzZjfbs/ZDDpJRFzYTQMxYrc3HgWgY1EWdAPDToT+//Wm
-	10uQRzFCX8X8svjNIIjeUAGLYaFSpfzJ1i00H/u5+Hk3m2db+gfCfFRQjHidEoHw
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt5a4m1du-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 03:02:54 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVNJWHZ1390680;
-	Fri, 1 Jan 2027 03:02:53 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jvpquqtkp-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 03:02:53 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 70132qVM18678502
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 1 Jan 2027 03:02:52 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BE521580CC;
-	Fri,  1 Jan 2027 03:02:52 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 551B7580CD;
-	Fri,  1 Jan 2027 03:02:49 +0000 (GMT)
-Received: from [9.124.217.165] (unknown [9.124.217.165])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  1 Jan 2027 03:02:48 +0000 (GMT)
-Message-ID: <07908855-0fef-43a9-ba2a-5e27b2caf35e@linux.ibm.com>
-Date: Fri, 1 Jan 2027 08:32:47 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oEZSM6+2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798772795; x=1830308795;
+  h=date:from:to:cc:subject:message-id;
+  bh=UUX3gJJKVR+bQldZeFX4MK1yv1VV4lQG+obhaypGLx8=;
+  b=oEZSM6+2r2zKAWCDHq+bggAwgivNv7GgS9f1PcPUslYmMkggDHWgH01s
+   BXWrdvIUeOqbIDxB3UYAIU38qnVAoxuKIx16FguAwKSQvAv6LA/ktFgjw
+   tuufKOGC+863L5vuYdAoeU1fw9J4VlrYWpCu3cwLjQ9jG2Y9HwwtIKJE8
+   64KVL+qz3o3yB44UFV7jNRj9NcUFaXW7364zft4Tg8qLHLqVpD8vKbvV9
+   E1lfwqzYB4023JFNYTpUXqaNi5jGci2JOTQ43DksLzYbNQjKgJkLP/blE
+   OEC/W47s/63h1jgu3lx6jOxxPRQb2/mxV+qaiYaMgkcC33OWZVes3Myge
+   A==;
+X-CSE-ConnectionGUID: EGtLQVPxSxKwRYVCohXMJw==
+X-CSE-MsgGUID: hNDGMXjUTs6UGDviOaKrxA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7577554"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7577554"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 19:06:34 -0800
+X-CSE-ConnectionGUID: RAH/9tmRQMenWAW87dmmuA==
+X-CSE-MsgGUID: 82NtYvlqQCWbbmgJ0fAGIQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="17685054"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa002.fm.intel.com with ESMTP; 31 Dec 2026 19:06:33 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjSyM-000000000mJ-3aht;
+	Fri, 01 Jan 2027 03:06:30 +0000
+Date: Fri, 01 Jan 2027 04:05:49 +0100
+From: kernel test robot <lkp@intel.com>
+To: Hermes Wu <Hermes.wu@ite.com.tw>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Hans Verkuil <hverkuil@kernel.org>
+Subject: drivers/media/i2c/it6625.c:674:1-20:
+ it6625_read_audio_info() asserts &it6625->it6625_lock is held but lacks
+ __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
+Message-ID: <20270101040453.LdsyQz2Q-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,98 +81,73 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] irqchip/gic-v3-its: Release LPIs with unused PCI device
- MSI domains
-To: Marc Zyngier <maz@kernel.org>, Zhuowen Chen <siakmun@amazon.com>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Radu Rendec <radu@rendec.net>, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org, nh-open-source@amazon.com
-References: <20261231012016.76912-1-siakmun@amazon.com>
- <87o6a1fldy.wl-maz@kernel.org>
-Content-Language: en-US
-From: Narayana Murty N <nnmlinux@linux.ibm.com>
-In-Reply-To: <87o6a1fldy.wl-maz@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAxMSBTYWx0ZWRfXx6EEft1FORxl
- vUQ0YN/2tKTAIJb14kWKFuU2aN9fNPefC7kaYx28tSFdU2wTwtkwVlXxSsZyIf145rxPbgrMQ+v
- uY4p2Oh7XBPi8+7ICjVXNW21wnCIrN6xkl3e3JVl3n7PJQVJ/7nOix0/DkwwsNSJNoisWpp5xsU
- 7xhRkK69BXeMgjsp+sK1oZUf8YT/FzahRNRvvMacL7S+bjCv9yBFfeY2jnoPSwN5lbtKx1yfIGm
- /4mOdJGUqA8x9ia/EVnn/12u1HQDqWJUNG6xmZMeNlxPqk0xUouXe+CyIkQJwZizd1VtxwIKxod
- K3pCBfNhg+F4bzjMUf6KejxwPgRP7IgaviHNFeVzuRRfRnxvf6EqHxemU9N4QVjAMK1oLFl9Fn4
- KRtDWhjCcvthHyyL/j7sBYjJvJEMx3XrOQjVTzA3es+NJ+d/M9/iW+YhmhhypIO9Zp/gmjYwNfa
- zvOU8BM6gDsNGsovW+g==
-X-Proofpoint-GUID: hinVzzLa_EcutR_4nQHBU86O426TlZ4r
-X-Authority-Analysis: v=2.4 cv=epNKXYpX c=1 sm=1 tr=0 ts=6b37175e cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22
- a=vggBfdFIAAAA:8 a=ewfDf8hqEKdKegqj-p4A:9 a=QEXdDO2ut3YA:10
- a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-ORIG-GUID: hinVzzLa_EcutR_4nQHBU86O426TlZ4r
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAxMSBTYWx0ZWRfXwafkJ4Jkzni2
- m6y/o/6VZcpPyllUOYh4aw5uaPmMjgqdd/xXYYL1lbTCxHqwbWcBA50871uoekUvpa5q+Cxz3ks
- D9DMLRi5OOze/KUv5Q9Nz3gkF/gtoGs=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-31_07,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 phishscore=0 suspectscore=0 bulkscore=0
- impostorscore=0 clxscore=1011 adultscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010011
 
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 76d9281c6e20b48e4f442e1b3d5a267768ae819f media: i2c: it6625: decode audio status fields with FIELD_GET()
+date:   4 weeks ago
+config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101040453.LdsyQz2Q-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 76d9281c6e20 ("media: i2c: it6625: decode audio status fields with FIELD_GET()")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101040453.LdsyQz2Q-lkp@intel.com/
 
-On 31/12/26 10:16 PM, Marc Zyngier wrote:
-> On Thu, 31 Dec 2026 01:20:15 +0000,
-> Zhuowen Chen<siakmun@amazon.com> wrote:
->> The ITS driver allocates the LPIs for the complete MSI/MSI-X table of a PCI
->> device when the per-device MSI domain is created and releases them when the
->> domain is torn down. PCI/MSI normally retains the domain after the vectors
->> are disabled, so a device which stays bound to its driver holds on to its
->> LPIs even when it is unused.
->>
->> When many VFs are bound to vfio-pci and assigned to guests one after the
->> other, this exhausts the LPI space and further VFs can't get interrupts.
->>
->> Require the removal of unused MSI device domains for the GICv3 ITS, so that
->> the LPIs are released when MSI/MSI-X is disabled. That was also the case
->> before the ITS driver was converted to the .msi_teardown() callback.
->>
->> GICv5 allocates LPIs per interrupt and is not affected.
-> Is there any scheme other than allocating one LPI per interrupt?
-> </eyeroll>
-> 
->> Fixes: 713335b6ee29 ("irqchip/gic-v3-its: Implement .msi_teardown() callback")
-> How can this Fixes: tag be accurate, given that the quoted commit is
-> not doing anything on its own? It merely introduces a helper that, at
-> that particular point, is unused.
-> 
-> Irrespective of that, how is that not breaking the nvme issue reported
-> in this commit changelog?
+cocci warnings: (new ones prefixed by >>)
+>> drivers/media/i2c/it6625.c:674:1-20: it6625_read_audio_info() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
+   drivers/media/i2c/it6625.c:1006:1-20: it6625_enable_stream_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
+   drivers/media/i2c/it6625.c:1024:1-20: it6625_set_mipi_config_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
 
-With MSI_FLAG_REMOVE_UNUSED_DOMAIN, the PCI/MSI core removes the device 
-domain itself after all vectors have been freed, rather than just 
-tearing down the ITS device while retaining the domain.
+vim +674 drivers/media/i2c/it6625.c
 
-The subsequent allocation should therefore create a new device domain 
-and invoke .msi_prepare() again with a fresh allocation context.
+   662	
+   663	/*
+   664	 * Sample the audio status. REG_RX_STATUS is always read; the stream
+   665	 * description in 0x6B-0x6E is only read while audio is present, otherwise
+   666	 * info->stream is left untouched. read_ok is false if any read failed.
+   667	 */
+   668	static void it6625_read_audio_info(struct it6625 *it6625,
+   669					   struct it6625_audio_info *info)
+   670	{
+   671		u8 buf[AUDIO_INFO_LEN];
+   672		int val;
+   673	
+ > 674		lockdep_assert_held(&it6625->it6625_lock);
+   675	
+   676		val = it6625_read_byte(it6625, REG_RX_STATUS);
+   677		if (val < 0) {
+   678			info->read_ok = false;
+   679			info->vid_stable = false;
+   680			info->present = false;
+   681			info->avmute = false;
+   682			return;
+   683		}
+   684	
+   685		info->read_ok = true;
+   686		info->vid_stable = val & B_RX_STABLE;
+   687		info->present = val & B_RX_AUD_ON;
+   688		info->avmute = val & B_RX_AVMUTE;
+   689	
+   690		if (!info->present)
+   691			return;
+   692	
+   693		if (it6625_read_bytes(it6625, REG_HDMI_AUDIO_INFO1, buf, sizeof(buf))) {
+   694			info->read_ok = false;
+   695			return;
+   696		}
+   697	
+   698		info->stream.fs_code = FIELD_GET(M_AUD_FS, buf[0]);
+   699		info->stream.channels = FIELD_GET(M_AUD_CH, buf[1]);
+   700		info->stream.type = FIELD_GET(M_AUD_TYPE, buf[2]);
+   701		info->stream.multi_stream = buf[2] & B_AUD_MS;
+   702		info->stream.is_3d = buf[2] & B_AUD_3D;
+   703		info->stream.i2s_wl = FIELD_GET(M_I2S_WL, buf[3]);
+   704		info->stream.out_if = FIELD_GET(M_AUD_OUT_IF, buf[3]);
+   705	}
+   706	
 
-I think this differs from the original issue where the ITS device was 
-torn down while the MSI domain remained instantiated.
-
-However, it would be good to validate the native NVMe initialization 
-path, particularly the transition from the initial single-vector 
-allocation to the multivector allocation, along with repeated controller 
-resets.
-
-Thanks,
-Narayana Murty.
-> 
-> 	M.
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
