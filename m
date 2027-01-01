@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798788025;
-	b=uVyRoyhpemBbzeQSqb1HmmxaH6RVWDCN6AvGsuz28gWM2jgaNN0LlVqeSjNezx+bS0IK
-	 ZRejmmR/h0g/rSi2/G1hbNyyY1Y9u0Mo+1yc5bwQ8hhH8J53+zpmmKnzJtLSzUPku/dlX
-	 m/u5ryDJgNF47dQiVH0AJSxpjrnaeJfv3MAs+OQZKtBwBOtTcnQnl4voqRDz+Z4IQ3MV4
-	 DgpmfALttmk9PX6+tqToDHrc72gq8lOep0LdX5K6sU7jbV4UZH9dHDgQHyiHLGXlhTl22
-	 /tfJlQUn9GxUoxY1Xs2qW5ZXuRDDwKFHkyMxZ0RWxktKb6vWBU91bwZH9ZfdcMC8hmg==
+	b=hQMX9CHk++iupYIDzty0S2NQUVKzCwZEQy7yU9jsBBsKo97QMdTYbPzkci1iWLZRsUW3
+	 P+4vGCGXD2ZKdi1TUEdWVGiwqNqBPkMNJ5h7UxrKmYVSaJCcdqAH5bPlWzCJdsf6nl8Rt
+	 50NO/GO8fKjkB7BntJS4PBZzdnHLosxJu2rfxVLOI3eQB8zc0WcaTJgCNqx1dI8K9Jz3+
+	 0stOvug9vh04WiIh1ihLc8uKY0gnKGnnUvg2ULglJdF2z+EVPRGufHwSWIxLOgzz6r87t
+	 H+leqyTgVWE1zL+hmCWHZ0v62j0q8t8Y9S2AdGrAMO3MExfETYmDRu981LpP/wgvNsQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798788025;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YLhhrSJfuYvsKI/HyroyaVhtCEFmnBqhC7db3R9u8cw=;
-	b=1jazwlF+xieYuLIxXkJ7hMZyAOjhno5T5mdADrSZ7Wtlb43OdZp9ZYbtORXM30NBtSHf
-	 opiiCMRsQquEYxCEMeq0MOMlFcXJXvBwWdBmR4dAVUgcKbCKW2JTlJB4/bX22RTrpHGN5
-	 chRzbQMrnt2o06wRfIHFpnyKZCyhBYQ2+Mo3lgng9QB0fbGoc53OsRD630n+7TLTyfXZu
-	 xVIRZL8AxA3HEd2tNNtBEBIwVldLraOHEm9ijS33d7Ie+/FY0ejawOj/Rp35mNfxMlfCq
-	 8wkOeTPpr8xruv8ZEM0bwRKz3Mpd+gkCzAhFZD5SEZ2GqMmC+X3jVeaGVSM1ME7LGzA==
+	bh=s13mP+zjZdF6Ugw1esXyClxsLpr9pD7rmZSqrhRscoQ=;
+	b=JWkErsnkaEzSMUYxh/+f1Qa6jG201+PJ/76QdRRs2ZNK8Jyi3u2mD9RL/cq82n9DpW15
+	 9XckJEhF6pPwKwsBCLFpfvE6w6xJhbFUcGzFoao7T3PkbroyOT9S810OQy9NTwFO8UUVC
+	 3UPiBVk73r8g5BvIs+Qe+d/t6BMVQ1/Oasd9Kfn9/xQuRsdXA4lKl5SJgjtnGaVmMKFzT
+	 q1u06+ENf4dHF+6xNjz7jsydt4CHyCoV8TNP27u7DzbA+lrP1TpRCI1mwLBBEBcYCHWVB
+	 RBCuQVtBsxBIbmsmBr6Qk/wTpO97mDuvE4FmLODoQC6PrZEEh8OZBzcYEzLKrNF8oSw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm2a4jqt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2GbYzqE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86767606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C34EE606A688;
 	Fri,  1 Jan 2027 07:20:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm2a4jqt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2GbYzqE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798788025;
-	b=C01i1v8IoBkxyNitdNeqP/W5+0fbrghlH256moDb6COU0YEehROA8m++ky58uhECC5V6
-	 n+ee28Do0iMpwk9iLISQooN8MO6PI9CXkYjeFqzxcBNYAsAz3+PA3KuQWVoeXz6hq/27Y
-	 ckMtGE3i96iGKEYeaPcPeg4364wqd5JInjDMUjPaEQuVWUB7wFVcIrYN9968oIILgvJ19
-	 bPWrUzKimkx+j0qFLGKnvpP4kJOYroiM2dfYYJWjs7Um/0gDa2cBw6jESC72QxyW1WURz
-	 u8WEsZz1bKejez5hEIpoqZvyJub2/w9tI28Qt/mWYXTU6Vp458EMLfLIjVvkkgZVftg==
+	b=3Pw6uME//vFChsQCB2BvqzWgOUoV3/Fm3HloUB54F49uCD7PnEKhQnDCRzUmc7cznr0A
+	 OYXwJHCQKJOmQNWCm+lsnPsoNKIrq3c5Np5dLNej5f8H/wI2RpegUu112b9i6D3sBTKUs
+	 NOuzpLGS4dNlwORnCLkXCYNBBHcjuviEcu1dYUC2gvm6NFnTgN+nVjzgfolnSK4+l48Ls
+	 4KwESR09q2f7ihVtJgOcUTDw27QPJwDlvTVrvvoGqNu+N1LTrjBaLaQAc5QFXLLgB6aZX
+	 fxquBDcPy7L4qc2Fcq4L1j5W/SbgjwJDt1eEnfz8D+zIAl3DUEEKDgGEZkM/RfWrPng==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798788025;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YLhhrSJfuYvsKI/HyroyaVhtCEFmnBqhC7db3R9u8cw=;
-	b=YqLJjTdmHktl2ReZr8XannQM4hocPBTaqivQEfByMv7yuLN+kWecqvY6J5yF2SKZkIEW
-	 5bAby/N3AkGTDK0T43ZLWdiDf7bK1vnIhNsz486hRZwLe8cpMFJUNKs/35B4KcEWMaKvI
-	 ythxeE4vRSw+EDn7Xl+Muq8gY1iZ/U5LR0QPQeSBEaMB562xQy6GymI1xF0DZSG/L1Tpr
-	 vMSHIp4eAA1iYHN1DVOZBNSlB91NMq4f5z2rxprKr5tydmiHb9qfsrZKq5v21IuxKtGgU
-	 zV1An4lgVsFzSrbVl8GqF+BvH02g52iR1eIJPjEWKV3Om+plegSFJ1D/nfGvrVVft9w==
+	bh=s13mP+zjZdF6Ugw1esXyClxsLpr9pD7rmZSqrhRscoQ=;
+	b=Bw7/OAND4QEntuzMvTR+pVHUj+Zd2o/c2HF0ZqccsX5cnU+K/EGjfXWnH+hsIWQgP4aH
+	 Fe115StR2kL26XE/kQJuTNxQ9nRDZui+YsbTfc7zzNxrJ0Wn86r3I44KdzwHMB52rcxkp
+	 jErj3H8u8+Lh+rOYjWpoVSzJwzCSE0VvLIUOapkYqiPDcaStP04j2tIbqM7svQXIwhMc+
+	 GOyQMfV7Z6H6ejJoq8aMQL8kwKEDtidVqCjbUPug0XqzDZQOkozsL6m2YtH2VpTwxJAFT
+	 sxjI8XXO5lX1j0lvjNedMdmkHlucAKoHN+KfQu8ZkL2ZzfHed8vP7uDHHvwoP0II/og==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E1FCC1F000C4;
-	Fri,  1 Jan 2027 07:20:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 335B61F000D0;
+	Fri,  1 Jan 2027 07:20:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798788025;
-	bh=YLhhrSJfuYvsKI/HyroyaVhtCEFmnBqhC7db3R9u8cw=;
+	bh=s13mP+zjZdF6Ugw1esXyClxsLpr9pD7rmZSqrhRscoQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Jm2a4jqtJ9g+8jcWo8ZJF3muC0/9KBzgDP1j4q2J33qHpt+Brb96R4mMhMhWrIo0m
-	 jmtQ+LF75hRql4T2dRJC+ulhu7sJbmPsS/WVrhTL2u4hbs0E+ZjuhLLP2o4U2J++ZT
-	 jz6CqcPZvEHC2HSfiMWZnnrK/wVci6lDhVG/65AqGA5UEVK5SqlVh86xzK4Zfclxy4
-	 20LGe05CS9QQUXXcF/Afw+X8lT7Ddd6aOrO3q5X3F9I71+xYpEurpEmzpS668wuQ4g
-	 9ekUiUpnNipNAGpFRiR6yUQh+Wze6n2ybEPWk+YsrIBvr/wG4cmr9v2fthfnGwym+9
-	 damfilInSW6Hw==
+	b=Y2GbYzqEEq/gKPd77aEm2Xh+JinfmzNz7SXhYF4tEEnRd8tndKuTEvSgNPkvDA6m8
+	 qpyXbVNYAikQSQMKmUOnH0f1nKPsehJb989ow6Bj2h7hV3F3qAjYs26fB1lZh4IFE8
+	 fgzHOkbfdV00pLoPYhmgKRTVcFK/ZwwLabrFVWOrPzgzgAmPEVnkYtVBM3PXT40ePE
+	 5cp5TJxI1aZBLO5pl9SDHl9L3/KqWzJzHw3yVvg/vN5/blA+6l49b5149eil3qKvcl
+	 LphzsAxT2tdpTDMRZyRa95NBY7snUsfbbhysxjJC/btGx4JIUK/LQ5jZtnE4b8raba
+	 dBjuP0WsYWqQw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6D53755014;
+	by lkml.kernel.org (Postfix) with ESMTP id B24B75501B;
 	Fri,  1 Jan 2027 07:20:24 +0000 (UTC)
 From: Lewis Lakerink via B4 Relay <devnull+lewis.retsim.com@kernel.org>
-Date: Fri, 01 Jan 2027 18:20:19 +1100
-Subject: [PATCH 1/2] ASoC: mediatek: common: Handle a failed resume in
- mtk_afe_resume()
+Date: Fri, 01 Jan 2027 18:20:20 +1100
+Subject: [PATCH 2/2] ASoC: mediatek: mt8196: Turn off the AFE in system
+ sleep
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-upstream-mt8196-afe-v1-1-77616eb9d3d5@retsim.com>
+Message-Id: <20270101-upstream-mt8196-afe-v1-2-77616eb9d3d5@retsim.com>
 References: <20270101-upstream-mt8196-afe-v1-0-77616eb9d3d5@retsim.com>
 In-Reply-To: <20270101-upstream-mt8196-afe-v1-0-77616eb9d3d5@retsim.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -97,11 +97,11 @@ Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
  Lewis Lakerink <lewis@retsim.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798788023; l=1881;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798788023; l=1503;
  i=lewis@retsim.com; s=default; h=from:subject:message-id;
- bh=cChdBuGhU3qo6kkfXdp3yR/FmUm1lXOHJkeSlcvB04s=;
- b=w2IbJb65RwueNvBMTxaf0YVB6FPUaBdNq83qtGAW5BwfKhrQdYRssLFCXfZhyGhOwhs0HFOZM
- wTcdq4r8jpUDGBTJbw8wdCLjJ5KvB71j6OISErpOPJga2s3CkWXSC1G
+ bh=5ML8w6mzsCLxxmWcAhxaFBvXptfWi2v9tiXzWr6W8tE=;
+ b=frLy+g+T9JKnD0TLNRePh9reNDvdB2kEUHnjNeDQmxnSifCK/TKrDI/95aY3ziWT455LRA0+r
+ +SfOzBaREZ+Bi3+6/K68xMYhX9Z34TaB81uF9kReZZ/+KhbD8EZqRdj
 X-Developer-Key: i=lewis@retsim.com; a=ed25519;
  pk=CexlkDNYh7/WrDMRbcGAlwteGmxj/CqQNuMsW1iGNOs=
 X-Endpoint-Received: by B4 Relay for lewis@retsim.com/default with
@@ -112,53 +112,37 @@ Content-Transfer-Encoding: 7bit
 
 From: Lewis Lakerink <lewis@retsim.com>
 
-mtk_afe_resume() ignores errors from the driver's runtime_resume()
-callback. If it fails, the AFE is off, but runtime PM still thinks it's
-on. When the stream is closed, runtime PM suspends it and the clocks are
-disabled again, even though they're already off.
+An open stream holds a runtime PM reference on the AFE, and the PM core
+skips the AFE in system sleep because it's a syscore device. So if a
+stream is open when the system suspends, the AFE stays on and keeps
+requesting the 26 MHz clock. The SoC then can't turn that clock off in
+s2idle.
 
-I tested this on MT8196 by making the callback fail after a sleep with a
-stream open. There were warnings about the clocks, and then the kernel
-panicked while the audio DSP was being suspended. The DSP shares one of
-those clocks, but its driver isn't in mainline yet.
+Use mtk_afe_suspend() and mtk_afe_resume(), like mt8173 and mt2701 do.
+On MT8196 they leave the AFE's power domain on, which matters because
+some of the registers that hold a stream's settings are volatile, like
+AFE_DL_24CH_CON0. Turning the domain off loses those settings, and
+nothing restores them after the sleep.
 
-Return the error, and tell runtime PM that the AFE is suspended. The
-next user can then try to resume it again.
-
-Fixes: 283b612429a2 ("ASoC: mediatek: implement mediatek common structure")
+Fixes: 57513aabfe5b ("ASoC: mediatek: mt8196: add platform driver")
 Signed-off-by: Lewis Lakerink <lewis@retsim.com>
 ---
- sound/soc/mediatek/common/mtk-afe-fe-dai.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ sound/soc/mediatek/mt8196/mt8196-afe-pcm.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/soc/mediatek/common/mtk-afe-fe-dai.c b/sound/soc/mediatek/common/mtk-afe-fe-dai.c
-index 34a6990c49..4da3522ad4 100644
---- a/sound/soc/mediatek/common/mtk-afe-fe-dai.c
-+++ b/sound/soc/mediatek/common/mtk-afe-fe-dai.c
-@@ -352,12 +352,21 @@ int mtk_afe_resume(struct snd_soc_component *component)
- 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
- 	struct device *dev = afe->dev;
- 	struct regmap *regmap = afe->regmap;
--	int i;
-+	int i, ret;
- 
- 	if (pm_runtime_status_suspended(dev) || !afe->suspended)
- 		return 0;
- 
--	afe->runtime_resume(dev);
-+	ret = afe->runtime_resume(dev);
-+	if (ret) {
-+		/* The AFE is off, so stop runtime PM from turning it off again */
-+		pm_runtime_disable(dev);
-+		pm_runtime_set_suspended(dev);
-+		pm_runtime_enable(dev);
-+
-+		afe->suspended = false;
-+		return ret;
-+	}
- 
- 	if (!afe->reg_back_up) {
- 		dev_dbg(dev, "%s no reg_backup\n", __func__);
+diff --git a/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c b/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
+index 1194f0557e..e29aa46f2d 100644
+--- a/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
++++ b/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
+@@ -2283,6 +2283,8 @@ static void mt8196_afe_pcm_free(struct snd_soc_component *component, struct snd_
+ static const struct snd_soc_component_driver mt8196_afe_component = {
+ 	.name = AFE_PCM_NAME,
+ 	.probe = mt8196_afe_component_probe,
++	.suspend = mtk_afe_suspend,
++	.resume = mtk_afe_resume,
+ 	.pcm_new = mtk_afe_pcm_new,
+ 	.pcm_free = mt8196_afe_pcm_free,
+ 	.open = mt8196_afe_pcm_open,
 
 -- 
 2.53.0.697.g625c4fb2daa
