@@ -1,63 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798844593;
-	b=ONlBN48l86vIhefWICoUonpsdgrJpjCWL02tjGKH8WlZtMm8TU4+oKmQGxtIolV4vZGQ
-	 0QxLKFMCFhHcbObveTtOiTx2cEYrlQQ57qpkc8qwu7hOmdxJtfUpaajIrFVHZGovsLYrr
-	 MVvRfxPD1RvYzGJvo64uamuvYsHVrKlzsO2uRRKrrz5VWnSZIJCGUlB8OODSyudtszb7j
-	 jGooC9AQehHm/1SSEgi5YJYWpsDO9ylYiEFPC1AyYPMvc9/qfkA0qBX0X5fCfseHd4N89
-	 j0O9hZMrYNxMOcoLT3Yv4yDv7IBImETFjJr99dyhPkrmiFySVrN/PMyjLRBNADxK80g==
+	t=1798844618;
+	b=Z4icv+N1sEwfiq1nEvX5r+iP5Z9QLW9jCOOiucb982CMJXilGNh95xa5NL9ZJtDxMzff
+	 gMbC3tQWgipOB2qdHaF6rnVZn/CfAkbPDmf4hzboG0iwLjTFqf7V98pDEepcY5+r7hn1f
+	 lLe1WUMvHnr6nE/+ND0TygrvXvoml88Z7wRAVVOwt5mK86EmxI39HD0eSdVinMryG67o4
+	 ECoFmDgk8qjx1u/6DkAYKs9D9Ckz1MdQA53SVh7ia4jk+TR9lNkPdaggzuJxjeY1xhUP5
+	 nThBNlCPt23kkGoQx+zbu/e+EFZVVhi43G5D3sDa30v7Z5brqTLBRrj/sTo5UIPEV/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798844593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798844618;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=HhlnQfrN9ZIXMevMllguuhQBw4io4m57ZhYGk9muWJQ=;
-	b=b7lvVv3wAmRAuEzrjLbN+DzXEHK2SNd3v+MEl48tqFvJhsLwpcen6RmFITSCMyLEQqrk
-	 Z9B0KXBV6X9dREK6Zq2XC2DEm/PO0Dbr8ACCNDN8hQTLoqkh1pUg5oYDq3g79hWl08DCE
-	 mGMBahr5sGayW4iA7PN6eIK24lED/o7Xkum+N1tjlstGhD2Vs/F5Im+cawsgpCQniW+bn
-	 ehMEQQNmlQgfkxMLeQa6jURLcX1aaFwaLoJNe0DBrT71WpyuEdDx2bjetAj9NuU8F0Lel
-	 MfvkfgwV/+A7xa0AYMNNC2S1BVn4qx8kzOFmSgoxwTWCOiPQUhEPq1/vbS1Ke4gg8GQ==
+	bh=Q2CUqCtkZla1Tp8afitktHUlucICni/jVx3qH/SGJo4=;
+	b=NaUpi9WIuBErLIyqXUCZJGFMr9ZxWlb0FDyIkO2QVir0EIviuDw+Y9whao/UXIktmZwx
+	 9LCvWLvs7P3SRdxJkswvCIDpmqBJediFVLTb4B1exth2GRn01HTEu6PXaG9/V8AuqpB4Y
+	 KKXEJH6cTg3fc+EjWSab5Koec7y6c08F7Nder+W1hGCg704lJHQqTAq5bufua/gVv7xUt
+	 XS733VYja39GEQLiB+UfOO0V3ZA4F20CXcs9zyNd/ZXJyr1Nqg5oJXXpnRo5fUWFuqAQP
+	 cQ++K54ywA4qTgeQcGUaGnlN8DEdwY/D34l5D/pq6ahDBkAnSMR+rGfGdkKr3W5T7Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kM83PF3B;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bRaQnUS4;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 225D2606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 23:03:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 225D2606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85719606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 23:03:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85719606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kM83PF3B
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bRaQnUS4
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id C07684E40582
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 23:03:10 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 23D2CC6344B;
+	Fri,  1 Jan 2027 23:03:35 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 94045608D0;
-	Fri,  1 Jan 2027 23:03:10 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 773851155006C;
-	Sat, 02 Jan 2027 00:03:07 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2168C608D0;
+	Fri,  1 Jan 2027 23:03:36 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1E0D11155006C;
+	Sat, 02 Jan 2027 00:03:35 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798844590; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=HhlnQfrN9ZIXMevMllguuhQBw4io4m57ZhYGk9muWJQ=;
-	b=kM83PF3BUGfHM1QdVAl72fOd+uzoE/t3Clau+0yiD2eUSRtcFGmxJQSie6O6+8vC8Jux7J
-	5bR79a2By2IJylE01JRuyJ90Uwrnb6LJ3AcI8RTpkwMBeNtltvfTKNhFJTjbTB0b1HV9Cd
-	xYwQ8cnMFEIvjtKrANYn3t+1l1R5mD2JsXe6M6PoXc1XuyBdLkQD5E5rxTsSgCse2mZtd0
-	8duDfBu6Rjn3bDaAQS9ckW6UuR1A8wpSV/HCplRzMhY/DoSyGbOH9Dk1IfOuPY+rfsOVLA
-	mYtsUlpkOKdvSqqJmHqw8lX71TDd8Q6AC0C2QeLrCvvYZGxFbpTU6zKkjiJVew==
-Date: Sat, 2 Jan 2027 00:03:07 +0100
+	t=1798844615; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=Q2CUqCtkZla1Tp8afitktHUlucICni/jVx3qH/SGJo4=;
+	b=bRaQnUS4lBBxcxz5MfqBR9/oiINus6F8LGTRLgktK+qy4K6u89hQpHrkqOcB6Bloo9claA
+	XwuTg3OINdOsEe/pKX7AYBvpOpIjeHc3daxhFKGuu3BMbVHCgMIuzG9wmmEPvCEsFiRhSn
+	N28ca9OHz9C3f3TD3myhkAy1tBBrEngkaUlESTFuG1jUuOT/xhC0qVRoDHzqOOk/vVHRnQ
+	I3FtoooYfLQ4hHl0kGkVKYcYaZJQBPiMIWWi8Dnv4JVjIa8C/lT3T00zb1H2JKBXzgIrC/
+	Tuo4URV3H/m1QYYYDNo07jBhoi7SpOBdUIwh5u2WafTK1IjrpHphnLpBtrOltQ==
+Date: Sat, 2 Jan 2027 00:03:34 +0100
 From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Michael Ellerman <mpe@ellerman.id.au>,
-	Emmanuel Gil Peyrot <linkmauve@linkmauve.fr>,
+To: Emmanuel Gil Peyrot <linkmauve@linkmauve.fr>,
+	Michael Ellerman <mpe@ellerman.id.au>,
 	Thorsten Blum <blum@kernel.org>
 Cc: linux-rtc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/5] rtc: gamecube: Propagate address translation error
-Message-ID: <179884453882.3048436.5687621194787921846.b4-ty@b4>
-References: <20261109223902.84918-6-blum@kernel.org>
+Subject: Re: [PATCH] rtc: gamecube: Fix supported time range in
+ gamecube_rtc_probe()
+Message-ID: <179884453880.3048436.358712549095493896.b4-ty@b4>
+References: <20261102022110.206609-2-blum@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,25 +70,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261109223902.84918-6-blum@kernel.org>
+In-Reply-To: <20261102022110.206609-2-blum@kernel.org>
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, 09 Nov 2026 23:39:03 +0100, Thorsten Blum wrote:
-> If of_address_to_resource() fails, propagate its error code instead of
-> returning -1 from gamecube_rtc_read_offset_from_sram().
+On Mon, 02 Nov 2026 03:21:10 +0100, Thorsten Blum wrote:
+> gamecube_rtc_read_time() adds the SRAM bias to the 32-bit RTC counter.
+> However, gamecube_rtc_probe() sets the supported time range from 0 to
+> U32_MAX without taking the bias into account.
+> 
+> gamecube_rtc_set_time() subtracts the bias from the timestamp, and if
+> the timestamp is smaller than the bias, the result is negative and wraps
+> when passed to regmap_write(), storing the wrong time.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/5] rtc: gamecube: Propagate address translation error
-      https://git.kernel.org/abelloni/c/82d5484b5f57
-[2/5] rtc: gamecube: Add missing newline to SRAM bias debug message
-      https://git.kernel.org/abelloni/c/3fe4a5051652
-[3/5] rtc: gamecube: Explain why fast_io is enabled
-      https://git.kernel.org/abelloni/c/80805f9dc655
-[4/5] rtc: gamecube: Use unsigned int for control0
-      https://git.kernel.org/abelloni/c/4211b9b82f45
-[5/5] rtc: gamecube: Use register definitions
-      https://git.kernel.org/abelloni/c/38a10b6eac7b
+[1/1] rtc: gamecube: Fix supported time range in gamecube_rtc_probe()
+      https://git.kernel.org/abelloni/c/3b177b4a24df
 
 Best regards,
 
