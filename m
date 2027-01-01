@@ -1,60 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798810181;
-	b=Axugf0ViClL9faL8q+Z+040zc+ZjDy75kaN/jW9cU6/nXeOAQJ+DCVf0GRwb8al5AUTX
-	 TMGbrbio5FLY0gx2yb8JknlcyFQzpzKKYE13uZA9tdhvZmcXYKFFITz2J1ubnMLL4u2mj
-	 w2NdE0dnscr5DXvBZK2J37zVYD/qh0CuTLam+GWdk11gn7f54XoqWl424MddhnEOzZqH0
-	 z0tsEp2jcg14x17muydt8cnRyj5eDtWkAZQIL9BybPOVuOdGW/EwAspGBRqXB51fSz03S
-	 vKOv3jLJJ8V0GhmyXxTBQu/3tSu509YBDkjdUtVDfQ4EwEHBKTspwYTlWzyyEDB2IPg==
+	t=1798810263;
+	b=IAn1z2G25pffty9C6gNkYIlvLM3EdCS/caBEueJk2X5+ZABBC+0/JFLU2CocpflLMa2L
+	 2UsN5lG1dS5mSbHboz6HFZzNOiEvcBUo+NH27ubJeR5QiIDu4T7OVWQ0nnl7P5QMI6zln
+	 iTxQsOlkVWut0/asftnjh689Mvly8ekSrgbpKBYyevNN9oMQpZzUkieX++vFwTJo8RWax
+	 k4ZPCq3In3rrovdp6t86xHyPhr06ey47W6nWwdGHdHsDel9dvAD+lb4HdBcZUDAVDC30Q
+	 ND9KbPQXRUww0FAe/gXaQuYlCYY1+/xh5ItRJ9RbNDk9Y25iiFp5SrNpMR7vvlyny8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798810181;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Z1YjHqCnDrqzC5UDV77w68M4GZ3dxzkx4Zu595783Ys=;
-	b=uqfK9zyDpFQVdt6fo6fhCdgdWAIyCKE3B7VQX+upIe42uJhVNSqRdK004G99+m2VY38A
-	 DC5G1Shrs8IB8vmnZ3whX18BfsKfH0ac3H0jh9aesAutVCZvqYMAJxdpI3/PZpLYvza1f
-	 ZrAcueVrOU9BGhh4wfxizANupa5fT7aeXQ+fpq05Hxx+UmNjXrCiQ6MUB7Ih8jBDZxqpL
-	 iQz3xCk0fLq15oI+XGTyrRNXyapU9TmQ3pr7YWX4uZ4YIkvy6cuvaeArSKkKLggA1WVKp
-	 wuAOd3qB7olcmcwcxxGuWNqGqObRfRnEbdMmdN3vUCoyny/R9h1PQ2A9UlGCBZ3V+3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798810263;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7mVSvMsArvifgQQYM65OT6gqqb8J6D1E6DtUa842PWo=;
+	b=yCHZKt2bD2Fvbbyjp/JOWYUpWbRZZf3yGKAqnW2fXQb1CTkV02r3uvnH5Ng1hgmprPoU
+	 82oMlCoW3AK/gorXH5rE7cI3KIIG4NNgOptfXTj+jKkefZ9jawdRy5MuNvs6No9YIX7tB
+	 1TQJNlrL24Z+4yXref1QUW9TtR89dI7B5SeXHSO7hSmJtHJFi0hdNxQ2V4WZtmh/ZM9x9
+	 HhfTlqfzbDIylN/5Qb/x2dKGYX9PbO9l2rFyhJi7eyCCkBXwG72dkGPPAJqnEC0LMRMCP
+	 k2ER/gSTeDtOtrasLxX1YAM3rHZDwlLRgSTpLWLMFnHxFCW8BebXLmrldxpSj6WnKZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=FR9Tefmh;
-	arc=none smtp.remote-ip=185.70.43.103
-Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ralgUFJ8;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57566606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 13:29:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57566606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 848CA606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 13:31:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 848CA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=FR9Tefmh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798810177; x=1799069377;
-	bh=Z1YjHqCnDrqzC5UDV77w68M4GZ3dxzkx4Zu595783Ys=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=FR9TefmhRmLTIky27plrScOtoPiTYvZBtyf4SO5aQ2J+bhNbH88Bd2NIFykz+z5EE
-	 bg4h+RI52cfFHubT0SnXWtb2+Fwj3MYhzEhFosWr7jLZD1cHoA3VygAKHtMFDVCDx6
-	 njoHQ3GaQJj4zfIKTyJ2I8T5XdKORa3T94KMrChVSVJygMThSN06cXb88F/XBCfjni
-	 ug9WdXbQiTGpeYOqWdIyn4e8YMN+hd0Vi8IGkRqfcIJcnlRNtID0+nQVFW54fjtrqy
-	 uArLxMMRxIbTVqrDffBqto/M2WPdiWpgDx6KTP0wLo9/4O7m9JTAWNC2fGmDP9B2Zu
-	 Jz2WGRDI8hCZA==
-Date: Fri, 01 Jan 2027 13:29:32 +0000
-To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 5/7] watchdog: mediatek: Add MT6877 support
-Message-ID: <n3ZjZVwia6HTCauc14Kxw3d0KOssz0H0xIEPkzgi-wUTdgqG0g96F-gUCy16QONYb7Hco_7w1Fq3Byb7bMYBBVBVJFXXKO_GEuW_GavmFqA=@protonmail.com>
-In-Reply-To: <20261231-mt6877-initial-v1-5-f92ca163cf21@erikinkinen.fi>
-References: <20261231-mt6877-initial-v1-0-f92ca163cf21@erikinkinen.fi> <20261231-mt6877-initial-v1-5-f92ca163cf21@erikinkinen.fi>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 3a9eb065d90ae96318821684833ad824445020b6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ralgUFJ8
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bb812cb6deso3863673a91.2
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 05:31:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798810263; x=1799415063; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7mVSvMsArvifgQQYM65OT6gqqb8J6D1E6DtUa842PWo=;
+        b=ralgUFJ8Dn0VRDUyXkhjW6HMoCug4HrgmjcWF4GNqmwes/V/PhDnR28HmRzBYVSQf/
+         rYSNKBhm9imX0IJ++bkZjw+0tFDtvZ4VDEOLioEIHxnalZ3JTrs2yknxnKPcBdBtoPje
+         Wx+q5+IOwFpmR8S80lLyFaBl7Jkeehlorlkcq+jwqXA3wOZrRgPCA7NtWPufjT7h6WRZ
+         GQsXL1p4kffynKKfOEeJYTSKD9uQQhrFDdIDarE5iW8IW4Bbb8SeBIUlN1hJrSYul70u
+         AYWflTEYZ3fRRaBzeWr6aL2XzWx6UwpcOsjBgY3XRkQHaAAwwJrfJFuy11Q7Ho4f4Vyf
+         bVKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798810263; x=1799415063;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7mVSvMsArvifgQQYM65OT6gqqb8J6D1E6DtUa842PWo=;
+        b=Zy7LSbvA7jh/q0cS8T3tQHYGw9PyUkt4qaXKtdn5dVYbv0WCuh/8IXn3T+fcjCuUqD
+         oMKWsQdeAdrPTLjxdy6xvX9KUqvZ2AYUmJeW5Pd3wRrFI5UcX4ldgyuRmu3sadoKuGt7
+         NtSuUYJaaZJr0S0krxeSRaLl+V4Q5k8/tr+a3Q9eY1vZe3fkHi9GfcLxdc7pQWKRmQu7
+         +JzyfSymLli2SeVdZPTZdtpINJ+432wAiQFNWd6KItDKc/rDCMmoHnDDYAh2NH5YVP+w
+         7EtDTTwz0AGhh3WFU4X7NTGNXuZUah9k0axxu+HuzrjkAbLoMyUzLoDVPX+sIvczsMjJ
+         OlEA==
+X-Gm-Message-State: AB4q+uHlmDaM8NncAnK/6udWDqd70Z0clXJ39F/pZ5uAGblecx21STA6
+	YAXZnh/jRQdWJM/NznKMWglLuJhAZHpPMN+CepHCgV/WWe5dhRjzDEe++P6KAw==
+X-Gm-Gg: AZFdTZcTnf1P1OcZoF+AVQynE2WPk0qSxaqrIDr1+pTWnSo9sWjUrxC9eNHKpIM99Cd
+	39g2zVMqeaA2WZCsPv1hnadG2SY+MrdBltf/H/3bAMutEz1OZoWuYjg5/v/eTVBEApdF9dbHr4i
+	9PMycPAoMw8n40lbWE18PKxcFs8m4n4IcicKylnCKAkF7Yx2VXxjNY8+Ow7zN7CPdGVKFOzSpAp
+	t+xuX/L1/o1fc7EhRbWafpZ6LTEo3i62rR3xawOtgdEWI0EBMPotc5oRUGFUPHI/JESyajlfHIe
+	R2gSN2VzpRD1JeuC2zM1lq+zqZyJ9pk4USlhlMvbijsJwogpilhdngdyeiHTy02EC6Kticmz3E6
+	UQ/a7q5HZ26ThqT6QnrW//uzNUiL5Rod3BXyA1LWjmp4K/gWWptUKErVO6x99xrVjayOEXRA4kA
+	uJKGtzHe61m/65uuS0DJl8AiAizj21cguc+TBMdMJe848K5aIsa10dZ8cF4ym774CuPNKAQu04R
+	89mJv7cFblI+U/mOYLHOj/dQQu40dymvwmxlFt1uegvSlt9mjKOYtywdIWKBSqQbyTz6iLrVauq
+	PK6iISbbagN7xRtk7vmtru1l4L7JWTG5bGwp6Ue3aLKjZz50AwqyDWi/mQWi
+X-Received: by 2002:a17:90b:2ccd:b0:3b4:1982:473b with SMTP id 98e67ed59e1d1-3bbbb485b19mr21200829a91.18.1798810262785;
+        Fri, 01 Jan 2027 05:31:02 -0800 (PST)
+Received: from vineet-kernel.. ([27.7.107.200])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm62501216a91.15.2027.01.01.05.30.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 05:31:02 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Zhenwen Liang <zhenwenliang@google.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: Re: [PATCH v2] ftrace: Fail instance creation if the fgraph ops cannot be allocated
+Date: Fri,  1 Jan 2027 13:30:57 +0000
+Message-ID: <20270101133057.748545-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222102103.2478717-1-zhenwenliang@google.com>
+References: <20261222102103.2478717-1-zhenwenliang@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,191 +100,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Friday, January 1st, 2027 at 2:58 AM, Erik Inkinen <erik.inkinen@erikink=
-inen.fi> wrote:
+On Tue, Dec 22, 2026 at 10:21:03AM +0000, Zhenwen Liang wrote:
+> Allocate the fgraph ops together with the ftrace ops, so that creating
+> the instance fails with -ENOMEM instead.
 
-> On MT6877 the connectivity reset is at offset 0x200, bit 12, and
-> the GPU reset is at offset 0x208, bit 2. A table of bit numbers
-> relative to WDT_SWSYSRST cannot describe both registers.
->=20
-> Allow a reset ID to select a register, bit and settling time. Keep
-> a pointer to the SoC data instead of copying each reset field into
-> the device. Preserve the existing single-register paths.
->=20
-> Replace the high byte with the write key on each banked update.
-> Flush the GPU write before waiting 10 us after each edge, as required
-> by the vendor GPU reset sequence.
->=20
-> Link: https://github.com/HelloVolla/android_kernel_modules_volla_mt6877/b=
-lob/27187a69f78f08421d3d1c65e5f1ec24b6ec4fd5/connectivity/conninfra/conn_dr=
-v/connv2/platform/mt6877/include/mt6877_consys_reg_offset.h#L56-L57
-> Link: https://github.com/HelloVolla/android_kernel_modules_volla_mt6877/b=
-lob/27187a69f78f08421d3d1c65e5f1ec24b6ec4fd5/connectivity/conninfra/conn_dr=
-v/connv2/platform/mt6877/mt6877_pos.c#L1478-L1484
-> Link: https://github.com/xiaomi-mediatek-devs/android_kernel_xiaomi_mt687=
-7/blob/e01b96d7bb9312eb87f88d0fba118c26a0fc3484/drivers/gpu/mediatek/gpufre=
-q/v1/mt6877/mtk_gpufreq_plat.c#L3880-L3894
-> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-> ---
->  drivers/watchdog/mtk_wdt.c | 73 +++++++++++++++++++++++++++-----------
->  1 file changed, 52 insertions(+), 21 deletions(-)
->=20
-> diff --git a/drivers/watchdog/mtk_wdt.c b/drivers/watchdog/mtk_wdt.c
-> index 45d56e8b5ef0..191e6a4df9a8 100644
-> --- a/drivers/watchdog/mtk_wdt.c
-> +++ b/drivers/watchdog/mtk_wdt.c
-> @@ -14,6 +14,7 @@
->  #include <dt-bindings/reset/mediatek,mt6768-wdt.h>
->  #include <dt-bindings/reset/mediatek,mt6795-resets.h>
->  #include <dt-bindings/reset/mediatek,mt6797-wdt.h>
-> +#include <dt-bindings/reset/mediatek,mt6877-wdt.h>
->  #include <dt-bindings/reset/mediatek,mt8167-wdt.h>
->  #include <dt-bindings/reset/mt7986-resets.h>
->  #include <dt-bindings/reset/mt8183-resets.h>
-> @@ -63,6 +64,7 @@
->  #define WDT_SWRST_KEY=09=090x1209
->=20
->  #define WDT_SWSYSRST=09=090x18U
-> +#define WDT_SWSYS_RST_KEY_MASK=09GENMASK(31, 24)
->  #define WDT_SWSYS_RST_KEY=090x88000000
->=20
->  #define WDT_SWSYSRST_EN=09=090xfc
-> @@ -85,13 +87,18 @@ struct mtk_wdt_dev {
->  =09struct reset_controller_dev rcdev;
->  =09bool disable_wdt_extrst;
->  =09bool reset_by_toprgu;
-> -=09bool has_swsysrst_en;
-> -=09const u8 *toprgu_sw_rst_tb;
-> -=09int toprgu_sw_rst_num;
-> +=09const struct mtk_wdt_data *soc;
-> +};
-> +
-> +struct mtk_wdt_reset {
-> +=09u16 reg;
-> +=09u8 bit;
-> +=09u8 delay_us;
+Reproduced and fixed. Tested on arm64 QEMU with KASAN, lockdep and
+kmemleak, on a79543c10b20, using failslab.
 
-This belongs in the consumer driver.
+                                        before              after
+  fail allocate_fgraph_ops(), mkdir     succeeds            fails
+    then rmdir                          KASAN UAF           -
+    or select function_graph            oops in             -
+                                        graph_trace_init()
+  fail add_tracer(), kmemleak           fgraph ops leaked   no leaks
 
->  };
->=20
->  struct mtk_wdt_data {
->  =09const u8 *toprgu_sw_rst_tb;
-> +=09const struct mtk_wdt_reset *reset_map;
->  =09const int toprgu_sw_rst_num;
->  =09const bool has_swsysrst_en;
->  };
-> @@ -157,6 +164,16 @@ static const struct mtk_wdt_data mt6797_data =3D {
->  =09.toprgu_sw_rst_num =3D ARRAY_SIZE(mt6797_toprgu_sw_rst_tb),
->  };
->=20
-> +static const struct mtk_wdt_reset mt6877_resets[] =3D {
-> +=09[MT6877_TOPRGU_CONN_RST] =3D { .reg =3D 0x200, .bit =3D 12 },
-> +=09[MT6877_TOPRGU_MFG_RST] =3D { .reg =3D 0x208, .bit =3D 2, .delay_us =
-=3D 10 },
-> +};
+The last row is not in the commit message: before the patch, a failure
+after the fgraph ops had been allocated went to out_free_tr without
+freeing them. The new free_fgraph_ops() call there fixes that too, so it
+may be worth a sentence.
 
-Perhaps take a look at infracfg or mmsys reset mapping? It looks better
-than this implementation.
+With the patch, failures injected into four other allocation points of
+instance creation unwound cleanly, 24 instances using function and
+function_graph could be created and removed, and the instance and fgraph
+ftrace selftests I ran gave 8 passes and 1 unsupported, as without it.
+kernel/trace/ also builds with CONFIG_FUNCTION_GRAPH_TRACER off.
 
-> +static const struct mtk_wdt_data mt6877_data =3D {
-> +=09.reset_map =3D mt6877_resets,
-> +=09.toprgu_sw_rst_num =3D ARRAY_SIZE(mt6877_resets),
-> +};
-> +
->  static const struct mtk_wdt_data mt7629_data =3D {
->  =09.toprgu_sw_rst_num =3D MT7629_TOPRGU_SW_RST_NUM,
->  };
-> @@ -242,34 +259,49 @@ static void toprgu_reset_sw_en_unlocked(struct mtk_=
-wdt_dev *data,
->  static int toprgu_reset_update(struct reset_controller_dev *rcdev,
->  =09=09=09       unsigned long id, bool assert)
->  {
-> -=09unsigned int tmp;
-> +=09struct mtk_wdt_dev *data =3D container_of(rcdev, struct mtk_wdt_dev, =
-rcdev);
-> +=09const struct mtk_wdt_data *soc =3D data->soc;
-> +=09unsigned int reg =3D WDT_SWSYSRST;
-> +=09unsigned int delay_us =3D 0;
->  =09unsigned long flags;
-> -=09struct mtk_wdt_dev *data =3D
-> -=09=09 container_of(rcdev, struct mtk_wdt_dev, rcdev);
-> -
-> -=09if (data->toprgu_sw_rst_tb) {
-> -=09=09if (id >=3D data->toprgu_sw_rst_num) {
-> -=09=09=09dev_err(rcdev->dev, "Invalid reset ID: %lu (>=3D%u)\n",
-> -=09=09=09=09id, data->toprgu_sw_rst_num);
-> -=09=09=09return -EINVAL;
-> -=09=09}
-> -=09=09id =3D data->toprgu_sw_rst_tb[id];
-> +=09u32 tmp;
-> +
-> +=09if ((soc->reset_map || soc->toprgu_sw_rst_tb) &&
-> +=09    id >=3D soc->toprgu_sw_rst_num)
-> +=09=09return -EINVAL;
-> +
-> +=09if (soc->reset_map) {
-> +=09=09const struct mtk_wdt_reset *rst =3D &soc->reset_map[id];
-> +
-> +=09=09reg =3D rst->reg;
-> +=09=09delay_us =3D rst->delay_us;
-> +=09=09id =3D rst->bit;
-> +=09} else if (soc->toprgu_sw_rst_tb) {
-> +=09=09id =3D soc->toprgu_sw_rst_tb[id];
->  =09}
->=20
->  =09spin_lock_irqsave(&data->lock, flags);
->=20
-> -=09if (assert && data->has_swsysrst_en)
-> +=09if (assert && soc->has_swsysrst_en)
->  =09=09toprgu_reset_sw_en_unlocked(data, id, true);
->=20
-> -=09tmp =3D readl(data->wdt_base + WDT_SWSYSRST);
-> +=09tmp =3D readl(data->wdt_base + reg);
-> +=09if (soc->reset_map)
-> +=09=09tmp &=3D ~WDT_SWSYS_RST_KEY_MASK;
->  =09if (assert)
->  =09=09tmp |=3D BIT(id);
->  =09else
->  =09=09tmp &=3D ~BIT(id);
->  =09tmp |=3D WDT_SWSYS_RST_KEY;
-> -=09writel(tmp, data->wdt_base + WDT_SWSYSRST);
-> +=09writel(tmp, data->wdt_base + reg);
-> +
-> +=09if (delay_us) {
-> +=09=09/* Flush the write before timing the reset edge. */
-> +=09=09readl(data->wdt_base + reg);
-> +=09=09udelay(delay_us);
-> +=09}
->=20
-> -=09if (!assert && data->has_swsysrst_en)
-> +=09if (!assert && soc->has_swsysrst_en)
->  =09=09toprgu_reset_sw_en_unlocked(data, id, false);
->=20
->  =09spin_unlock_irqrestore(&data->lock, flags);
-> @@ -599,9 +631,7 @@ static int mtk_wdt_probe(struct platform_device *pdev=
-)
->=20
->  =09wdt_data =3D of_device_get_match_data(dev);
->  =09if (wdt_data) {
-> -=09=09mtk_wdt->toprgu_sw_rst_num =3D wdt_data->toprgu_sw_rst_num;
-> -=09=09mtk_wdt->toprgu_sw_rst_tb =3D wdt_data->toprgu_sw_rst_tb;
-> -=09=09mtk_wdt->has_swsysrst_en =3D wdt_data->has_swsysrst_en;
-> +=09=09mtk_wdt->soc =3D wdt_data;
->=20
->  =09=09err =3D toprgu_register_reset_controller(pdev,
->  =09=09=09=09=09=09       wdt_data->toprgu_sw_rst_num);
-> @@ -657,6 +687,7 @@ static const struct of_device_id mtk_wdt_dt_ids[] =3D=
- {
->  =09{ .compatible =3D "mediatek,mt6795-wdt", .data =3D &mt6795_data },
->  =09{ .compatible =3D "mediatek,mt6797-wdt", .data =3D &mt6797_data },
->  =09{ .compatible =3D "mediatek,mt6833-wdt" },
-> +=09{ .compatible =3D "mediatek,mt6877-wdt", .data =3D &mt6877_data },
+The v1 report about tr->gops being NULL is covered, since the instance is
+no longer created.
 
-Note that this will conflict with the other platform series you've sent.
+Not covered: boot-time instances under allocation failure, and other
+architectures.
 
-Best regards,
-Roman
+Reviewed-by: Vineet Thakran <vineet789thakran@gmail.com>
+Tested-by: Vineet Thakran <vineet789thakran@gmail.com>
+
+Thanks,
+Vineet
