@@ -1,124 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=202.18.120.236
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798798814;
-	b=lWhPqs9wFEWhcE4k5ptUCjr6E70DiecVQg/A3lmynsSLeQnteoqjkX9n4YsrWiPT6Hkx
-	 iN1JNXUl9xn1Zl6XnfI2jPpAqLHGb0qzTfrwQuzJ8waNKnSofdrgdJJaZSo73zb7V5LPN
-	 i3EXNy0MEZ2kfLLgVrGoiuNUw46y0x7dH7IaH8tWh8vw2tf1KK2LCJvXbLBfRbCoTGHn6
-	 nyRpLd2xBSiAiac+PRkrNOsZ8MTWMAJPEdba9abhW4u1zRyEDkRO08SsUaaatQNgkvHSd
-	 GUQVoepdNGnitGq1ZRY8aIzmo7pv9foQO1ysnfSzBRvTtOdTme5RUDMVhoyYw9jCOPw==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798814;
-	h=DMARC-Filter:DKIM-Signature:CBR:Received:Received:DKIM-Signature:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
-	b=nArws7GBzwEN0zw6gBHT5QNlOAnKV5fgcxtQ5NZJf8DMISId+k9R7ezsvCgf8/0myN8V
-	 B+3zJb/TunLFYiayswkZsCh5K2+fgfPBJ1EVOSFUMswIkW+7+je3PA6SR/u4pkJKQiS4/
-	 ictPlh9Qk/5c0GhVfFTcwjpGQyguCaUpBg/ZX+lkset+800Kq7HBnc8px942c3gf3V2Ik
-	 NGMOAS2/DHQ5HBNHkkOiUb1ljRg3lLZGTAAOpdcbuGCTin+pnr0S/n2LO3XOnLm+biAGA
-	 lKSZzMJV2l5Pge31SpSJxARmczKx2M4xcC7Jv09d+Ehy7RerTSTr5pv9JUk6t/Cjkqg==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shibaura-it.ac.jp;
-	spf=pass smtp.mailfrom=shibaura-it.ac.jp;
-	dkim=pass header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=shibaura-it.ac.jp header.b=VQIPI0wl;
-	dkim=pass header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=google header.b=P2Hb4EsW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=202.18.120.236
-Received: from maildeliv2a.shibaura-it.ac.jp (maildeliv2a.shibaura-it.ac.jp [202.18.120.236])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798798926;
+	b=yRlBSDlqiKFY3J01AhLX8vYgCH+Ox9f27bibQcHWe7/FCsldWi6r/auNeIMCQLxkPZJO
+	 xG+jOgwDNXeATnjGxGJsxJUFp85thLJCpAqQABC74qqFz/42oi1YTw1FV9cJygC2jJ9uL
+	 uzugmQ80iPSw4O2U2uG8RMHzbtGlr5LM0czBfv/pPXr5OK+lrfJ1gPUUHwNbQFaRySOg9
+	 hsccvTO1m827o9f4AmRFDaGa60r+AFxAzthQqHvz6+e4WU78ZHQm2b5r8cd0yS9vjt9XZ
+	 GCr56cqtXr2l0gSVNAApP46XqPRjEw6izvNctWjvY5BdAjw/qldMQrpJT9fGsjJMYVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798926;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=TbQ5t+15G0h1HNvh97qiyD1jjYcY7RMrK6wJtwwtEqU=;
+	b=4LANo+68kHCrFdIQSegqMmNRwO6Vfygq68ib2WXXApVob1nQenXTqTQFBFrX83x39w9x
+	 y0q1ZXY3q9fK4ZGifcE6X1KM1dBTF38v7HTEdR78Fo2JDNUfye9XSfx/8NQo4+0iU2qFa
+	 hK9Q7e54RGj+syXnQs1p9e1vNyYtdilWFCahy4tONRDy1MLAt59laDSG32DMU4I39r/I+
+	 fm5MfpK6ZkTX9M8qmw4KEAx4gdq8YWtwM+LayNE5ba2YJ0x152L5c+S5XoV5j/TLugi2B
+	 TpBDKtiTyfuUiOlwkNqiFVFTfivAbOyqFbaeKq2alAL6kyq69KBptRdbM9sTpWmjE0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Y4IuxwWA;
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C27C606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 10:20:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C27C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=shibaura-it.ac.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shibaura-it.ac.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16724606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 10:22:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16724606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=shibaura-it.ac.jp header.b=VQIPI0wl;
-	dkim=pass (1024-bit key) header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=google header.b=P2Hb4EsW
-Authentication-Results: maildeliv2a.shibaura-it.ac.jp; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.198
-ARC-Seal: i=2; d=shibaura-it.ac.jp; s=shibaura-it.ac.jp; a=rsa-sha256;
-	cv=pass; t=1798798812;
-	b=DgyiLoFHO/SmoZF01+pvLovqxikzpTt0VQIJmptmvjhydQRl2fReilD1L0wdXPjZL4X7
-	 RTV39kKfUv3CvE0ZIaYcZm9IVw9SaU5pBqif3QWKvIAL7lM1W8Ns2qiFZ/4b4AR0bGnQA
-	 h7hkaudHZzA2wNKfhtJl46opkbJ4DuZK0g=
-ARC-Message-Signature: i=2; d=shibaura-it.ac.jp; s=shibaura-it.ac.jp;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798812;
-	h=DKIM-Signature:DKIM-Signature:MIME-Version:From:Date:Message-ID:
-	 Subject:To;
-	bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
-	b=hgSYsYaTSSMzA6CbIp5mJ0K6WC+HdItIfucP1ekNNTjNyEJbuL97ceRTHs+93DKMt35b
-	 CxZ3k4tzeSYrxl+CTpW6UoHyW1vLgC77WfQuXiCKlZUeu4ywzBnk6ZF1S6FIJ+3ck/2BS
-	 06EmQSooBgSWUi2Xs6lcMzbLFZJGkwbXf0=
-ARC-Authentication-Results: i=2; maildeliv2a.shibaura-it.ac.jp; 
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.198
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=shibaura-it.ac.jp;
-	s=shibaura-it.ac.jp; t=1798798812;
-	bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
-	h=From:Date:Subject:To:Cc:From;
-	b=VQIPI0wlM/bnBmfcB+8sTZRM+KavAGyi3k0qzJhKg8wFFcnwU2xywiKGWr0ikuHOq
-	 WKnPPo1/Ij5W51RoqAf5v/6so8VfFX8XUGhrzCt9ENajvyhxk3C7D4x6mWMPr6JIJY
-	 Oy8SNjSpEwr8carxbMwyV5PKHZpQqJ/TTfTQ55H0=
-CBR: GWALL_O365
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	by maildeliv2a.shibaura-it.ac.jp (Postfix) with ESMTP id 4165B5A03F9
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 19:20:12 +0900 (JST)
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-58b2e1bb8a3so7084626b6e.1
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 02:20:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798798811; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JZyEuO0NOd/3KhA67A9FWHvI1CSdk84KgmzsvK7bacuWL4PBoLZsh2FOeKQlF/Wg4Z
-         XFDt5ERKCpuVWmE0qZzRUHdV/GplYBu7r578ABWaMhPrfUzdhY7MTotriyZ17WFjHcWP
-         F7ebqiRNgcFc8rdnlD6pbiPf1yI7nVpEWOlh1FcnPTE0yX+EV4S63erop8MLfaicZYBI
-         mUrc+bFMillZzcUKJGJ7ai0W5N0QbtpFypdDZ8i/XrcNgpB5V46paeD+uVp8uyvW4Pxi
-         EdyEMDJdvJ6vOeDZVOlAHQ7CrmjxrJ10nBpGTwTo4ieDnyr98vIJQWjO9IhydwgmGTQl
-         tFKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
-        fh=HSf9Qb3aI3tOeYC37lobTURv5dIfDOUPmLHBKRbHVnY=;
-        b=fziKWczmFk7DHm3atqa+X0sCw0wx+SeoxotcI6pfBz6wV5uKeApBYlRpIjhzyoKe0Z
-         km2dkFthUwZ8wfPEgXe+hY92akr3Y/UeRA8JZHQ6OMNMtOZCB5ZxLIwpbU8GCF/LW4yo
-         axYd/ERueG3YLX5aqzAsGaoq/oQX5mLHHsSCcSu2JviS9+tZfN0brqY4DSN6s3WYBDY7
-         RjbXwPTDU8aoZXlYnHXKIGXHuUI/uXQYHbZODPAgoRkn5Bgg+6q9mOmcZco5SibrkVno
-         LP8zMukDKsql2VILDsqWnfL4pw8N6o6erLT/mRRkfX7VDfLbn5OqY8iqehy8x4puw/ep
-         m9Qg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=shibaura-it.ac.jp; s=google; t=1798798811; x=1799403611; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
-        b=P2Hb4EsWadUv1W2RbNB94UosQ0pftkk+BCaXoErUSEv6V/CDSHyJ6h2o7/536Lt6h6
-         CeGsJZdrrNVYdvpc45x0U8bTiJJdh/aXrFcdxNPXnUqljpnh5LzHjko4oUQyqLUvmlNt
-         odXgwBd0U/Qkd/UJOuTdGGWlQBqZC27tIt6Zk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798798811; x=1799403611;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
-        b=bMO+MB9vLondcvxquSn0OSZ5/j6dlC3s+WNdgSdUSWXJ/yrqHuTZyhxvumjHaD5hLO
-         kRQWkiAvYRwJpOmdviEs78rUkAAeQimQNSDAy0jpJN0kx2pUfFvKjIaSSYVrYgPHFetD
-         Xx8o7HVP32nV2kTXFZCrQNFWBbSsUPK1iU0NCVU/eylzJObj2DYj2rKbVXZ2s3ye1zxC
-         inFXrUDIVBaXgY9gnXyVUBEJUAZ6hg3pXX7m0FTHBkmdfZF4lE4ixGH+EtCzRGRM1K4P
-         oUC9xiFNQdx0jdAepzjfIMW+Jgy3oTKCkExczn7O6eN9m4kFAQmQCckMpSFaIqjrr+3W
-         wblA==
-X-Forwarded-Encrypted: i=1; AL+hErHen5LclHPP0TVSbsRZPPlcx5RxGk/+QC/vOIEex3ebkSl4HVeAawyVMHE6oYf3cQD9wxAnzTsiBLssaKE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtvHDTrwmRlQpnQfRn4Jh9KhCSGD/YuNeVxN8ow8cO9WQ4u3W4
-	9bVzdwfG+lOQP4/8jRe/FUaGFrZqedMjpP7GMb1AFtNcKI8kXEGr2QrJnXBLIRXb3QKUXBgXPVX
-	uo9BW3h2JFbtT3jgSrnpKWrXcdZtfbElkVR/WGtF6O31FVnuxjhK7lizX4D1xRhjzF/fDAuBMxq
-	6nRsMyffFxQSXEUr6papFhcfW2ogqUsMQuljoi6MLNqedcklW+7v+DSI2iaUHTTTU=
-X-Gm-Gg: AZFdTZfnVxiglnzcShit124yccJTrvikenP8pXqYSqY1mAKNOUpWm4F8G8of8NtFTus
-	SWeNm0L9WgLaKTjybpzokeiWO2IL2ojngSGTU23gUsfsxTEHEgGAz2yzQj/XDxQnztmVHD8BVtE
-	oNY3ws9tkEQPZE9MfFR+AhOpHfJbQpnPv98hQtCnY9iOE2b7wnwPtdAES0TnzKidEp6ZOnQntcX
-	4rzDcVZcPjIbPT9n6wlmn1XDVk=
-X-Received: by 2002:a05:6808:6616:b0:521:561a:8e90 with SMTP id 5614622812f47-58929937682mr23292469b6e.3.1798798811274;
-        Fri, 01 Jan 2027 02:20:11 -0800 (PST)
-X-Received: by 2002:a05:6808:6616:b0:521:561a:8e90 with SMTP id
- 5614622812f47-58929937682mr23292458b6e.3.1798798810842; Fri, 01 Jan 2027
- 02:20:10 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Y4IuxwWA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798798921; bh=TbQ5t+15G0h1HNvh97qiyD1jjYcY7RMrK6wJtwwtEqU=;
+	h=From:To:Cc:Subject:Date;
+	b=Y4IuxwWAPqWjbw2nGBmHtbFP1XtdHnqSIFRHT77Rscb1WTGHLW8kpdiGPTHyT9XMV
+	 vHs6HGiXothPBtYmCExVVkwoluX7C/pAskLToj8L28HSKvReRpx/D80fpD20JZlUMc
+	 DkL8r17rSCRPsU8KLFkBGkTc2i3CEoPug4A0xT1M=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id 5750BEA4; Fri, 01 Jan 2027 18:21:53 +0800
+X-QQ-mid: xmsmtpt1798798913tpu10493k
+Message-ID: <tencent_4F8A01210C781834AA96C8532C7713DDA707@qq.com>
+X-QQ-XMAILINFO: NQJsl5QovJ//pTsuYYh0nVgm55ooD3fz5AvWeWsUdwh8tDcBJ1Xx0U82xZlEI1
+	 XHkHpCyl0SAstm4AJP7NYttAJSCgG6xyUKjPe3C6OBQNGL/4LEWHpybIjdV4K1d1TudCdWlT8LEa
+	 uhuJXnkgHT8kib6+dS4eSBHWJzZt+WPcJ3X0WFucdAxM9BLaEcP+5HPWYlnSYM5qWyoVScB5JM8m
+	 GaOHh6PylVLCHEAHIhxMd04sfvp4miqH3DjiggiHXc17vsM5Yiz+hkGunn6C59xriamE7AR4OQXZ
+	 pDDgG8Nxcf7wGc2QinfaUbjebKW4DWGdwMZTSCLAydkKlAMHZEkGXDXnDos+KiUy68rn6ckFP+dC
+	 M44aCNCzlKnpVvZA01CwafCZGlnAfNFlvp2FDTUr/q8UykvPBQARtitv0ARa9IW1cjsbyiFCRdVK
+	 he2+sw8QVHFCXSR3O2B5XtWT5AD9efTuYCMhVHm3yu0yjVAS0swAC+m3b2qGIcRIHAKJLXI/tmlD
+	 CS6nHFFNBeht46t0gA4n2MO+wXZZGBrc4UZGbNN2tOJmt8KWmduz/VB14cW8LHWFkrtfstB+pMff
+	 PtiTmUjwwSkHfAMWJVUSJPDrimp2CAPELyKlpW6tgE/LANl2AEx1FjPwr9zRjAh6PoiAbI60WG6M
+	 iYHlDaqhsVk1o5OIGInoYCJciOlVqt/W7o2eWUOqSnA9h3QpiP8SFlKWOd+wKZD1IlNNrY+ax+Gt
+	 D+TFtYI73GkP3vybgvvDEDYCscd8cbODcrvjzqT57fEzqWvT0YSiyvorMT/D9Xb0byr7bsZFe90a
+	 jX7X0C1/QceBkhYNM8XbN+2jk1Qqke92bn4SCP+TBvsHIWlIi2TS+kHirzPGv4/59YFebpaq56OU
+	 A4X+DPPPHkXVFa6dpJZnjXecm8NReiJFVJQQsFgKP6A2VP9dO67fXPzV++aCMp55H/LVGVwBEMcz
+	 5NtwBNDNSLg7TQYrP00eZL+5FhrGvuDIVey4Uo5nKpT6ZLk5NhMWw03b1bLc9FpwxOmqa+9CyPR2
+	 Zh0cMIXFYVjdxM7qL8ly1BqtHbGPSBfF3lvo4VXkdtrOtin4FaS9Xcffz8V8xgibhTYVmfNecWQQ
+	 yPP8+PTYdIWapsatwgI6V0cRPiOw==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Jingyi Sun <1045704958@qq.com>
+To: Vlastimil Babka <vbabka@kernel.org>,
+	Harry Yoo <harry@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>,
+	David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>
+Subject: [PATCH v2] mm/slub: use div64_ul() in slab_debugfs_show()
+Date: Fri,  1 Jan 2027 18:21:50 +0800
+X-OQ-MSGID: <20270101102150.601-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,34 +84,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: "Tasuku, ARAI" <mf20005@shibaura-it.ac.jp>
-Date: Fri, 1 Jan 2027 19:20:00 +0900
-X-Gm-Features: Aa3M54o4vRWs6HVQi0-uA0v7hIa5nCgZH7YvTnNTb628dDbCvGB5w8_VpV29teg
-Message-ID: <CAO+_YLVa4CEa28ZYPji0Y+BY39Gt_uSM+kh-duZCnKrZf9dUHQ@mail.gmail.com>
-Subject: [PATCH] gen_compile_commands: Drop *.o from the help text
-To: Nathan Chancellor <nathan@kernel.org>, nsc@kernel.org
-Cc: linux-kbuild@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Commit 321648455061 ("kbuild: use obj-y instead extra-y for objects
-placed at the head") removed support for passing individual object
-files, but the help text still lists *.o. Such paths are rejected
-with "unknown file type".
+In struct location, count is unsigned long, yet slab_debugfs_show()
+passes l->count as the 32-bit u32 divisor argument of div_u64():
 
-Update the help text to match the accepted inputs without changing
-input processing or compilation database generation.
+	div_u64(l->sum_time, l->count)
 
-ChatGPT assisted with the source and history review, reproduction
-tests, and preparation of this change. Claude assisted in reviewing
-the proposed fix.
+On 64-bit large-memory systems with SLUB tracking enabled, if a single
+call site accumulates >= 2^32 objects, truncating l->count to u32 prints
+an incorrect average object age and triggers a divide-by-zero exception
+when l->count is a multiple of 2^32.
 
-Fixes: 321648455061 ("kbuild: use obj-y instead extra-y for objects
-placed at the head")
-Reported-by: Omer Zalman <omerzalman42@gmail.com>
-Closes: https://lore.kernel.org/all/CAGLNFZfd65P3C7wd=ShsG3BwVqx56-3FTXRARvFXVoXEJmj6Lg@mail.gmail.com/
-Signed-off-by: Tasuku Arai mf20005@shibaura-it.ac.jp
+Use div64_ul() instead, which performs native 64-bit division on 64-bit
+architectures, expands directly to div_u64() on 32-bit architectures
+with no extra cost, and returns u64 matching the existing %llu format
+specifier.
+
+Discovered by a deterministic static analysis scan for 64-bit divisors
+passed to div_u64(), validated by code inspection, and compile-tested on
+x86_64, arm64, and 32-bit ARM. Not dynamically triggered with >= 2^32
+tracked slab objects.
+
+Fixes: f8bd2258e2d5 ("remove div_long_long_rem")
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Reviewed-by: Hao Li <hao.li@linux.dev>
 ---
-Omer proposed restoring *.o support in the original report. This
-patch instead corrects the help text, since support was removed
-intentionally in the 2022 change.
+Changes in v2:
+- Update the Fixes: tag to f8bd2258e2d5 ("remove div_long_long_rem") as
+  pointed out by Hao Li.
+- Collect Reviewed-by: Hao Li <hao.li@linux.dev>.
+
+v1: https://lore.kernel.org/linux-mm/20261229044629.23978-1-1045704958@qq.com/
+
+ mm/slub.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/mm/slub.c b/mm/slub.c
+index b7ed6a8..daa9529 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -10100,7 +10100,7 @@ static int slab_debugfs_show(struct seq_file *seq, void *v)
+ 
+ 		if (l->sum_time != l->min_time) {
+ 			seq_printf(seq, " age=%ld/%llu/%ld",
+-				l->min_time, div_u64(l->sum_time, l->count),
++				l->min_time, div64_ul(l->sum_time, l->count),
+ 				l->max_time);
+ 		} else
+ 			seq_printf(seq, " age=%ld", l->min_time);
+-- 
+2.43.0
+
