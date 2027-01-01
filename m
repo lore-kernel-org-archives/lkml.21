@@ -1,54 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798774108;
-	b=xzvFdLAAGrcOB2Oonhl+Xftvg4sT+K25HzDhvpQ1nXQW8H3NBBdFWkjcjA0FjOxo5ecr
-	 KOOvdUrc51Al4yCmjnpdxvcEHwv42xZveMUqmKy1cEntbfH389VkkVU2fTn153sdoDgaR
-	 jRs6MpOMfCvMfe1mJQagqSKYPv9QbaJT03b/cdyfJokF46AtUJksW7FqYqUlzpbeWOj5j
-	 TxhUk/6Y0FGBbjDIZwucfQIPRweCzt0q8F9IHvIK0HEBpcurfZz5VvvBKyxIzYi9hVOTq
-	 MXMx06pJISg6kWEEnqpvmvOPAzohaPWNQ1qdFjaO7FLinuBHjFcvXkKSXbi9h+9oT+w==
+	t=1798774862;
+	b=ZwK2w1jWmigS/GpewWVDx9Lh1gg1whEFIhnHsDGM4dr/zBB+5DYHhV6KvwTKz8akGy9x
+	 tjrQoh3S+TLrori+m8FIUgPPXILx5PqQGsboOWgK80tpNZ0r3kguyqZkWLyToxRB0AZ2/
+	 zWCbH9fT49Rvj+K0/rSuFLU7v3bsHqffTUA0yseH3DSJbZG9Yjzdkin0RwPlxnX8ADi3x
+	 l3lIuvizLQhrqYRRtPHGHg5AfL72dYL7t0+R85AHM6NidSCbDTt5X03+uJs9YwwhgoM1J
+	 /YRz0AkNSRUm419en7s0GCYrj+mPg7r5qPII6JcRpBmHuM6FwqjclZXJzqhYOSJz5OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798774108;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=QnnGQ4+4wIvbrltkGxYUpnUUF6cNgvJFfUqW/zgmdls=;
-	b=HzTo/UrZzlJBjFYa3yxAy+s56XLkg0DopMRccekK7NJHespi0jxNGrznDyB4zCP4gfoT
-	 ec2PE1ZcpsWOCd0hs7bktkfgHmJoJ9h2p2hUURoO+pTS4R1smVf+VxKgwsD5wmXP+IZjG
-	 GqWs/KWhPkEWUhnCC4TcB8HGASWKZ21t3GrItwo/YChlC3ZHllII6Vp9AUoO1J7Jt0Xd/
-	 mzlzaas9L2wqIjfLomXCK1l3qYkBrPhZaR0BtlMzezRyrwf8Bd+EZXqnJox5zWRM92z86
-	 jGrixi62UZ8kqBAuh2R+LgEyy1a3vj9f1o+dKX2++3/MUZHvsO8/OouaojN6ximxTQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798774862;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=A9EAJjTtrPqV1Iburs5mYFlpFBVClbX9Y6K3/z4nBjk=;
+	b=oc56Gr1KoEQCFXJlHQ6zHwH8zLtl5aeOZDRloXTGFT7UIjRdQ0y8Fq4UL70lw29P8iY6
+	 nenaUifnHeUvh3A/o6IHI+ydgmYUqBS7NbU3TFBE+Lc0EAji+x2HxRlmvvzCSqO9iz8Qf
+	 1Pj6TALTzz+yCw0L5DjVLC6rzYr4ZoKsbQDSygfYu9LoUN6X8utNMuM2oy8GJLjOrqKec
+	 NVGEDCF1DrNOs6xUGsCr1HkFpYeFMlw8KHfTUK2chysBmuV+eoc8JZyl8vwsJFGy7MskO
+	 5/bcohzRsMrwFq0vBNjRnYD0rgrbmQFR6JhiL9PUIS0Lx/mc9Tk1CBefTHze4F8xUrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=polyxeno.com;
+	spf=pass smtp.mailfrom=polyxeno.com;
+	dkim=pass header.d=polyxeno.com header.i=@polyxeno.com header.a=rsa-sha256 header.s=fm2 header.b=TK7LBxir;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="fDpRrrv/";
+	arc=none smtp.remote-ip=202.12.124.149
+Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64464606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:28:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64464606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-588370d9f6aso2889498b6e.1
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 19:28:28 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798774107; x=1799378907;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QnnGQ4+4wIvbrltkGxYUpnUUF6cNgvJFfUqW/zgmdls=;
-        b=lb95cC+BNGsR1YQS6y+FsP0lb5X94cja7KPWaWPXRznXDiB0ic1N9/toPluwhJJ1uf
-         /+/h5Ezrih7KGSvEG+JRpYA9EG2JdXo94SUQEc45tppzfMzW2I/u3gnyudB7Vo7BnOX2
-         Gz4CedoujMsjFuFlWYLsbSZwDQyzWHp/ZBKUkfjLJGLuMZH8X3yUJfe53qbCB/qUOyKw
-         FdM/hskhSKhdNSEp9XvyJGgZTGq43caLFgv6FH+0c6hOtR9JH6kLAwA44bQBY0/1OREm
-         6EST5C1V0KyYxmX4loGAt37mmvN7eQScGnFwZJy6IuLr7k7g7+hQBV7oSW5cbv2a8Odf
-         1OfA==
-X-Forwarded-Encrypted: i=1; AL+hErFvEKLnMTQHdYiaADzbags3Iy1MaG/Jncs8w9+Qd4VX79LuV4yTAXIOg7J1cZHzpsTvdthQiLK5e596QLI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxd+B92b8iOsHmud5hFTAcR68LbbZahhWyHUSPSq5EQMe/S3Bj
-	T8sy0M04F9BmdPzmbyEz6Do3IHItNDo8UpHkS4uxAEciPood0eNLXf9pXr63aUcK/DPGP/jSa76
-	xVynctBG8QRxj/p2C4rFW0QRFSCAKofrSegUasR8Qn0aokUrpwa2ufNVfPms=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D897606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:41:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D897606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=polyxeno.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=polyxeno.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=polyxeno.com header.i=@polyxeno.com header.a=rsa-sha256 header.s=fm2 header.b=TK7LBxir;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fDpRrrv/
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id 72C031D0019E
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:41:00 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Thu, 31 Dec 2026 22:41:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=polyxeno.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1798774859;
+	 x=1798861259; bh=A9EAJjTtrPqV1Iburs5mYFlpFBVClbX9Y6K3/z4nBjk=; b=
+	TK7LBxirLtxIUUz3DOT68rcLukRTVSpvza76xl7I3X5JnVT+kZkcasRHFsPwIUyY
+	1qiJA7EL979e94wneg/SbYXUCpo9FYKbXM9oanW3z8OJ/3wqYO9XQZcYNRCmT8m0
+	S3oiZ2f5Zf0ZMsoW/8Eu6Cs/h7CRxPhAFlgN6CR6wJWIzTPntmwjrB0xEeOnhbay
+	VHkX1yiwvyViU0HwGihMMbzfF3i7XwWmdmZounnwhl76WxrcRlhR9L/YsIarJkGh
+	xLPFI8snhjnbhg2zkPDXEr/i8UdD2/DecGqnPY5cudMG3Ghwq717Cn5FrZdGirY5
+	btOS3CadVaEr/tNdvYnSng==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798774859; x=
+	1798861259; bh=A9EAJjTtrPqV1Iburs5mYFlpFBVClbX9Y6K3/z4nBjk=; b=f
+	DpRrrv/JxXvCV1iVEEgBleA0mr77crk3uZszrLqqNomWk8NqOZT1hVSdTtPQNYLE
+	6M7AVf6e4jq1Kh8o85x+T74+wvPhYLF1wLPP0BVT5/AutiDJpAdvoalBlTE6PMrH
+	SX9VC+A9CCJ247l9mrdmRa0lM0cnn8yj1Jy0JePBti6ikpjGUJJOf2cjkx9G5qjB
+	GmUUX52XOL2C13f66IyJH3WQRJsmWBb/+AOx3Ya+JNUW9PP2f6ISXXUhDU6OZoC/
+	eZodI1L8e4hY/gGCuoy9Bes0tufNJtm3GXPVDRfsElmgev+jwcxD6vJzgNUQDwOH
+	P/RujWwK3g1sAHE22bYyA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=polyxeno.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798774859; d=polyxeno.com;
+	mf=PGdlcmdAcG9seXhlbm8uY29tPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:vvka4Up9tE4hU7+db9JkUlfTg4R/infCezSMe2ERZPdyieb
+	f6io8ZZF2GwCSCCqQvBLDhFzSfYtYtk5NHMx+GQF81hmSVflYg3cskrxDZqlRs/W
+	oFkaE2lW3LrTTwTHySFGqeLT97BbnsbXQ9MZe6hklngRHyGw+ZStYZJlT8hPnxEA
+	XX8CCtACRZUEPH/dhUvVG6lk4oWSdb2fcB+TRMWHawAUFlysE+0vGx/Ovr9XmdmY
+	BnH3YYYkl7kbzgC9kzEcsH2iuV6pWvVqvgWCALqbi9sSs0v0dhmLbL46p4UwlSDj
+	dc8hwUp2Mib+7/ZZISZjPInDFiK9gaHsbh9YL7w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:xX9P2DGwaCFOH+SQ5GCPAptcDbTdREu/zWZ39LyDmEk=:9DxlYgHHLkpEFBpFoeRv9DEDjGsUffyTyJtX/QcyhSo=;
+X-ME-Sender: <xms:SiA3a1y11mOC9mtkX0VwmiPhk1fAlZJRlfNjXROf9JCC1hYNmRMtdw>
+    <xme:SiA3a-lPGUaXeyarAfIgDm0_ijivroomRlvlAkehEngYLcb6jcILaYifirkxrUUOU
+    oinQ2_nr9jF0QkIm1IzUG29LcpU7nRju6SKFiHjtswEXck7zIge8F4>
+X-ME-Received: <xmr:SiA3a2kr1LXS0Kx95_IjxT_QDVimB7MIMq4Tggf9tAzj-t_e3fb0UUqHRBWSX1mDzER1xLtvfXivty6snoFvN_YHGoj_MtExiDcsHM6edg>
+X-ME-Proxy-Cause: dmFkZTEqs3jqIerdiiDW5FYvQY8XaGHMyTtuhD0eeULL3Zt53B3Agcoffvw0YyUZ5qhXlC
+    eKYy001oIOzzaH57eiBr9RSe1zjaCQuyvhqc74/ZlmgUlvNQA9WMv52Z7BLOEtb3u/O/Bi
+    nxEcvLpCdwg//bSpaG5LUazYBPQXxtS87Li1InfHt+Drsns+l1Z8E0a/dDLDbAWPIEgzhd
+    EzxyxLVH0c9IY46uzn5GCkidmMQD/cWqOrbnoVvZf1OAIyAvcxqoVEWEdGKVnseOVLk7oS
+    d/i8sAu/NQ0hfx6H/UCam+c/TcNphixYzpHw5l89VigvpkYFmxpgTJXLJcuivmXVvAZneS
+    brZlGdTl6y0kLtoTOAFu8vPPiYjOzBSrGTIS0eeEq9hzOhAKIHv269WANiuVCt1buENMeo
+    djkCXAJ9/bKUm925KBMKiOwtvMiN2OjmPFNGsXnFgBUf2IrT1Qru4byu7z0+Q+x5Ui4hiz
+    hCMFQpxb/XeuGN+w3PDZOlukxqSpoxDPIIPzbFqRwgpZ3qJF9d/X/WnXUeK66pcBXzEXZF
+    iOH1Rb8fo6zXpu62xUIZGtOF3B/qd7GBSwW6Jh0/ebt2W3pezTzSJEN9CWQfsgFbBQ0MHZ
+    HI/9tkzgOICESD3suTS+0O3Oq5pRcGI/ohIKZtq7jGjXiSl01vH9kU4SKR+Q
+X-ME-Proxy: <xmx:SiA3a4zwUqyAECaBmnhKvd3pLunp842oStYYztRlSHTaRKQ-Js0ApQ>
+    <xmx:SiA3azqqhhpVpLxtkDeS-TzI-jinvt_de5LGFg8UCakPfsHAn0b9-g>
+    <xmx:SiA3a_6ajIBwrXzt-tjY46WUESpOqE0B1eidQSafI1RBOVzOzYPsWA>
+    <xmx:SiA3aycOiiAtmhs8vndzO0CETK94DyoWySvbUO0BiTy8TEgW_cR99w>
+    <xmx:SyA3awRq4Wjaij-NKmYXj8aK21L2q2Dq2yXk_e-MIcnx0RXr30Ylv48a>
+Feedback-ID: i09fe4b60:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 31 Dec 2026 22:40:55 -0500 (EST)
+Message-ID: <5d17bec0-fd23-44d0-b556-37a0eb74dced@polyxeno.com>
+Date: Fri, 1 Jan 2027 13:40:52 +1000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,158 +119,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1907:b0:4b5:5bfb:f25d with SMTP id
- 5614622812f47-589a2727c2cmr27237431b6e.20.1798774107466; Thu, 31 Dec 2026
- 19:28:27 -0800 (PST)
-Date: Thu, 31 Dec 2026 19:28:27 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b371d5b.be6d0952.1f44bd.0036.GAE@google.com>
-Subject: [syzbot] [media?] BUG: corrupted list in em28xx_close_extension
-From: syzbot <syzbot+b4d0b746d1f9ddc77fc4@syzkaller.appspotmail.com>
-To: hverkuil+cisco@kernel.org, jiangong.han@windriver.com, 
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
-	linux-usb@vger.kernel.org, mchehab@kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] Make sun3 work again.
+To: "Dr. David Alan Gilbert" <linux@treblig.org>,
+ Daniel Palmer <daniel@0x0f.com>
+Cc: sammy@sammy.net, geert@linux-m68k.org, linux-m68k@lists.linux-m68k.org,
+ linux-kernel@vger.kernel.org
+References: <20260924111851.3501100-1-daniel@0x0f.com>
+ <azWiibkZHDtSAlSe@gallifrey>
+Content-Language: en-US
+From: Greg Ungerer <gerg@polyxeno.com>
+In-Reply-To: <azWiibkZHDtSAlSe@gallifrey>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello,
+Hi David,
 
-syzbot found the following issue on:
+On 31/12/26 10:32, Dr. David Alan Gilbert wrote:
+> * Daniel Palmer (daniel@0x0f.com) wrote:
+>> Short version: Have a QEMU fork that can emulate all of the supported
+>> m68k machines via the magic of LLM. LLM also fixed the ones that had
+>> bit rotten. This series makes sun3 work again. Commits are cleaned
+>> up but I have intentially left most of the comments intact as the LLM
+>> debugged it not me.
+> 
+> Nice! I've just booted this on one of my real Sun 3/60s (log at bottom).
+> So,
+> 
+> Tested-by: Dr. David Alan Gilbert <linux@treblig.org>
+> 
+> Some questions below:
+> 
+>> Longer version:
+>>
+>> I am reworking some stuff in my m68k tree and have added SMP etc.
+>> I wanted something to test I haven't regressed all of the other
+>> machines so I gave claude the qemu and kernel sources and told
+>> it "emulate all of the supported m68k machines, try to boot
+>> their native OS first, netbsd if there is a port and then linux."
+>>
+>> It took a few weeks from what I remember (emulating 030 macs is
+>> hard apparently...) but it was able to do it mostly. Some of the
+>> natives OSes use the MMU in weird ways and it gave up trying to
+>> model some of that in QEMU. It's pretty sure it can boot Linux
+>> on anything with an m68k CPU now. It even created Palm Pilot
+>> emulators and tested the 68000 Palm Pilot support.
+>>
+>> While doing the QEMU work it also fixed up some of the machines
+>> so they work again.
+> 
+> Is this a separate qemu from:
+> https://github.com/MelkhiorVintageComputing/qemu-sun3
+> 
+> That's the one I've been using the last few days and some of that
+> was posted to the upstream qemu (but I don't think has done
+> in yet).
+> (I'd spent the last few days hand finding the memblock_ fix 
+> and was stuck on the min/max_low_pfn when I found your patch!)
+> 
+>> I sent a patch for Apollo a few weeks ago.
+>>
+>> This series fixes sun3 to the point you should be able to get
+>> something to print out over serial.
+> 
+> Yep.
+> 
+>> With some further patches to add a real serial driver and
+>> it gets to my nolibc based userspace:
+>> https://gist.github.com/fifteenhex/e97322216d5e85e7a54a2adfcba08e32
+>>
+>> The real serial driver is a lot of code so I have kept that
+>> out of this series.
+> 
+> Do you have a git with your other patches in - do you have just the
+> serial or anything else?
+> 
+> What config and bootloader have you been using?
+> I've been using Sammy's 2006 build of netboot and found out the hard way
+> that it crashes if the kernel size is bigger than about 2.2MB; and it
+> took me a while to boil the config down until it fits.
+> I see you have compressed kernel patches for other 68k, are you using
+> that here or booting a different way?
+> 
+> Now, to find a userspace!
 
-HEAD commit:    190437dbf86e usb: misc: onboard_usb_dev: Add Xiaomi Elish ..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git usb-testing
-console output: https://syzkaller.appspot.com/x/log.txt?x=13f61fb5580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=8b8bf5eb8036c84b
-dashboard link: https://syzkaller.appspot.com/bug?extid=b4d0b746d1f9ddc77fc4
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=17e4d8a3580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=103280f3580000
+If you are looking to build a really simple minimal user space, I have a bunch
+of scripts that build a full linux system from scratch.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/7bd8f5c44d0a/disk-190437db.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/371e38814ebb/vmlinux-190437db.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/f59e8f5985a3/bzImage-190437db.xz
+    https://github.com/gregungerer/simple-linux
 
-The issue was bisected by AI to:
+It primarily came out of my need to build and test the nommu elf2flt tool across
+various architectures. But it has kind of expanded to cover binutils/gcc version
+testing across various architectures as well. It has targets to build uclibc or
+musl based mac targets (to run under qemu) - with only the library and busybox.
+They build shared libraries for that target, but would be pretty simple to
+modify for static I think.
 
-commit 826915b6b65e2d3251e7248ea54289a22d748c84
-Author: Jiangong.Han <jiangong.han@windriver.com>
-Date:   Tue Jun 30 14:54:34 2026 +0000
-
-    media: em28xx: fix use-after-free of dev_next->devlist on disconnect
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=8cf9a762-690f-4e70-a3e9-d744aa05fde5
-
-AI-generated root cause summary:
-In drivers/media/usb/em28xx/em28xx-core.c, em28xx_close_extension() erroneously
-calls list_del(&dev->dev_next->devlist) for dual-TS devices (dev->dev_next !=
-NULL), even though em28xx_init_extension() only adds the primary dev->devlist to
-em28xx_devlist and never inserts dev->dev_next->devlist. Because dev is
-zero-allocated in em28xx_usb_probe() and duplicated via kmemdup() in
-em28xx_duplicate_dev() before extensions are initialized, dev->dev_next->devlist
-remains {NULL, NULL} for the entire device lifetime. On USB disconnect,
-list_del() on this unlinked zero-initialized list_head triggers a list_del
-corruption BUG() (with CONFIG_DEBUG_LIST/CONFIG_LIST_HARDENED and
-CONFIG_BUG_ON_DATA_CORRUPTION) or a NULL-pointer dereference in __list_del(NULL,
-NULL) inside the usb_hub_wq worker thread.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=b4d0b746d1f9ddc77fc4
-
-AI patch candidate, your feedback is welcome:
-media: em28xx: remove unmatched list_del of dev_next->devlist
-https://lore.kernel.org/all/56ac4c24-d100-41eb-9c69-5ee98e59dc36@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+b4d0b746d1f9ddc77fc4@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 826915b6b65e ("media: em28xx: fix use-after-free of dev_next->devlist on disconnect")
-
-usb 4-1: USB disconnect, device number 2
-em28xx 4-1:9.39: Disconnecting em28xx #1
-em28xx 4-1:9.39: Disconnecting em28xx
-em28xx 4-1:9.39: Closing input extension
-em28xx 4-1:9.39: Closing input extension
-list_del corruption, ffff888122120250->next is NULL
-------------[ cut here ]------------
-kernel BUG at lib/list_debug.c:52!
-Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
-CPU: 0 UID: 0 PID: 997 Comm: kworker/0:2 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Workqueue: usb_hub_wq hub_event
-RIP: 0010:__list_del_entry_valid_or_report.cold+0x22/0x2a lib/list_debug.c:52
-Code: e8 cd a5 fa ff 90 0f 0b 48 89 de 48 c7 c7 e0 81 f3 87 e8 bb a5 fa ff 90 0f 0b 48 89 de 48 c7 c7 80 81 f3 87 e8 a9 a5 fa ff 90 <0f> 0b 66 0f 1f 44 00 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90
-RSP: 0018:ffffc90002e0f5e8 EFLAGS: 00010286
-RAX: 0000000000000033 RBX: ffff888122120250 RCX: 0000000000000000
-RDX: 0000000000000033 RSI: ffffffff8195d479 RDI: fffff520005c1eae
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: ffffffff899f33cb R11: 0000000000000001 R12: 0000000000000000
-R13: ffff888122120250 R14: ffff888122120258 R15: ffffed10243fe46f
-FS:  0000000000000000(0000) GS:ffff888268116000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000055e30b884b60 CR3: 0000000117004000 CR4: 00000000003506f0
-Call Trace:
- <TASK>
- __list_del_entry_valid include/linux/list.h:140 [inline]
- __list_del_entry include/linux/list.h:261 [inline]
- list_del include/linux/list.h:275 [inline]
- em28xx_close_extension+0x147/0x460 drivers/media/usb/em28xx/em28xx-core.c:1266
- em28xx_usb_disconnect.cold+0x13d/0x253 drivers/media/usb/em28xx/em28xx-cards.c:4488
- usb_unbind_interface+0x1dd/0x9b0 drivers/usb/core/driver.c:461
- device_remove drivers/base/dd.c:619 [inline]
- device_remove+0x12a/0x180 drivers/base/dd.c:611
- __device_release_driver drivers/base/dd.c:1357 [inline]
- device_release_driver_internal+0x441/0x610 drivers/base/dd.c:1380
- bus_remove_device+0x2bc/0x560 drivers/base/bus.c:678
- device_del+0x376/0x9b0 drivers/base/core.c:3967
- usb_disable_device+0x382/0x900 drivers/usb/core/message.c:1489
- usb_disconnect+0x2e2/0x9b0 drivers/usb/core/hub.c:2353
- hub_port_connect drivers/usb/core/hub.c:5426 [inline]
- hub_port_connect_change drivers/usb/core/hub.c:5739 [inline]
- port_event drivers/usb/core/hub.c:5903 [inline]
- hub_event+0x1d46/0x4520 drivers/usb/core/hub.c:5985
- process_one_work+0xaeb/0x1b40 kernel/workqueue.c:3512
- process_scheduled_works kernel/workqueue.c:3595 [inline]
- worker_thread+0x5ef/0xe50 kernel/workqueue.c:3676
- kthread+0x373/0x450 kernel/kthread.c:436
- ret_from_fork+0x69f/0xc90 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:__list_del_entry_valid_or_report.cold+0x22/0x2a lib/list_debug.c:52
-Code: e8 cd a5 fa ff 90 0f 0b 48 89 de 48 c7 c7 e0 81 f3 87 e8 bb a5 fa ff 90 0f 0b 48 89 de 48 c7 c7 80 81 f3 87 e8 a9 a5 fa ff 90 <0f> 0b 66 0f 1f 44 00 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90
-RSP: 0018:ffffc90002e0f5e8 EFLAGS: 00010286
-RAX: 0000000000000033 RBX: ffff888122120250 RCX: 0000000000000000
-RDX: 0000000000000033 RSI: ffffffff8195d479 RDI: fffff520005c1eae
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: ffffffff899f33cb R11: 0000000000000001 R12: 0000000000000000
-R13: ffff888122120250 R14: ffff888122120258 R15: ffffed10243fe46f
-FS:  0000000000000000(0000) GS:ffff888268116000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007ffefc4a98f8 CR3: 000000011c27c000 CR4: 00000000003506f0
+Regards
+Greg
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
