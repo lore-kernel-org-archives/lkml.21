@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798842696;
-	b=nA5bSacidAODHokur/+pAfsX7KH7QBRixrp0XG+e2XHnK/oUFN5fV/YGLU/8WOIfmPRl
-	 Vu5rt8nWqHUYK2Yh6UqI3g/mQywpnLa/umPceniTCc7oePyCpda9Fqv1AcrjB9ET2FtWi
-	 oRaKy+KjoHTNtlLbaymUUEAePdQLvEhuwVp7vK2PGV9PQPiltHl7Ditwi4qozDBC2AQuq
-	 srV3WkxpZymJAxvWikYZpIWQr0NOvSvdZ1R03Gh+bb5mR2kHc4weWa9DWN9INfR/nXWDN
-	 6izWLFEvrQ1gmFhtKfMAtpg9rsCMfJV90tU0b8dPV11ksHWSf2mfcK2xU9CGRp6Wb/Q==
+	t=1798842717;
+	b=px44zhxV13GWZ/FfI+T1JBKW4APLDadt2Jpbavauwleafe8ogJadV7LDggcN9gvUvK4b
+	 29M3N18wd2iZbC5cCh8BB5cDPBAdSsdTUUaNPqUDkABZBaJiFULwULRRsosjiy76225+J
+	 ybxJ3yk1FAgkpAPdQvmhPBUfQ8zS9iR4I2YMe+6ScU/5eQ4CotwkYsIEBgBLunJ9hMiYz
+	 NzVT2RufykCL+X7SgdTnzb477wHtOGcv4jIl/janaq45oP60oaMBTUTKO9GxPJ9GbOKBA
+	 Kn5rw+Zm35cRTGrNVRWwLRNRE7qyqzZs2hxzMitFJj9X0kla8aFwLYPC/ULrwGXYc8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798842696;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Organization:From:In-Reply-To:
-	 References:To:Cc:Subject:MIME-Version:Content-Type:Content-ID:Date:
-	 Message-ID:X-Scanned-By;
-	bh=3q5QRn3dxUOdbEtekr+Sm5sxGe5WF8M6Ju2mR9RAc/k=;
-	b=pXd3zAbWk4NKmFmRQ+fex02TthHmApyeib9q83XUaZP32e5Kqrh03UWEx/TJudIp9iYw
-	 SyLa66IvGk+K+186YZauGvwPxhpOFfzV/uGif4gs4eKzWWx/yK5HztFUESyjV3hvUBGDv
-	 EreBGGE3od3xSOOOSMpUEw2nRMeNt9KflCqsekXBYF6sWcvl703ZF8FlwIX9t2GxeoyJE
-	 7BXboSagqze23IrDTnvjYLP90Rz4xbXAaGVPVaVSpaxD5gmxxm7nyX1+gg8ecrOGzE/y2
-	 41WDyQCtn2A+6kFRoIxR63Z9qfaNGgel9DRAPGUk2MktOzPS4aBQLbLgEs4Ms6O/E+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798842717;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QuU28tTXovFMMx6/t/pp7QftPD975jGGWlddwsgXD5U=;
+	b=A2kJFQTBu8fDn/4gyMoSg+JLFwGgi7oX/qYvlR3CqnfXONdQJufxIg+mMx3aYjRE9Zyp
+	 2Fehw2foQ+pZle6gNU2bFiGUsmcnzecOEuNseJsTHgSHV5OlVuvx0RjGpMuIZpwO0xvNw
+	 YmYy8lgbwx2x54b30pjoVld62tP3He9cuFb3UaQL2j99scIGnubFF48vx0vrIW0y8M1Vh
+	 Ocnhmu2I3Lr2Zlx8rKrQmzucy1PJ1mnCVvQYghzC/UywjZGRW/TgdMqcuLYFPU4/LYdfH
+	 o/jarx7E96g16OA8qNRZKOj+smlSHPjZKHuPujU42TPdly1QYdUsESTBPA8HmcVTJBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=b5lV4Vqk;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6jwGjaJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E07606A685
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 22:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E07606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD503606A687
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 22:31:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=b5lV4Vqk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798842695;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3q5QRn3dxUOdbEtekr+Sm5sxGe5WF8M6Ju2mR9RAc/k=;
-	b=b5lV4VqkR1NaxcFV9AhVP3wY4wb21s/oTCo+6mYlQ75JdYun8AC/jp1n5/Ra7kTqEC1GO5
-	ICfi6cK5PTFULSGZucXSVE+OEXK7JdtClnV4ueTkMXk1s+TGQVkA11Nd7hA1EFSmCJZimc
-	IgN115R7XW++uM1DGpd3v3oXB8Rdde0=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-53-6InlcFZtOcCtUDfjAEBRGA-1; Fri,
- 1 Jan 2027 22:31:30 +0000
-X-MC-Unique: 6InlcFZtOcCtUDfjAEBRGA-1
-X-Mimecast-MFC-AGG-ID: 6InlcFZtOcCtUDfjAEBRGA_1798842688
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A7E55195608B;
-	Fri,  1 Jan 2027 22:31:27 +0000 (UTC)
-Received: from dhowells-thinkpadp1gen8.rmtgb.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 936E71800642;
-	Fri,  1 Jan 2027 22:31:24 +0000 (UTC)
-Organization: Red Hat UK Ltd. Registered Address: Red Hat UK Ltd, Amberley
-	Place, 107-111 Peascod Street, Windsor, Berkshire, SI4 1TE, United
-	Kingdom.
-	Registered in England and Wales under Company Registration No. 3798903
-From: David Howells <dhowells@redhat.com>
-In-Reply-To: <179876467197.3287.5342374923304244066@kernel.org>
-References: <179876467197.3287.5342374923304244066@kernel.org> <20270101004623.2197878-1-dhowells@redhat.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: dhowells@redhat.com, netdev@vger.kernel.org,
-    Marc Dionne <marc.dionne@auristor.com>,
-    Jeffrey Altman <jaltman@auristor.com>,
-    Jakub Kicinski <kuba@kernel.org>,
-    "David S.
- Miller" <davem@davemloft.net>,
-    Eric Dumazet <edumazet@google.com>, Paolo Abeni <pabeni@redhat.com>,
-    Simon Horman <horms@kernel.org>, linux-afs@lists.infradead.org,
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/7] rxrpc: RACK-TLP fixes
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6jwGjaJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7795A1F000D8
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 22:31:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798842717;
+	bh=QuU28tTXovFMMx6/t/pp7QftPD975jGGWlddwsgXD5U=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=f6jwGjaJuEskqIzN9hOyqXYaYpD4uC+MTVEfZa13pgTwTs//mMyv5lWHu/Ytux2jG
+	 wK1leepIQig0j3nuvUaOGqgKK9w6RXsBxrB1nx0Ou/eQQFejHzGYIB5EDMGIWt6Pqd
+	 bZLYp7cWzimlZ58Siewv/FImVOv3MmqyeApz6CXlo3O05MahKVaLBa7A1kgB6B/hbD
+	 4AdYndIQfcPqGf+POkmFR6KEPUrKgwTFR6vcMZJfEObGrQ9FCwQ4whJLUSjP0B8Nyw
+	 rJzLb02XtBWoBkfe9YIunbIECj8VJ+/L/YNGXuJSo77go5SA/8JN+DFe2Z4/V95GtT
+	 SG8+g701gKNrQ==
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3bed8664bbcso75728571fa.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 14:31:57 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHB0YUi59CuKLx3dAPHAht8f/n1eh76T+pV0KZVK5C3e+YjCd2suwWy+3fRUwLdFTOjw9FQAELRPIwhIc0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMcSqDJCNEqU+A8w2BP7+yO1db+VFbYekAUC959O3odiSwhHaW
+	DpreJL9xM8CbknytD1qX96nOE/SWVH0ya0H+kWVGnIMaB+GkKa+cSbrSJ0kRKuXZ+n6j2r9ZOEI
+	4SHhZ7kgrlL0Dvr6ke8rGQqHq/xUMTwM=
+X-Received: by 2002:a05:6512:4017:b0:5c5:c0d2:6853 with SMTP id
+ 2adb3069b0e04-5c5c0d26a5emr7028199e87.50.1798842716143; Fri, 01 Jan 2027
+ 14:31:56 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,34 +59,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <2373937.1798842683.1@dhowells-thinkpadp1gen8.rmtgb.csb>
-Date: Fri, 01 Jan 2027 22:31:23 +0000
-Message-ID: <2373938.1798842683@dhowells-thinkpadp1gen8.rmtgb.csb>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+References: <20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com> <20270101-ntc-wm474-v1-1-fee10c8b1ae1@gmail.com>
+In-Reply-To: <20270101-ntc-wm474-v1-1-fee10c8b1ae1@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 1 Jan 2027 23:31:44 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnOBVLQ0Z_3QVOU4gD2qNY75=KRhG2uZbL8KqyrrSnCpw@mail.gmail.com>
+X-Gm-Features: Aa3M54pf1_vPVH-b6LSQSIqpBN1BAFqAbEUQd8DfiF7f5tdo5frqkdAk4iLxgQg
+Message-ID: <CAD++jLnOBVLQ0Z_3QVOU4gD2qNY75=KRhG2uZbL8KqyrrSnCpw@mail.gmail.com>
+Subject: Re: [PATCH 1/2] fixp-arith: Fix overflow in fixp_linear_interpolate()
+To: mikhail.nezhinsky@gmail.com
+Cc: Guenter Roeck <linux@roeck-us.net>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Sebastian Reichel <sre@kernel.org>, Emil Dahl Juhl <juhl.emildahl@gmail.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, linux-hwmon@vger.kernel.org, 
+	linux-pm@vger.kernel.org, linux-input@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-netdev-bot+sinfo@kernel.org wrote:
+On Fri, Jan 1, 2027 at 1:18=E2=80=AFAM Mikhail Nezhinsky via B4 Relay
+<devnull+mikhail.nezhinsky.gmail.com@kernel.org> wrote:
 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
-> 
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+> From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+>
+> fixp_linear_interpolate() multiplies the two differences in 32 bits.
+> Two callers have tables with larger products, so they get a wrong value
+> between some neighbouring entries:
+>
+> - ntc_thermistor multiplies millidegrees by ohms. With entries 5 degrees
+>   apart this overflows when they differ by more than 429 kOhm. That
+>   happens with ncpXXwb473, ncpXXwl333, ncpXXwf104 and ncpXXwm474 in
+>   parts of the range below -4 degrees C, depending on the sensor. The
+>   temperature is then wrong by up to 10 degrees. For example, an
+>   NCP03WF104 at -29 degrees C is reported as -21.9.
+>
+> - power_supply_vbat2ri() multiplies microvolts by microohms. All
+>   voltage-to-resistance tables in samsung-sdi-battery.c overflow in a
+>   part of their voltage range. For example, eb585157lu at 3.43 V while
+>   discharging gives 388 mOhm instead of 203. ab8500_fg uses this
+>   resistance to estimate the charge.
+>
+> Do the multiplication in 64 bits. Values that did not overflow stay the
+> same.
+>
+> In ntc_thermistor the same product was open-coded before it moved to
+> this helper in commit bd56c1e9603a ("hwmon: (ntc_thermistor) Use
+> library interpolation").
+>
+> AI agents found the problem and prepared the change and this text.
+> I have read both changes and take responsibility for them.
+> The old and the new function were run outside the kernel with the tables
+> of both drivers. ntc_thermistor and power_supply_core were compiled for
+> x86_64 and 32-bit arm. Not tested on hardware.
+>
+> Fixes: 8d502ef682fd ("fixp-arith: add a linear interpolation function")
+> Fixes: c8aee3f41cb8 ("power: supply: Static data for Samsung batteries")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
 
-This series is not a single fix, but a series of them.
+This checks out to me:
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-Most of these were found simply by code inspection, and at least one is
-theoretical (patch 5 - no extant Rx protocol implementations actually renege
-packets, I believe).
-
-I was seeing large transfers occasionally stall due to the transmission code
-just stopping sending anything because a timer didn't get set due to the
-RACK-TLP implementation not being quite right and because the in-flight
-calculation was going askew because probes weren't correctly accounted.
-
-Note that I have further fixes to make also - but they're more involved so I
-decided to split the series.
-
-David
-
+Yours,
+Linus Walleij
