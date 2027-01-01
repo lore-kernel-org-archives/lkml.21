@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764673;
-	b=UMcjjUNCeuX2gq41iGwT1qtKk2ExryI9Z9kqftsETFC977T6RPxUDxHmu2gmkW6vF6rJ
-	 NuWj7EhWwLPnD8O8urWOE+1LXk9QYXqiUwqA2Pw7q2o/7dx5nMlWjaFQyfuVhzOuDSPOc
-	 JESdo35ekZGfu+1nb7G9QRwlwbHgKS0bdxoOsgKlbPAL2cSp8InkUsh8D2r7dlYw9vH+W
-	 OVvJ9jEzQfAK85pW8gIG4hiainmEmWOC5LPgqu1wNC7LRJ5TI62rz51iO9fcAo8iJrfk6
-	 ek75O9axBfwbdxcFFDjpU/jAKvtmb6O7pzvLbFYoEsi7ONg1bSZSZwnLcmidRn2KKPQ==
+	t=1798764677;
+	b=aS5zy2sTl/gAtjISobhRA/7M+HqoqP5EbV7LHK+Yn4YAHOqbdOEDq26v3/n+MjSNuoV9
+	 8LFNtEJrC1YwEUFEl/Huxtl4ChvFoHE+jL0b2gr9BULJ2VFLj+VxKLcz7JHaqc1i96L5A
+	 HOQMLRuZGuaGqcjt/cFl9xBFAW3+PKJzBRRCqBXpvxc1viQsD2UtUNnAUvPTjgBlHbXFS
+	 YFXsYmSGeisq3gC7OSpN5GLnlOjQgCdQlnbP24UWwp8qMdD41R4LHGPSmIqKQW1vW4xPf
+	 3dZViL+JZTSdoTfp0Z9II2xKyCu1Z7F4WWduBOC+1UNRVin21hfxnYyd/V3JACsPMcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764673;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=IP26ab1447tGcCa2YUdIIKkpum/dPE5bmZX1CFvOhWrNN2PY9ULM+btCQ3METbHvK2uF
-	 xpZyYKSzgft4P38gQ1bBLqBDprN5kO22MpCE1HLR+AAwumTfs8a08ExZI5WAUT2xSqzpQ
-	 VLkDWLxxdZAwmAoPt6EL1lx9y/YjVbvaW25nwbNQVjF1r3HSX5xjgaxG5eaXfr2Ia2I4n
-	 tO8Hlkd5ZaEaw5+K0lCacU0L8iGd2nTQA1NZ91Siu5cCQPeuasQI5hABtEiAtCWqDgVTG
-	 r+Lu8evdNATrYLskIpDvpVGX90h80OoZPzXtmJipKXPB29Vn7oyLG9sTTN/0Q34AjVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764677;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=lRwlYCy9iZfAaH8PqJ+MOoGHI/XZaSUlFO3I8hG2QFs=;
+	b=tlat8M43ZeCAQFHS6Maig7EdlHyb/nmtHPc6zYjuS2JxlPTTI63yMHPdg9bk3OENxZc1
+	 jgM9BzX9glOeGHDOsyWKyJ83iVviEwB44dA+wzCrhH05pyf4R8UlDdAh6qQwDm+aMzlab
+	 zOQMlFUwHc5rIDMXgllmQOjju1Mm+I3D0sQ43MVQJXUv17PKxRtw6BnS8mTTxBcAxq1Ur
+	 L7CAessnQ7jMOTI1x3XXbUbtr+ujoe5m/aU/VUM8ylyvyYIywa/le7Spwb/wZrOgK1TDL
+	 vorsM8VhuaA3Igkb1hVqyhUKOKa9JUPt1botBjpzakUzphCqXFzIhC8V8hpL/eydC5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTJcSWzS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lucidmail.xyz;
+	spf=pass smtp.mailfrom=lucidmail.xyz;
+	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=AQDN2+2+;
+	arc=none smtp.remote-ip=78.46.175.68
+Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28922606A31F;
-	Fri,  1 Jan 2027 00:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C78E0606A686;
+	Fri,  1 Jan 2027 00:51:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C78E0606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTJcSWzS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6802D1F000C4;
-	Fri,  1 Jan 2027 00:51:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798764673;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fTJcSWzS3AfgsA8TIXxwjf8YcC7IpzgLqKavswm5sxvsrdah4WGl/jdmxpDnvXwY9
-	 9tH2bbFHwIoISexkWdxc+exkYv32h4Az4+iB/4Ji7LDi7sYP1yo1XvBBWrLi7Viyjy
-	 4yoelIhlRP3b9w1YPgy5aLp0EJw+AMeKZvuAuNucq/J+YqpHjLgFwMkc+VA74bc1Cy
-	 7+dSJR0aFVDoDamZHOXy6PYn2qZ8hlVQ0heXLBl2/QaK+gsyFg3Xa4C6ii0eFEothM
-	 7YgM5RVTCqJTg7oilvYxtgh3ri2urrkJ/wTf4OCfJd8dPbLm+RfiLLYv+xt2I12cJE
-	 45u12h0YuHO8A==
-From: netdev-bot+sinfo@kernel.org
-To: David Howells <dhowells@redhat.com>
-Cc: netdev@vger.kernel.org, Marc Dionne <marc.dionne@auristor.com>,
- Jeffrey Altman <jaltman@auristor.com>, Jakub Kicinski <kuba@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/7] rxrpc: RACK-TLP fixes
-Date: Fri, 01 Jan 2027 00:51:11 +0000
-Message-ID: <179876467197.3287.5342374923304244066@kernel.org>
-In-Reply-To: <20270101004623.2197878-1-dhowells@redhat.com>
-References: <20270101004623.2197878-1-dhowells@redhat.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=AQDN2+2+
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 56AF3177FA5;
+	Fri, 01 Jan 2027 01:51:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
+	s=dkim; t=1798764668; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=lRwlYCy9iZfAaH8PqJ+MOoGHI/XZaSUlFO3I8hG2QFs=;
+	b=AQDN2+2+b+7TS+cv0VfHw5kv4RA8uFvYVYTp4/Pi4cVP2Ynef0hs+IvIJhKQo6l1Qwv3s1
+	m1Bd/1hrUs1Ob7b4ytcmA4kXaaLN4M5+wZc+u3+JRvIoBO/A/QVmvkSG8d3dSnQcPVAL0P
+	IsJ7GaHiomVc8zgQt9buoyHvzfdiorbqG+DYehRba2N2Z3VE18fW8Ys2G2PCjnG73Uu6IX
+	ZtO/nkiXGSAJz6viYc8Wtl3EDRQ/82lP9Wh5s5kS2yTmhPhVSa5UYKMRMo6DtBLV5Uscfp
+	DF+7sovsBTG7i95/rQIGa/t/zv1Cd6P4qBg9AEiPrYR64KtIyeee/zqkSwJ8SQ==
+From: Leonard Widler <leow149@lucidmail.xyz>
+To: Marc Taylor <marctaylor700@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>,
+	linux-mmc@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] mmc: pwrseq_simple: Fall back to GPIOs when no reset controller can be made
+Date: Fri,  1 Jan 2027 01:51:04 +0100
+Message-ID: <20270101005104.2984094-1-leow149@lucidmail.xyz>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <CAKNLDZPhj6h8vH6oqH-nEwGpks41_wvxLBP2o7AE_=GZsA-i0w@mail.gmail.com>
+References: <20261226014629.440806-1-leow149@lucidmail.xyz> <CAKNLDZNU=bFAip=qrxFgoOLF1PnaO0sec6-uvMm6JpcRCY3k3w@mail.gmail.com> <20261228171740.1393396-1-leow149@lucidmail.xyz> <CAKNLDZPhj6h8vH6oqH-nEwGpks41_wvxLBP2o7AE_=GZsA-i0w@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,22 +66,14 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi!
+Hi Marc,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Thanks for testing this. So the fix in the reset core (586a87701101) is
+enough on real hardware too, and nothing more is needed here.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Happy New Year!
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Leonard
