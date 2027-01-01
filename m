@@ -1,62 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798782400;
-	b=YZftyLrJy4zqseJdFCKeH6WD61Hacn8EXa9lrGwufYaEHSCA1zUvK45NDmvB7xa6r4mv
-	 z/UjLzwFEeb08tUlUTpeRSX6axdlXwUgxZcwLbcPq+FnptBzwIHGoD+HOt8vzz8wCz0fc
-	 U0QQQrwa7sGv64Oh6NIu6qFMRM8hr6RQBtUxoI2ObH13nHRHr7PN+z6A+8mqCy2b1UOSq
-	 gHMh7oz5bJ1OwyDTLcWtphUsS/QKP6NH6H+BF1a9PKEfBRs6BT0ZIvSg5j+gYch7jB/zL
-	 7Orsj9q+xMHNQHk/I++pfxgbNMP3a/VKfmWin0mLR3EKds/axrv8SJNjy2YJK8SjjAw==
+	t=1798782470;
+	b=LWq7zLQ8huz68xLsKel6zOrkRARXaFobhg+v2OiMhMNXnU8YXQu3KO46Fy5HgIZy9Oc2
+	 dGus0LXOl1hmyKLfvt0R/uUkNRw2Lrm8FVAgFzSmXOBCfsfAGx6raHZSSwcsbMza5Hx7V
+	 oXExgxVdQryYRqvW4CVTg4zafJrzzpiSHdDUiHqq+qxBi/e+BxlI/Wew2scVHX35ug6L4
+	 L3RZOk0C69mH9xnIQtv2ViDJDlqjh3ceznKMKMF/RDgmEFNpoj90/A+7CX2G0xe1XWdJt
+	 yrqxaZ6Dj7lLUHhjVUxnbFC1yYY/L76bsJbXTN8lsYcJ9vomPhK3TJLYVKkydh5pBcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798782400;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Envelope-From;
-	bh=cpQ/CdwONQvGBCRS34Hkq1sKm1dNTaNTjV4X+DZcwvk=;
-	b=oUw9rRhNYX4zwu1pjKgxd0dlT5aF+7IPFF0ydDr65bZHX2QESEVLh+cGlyOYenD3KB5W
-	 ihXkfHoC1L44rZ7RiKkSmsNOCzwmnKgMvIjtjSbV/quAuA0jfts726aat4AM7w5DluBf5
-	 f1Mu8IqspN3+rXjNeBoFNQJIHYHlDGIFUp8bnYUQ6kZijaXLrQSnY1Zv2AQj6s74JWJ9w
-	 SbwuTuOB0QUxharH98Sof6ixhe1v4iO1Nc2OQ64tEn9nG5b6IClMIhljNjEJ94W5Oh6eF
-	 xQD+iiawLre5mDXJKLKP1DlDDW4u4GCh1YnI++T9h6hNOHrvBid3q8gNb7/r05vadCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798782470;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RGM4SHP+0wP/JS838Mw4r9d6lKPO7JvJIX0Hjdu+60Y=;
+	b=LavFjnZKPs1QT2xgKcz3xruFW0GE/GuhDf17rYlljJeSFMrVnNzOnkQ6rXPJNyxJ/xtz
+	 UbUub0gvRVRrvkhYHCIDbpcTStWxDrsuQmvFUxFXDdeVFP0JERYeLEHWtWQmci5wbRD7Q
+	 5XHDXcMCHIH2S+j5xA4Z84fBmyUcDBKalwYveMTwL9WQIrIlJ7T2pCe8iXB0EsyiPaKKC
+	 vzwFekmMr6h1H7gBsxfeq6W8XvG4Tbq5cCcIcWLVo3ICQQTjlDcQYmwE17XRgTg2sDkcY
+	 NcEgoUvHzw91+AroNiW2X1/CBj5mTDdoubPnB1XRfZU+kEIWMnM77enqvh5ZCOTrV+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eltavine.com;
-	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=104.207.68.14
-Received: from out-93wp-a14.jellyfish.systems (out-93wp-a14.jellyfish.systems [104.207.68.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPJPrZL0;
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFE2606A68C
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 05:46:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACFE2606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
-Received: from localhost.localdomain (unknown [64.118.140.61])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4k0t8q0S8bz8sWR;
-	Fri, 01 Jan 2027 05:46:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1798782381;
-	bh=cpQ/CdwONQvGBCRS34Hkq1sKm1dNTaNTjV4X+DZcwvk=;
-	h=From:To:Cc:Subject:Date:From;
-	b=nyYfszFjtLDn4W1rwJOpTq3GpAqFMJ4/7mjesAkqefLugHwbx/tFNuRCJPy2CSFyB
-	 NVFwiIoHN2v3Jh5kscGhV5K3XAV7ElZ09RZT7TRh/qio1hk5mbqCmukg8EENki74tI
-	 WBFmjaDftDhsFPldXneDobZjiJuJ4zL6cwvfrEpKAcWgnRUbwRVx3aGO5Q8kjn0q8u
-	 inWwuw8Jixy2K0BfjjWw2u8wdMnJFtYIwulo3aO+xu1oQ26QuASTaak4bGzbP5ZAuy
-	 m3kq/wbEXAZTxlQ5q7Z3YOzdvRwim8bus2dPXTnbMmCRCDhPq/q5d5pQ75S8wlxgYy
-	 qVTJQEQ9sVnhQ==
-From: eltavine <me@eltavine.com>
-To: Julia Lawall <Julia.Lawall@inria.fr>,
-	Nicolas Palix <nicolas.palix@imag.fr>,
-	Marco Elver <elver@google.com>
-Cc: Bart Van Assche <bvanassche@acm.org>,
-	cocci@inria.fr,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] coccinelle: locks: Handle lockdep_assert_held_once() like lockdep_assert_held()
-Date: Fri,  1 Jan 2027 13:46:16 +0800
-Message-ID: <20270101054616.14627-1-me@eltavine.com>
-X-Mailer: git-send-email 2.56.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ACD3606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 05:47:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ACD3606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPJPrZL0
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b52896ae66so6172017a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 21:47:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798782469; x=1799387269; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RGM4SHP+0wP/JS838Mw4r9d6lKPO7JvJIX0Hjdu+60Y=;
+        b=YPJPrZL0HMc8BRu9hAVT8pPlTrlpIOD9d8hsjKJyRnDPoZXflSXTKz507wfguTvom3
+         h9lcRC6aWXu2KcN9kyf2XrVKtcKBxUC+3VeyftwlB0LLE7bdf+K3jHO0BXHUg6sNKe2y
+         J6T8owrgSfnUgK21fbByLQDEvqpX8aP7E6eMgkwSUP/+EHsMaY+e5H7Q7KUeL4tci6JW
+         NKTnG9FRC2gObKrYQryAYeZHAo4pXL+lBCmm5zBcN7wfe6mlqobmv+5vmbFyus3oJv5d
+         xveYq3m4Qdh49H2JCLTDSonJZPnTRSQxKeD5GHzEqQBCkhHM+crPz8TG0mOW7GGKw6W5
+         hr1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798782469; x=1799387269;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RGM4SHP+0wP/JS838Mw4r9d6lKPO7JvJIX0Hjdu+60Y=;
+        b=0RLP3xlQJFAmIBnDqMT/A9udrL6a2zDlEy0RbgASixPDkOYkUYK9wHuiuRvVG0uxES
+         QnfS4fOO5H842NZq70jUnbQ1iPJiFx+S16VfnmDaWSKD35hNU35JVq6g1V1bxHXUe4PH
+         w4dgjD7wF7OibhtB+64r54h5Oj0PGXsumZqtm6Xi0EKabcRMOxFWzrDbQ+FXA1AaDR7L
+         7HJaIGDsj6jEl0Tc1xe9h1CVndBanB1iuA2rA8opFw374SVS0lTW3pqocCEJhhOpFQBu
+         xFEC48v3KB+57ckm9FtMCvC+Up1cVe2Sr/mz/kPQvlNmKKlr/usCdqVQNJVgzvmQX+QU
+         B/QQ==
+X-Forwarded-Encrypted: i=1; AL+hErE57v/KgtpBbOohPO3hCkM0pxuhtVPrsFspe2R0UHnNQIgmGqw9+SYqTldc1wwr4F8E/exPEZAPw5I2ZKs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOr8I513pnd+l+1l/rmA8LyrP0nMdrjMXmgZxRjPWiiewJcy2S
+	cUR2m1tR6SoMeFOWhfvQrHfFgl2jXPPaAIc6R680CvI1fM1EXSYj1Y5v
+X-Gm-Gg: AZFdTZf8sEd54zCOUGRXJ9s6F5l6yK2WxdE2I91+VTPNceYGA9s58hmuP82236YxCOd
+	Vm2eHmiGE/AVcflqoOvNWxi2dYhlRFtT1+iy9CteuKdoNlG5uSnTCr6Y3Yx8lEzvZrVFJO2Vpqx
+	aglX/wUcJkpJ1Aw0TJ427PE2fQIk+pZBX8Z6NUGnTPnARtQF5wrbLzGpWRm1j5SiS1aMvscHoHP
+	z0m6VyzDMNNGMgdulNhJEVP1ByNjmxpAhnAc2/tBpCqN+YmXvr/FcNQpk/2xemdr1O+aCwZPN58
+	AwIxcwdY+0+XJ7IPiPGdZkhAcO2smDb2ZYodanW/7W8WZagM0ro9PYPDft69UQlL9R9csFA5x7u
+	3/g8VFrkMxKV/L8Lvu9JrTIZWXCrsgowMIiDoboRlrW4bgDdHOsrWAIaxyeVvZPX6aIFrEOi09I
+	9irixwY81+OjXcD/+A1GfCE5wvLqGgFOTu8jL6nYC8gtP/Z8LN/zl0GOczMp5irQI2tfMUTN4XM
+	Y1IsRmS6I0mhmmnPOOwL9P/7swOqg9WJEy2a+jEXBJ5GGCeA3vC4rveDhver6IJAACsVtPgmpeB
+	Eb6XBy9ieU5kCYXBdupvPvAVSC5nHXiE9Ki+moZHF3JX1VT3ArNLk2Y3Qss=
+X-Received: by 2002:a17:90a:510:b0:3bb:ea0f:656e with SMTP id 98e67ed59e1d1-3bbea0f73a3mr16059478a91.39.1798782469084;
+        Thu, 31 Dec 2026 21:47:49 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba3ab9bf0sm33790433a91.2.2026.12.31.21.47.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 21:47:48 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: trondmy@kernel.org
+Cc: anna@kernel.org,
+	yangerkun@huawei.com,
+	jlayton@kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] NFS: allow delegation lock recalls through session draining
+Date: Fri,  1 Jan 2027 13:47:42 +0800
+Message-Id: <20270101054742.3775476-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,57 +101,760 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Envelope-From: me@eltavine.com
 
-In include/linux/lockdep.h, both lockdep_assert_held() and
-lockdep_assert_held_once() test lockdep_is_held(l) != LOCK_STATE_NOT_HELD,
-which succeeds regardless of whether the lock is held exclusively or
-shared.
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-However, missing_must_hold() in scripts/coccinelle/locks/must_hold.cocci
-only checks for lockdep_assert_held() when reporting both exclusive and
-shared annotation alternatives, letting lockdep_assert_held_once() fall
-through to the else branch and report only __must_hold():
+Delegation recall holds nfsi->rwsem while issuing LOCK. An ordinary
+LOCK can wait for session draining while recovery waits for that same
+rwsem. Mark recall LOCK operations privileged without marking them as
+reclaims, so they can finish while the session drains.
 
-Before:
-  f() asserts l is held but lacks __must_hold(l)
-
-After:
-  f() asserts l is held but lacks __must_hold(l) or __must_hold_shared(l)
-
-Suggesting only __must_hold() for lockdep_assert_held_once() can mislead
-developers into annotating shared-lock paths as exclusive, causing
-context analysis warnings in callers. It also produces inconsistent
-diagnostics alongside lockdep_assert_held() on the same lock (e.g.,
-_mpam_read_partsel_reg() vs mpam_msc_read_idr() in
-drivers/resctrl/mpam_devices.c).
-
-Handle lockdep_assert_held_once() in the same branch as
-lockdep_assert_held(), consistent with the design principle discussed
-during the original review of must_hold.cocci.
-
-Fixes: 88e55a447038 ("coccinelle: locks: Add must_hold.cocci")
-Link: https://lore.kernel.org/591a87fb-042e-417c-b9bd-32e3b9cb645f@acm.org/
-Signed-off-by: eltavine <me@eltavine.com>
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: 4837fb36219e ("nfs: use nfsi->rwsem to protect traversal of the file lock list")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 ---
- scripts/coccinelle/locks/must_hold.cocci | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/scripts/coccinelle/locks/must_hold.cocci b/scripts/coccinelle/locks/must_hold.cocci
-index a393d229d2..db515670c1 100644
---- a/scripts/coccinelle/locks/must_hold.cocci
-+++ b/scripts/coccinelle/locks/must_hold.cocci
-@@ -73,7 +73,7 @@ def missing_must_hold(f, a, E, pf, p):
+Validated on Linux 7.4.0-rc7 at commit
+9e74372f2d5d53703018ea93805f0f3315399193 in a QEMU TCG x86_64 guest
+(q35, 1 GiB RAM, two vCPUs, no disk, external network device, or host
+share). The kernel enables the NFSv4.1 client, nfsd with NFSv4, SMP,
+MODULES, KPROBES, KALLSYMS_ALL, DEBUG_FS and the hung-task detector.
+KASAN/KCSAN/KMSAN and lockdep were not enabled. The stock NFS
+client and nfsd ran over the guest's own loopback, with kernel nfsd and
+nfs-utils 3.2.1 mountd/exportfs on a guest tmpfs export. The guest obtained
+a POSIX lock on an NFSv4.1 file and then started a delegation return.
+
+A test-only timing module observes the actual
+nfs4_lock_delegation_recall() entry after nfsi->rwsem is held. It
+delays the recall call, requests normal stateid recovery for the same
+state through nfs4_schedule_stateid_recovery(), and resumes after the
+normal state manager marks the NFSv4.1 slot table as draining. This
+reproduces the race between delegation recall and stateid recovery.
+
+On this configuration, before the patch, 5 fresh boots produced a
+repeatable deadlock: hung-task reports showed one state-manager task
+blocked in nfs4_do_reclaim (down_write on rwsem), while the task
+holding rwsem waited as a non-privileged LOCK in
+nfs4_lock_delegation_recall. Its LOCK call used recovery_type=0.
+
+With the patch, 10 fresh boots completed the delegation return and
+recovery without a hung-task report or new kernel warning. The same
+recall path was observed with recovery_type=3 while the slot table was
+draining.
+
+ fs/nfs/nfs4_fs.h | 1 +
+ fs/nfs/nfs4proc.c | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/fs/nfs/nfs4_fs.h b/fs/nfs/nfs4_fs.h
+--- a/fs/nfs/nfs4_fs.h
++++ b/fs/nfs/nfs4_fs.h
+@@ -134,6 +134,7 @@
+ 	NFS_OWNER_RECLAIM_NOGRACE
+ };
  
- 	if a == 'lockdep_assert_held_read':
- 		want = "__must_hold_shared(%s)" % e
--	elif a == 'lockdep_assert_held':
-+	elif a in ('lockdep_assert_held', 'lockdep_assert_held_once'):
- 		want = "__must_hold(%s) or __must_hold_shared(%s)" % (e, e)
- 	else:
- 		want = "__must_hold(%s)" % e
++#define NFS_LOCK_DELEGATION	3
+ #define NFS_LOCK_NEW		0
+ #define NFS_LOCK_RECLAIM	1
+ #define NFS_LOCK_EXPIRED	2
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -7878,7 +7878,7 @@
+ 	if (err != 0)
+ 		return err;
+ 	do {
+-		err = _nfs4_do_setlk(state, F_SETLK, fl, NFS_LOCK_NEW);
++		err = _nfs4_do_setlk(state, F_SETLK, fl, NFS_LOCK_DELEGATION);
+ 		if (err != -NFS4ERR_DELAY && err != -NFS4ERR_GRACE)
+ 			break;
+ 		ssleep(1);
 
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
 -- 
 2.43.0
 
+
+===== init.c =====
+
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/reboot.h>
+#include <net/if.h>
+#include <sched.h>
+#include <signal.h>
+#include <stdarg.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/mount.h>
+#include <sys/prctl.h>
+#include <sys/reboot.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+#define NFS_EXPORT "/export"
+#define NFS_FILE "/export/victim"
+#define NFS_MOUNT "/mnt"
+#define NFS_HELPER "/nfs_recall_test.ko"
+#define NFS_RECALL_COMM "nfsrecall"
+
+static void say(const char *fmt, ...)
+{
+	char buf[2048];
+	va_list ap;
+	int n;
+
+	va_start(ap, fmt);
+	n = vsnprintf(buf, sizeof(buf), fmt, ap);
+	va_end(ap);
+	if (n < 0)
+		return;
+	if ((size_t)n >= sizeof(buf))
+		n = sizeof(buf) - 1;
+	(void)write(STDOUT_FILENO, buf, (size_t)n);
+}
+
+static unsigned long long mono_ms(void)
+{
+	struct timespec t;
+
+	if (clock_gettime(CLOCK_MONOTONIC, &t))
+		return 0;
+	return (unsigned long long)t.tv_sec * 1000ULL + t.tv_nsec / 1000000ULL;
+}
+
+static int write_text(const char *path, const char *text)
+{
+	int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
+	size_t len = strlen(text), off = 0;
+
+	if (fd < 0)
+		return -errno;
+	while (off < len) {
+		ssize_t n = write(fd, text + off, len - off);
+
+		if (n < 0) {
+			int e = errno;
+
+			close(fd);
+			return -e;
+		}
+		off += (size_t)n;
+	}
+	return close(fd) ? -errno : 0;
+}
+
+static int write_proc(const char *path, const char *text)
+{
+	int fd = open(path, O_WRONLY | O_CLOEXEC);
+	size_t len = strlen(text), off = 0;
+
+	if (fd < 0)
+		return -errno;
+	while (off < len) {
+		ssize_t n = write(fd, text + off, len - off);
+
+		if (n < 0) {
+			int e = errno;
+
+			close(fd);
+			return -e;
+		}
+		off += (size_t)n;
+	}
+	return close(fd) ? -errno : 0;
+}
+
+static int mkdir_p(const char *path, mode_t mode)
+{
+	char tmp[512];
+	size_t i;
+	int r;
+
+	if (strlen(path) >= sizeof(tmp))
+		return -ENAMETOOLONG;
+	strcpy(tmp, path);
+	for (i = 1; tmp[i]; i++) {
+		if (tmp[i] != '/')
+			continue;
+		tmp[i] = '\0';
+		r = mkdir(tmp, mode);
+		if (r && errno != EEXIST)
+			return -errno;
+		tmp[i] = '/';
+	}
+	r = mkdir(tmp, mode);
+	if (r && errno != EEXIST)
+		return -errno;
+	return 0;
+}
+
+static int do_mount(const char *src, const char *dst, const char *type,
+		    unsigned long flags, const char *data)
+{
+	int r;
+
+	errno = 0;
+	r = mount(src, dst, type, flags, data);
+	say("NFSDL_MOUNT type=%s src=%s dst=%s rc=%d errno=%d(%s)\n",
+	    type, src, dst, r, r ? errno : 0, r ? strerror(errno) : "ok");
+	return r;
+}
+
+static pid_t spawn(char *const argv[])
+{
+	pid_t p = fork();
+
+	if (p != 0)
+		return p;
+	(void)execv(argv[0], argv);
+	say("NFSDL_EXEC_FAIL prog=%s errno=%d(%s)\n", argv[0], errno,
+	    strerror(errno));
+	_exit(127);
+}
+
+static int wait_status(pid_t p, unsigned int max_ms, const char *what)
+{
+	unsigned long long end = mono_ms() + max_ms;
+
+	for (;;) {
+		int st;
+		pid_t r = waitpid(p, &st, WNOHANG);
+
+		if (r == p) {
+			if (WIFEXITED(st))
+				say("NFSDL_WAIT ok=%s pid=%d rc=%d\n", what, p,
+				    WEXITSTATUS(st));
+			else
+				say("NFSDL_WAIT ok=%s pid=%d signal=%d\n", what,
+				    p, WIFSIGNALED(st) ? WTERMSIG(st) : -1);
+			return WIFEXITED(st) ? WEXITSTATUS(st) : -1;
+		}
+		if (r < 0) {
+			say("NFSDL_WAIT_FAIL ok=%s pid=%d errno=%d\n", what,
+			    p, errno);
+			return -1;
+		}
+		if (mono_ms() >= end) {
+			say("NFSDL_WAIT_TIMEOUT what=%s pid=%d\n", what, p);
+			return -2;
+		}
+		usleep(20000);
+	}
+}
+
+static int bring_up_loopback(void)
+{
+	int s = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
+	struct ifreq ifr;
+
+	if (s < 0)
+		return -errno;
+	memset(&ifr, 0, sizeof(ifr));
+	strncpy(ifr.ifr_name, "lo", IFNAMSIZ - 1);
+	if (ioctl(s, SIOCGIFFLAGS, &ifr) < 0) {
+		int e = errno;
+
+		close(s);
+		return -e;
+	}
+	ifr.ifr_flags |= IFF_UP | IFF_RUNNING;
+	if (ioctl(s, SIOCSIFFLAGS, &ifr) < 0) {
+		int e = errno;
+
+		close(s);
+		return -e;
+	}
+	close(s);
+	return 0;
+}
+
+static void dump_file(const char *path, int max_lines)
+{
+	int fd = open(path, O_RDONLY | O_CLOEXEC);
+	char buf[4097];
+	ssize_t n;
+	int lines = 0;
+
+	if (fd < 0) {
+		say("NFSDL_DUMP_FAIL path=%s errno=%d\n", path, errno);
+		return;
+	}
+	while ((n = read(fd, buf, sizeof(buf) - 1)) > 0) {
+		char *p = buf;
+		ssize_t i;
+
+		buf[n] = '\0';
+		for (i = 0; i < n && lines < max_lines; i++) {
+			if (buf[i] != '\n')
+				continue;
+			buf[i] = '\0';
+			say("NFSDL_DUMP %s: %s\n", path, p);
+			p = buf + i + 1;
+			lines++;
+		}
+		if (lines >= max_lines)
+			break;
+	}
+	close(fd);
+}
+
+static void power_off(int code)
+{
+	say("NFSDL_POWEROFF code=%d\n", code);
+	/* Do not sync here: the baseline has a live deadlocked NFS mount. */
+	(void)reboot(LINUX_REBOOT_CMD_POWER_OFF);
+	_exit(code);
+}
+
+static int child_recall_victim(void)
+{
+	int r;
+
+	/* A synchronous delegation return is reached from the unlink path. */
+	r = unlink(NFS_FILE);
+	say("NFSDL_UNLINK_RETURN rc=%d errno=%d(%s)\n", r,
+	    r ? errno : 0, r ? strerror(errno) : "ok");
+	return r ? 2 : 0;
+}
+
+int main(void)
+{
+	cpu_set_t cpus;
+	int fd, rc;
+	pid_t unlink_pid;
+	struct flock lock;
+
+	say("NFSDL_BEGIN uptime_ms=%llu\n", mono_ms());
+	(void)setsid();
+	(void)mkdir_p("/proc", 0755);
+	(void)mkdir_p("/sys", 0755);
+	(void)mkdir_p("/dev", 0755);
+	(void)do_mount("proc", "/proc", "proc", 0, NULL);
+	(void)do_mount("sysfs", "/sys", "sysfs", 0, NULL);
+	(void)do_mount("devtmpfs", "/dev", "devtmpfs", 0, NULL);
+	(void)do_mount("debugfs", "/sys/kernel/debug", "debugfs", 0, NULL);
+
+	/* Keep userspace deterministic; the helper remains free to run on either CPU. */
+	CPU_ZERO(&cpus);
+	CPU_SET(0, &cpus);
+	if (sched_setaffinity(0, sizeof(cpus), &cpus))
+		say("NFSDL_AFFINITY_FAIL errno=%d\n", errno);
+	say("NFSDL_CPUS=%ld\n", sysconf(_SC_NPROCESSORS_CONF));
+
+	(void)mkdir_p("/export", 0777);
+	(void)mkdir_p("/mnt", 0777);
+	(void)mkdir_p("/proc/fs/nfsd", 0755);
+	(void)mkdir_p("/var/lib/nfs/v4recovery", 0777);
+	(void)mkdir_p("/var/lib/nfs/sm", 0777);
+	(void)mkdir_p("/var/lib/nfs/statd", 0777);
+	(void)mkdir_p("/run", 0755);
+	write_text("/etc/passwd", "root:x:0:0:root:/:/sbin/sh\nnobody:x:65534:65534:nobody:/:/sbin/sh\n");
+	write_text("/etc/group", "root:x:0:\nnogroup:x:65534:\n");
+	say("NFSDL_LOOPBACK rc=%d\n", bring_up_loopback());
+
+	/* Runtime diagnostic thresholds; these configure the stock detector. */
+	write_proc("/proc/sys/kernel/hung_task_timeout_secs", "5\n");
+	write_proc("/proc/sys/kernel/hung_task_check_interval_secs", "1\n");
+	write_proc("/proc/sys/kernel/hung_task_all_cpu_backtrace", "0\n");
+
+	rc = do_mount("tmpfs", "/export", "tmpfs", 0, "mode=0777");
+	if (rc) {
+		say("NFSDL_RESULT=ENV_FAIL stage=export_tmpfs\n");
+		power_off(31);
+	}
+	rc = write_text("/export/source_marker", "server-side export\n");
+	say("NFSDL_SERVER_CONTENT_WRITE rc=%d\n", rc);
+	rc = write_text("/export/victim", "delegation lock victim\n");
+	say("NFSDL_SERVER_VICTIM_WRITE rc=%d\n", rc);
+	rc = chmod(NFS_FILE, 0666);
+	say("NFSDL_SERVER_VICTIM_CHMOD rc=%d\n", rc);
+
+	/* Legacy client-tracking integration accepts an ephemeral dummy stub. */
+	rc = write_text("/etc/exports",
+		"/export 127.0.0.1(rw,sync,no_root_squash,no_subtree_check,fsid=0,insecure)\n");
+	say("NFSDL_EXPORTS_WRITE rc=%d\n", rc);
+
+	rc = do_mount("nfsd", "/proc/fs/nfsd", "nfsd", 0, NULL);
+	if (rc) {
+		say("NFSDL_RESULT=ENV_FAIL stage=nfsd_fs\n");
+		power_off(32);
+	}
+	rc = write_proc("/proc/fs/nfsd/nfsv4gracetime", "10\n");
+	say("NFSDL_NFSD_GRACETIME_WRITE rc=%d\n", rc);
+	rc = write_proc("/proc/fs/nfsd/nfsv4leasetime", "30\n");
+	say("NFSDL_NFSD_LEASETIME_WRITE rc=%d\n", rc);
+	rc = write_proc("/proc/fs/nfsd/versions", "-2 -3 +4\n");
+	say("NFSDL_NFSD_VERSIONS_WRITE rc=%d\n", rc);
+	if (rc) {
+		say("NFSDL_RESULT=ENV_FAIL stage=nfsd_versions\n");
+		power_off(35);
+	}
+
+	{
+		char *const av[] = { "/usr/sbin/rpc.mountd", "-F", "-L",
+			"-N", "2", "-N", "3", "-p", "20048", "-s", "/var/lib/nfs",
+			"-d", "all", NULL };
+		pid_t p = spawn(av);
+
+		if (p < 0) {
+			say("NFSDL_RESULT=ENV_FAIL stage=mountd_fork\n");
+			power_off(33);
+		}
+		say("NFSDL_MOUNTD_PID=%d\n", p);
+		sleep(1);
+	}
+	{
+		char *const av[] = { "/usr/sbin/exportfs", "-L", "-a", "-r",
+			"-v", NULL };
+		pid_t p = spawn(av);
+
+		if (p < 0) {
+			say("NFSDL_RESULT=ENV_FAIL stage=exportfs_fork\n");
+			power_off(34);
+		}
+		rc = wait_status(p, 5000, "exportfs");
+		if (rc != 0) {
+			say("NFSDL_RESULT=ENV_FAIL stage=exportfs rc=%d\n", rc);
+			power_off(35);
+		}
+	}
+	rc = write_proc("/proc/fs/nfsd/portlist", "tcp 2049\n");
+	say("NFSDL_NFSD_PORTLIST_WRITE rc=%d\n", rc);
+	if (rc) {
+		say("NFSDL_RESULT=ENV_FAIL stage=nfsd_portlist\n");
+		power_off(36);
+	}
+	rc = write_proc("/proc/fs/nfsd/threads", "4\n");
+	say("NFSDL_NFSD_THREADS_WRITE rc=%d\n", rc);
+	if (rc) {
+		say("NFSDL_RESULT=ENV_FAIL stage=nfsd_threads\n");
+		power_off(36);
+	}
+	rc = write_proc("/proc/fs/nfsd/v4_end_grace", "Y\n");
+	say("NFSDL_NFSD_END_GRACE_WRITE rc=%d\n", rc);
+	sleep(1);
+
+	/* fsid=0 makes the server export root the NFSv4 pseudo-root. */
+	rc = do_mount("127.0.0.1:/", NFS_MOUNT, "nfs", 0,
+		      "vers=4.1,minorversion=1,proto=tcp,addr=127.0.0.1,port=2049,timeo=200,retrans=1,sec=sys,noacl,nofsc");
+	say("NFSDL_MOUNT_RC=%d errno=%d\n", rc, rc ? errno : 0);
+	if (rc) {
+		dump_file("/proc/mounts", 30);
+		say("NFSDL_RESULT=ENV_FAIL stage=nfs_mount\n");
+		power_off(37);
+	}
+	dump_file("/proc/mounts", 30);
+
+	fd = open("/mnt/victim", O_RDWR | O_CLOEXEC);
+	say("NFSDL_CLIENT_OPEN fd=%d errno=%d(%s)\n", fd, fd < 0 ? errno : 0,
+	    fd < 0 ? strerror(errno) : "ok");
+	if (fd < 0) {
+		say("NFSDL_RESULT=ENV_FAIL stage=client_open\n");
+		power_off(38);
+	}
+	{
+		char b[32] = {0};
+		ssize_t n = pread(fd, b, sizeof(b) - 1, 0);
+
+		say("NFSDL_CLIENT_READ n=%zd data=%.24s\n", n, b);
+	}
+	{
+		char b[] = "client-before-lock\n";
+		ssize_t n = pwrite(fd, b, sizeof(b) - 1, 0);
+
+		say("NFSDL_CLIENT_WRITE n=%zd errno=%d\n", n, n < 0 ? errno : 0);
+	}
+	memset(&lock, 0, sizeof(lock));
+	lock.l_type = F_WRLCK;
+	lock.l_whence = SEEK_SET;
+	lock.l_start = 0;
+	lock.l_len = 0;
+	rc = fcntl(fd, F_SETLK, &lock);
+	say("NFSDL_CLIENT_SETLK rc=%d errno=%d(%s)\n", rc, rc ? errno : 0,
+	    rc ? strerror(errno) : "ok");
+	if (rc) {
+		say("NFSDL_RESULT=ENV_FAIL stage=client_setlk\n");
+		power_off(39);
+	}
+	sync_file_range(fd, 0, 0, SYNC_FILE_RANGE_WAIT_BEFORE |
+			SYNC_FILE_RANGE_WRITE | SYNC_FILE_RANGE_WAIT_AFTER);
+	/* Leave the write delegation alone while installing the probes. */
+	fd = open(NFS_HELPER, O_RDONLY | O_CLOEXEC);
+	if (fd < 0) {
+		say("NFSDL_RESULT=ENV_FAIL stage=module_open errno=%d\n", errno);
+		power_off(40);
+	}
+	rc = syscall(SYS_finit_module, fd, "", 0);
+	say("NFSDL_MODULE_LOAD rc=%d errno=%d(%s)\n", rc, rc ? errno : 0,
+	    rc ? strerror(errno) : "ok");
+	close(fd);
+	if (rc) {
+		say("NFSDL_RESULT=ENV_FAIL stage=module_load\n");
+		power_off(41);
+	}
+
+	say("NFSDL_TRIGGER_BEGIN uptime_ms=%llu\n", mono_ms());
+	unlink_pid = fork();
+	if (unlink_pid < 0) {
+		say("NFSDL_RESULT=ENV_FAIL stage=trigger_fork\n");
+		power_off(42);
+	}
+	if (unlink_pid == 0) {
+		(void)sched_setaffinity(0, sizeof(cpus), &cpus);
+		(void)prctl(PR_SET_NAME, NFS_RECALL_COMM, 0, 0, 0);
+		_exit(child_recall_victim());
+	}
+	{
+		unsigned long long start = mono_ms();
+		unsigned long long end = start + 16000ULL;
+		int st = 0;
+		pid_t r;
+
+		for (;;) {
+			r = waitpid(unlink_pid, &st, WNOHANG);
+			if (r == unlink_pid)
+				break;
+			if (mono_ms() >= end)
+				break;
+			usleep(20000);
+		}
+		if (r == unlink_pid) {
+			int ok = WIFEXITED(st) && WEXITSTATUS(st) == 0;
+
+			say("NFSDL_TRIGGER_RETURNED ok=%d status=%d elapsed_ms=%llu\n",
+			    ok, st, mono_ms() - start);
+			/* Give recovery a chance to complete and print its state. */
+			sleep(3);
+			say("NFSDL_RESULT=%s elapsed_ms=%llu\n",
+			    ok ? "RECALL_COMPLETED_NO_DEADLOCK" : "UNLINK_FAILED",
+			    mono_ms() - start);
+			power_off(ok ? 0 : 43);
+		}
+		say("NFSDL_TRIGGER_STILL_BLOCKED elapsed_ms=%llu\n",
+		    mono_ms() - start);
+		dump_file("/proc/mounts", 10);
+		say("NFSDL_RESULT=DEADLOCK_RECALL_UNLINK_DID_NOT_RETURN elapsed_ms=%llu\n",
+		    mono_ms() - start);
+		power_off(44);
+	}
+	return 0;
+}
+
+===== nfs_recall_test.c =====
+
+#define pr_fmt(fmt) "NFSRECALL_PROBE: " fmt
+
+#include <linux/atomic.h>
+#include <linux/delay.h>
+#include <linux/jiffies.h>
+#include <linux/kallsyms.h>
+#include <linux/kernel.h>
+#include <linux/kprobes.h>
+#include <linux/module.h>
+#include <linux/nfs4.h>
+#include <linux/nfs_fs.h>
+#include <linux/nfs_xdr.h>
+#include <linux/sched.h>
+#include <linux/sched/task.h>
+#include <linux/slab.h>
+#include <linux/string.h>
+#include <linux/types.h>
+#include <linux/wait.h>
+
+#include "nfs4_fs.h"
+#include "nfs4session.h"
+
+/* 0=idle, 1=recall interrupted and helper awakened, 2=recovery scheduled,
+ * 3=regular state manager marked the fore channel draining, 4=timeout/fail.
+ */
+static int inject_stage;
+static atomic_t recall_entries = ATOMIC_INIT(0);
+static atomic_t setlk_type[4];
+static struct nfs4_state *target_state;
+static const struct nfs_server *target_server;
+static struct nfs_client *target_client;
+static struct task_struct *helper_task;
+static DECLARE_WAIT_QUEUE_HEAD(helper_wait);
+
+static void report_counts(const char *where)
+{
+	pr_info("COUNTS where=%s recall_entries=%d setlk_new=%d reclaim=%d expired=%d delegation=%d stage=%d\n",
+		where, atomic_read(&recall_entries), atomic_read(&setlk_type[0]),
+		atomic_read(&setlk_type[1]), atomic_read(&setlk_type[2]),
+		atomic_read(&setlk_type[3]), READ_ONCE(inject_stage));
+}
+
+/* Observe the fourth argument used to initialize the real LOCK RPC. */
+static int setlk_pre(struct kprobe *kp, struct pt_regs *regs)
+{
+	int type = (int)regs->cx;
+
+	if (type >= 0 && type < ARRAY_SIZE(setlk_type)) {
+		atomic_inc(&setlk_type[type]);
+		pr_info("SETLK recovery_type=%d pid=%d comm=%s\n", type,
+			current->pid, current->comm);
+	} else {
+		pr_info("SETLK unexpected recovery_type=%d\n", type);
+	}
+	return 0;
+}
+
+static int recall_pre(struct kprobe *kp, struct pt_regs *regs)
+{
+	struct nfs4_state *state = (struct nfs4_state *)regs->si;
+	struct nfs_server *server;
+	struct nfs_client *clp;
+	unsigned long deadline;
+	unsigned long start = jiffies;
+
+	if (atomic_inc_return(&recall_entries) != 1) {
+		pr_info("RECALL_EXTRA_ENTRY pid=%d\n", current->pid);
+		return 0;
+	}
+	if (!state || !state->inode) {
+		WRITE_ONCE(inject_stage, 4);
+		pr_info("RECALL_INVALID state=%px\n", state);
+		return 0;
+	}
+	server = NFS_SERVER(state->inode);
+	clp = server->nfs_client;
+	if (!clp || !clp->cl_session) {
+		WRITE_ONCE(inject_stage, 4);
+		pr_info("RECALL_NO_SESSION state=%px client=%px\n", state, clp);
+		return 0;
+	}
+	WRITE_ONCE(target_state, state);
+	WRITE_ONCE(target_server, server);
+	WRITE_ONCE(target_client, clp);
+	pr_info("RECALL_ENTRY state=%px inode=%llu minor=%u session=%px draining_before=%d cpu=%d pid=%d comm=%s\n",
+		state, (unsigned long long)state->inode->i_ino,
+		clp->cl_minorversion,
+		clp->cl_session,
+		test_bit(NFS4_SLOT_TBL_DRAINING,
+			 &clp->cl_session->fc_slot_table.slot_tbl_state),
+		raw_smp_processor_id(), current->pid, current->comm);
+	WRITE_ONCE(inject_stage, 1);
+	wake_up_process(helper_task);
+
+	/* Atomic-context spin: let the other CPU run the normal helper and the
+	 * normal state manager until the latter marks the table draining. */
+	deadline = jiffies + 5 * HZ;
+	while (READ_ONCE(inject_stage) < 3 &&
+	       time_before(jiffies, deadline))
+		cpu_relax();
+	if (READ_ONCE(inject_stage) == 2)
+		WRITE_ONCE(inject_stage, 4);
+	pr_info("RECALL_RELEASE_AFTER_INJECT stage=%d elapsed_ms=%u drained=%d\n",
+		READ_ONCE(inject_stage), jiffies_to_msecs(jiffies - start),
+		test_bit(NFS4_SLOT_TBL_DRAINING,
+			 &clp->cl_session->fc_slot_table.slot_tbl_state));
+	return 0;
+}
+
+static int helper_thread(void *unused)
+{
+	unsigned long timeout;
+
+	pr_info("HELPER_READY pid=%d cpu=%d\n", current->pid,
+		raw_smp_processor_id());
+
+	for (;;) {
+		int rc;
+		struct nfs_client *clp;
+		struct nfs4_state *state;
+		const struct nfs_server *server;
+
+		if (wait_event_interruptible(helper_wait,
+					     READ_ONCE(inject_stage) == 1 ||
+					     kthread_should_stop()))
+			break;
+		if (kthread_should_stop())
+			break;
+		state = READ_ONCE(target_state);
+		server = READ_ONCE(target_server);
+		clp = READ_ONCE(target_client);
+		pr_info("INJECT_BEGIN state=%px server=%px client=%px\n",
+			state, server, clp);
+		rc = nfs4_schedule_stateid_recovery(server, state);
+		pr_info("INJECT_SCHEDULED rc=%d\n", rc);
+		WRITE_ONCE(inject_stage, 2);
+		if (rc) {
+			WRITE_ONCE(inject_stage, 4);
+			continue;
+		}
+		timeout = jiffies + 4 * HZ;
+		while (time_before(jiffies, timeout)) {
+			if (test_bit(NFS4_SLOT_TBL_DRAINING,
+				     &clp->cl_session->fc_slot_table.slot_tbl_state)) {
+				WRITE_ONCE(inject_stage, 3);
+				pr_info("DRAINING_SEEN stage=3\n");
+				break;
+			}
+			schedule_timeout_interruptible(msecs_to_jiffies(1));
+		}
+		if (READ_ONCE(inject_stage) != 3) {
+			WRITE_ONCE(inject_stage, 4);
+			pr_info("DRAINING_NOT_SEEN timeout\n");
+		}
+	}
+	return 0;
+}
+
+static struct kprobe recall_kp = {
+	.symbol_name = "nfs4_lock_delegation_recall",
+	.pre_handler = recall_pre,
+};
+static struct kprobe setlk_kp = {
+	.symbol_name = "_nfs4_do_setlk",
+	.pre_handler = setlk_pre,
+};
+
+static int __init nfs_recall_test_init(void)
+{
+	int ret;
+
+	memset(setlk_type, 0, sizeof(setlk_type));
+	helper_task = kthread_run(helper_thread, NULL, "nfsrecall-helper");
+	if (IS_ERR(helper_task)) {
+		pr_err("HELPER_START_FAIL rc=%ld\n", PTR_ERR(helper_task));
+		return PTR_ERR(helper_task);
+	}
+	ret = register_kprobe(&recall_kp);
+	pr_info("RECALL_KPROBE_REGISTER rc=%d addr=%px\n", ret,
+		ret ? NULL : recall_kp.addr);
+	if (ret) {
+		kthread_stop(helper_task);
+		return ret;
+	}
+	ret = register_kprobe(&setlk_kp);
+	pr_info("SETLK_KPROBE_REGISTER rc=%d addr=%px\n", ret,
+		ret ? NULL : setlk_kp.addr);
+	/* The LOCK argument observer is optional; the timing probe is required. */
+	return 0;
+}
+
+static void __exit nfs_recall_test_exit(void)
+{
+	report_counts("exit");
+	if (setlk_kp.addr)
+		unregister_kprobe(&setlk_kp);
+	unregister_kprobe(&recall_kp);
+	if (helper_task)
+		kthread_stop(helper_task);
+}
+
+module_init(nfs_recall_test_init);
+module_exit(nfs_recall_test_exit);
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Test-only NFSv4.1 delegation recall timing and recovery injection");
