@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798814859;
-	b=mrWcvU4H7mTOCOaTiZt3RcDUtrPmPui4bTZCPEElxCMB4NFv3cZ0bud/61XId8IWVQmf
-	 FAo0N/uYTHkMGiwB/L18VL0Tn07TJOjn16EGm0Q8yFUwnV/pQZWI2+DCSHf4xU+SLbbMY
-	 dUD296wQvxlnZGll2ic1iBtFFesqvG3C67jgNty6LDMR18qZj/CqUwXasCQXVrWGdOHZa
-	 G8Gl24dGpGnpz/qMdF1+KJA4xxzyvJr9cxTZ4VSHT9a5X0NhMull9xXKmqMEapWzJHWmY
-	 LDIhXKlou0oJX7X9Bu0oG6goh3S/mfTeW7h+xLTwE58ZZE16JKdf1B5+VumYvkJdnvw==
+	t=1798815015;
+	b=2c6sN4ImGqkoBqYTI+4yC7USCPu27hOTd6PgQxP4iaeoitYX8J+xbUrOvy/j0sf2DL1Y
+	 P/yo5QGkjnns+2Q9GIVoxJmVaLs22b71/C/dtvn4bOzg2U8Up6DecU+ZKVMKWiWrfBj9u
+	 VcAuC/CeBYHvomeqywpI3f9quPhLf1myrnTooC31JGyOznr0KCYrCSFHinDvk4CZ3fYi4
+	 eRq4nET/ydPhyPtC82Nk0atTL1OaaYIS7Nc+Duw0yHwKZ4sPSQQrCZi9bQPCRU2zOwH8F
+	 3UrT/PkEvpHP0Um282cNpjDtsRKmTOJVXUfx3Bx9inwTkIWyMMGPhD46R7p5dHKMc7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798814859;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CNPpxdonDjpWOIgcP1mba7XF8d0y1+UqPaJSM1wSOvQ=;
-	b=q0Q8HZQpJqV7NbuL1TdrGg6jDgOSAlbrPc24txzOK0wDwk70Z1grKfVyEydouWIiaJWK
-	 StE3hLHOnegzGa8O8b0AzoLG4wWharqVs1TE3Ho/A29YR90uExKS4qMnEDjVwoM/7M9Tp
-	 oNaoQgXjGD7mml9crdJWoZUwQEO6NL4vZdfOuTMVKHRMXY307LolqvwV7ko9szJ5Y2ZiT
-	 Yz2wRPODII3sDD/Avs48PLoPUKGUWksf3Zovbpa54LKiRIEoQ7BqRvWCDb9qetTw7q0kW
-	 7c+4D/GMI4IyC0mkUO+sbajjh9EZaYXAWgjzGCTEgEq6HqcAnTVTkt+FZFIYl2r9xqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798815015;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=dLf0q7OqhVT/zgadlFHWc664ddO8/p5udqpDw43xYrA=;
+	b=vzGEcnkcEAmEhsuXNKYuerFvO+j2dtnk3tLSMcyjmJ/Mbspb6KCdehd6YcCpYsJfHrLl
+	 bFO/9+kMVPNDT9AQzXCZw/mPWTPQE4ByYoOgTPw4VUVy7WV/J3ol9GuG04quiyjJzLMEn
+	 qRobVEd9YsdfeBDiKNyDkVXQmErSZejxQ0Kne7Ufh8uwJ6pWqYnqtkMMwUGPqaCMkcJn8
+	 LyGs8NCwf6y1xbljqt/y0/IU1Xv5l4twqNDUSjV0GUNjaPC6htOoP6Fcl+9la6WuBDxPv
+	 fjvZNAC9HIeTKcrUiyI36RAmVFkje8bZPDUhXo0hpv7tzllxdU4Rpbgyb1oURLLFpTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m5lx/Fjw";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=YxTo4HG7;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22A9606A31F;
-	Fri,  1 Jan 2027 14:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEAF7606A687;
+	Fri,  1 Jan 2027 14:50:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEAF7606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5lx/Fjw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78BED1F000CA;
-	Fri,  1 Jan 2027 14:47:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798814859;
-	bh=CNPpxdonDjpWOIgcP1mba7XF8d0y1+UqPaJSM1wSOvQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m5lx/FjwWL6C/eipKDPCRH8aQ6+JOVT9lEnh44U42mv8W8ZQxYZ7LZQsjQgg4eu1k
-	 MUiENT62+aZ3GrIH7p8IUuagzN0SNStNAaYWlBL3vrAEsTc89HtqmudHnH4GJTw2Cx
-	 0Bt8d0K28QIDOBjIKKAIISbHni3UU3iP9HIYj5vF5fM/82YgewAL1Ak0VJNVZXTnAf
-	 LKI6MdD7tM5dcp1VBXKHK7OV2s07nP8YEv9/iq4rtKcNu9NgYK1WfMrlDrYdcDhN1j
-	 2SyFVcjYYmIyAJqUAU9p/CUBrfCVavQ/EHyfDLRO7/x2pekpWnvtjBPpdpSVaddUia
-	 NwQaZFVHn0Gcw==
-Date: Fri, 1 Jan 2027 15:47:35 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: dev@miliangchuan.cn
-Cc: Felix Fietkau <nbd@nbd.name>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, bpf@vger.kernel.org
-Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: fix multi-frag XDP frame
- leak on full ring
-Message-ID: <aze8h5apByAzZsyl@lore-qca>
-References: <20270101-xdp-leak-v1-1-d9cfe4068cc8@miliangchuan.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=YxTo4HG7
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 4118C53407E5;
+	Fri, 01 Jan 2027 15:50:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1798815012;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=dLf0q7OqhVT/zgadlFHWc664ddO8/p5udqpDw43xYrA=;
+	b=YxTo4HG7Zz6OQ0gycADTAeyCcTsXD5HA5z23hUQ1WnIE+P0C64A5VB/XFNdFtAIFxATbS/
+	XnK4QqkRBw81dv6yQuJY5/bgqwDO7spxFXyvDcPTgWr5cccy0pUqXTv71VHh6utuD+VZxB
+	LfaZdt29mKN2uE7rfXn1SAe+mJzSp20=
+Message-ID: <53318ccd-a8ce-4281-82aa-be54de156f71@ixit.cz>
+Date: Fri, 1 Jan 2027 15:50:11 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,107 +60,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="yRkD54+AiWglhHLT"
-Content-Disposition: inline
-In-Reply-To: <20270101-xdp-leak-v1-1-d9cfe4068cc8@miliangchuan.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/3] rust: power_supply class abstraction and SMB347
+ charger driver
+To: Bruce Robertson <brucer42@gmail.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: rust-for-linux@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, ojeda@kernel.org,
+ igor.korotin@linux.dev, gary@garyguo.net, tamird@kernel.org,
+ aliceryhl@google.com, boqun@kernel.org
+References: <amQPYhBkj9rIdSZ_@venus>
+ <20260726023327.51519-1-brucer42@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20260726023327.51519-1-brucer42@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
---yRkD54+AiWglhHLT
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi Bruce,
 
-> From: Liangchuan Mi <dev@miliangchuan.cn>
->=20
-> Unlike the regular transmit path, mtk_xdp_submit_frame() checks for free
-> TX descriptors before it takes page_lock. Suppose CPU A and CPU B both
-> pass the check when there is only room for one complete frame. CPU A
-> takes the lock first and uses up most of the free descriptors. CPU B is
-> waiting for the lock and does not check again once it gets it, so it
-> starts filling descriptors although its frame no longer fits.
->=20
-> While mapping the fragments, CPU B reaches last_free and jumps to the
-> unmap label. err is still 0 at that point, because the earlier parts of
-> the frame were mapped successfully and nothing sets err to an error when
-> the descriptors run out.
->=20
-> As a result, the frame is unmapped but reported as sent. The caller does
-> not free it because the return value is 0, and the driver has no record
-> of it because it was never fully queued, so its pages are leaked.
->=20
-> Return -ENOMEM instead, as the check for the first descriptor already
-> does.
->=20
-> I was trying to use XDP to make traffic between USB and the Ethernet
-> controller more efficient. This bug was found during that work. While
-> searching for related information, I saw that the netdev review bot had
-> also reported it, see the link below.
->=20
-> The bug was reproduced in an arm64 QEMU guest with an emulated MT7988
-> Ethernet controller. A loadable kernel module called ndo_xdp_xmit() from
-> two and three CPUs, with two or three fragments per frame. It also slowed
-> down the reclaim of completed frames to simulate high load and keep the
-> ring nearly full. The driver itself was not modified to reproduce it.
->=20
-> Before the fix, 433 of the 1.67 million frames reported as sent were
-> leaked. With the fix, no leak was seen in 1.61 million frames. This was
-> not tested on real hardware, and the kernel selftests were not run.
->=20
-> An AI coding assistant found the bug and drafted the fix and the tests.
-> I reviewed the fix line by line. I wrote this commit message in Chinese.
-> An AI assistant translated it into English, and I checked every line of
-> the translation.
->=20
-> Fixes: 155738a4f319 ("net: ethernet: mtk_eth_soc: introduce xdp multi-fra=
-g support")
-> Link: https://lore.kernel.org/179825201933.179043.249855429178679129@kern=
-el.org
-> Signed-off-by: Liangchuan Mi <dev@miliangchuan.cn>
+What's the current status? Are you still planning to pursue Rust for power supplies?
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
-
-> ---
->  drivers/net/ethernet/mediatek/mtk_eth_soc.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/et=
-hernet/mediatek/mtk_eth_soc.c
-> index 2acadebb0..38746c184 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> @@ -2057,8 +2057,10 @@ static int mtk_xdp_submit_frame(struct mtk_eth *et=
-h, struct xdp_frame *xdpf,
-> =20
->  		if (MTK_HAS_CAPS(soc->caps, MTK_QDMA) || (index & 0x1)) {
->  			txd =3D mtk_qdma_phys_to_virt(ring, txd->txd2);
-> -			if (txd =3D=3D ring->last_free)
-> +			if (txd =3D=3D ring->last_free) {
-> +				err =3D -ENOMEM;
->  				goto unmap;
-> +			}
-> =20
->  			tx_buf =3D mtk_desc_to_tx_buf(ring, txd,
->  						    soc->tx.desc_size);
->=20
-> ---
-> base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
-> change-id: 20270101-xdp-leak-8fb5d7e21c97
->=20
-> Best regards,
-> -- =20
-> Liangchuan Mi <dev@miliangchuan.cn>
->=20
->=20
-
---yRkD54+AiWglhHLT
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaze8hwAKCRA6cBh0uS2t
-rJv3AQCvHAy1h1wxZGUsftsr2ce2Lq4xWRU9C5oeLiPlG8sKkgD9E5sFf1XRPTB3
-Hp9jrOZ1H/mnQhRFM7bR1HkfuLDuRAw=
-=ON82
------END PGP SIGNATURE-----
-
---yRkD54+AiWglhHLT--
+Thanks and happy new year
+David
