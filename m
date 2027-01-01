@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798825610;
-	b=D08MIuvWPhJZH8E36HAT3KiE/xPbNxBP9zsMMbyEav1gLt4s7ktFLj2iXBVjjYWIYHB4
-	 Uwd7JlecFLGJdkiMMsv6vWAox4ABSLTHv71z0fG7u4JNbdm3xVKbk1KntDltnDnzDx265
-	 3793omPxEetWQ5DkHGiMsg6uOcMfBooPZZBUDkYrhPD7MbhkSNJZmzaq4+EWLeoRlM8EI
-	 SM3BnXC/AsssQ6T8dWaiUKzYGldiW5D2CfNp2Z2Ey7K4ridN6FgytAFb4wu+z0DbZxno4
-	 D+nwVBHH7KHsBJ7TSB67AXO4KafAXJXzcFph2NtYR+jDYCEQKLq47STFWq0WTELCrDg==
+	t=1798825613;
+	b=4IkUoNquHUsT35ZxMjEY6gpDg9VJfU6/tdDKIWuBCdQzKKASWqmPIbqsBBPcvx7NNTja
+	 CI/XVNyTSiqYikzWA01vKT+KjyVAQrpX01Iuyr97CVuZANjdZF8/c7X9uXFqJwRRhqUcq
+	 B8Shlk2bVMYqUOdtTug90z6HMqTQuOTGc5Em9ivFkNY/JVzdc+WEqeZFUqoYil8LDTEwl
+	 OUiPBUi87FMBS1folzLl7h8K9ZXI9p8NiaVUhQqjmwwodXystrhjwPWhMrJV8PtQXwEDm
+	 hNMkD6hbVdJf8yrEvV/3GkiYT2UVsZ7zBCTcazmvamkbGvVCtKSjXSmPI2f4ve7DEmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798825610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798825613;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=PiinN2k0jznkLFNO1vc2EvFTw5GwYg8MqmG40Ecan7Y=;
-	b=boe+OUZNG0DF/rmPCC7deQ11+kw8mQ/EkDv16fJw+wyuDr2It2vBlpKEj62FH1nBG9Sl
-	 d2YfwfQcbVB8Dm48g2Z+dYl+FgXrnqRzcNeYu6K4idn7fcKYJ2fB0gWQfG+20aoktC12x
-	 1mN7go4zsAUjgvnm/1yrv+qIWF6SiaUOsHPM5pdju0nAUxJRPeaD2NdXccLBZIfrsnNLq
-	 0MD4HvXX5FtQBDwNPvTOtG0ylCvbBZG0a3hW+bMo7sVEIm6aUfEAzkYgjxmG9voQ7ZIcC
-	 BXgkgUxeNX5UmDaaknw0cC5bh2Y8HXMmSnsAOqA5kSlL2dqLqIUegicUKsORYJfgcZg==
+	bh=A/2mooYLIcsZvKsFbg4abPzSU2P9LkgzPmz2yM9M2zs=;
+	b=q5woCOBrDrVDh+xKLp3VFclYBiYAMtu/50Jw6l+LxdDhfiy4PIbk2Hpr61DEdSJfjRL/
+	 3iNzVc19em0pdvOoNGFHDUP+DY+Z9XKMQtN8ZTr1OhnbBA+Ub7VeAOGj7QqrH2NhcoyBJ
+	 D6c+C9cDA4v7x890nGxCJzJGjqGu+m4jLG0chNgiB9LnN7GGFyb61IgiTtMTUMpUDmWON
+	 XBo+mucI44rjv0kZUj8dwqGS9MJQjyk1FEzUN9VjksmMTqyC0JsSPK1YWlx4Irgi5Kq/J
+	 HfvTjchlsqml9uYpPi/ypGSH+fjTv7wBC7wZ5IjisTWRFLeESj3OGzQGi9u8+8ETZFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=invisiblethingslab.com;
 	spf=pass smtp.mailfrom=invisiblethingslab.com;
-	dkim=pass header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=iQBhvxpQ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BWMM5VuO;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	dkim=pass header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=jIZzYdaG;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XSsyyXgw;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CFA606A68B
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 17:46:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9CFA606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E6F606A68D
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 17:46:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5E6F606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=invisiblethingslab.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=invisiblethingslab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=iQBhvxpQ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BWMM5VuO
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 189A314001DD
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:46:49 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=jIZzYdaG;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XSsyyXgw
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id 52474EC067D
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:46:52 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Fri, 01 Jan 2027 12:46:49 -0500
+  by phl-compute-02.internal (MEProxy); Fri, 01 Jan 2027 12:46:52 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	invisiblethingslab.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to; s=fm1; t=1798825609; x=1798912009; bh=PiinN2k0jznkLFNO1vc2E
-	vFTw5GwYg8MqmG40Ecan7Y=; b=iQBhvxpQ0OiqC7v/uE8gq0AHlKXnk1DuekT/k
-	sOrPouMI9yDNdrdPgQek4WT2LaEGK68Y8zCbdZjez/7tl1JOM9E+eevIl+YLWqnK
-	DQIk/Niz/P33ck0Fa8EnGnxJvF/1rEdIOWgujPdu8O2eTxQUYPKW4P23nyg+P1Sr
-	0xyU4IxX/v0wC9DfzFHHgKBHJPc79Kgfp7S8WLec+dxuV+VBk10OW359gQ0we3MJ
-	b1MM2eaX6HFhD4ryxIEtKwojD9VHOiGxkB/rrqUVMwf8U9w1dPAShjFX6D1cN1ok
-	u2VaWhNPbuwtiQLPzyz6NZE0IuBbA/GKxnVOZpujDOfJAU5Ow==
+	:to; s=fm1; t=1798825612; x=1798912012; bh=A/2mooYLIcsZvKsFbg4ab
+	PzSU2P9LkgzPmz2yM9M2zs=; b=jIZzYdaGS27pFoiiUQ/qXq+roDVmdNm7chFk4
+	xJbFlbUYmzZQQj3a2i2bcPv8TpTDrwRJFvmNJiJhMLUXNZyUBDWUVP65sccckIPJ
+	J4LHtqlAiLgCLcyZdwKzVe+41lPN/kYgP+DQaE2qtNY4sf7KvDH0yMABCiHAiE2Y
+	yxwcDH0s2UZhYQ/GQf6nPKQnCzW1UsbdsblqZfr7QRPNw/J5LTIoimBB1gJiWYww
+	jQTID1AwLb+tzZ0cEWLWCEDjZ3bd/UrtgUeeJgygY9AqLAzOy1cFlHO6E5Hae4Rf
+	lgMkT1D22FVIasW2oRyBM3YPb+pyTT2xZIhp+65e2uWPXlqaw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798825609; x=1798912009; bh=P
-	iinN2k0jznkLFNO1vc2EvFTw5GwYg8MqmG40Ecan7Y=; b=BWMM5VuOlAPtyk0Z/
-	vRxF4Dukc4AW93KjOLJUvTWwpyG0KYmpny1o2aHg3fG0t/imteW7LfEou+C2ukul
-	Qry4XIInSBfGcBCVyxDcQmQ89TS46B1/6/11Mee+Wty+sXePrTPOZX5ohm8bDptI
-	e5GxEl0g+u398oAg84I3zJnIVyq2q3Zb1w2vH1GMZNlTOQqJ+ED8swQARfwj8f1j
-	nGM9g9fGqHHIS8G4h0D2g0YiZIIIoJxxKbGqocLbqsmaRz7st6xh/sOpDuPYzYLD
-	NZ+wpEgqVkxN7YLRGUebo7ElEjaoZa41tTsMvGps7LCNT9F/4xid9yJd6E2Lrww4
-	VclwQ==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798825612; x=1798912012; bh=A
+	/2mooYLIcsZvKsFbg4abPzSU2P9LkgzPmz2yM9M2zs=; b=XSsyyXgwS7ro/5Gbp
+	B5Etsb1O2rBZVUQsxOBNmuUCsjBD+NX5Iag/jvEwALwQ3riIZuuVshArMatKvA+2
+	UZ9sHYqdDAqhcbdSrYQojVqK90U1GAUu1W47auoJ/StQfL1DPDvOXbO68mk/xFcX
+	v8Xw/2gPr4eqIaThi6hyUkcAdj5RjKxCiKiPx3+jXgOOZDqZeT1vqfN57h7Ba6HN
+	OJEu7JVcCv/ryz2Tn3IcC/Mq//9+HBxk7AUVYM3z0nyC0WlFRKvbzxhrKMhKbvV2
+	zRubCvNqqb4m4RsmhfI+IX9/vjeWGZ29FQbZ0EWfmqAOkSwZfXwIFKGeemf57ZZ1
+	IYCNw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=invisiblethingslab.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798825609; d=invisiblethingslab.com;
+DKIM2-Signature: i=1; m=1; t=1798825612; d=invisiblethingslab.com;
 	mf=PHZhbEBpbnZpc2libGV0aGluZ3NsYWIuY29tPg==;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:gy6cqHdvwwdUyMz7WBXDVc1qtUydMPQhXDlU4qaTotmd2La
-	i0z/wwoEc0Qmyf/uljm1rsI5XAYZ5Vn4Pj19t20g9yYYMRCm7zI8XH7iwvKfXnS8
-	+aiPapozTdKvdrCp5niMtMP2s+3CK4HFxCkVUuvm2Qtmv0h1VUVCxNiSzJ3wjB8U
-	aPBrwB59Oete8osd1PGcI/bkNe9mTSOsfXm4M0HhtAmN/lRGU1AVAxiby/B8U/v2
-	YKzX5E7/lVjzjBhOAM0egkrgwmETuFDHNMWSOyZlPwPT55Sm5xR0avKAt+ImcBPl
-	1Y8fNgSIlDHaBTlrvay4zvUQJpSk3GUUUS1pAdQ==;
+	s=fm1:rsa-sha256:n0FAur+HWqIBCO5K69MQaezx5jK0VFOqMQVhOIhxGmG/JzB
+	qddY/CYUA4fa6X3ls8jhw4p1KduV4nDP0qzPbEbPt/xDF8z35fWWLDqDcp3uEP/y
+	j+KFd2CWHU1R6fGudio5iThgfDc2QEk0E0fqIps9wOxBYHrLx4JbRiMi4hlYaA44
+	z4yXsrxdZPcXzuqd5tiCoU0NXOR6n5s8KhEAXI0zrzFe5AQB0i4u/l9Ru/YL8JF1
+	XCPwSFbJ58KFVVsIU+5vhIqsCAF5g9cLqdK6/kApZWgxCkQcTEfNmsg7bWslDfk+
+	+nt7NFnI/kTx8w0HUieCMVUeSe1ZlywrqCZK9kw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:B+CxTxPVKU32fHqPGQAqmLt7bS+VfcY1Yd19VG5JINg=:n9v08r6A/gYcOhTeg+49nqaolGFOJnK34XmaoZNekD0=;
-X-ME-Sender: <xms:iOY3a2i3M0R_HraRHfFZtCiT-NFTp21gsNqMZhEw_SGt2Y8aqOlDWg>
-    <xme:iOY3azvTVtJ7vUz7KvnaHh7dVn7c6IDFYHHpeByD0EN_VU25Hbk03adq9bQIPvez6
-    -zh5XXYiPZ5pY9JJeePX2St5FAlJjWtRinS6Zw9E02DBlt3dctQYw>
-X-ME-Received: <xmr:iOY3ax_VEO_Erpkf7HXmhZCh9Ar4C3_XOXHV39cRCETVsCrJxyWY1-j0Ox5jhC573iimKnMotQKstSceBbqu9DOFkhNmZg>
+Message-Instance: m=1; h=sha256:cqxekX7tcUxSL0fLZkUoIkp6h5LjLQHm5HQV32rKj9A=:a9zFcz2zMB3PaxdQGmDnKK/88S4VOFH0uuHIXuYeFmA=;
+X-ME-Sender: <xms:jOY3a1sN1SCgegEGRw4nb8KDJekDhgsRMJy-S2SWf490MQQYJp0a6Q>
+    <xme:jOY3a7K9RKyplQcMs82I574izdHDNCmAbsmaZvUnAXG5zMDdDPt8CZAToHVl_dI-n
+    jz-IOw2iY7J-HVEvSgmWIFGE_XkUIiebpLqenPFMZMWLllckg>
+X-ME-Received: <xmr:jOY3a8qTuNGlUsi7eQ-qpj21CJiYkNXKp5D1WYygk56sLJV0V8MhfTa3JCkf9JZiNyBp1NsQH0KF-Zzzf_B-3AAAeYFsLQ>
 X-ME-Proxy-Cause: dmFkZTGD24/jYJ3DGBRGSJTwaMbk+uoSjabn+F/OZxaTFQtIqvu/UOxLC2mKFJwRSR1WB7
     kJ83bTBsKJ1u1xjtWzehKrQ/DKxZoHxG9ccBXqSWM6B9/BJ+6brylDUO7xIY6ASCQ7PLrw
     9zib6egeUNf43xMlUo8IQGYHpAZlEJi4XfUWNp9Iqnr3te+H6zZakOWoWOtuYgaE+riNbM
     SqYW3Wl8dwDEAAVx7dEQwW5Y6/16YVsWBIDThP9aoJ3XpmRXXCUljZduLx2gBcuQrKvxhl
-    l0BrdcQQjZDvpMKR155I/r5/m3hzYp7BBu+sLiXuWOdrjj+Qciiy0o69d1mQTzGZtWuib3
-    WPIVpbB8joTbDhZHLc4zdofXWmDN3ZmYERePKA0ptQgei7LnNUJCUgfUUv5IJ5vPPhPXYW
-    4Z0tb3W8UCduzHSqKK12Az4cp7jg1/M+kHSzzYIKVNsH9zdw9dNKFBFhk6+y4x8hihwZDa
-    QXu/eTT9NZSGTqNoi1FaFvSwd32ZJbieWVK88io8OFcrONl4L3fJrTO8ejNc1go39XK6SY
-    qt1UbEDbWJATflAs4adOZrroJeCnElnyW+Fxo6RDWCGKpMh2riy294oQzth2mlgNkgKZd5
-    tqSX/8dnWDcbVPqR3cmdcKFB5mD+ZEU2hQdqtpIOR9lnUq2beCh87CtbCimg
-X-ME-Proxy: <xmx:iOY3a5aL_uEVVTg9Q-awHKxXRX5ShUSXgO9i-4vFGKTqBf7fgJW98w>
-    <xmx:iOY3a3qAiXT46O2DsRzNUEZ6cNk9pFu51tfGeJZxV60ZeHl206qFsA>
-    <xmx:iOY3a22X8ZQ-b3zB-D1uvQrMSK6ZUMWSmgtc9tklYrzxNm5CiO59kw>
-    <xmx:iOY3a3nvz7a3CDwP9c7U7LYtfjtBpG8ogdGAAFDlOSsvIAL-T_eejg>
-    <xmx:ieY3a2oqOm6iKvXdm10NRLFRdE25o2XoNak7VlVgtEnmGJplNJuFZwlK>
+    l0BrdcQQjZDvpMKR155I/r5/m3hzYp7BBu+sLiXuWOdrjj+Qciiy0o69d1mQTzGZtWuiAa
+    N5638A9WhdgJ4ahbHKK2w/ORWJEGQtYo9Uuy0wxIy/9gJwz6AOHSzk3wqOCkvbIgsiAGW4
+    IjSw6dyAwr2ndktdKjHfAop1emAbWJadM3LRMfJS26VbaRee/BrmC4xiVAEoIu1542DTw7
+    WLYjosZRlIUkVTanDzwvCFmI4O8m7M0nTxIMuKVXYAkABZ8EOHm6ZNZoPpAWws/SeNgdtF
+    0OrYaukDDazACsVmCcmtU2jNJQgW95rMHfU4oCGiJMt1cS8jcvoEIYPCrRdbkicIgUmTql
+    HHN4z/zcfhvsvRQVg4e0gSXCEQOlKTHRpZcA4miJGF1FqLBxbhP6N1gUkHlw
+X-ME-Proxy: <xmx:jOY3a2VcXChISainComcQqcEU1Z2R9eknzYkp5oA_JBiuKvG4TpiDg>
+    <xmx:jOY3a51i6bQmacTErNFtnFnriCkuqdPxOdnzU1ahZ1Bq2OrPmc314A>
+    <xmx:jOY3a1RSNPXAGvym9q-TM7-qS3eW3rmizqoflR9gyBRIUkX-mIf8GQ>
+    <xmx:jOY3a9QNGUYRNVX6O0yhjqjNk9EX3_WoFU7rFVQpmYrBJw01DS1aeg>
+    <xmx:jOY3a7HJruiPfzVH_dyJHNwHt_FFnz8TfTMWr4W11pJ9_31Gn2Hvu1fc>
 Feedback-ID: i001e48d0:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 1 Jan 2027 12:46:45 -0500 (EST)
+ 1 Jan 2027 12:46:49 -0500 (EST)
 From: Val Packett <val@invisiblethingslab.com>
 To: 
 Cc: Val Packett <val@invisiblethingslab.com>,
@@ -121,9 +121,9 @@ Cc: Val Packett <val@invisiblethingslab.com>,
 	xen-devel@lists.xenproject.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 1/5] xen/grant-table: fix tail run pointer off-by-one
-Date: Fri,  1 Jan 2027 14:45:48 -0300
-Message-ID: <20270101174635.42972-2-val@invisiblethingslab.com>
+Subject: [PATCH 2/5] xen/grant-table: fix tail run corruption
+Date: Fri,  1 Jan 2027 14:45:49 -0300
+Message-ID: <20270101174635.42972-3-val@invisiblethingslab.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20270101174635.42972-1-val@invisiblethingslab.com>
 References: <20270101174635.42972-1-val@invisiblethingslab.com>
@@ -138,46 +138,149 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-gnttab_size points one slot too far, so seq_count undercounts by one
-and the first new ref is skipped over and wasted. Use last_free instead.
+When importing udmabufs into virtio-gpu in a Xen guest to share them
+with the host, a NULL pointer dereference would sometimes happen in:
+
+  (inlined: get_free_entries_seq)
+  gnttab_alloc_grant_reference_seq+0x2e0/0x350
+  xen_grant_dma_map_phys+0xbc/0x1d0
+  xen_grant_dma_map_sg+0x7d/0x130
+  dma_map_sgtable+0x1d/0x30
+  dma_buf_map_attachment+0x7e/0x240
+  virtgpu_dma_buf_import_sgt+0x4b/0x130 [virtio_gpu]
+
+The issue was that when get_free_entries_seq's fast path consumed the
+tail run exactly to the end, last_free would point at a ref that's now
+been allocated (while *tail_ptr correctly became LIST_END). As a result,
+the next fast-path get_free_entries_seq call would get an overcount from
+get_seq_entry_count and index past gnttab_size.
+
+Track the owner of the slot tail_ptr points to (the predecessor) in a
+separate variable, and use it in the fast path to recover last_free.
 
 Fixes: 02a9e681a3f7 ("xen/grants: support allocating consecutive grants")
 Cc: stable@vger.kernel.org
 Signed-off-by: Val Packett <val@invisiblethingslab.com>
 ---
- drivers/xen/grant-table.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/xen/grant-table.c | 35 +++++++++++++++++++++++++++++------
+ 1 file changed, 29 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/xen/grant-table.c b/drivers/xen/grant-table.c
-index fc18fe4cf7a3..ea950a46ea0d 100644
+index ea950a46ea0d..fc35a852572d 100644
 --- a/drivers/xen/grant-table.c
 +++ b/drivers/xen/grant-table.c
-@@ -286,7 +286,10 @@ static int get_free_entries_seq(unsigned int count)
- 		ret = get_free_seq(count);
- 		if (ret >= 0)
- 			goto out;
--		ret = gnttab_expand(count - get_seq_entry_count());
-+		if (gnttab_last_free == gnttab_size - 1)
-+			ret = gnttab_expand(count - get_seq_entry_count());
-+		else
-+			ret = gnttab_expand(count);
- 		if (ret < 0)
- 			goto out;
+@@ -89,6 +89,11 @@ static unsigned int nr_grant_frames;
+  * of consecutive free grants ending with gnttab_last_free. This pointer is
+  * updated in a rather defensive way, in order to avoid performance hits in
+  * hot paths.
++ * gnttab_tail_pred is the grant ref owning the slot gnttab_free_tail_ptr
++ * points to, or GNTTAB_LIST_END if it points at gnttab_free_head (or is
++ * NULL). It is needed to retreat gnttab_last_free when the consecutive
++ * tail run is consumed in full; the slot owner cannot be recovered from
++ * the pointer without scanning gnttab_list.
+  * All those variables are protected by gnttab_list_lock.
+  */
+ static int gnttab_free_count;
+@@ -96,6 +101,7 @@ static unsigned int gnttab_size;
+ static grant_ref_t gnttab_free_head = GNTTAB_LIST_END;
+ static grant_ref_t gnttab_last_free = GNTTAB_LIST_END;
+ static grant_ref_t *gnttab_free_tail_ptr;
++static grant_ref_t gnttab_tail_pred = GNTTAB_LIST_END;
+ static unsigned long *gnttab_free_bitmap;
+ static DEFINE_SPINLOCK(gnttab_list_lock);
+ 
+@@ -196,8 +202,10 @@ static int get_free_entries(unsigned count)
+ 	gnttab_free_count -= count;
+ 	while (count--) {
+ 		bitmap_clear(gnttab_free_bitmap, head, 1);
+-		if (gnttab_free_tail_ptr == __gnttab_entry(head))
++		if (gnttab_free_tail_ptr == __gnttab_entry(head)) {
+ 			gnttab_free_tail_ptr = &gnttab_free_head;
++			gnttab_tail_pred = GNTTAB_LIST_END;
++		}
+ 		if (count)
+ 			head = gnttab_entry(head);
  	}
-@@ -756,6 +759,7 @@ static int grow_gnttab_list(unsigned int more_frames)
- 	unsigned int new_nr_grant_frames, extra_entries, i;
- 	unsigned int nr_glist_frames, new_nr_glist_frames;
- 	unsigned int grefs_per_frame;
-+	grant_ref_t last_free = gnttab_last_free;
+@@ -207,6 +215,7 @@ static int get_free_entries(unsigned count)
+ 	if (!gnttab_free_count) {
+ 		gnttab_last_free = GNTTAB_LIST_END;
+ 		gnttab_free_tail_ptr = NULL;
++		gnttab_tail_pred = GNTTAB_LIST_END;
+ 	}
  
- 	grefs_per_frame = gnttab_interface->grefs_per_grant_frame;
+ 	spin_unlock_irqrestore(&gnttab_list_lock, flags);
+@@ -231,6 +240,7 @@ static int get_free_seq(unsigned int count)
+ 	grant_ref_t *last;
  
-@@ -773,7 +777,7 @@ static int grow_gnttab_list(unsigned int more_frames)
+ 	gnttab_free_tail_ptr = &gnttab_free_head;
++	gnttab_tail_pred = GNTTAB_LIST_END;
+ 	last = &gnttab_free_head;
+ 
+ 	for (from = find_first_bit(gnttab_free_bitmap, gnttab_size);
+@@ -258,13 +268,17 @@ static int get_free_seq(unsigned int count)
+ 			gnttab_last_free = from;
+ 			from++;
+ 		}
+-		if (to < gnttab_size)
++		if (to < gnttab_size) {
+ 			gnttab_free_tail_ptr = __gnttab_entry(to - 1);
++			gnttab_tail_pred = to - 1;
++		}
+ 	}
+ 
+ 	*last = GNTTAB_LIST_END;
+-	if (gnttab_last_free != gnttab_size - 1)
++	if (gnttab_last_free != gnttab_size - 1) {
+ 		gnttab_free_tail_ptr = NULL;
++		gnttab_tail_pred = GNTTAB_LIST_END;
++	}
+ 
+ 	return ret;
+ }
+@@ -296,9 +310,13 @@ static int get_free_entries_seq(unsigned int count)
+ 
+ 	ret = *gnttab_free_tail_ptr;
+ 	*gnttab_free_tail_ptr = gnttab_entry(ret + count - 1);
++	if (count == gnttab_last_free - ret + 1)
++		gnttab_last_free = gnttab_tail_pred;
+ 	gnttab_free_count -= count;
+-	if (!gnttab_free_count)
++	if (!gnttab_free_count) {
+ 		gnttab_free_tail_ptr = NULL;
++		gnttab_tail_pred = GNTTAB_LIST_END;
++	}
+ 	bitmap_clear(gnttab_free_bitmap, ret, count);
+ 
+  out:
+@@ -342,8 +360,10 @@ static void put_free_entry_locked(grant_ref_t ref)
+ 	gnttab_free_head = ref;
+ 	if (!gnttab_free_count)
+ 		gnttab_last_free = ref;
+-	if (gnttab_free_tail_ptr == &gnttab_free_head)
++	if (gnttab_free_tail_ptr == &gnttab_free_head) {
+ 		gnttab_free_tail_ptr = __gnttab_entry(ref);
++		gnttab_tail_pred = ref;
++	}
+ 	gnttab_free_count++;
+ 	bitmap_set(gnttab_free_bitmap, ref, 1);
+ }
+@@ -369,6 +389,7 @@ static void gnttab_set_free(unsigned int start, unsigned int n)
+ 	if (!gnttab_free_count) {
+ 		gnttab_free_head = start;
+ 		gnttab_free_tail_ptr = &gnttab_free_head;
++		gnttab_tail_pred = GNTTAB_LIST_END;
+ 	} else {
+ 		gnttab_entry(gnttab_last_free) = start;
+ 	}
+@@ -776,8 +797,10 @@ static int grow_gnttab_list(unsigned int more_frames)
+ 
  	gnttab_set_free(gnttab_size, extra_entries);
  
- 	if (!gnttab_free_tail_ptr)
--		gnttab_free_tail_ptr = __gnttab_entry(gnttab_size);
-+		gnttab_free_tail_ptr = __gnttab_entry(last_free);
+-	if (!gnttab_free_tail_ptr)
++	if (!gnttab_free_tail_ptr) {
+ 		gnttab_free_tail_ptr = __gnttab_entry(last_free);
++		gnttab_tail_pred = last_free;
++	}
  
  	nr_grant_frames = new_nr_grant_frames;
  	gnttab_size += extra_entries;
