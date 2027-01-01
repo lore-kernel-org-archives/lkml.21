@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798846527;
-	b=0cgUzqzXd7KSZy1oWHATFayUXo9FtuzyuPB1Vlc/LXMPlmPvgrpMpJY8dJwTNlmEa3p1
-	 CuNfaRKrQwbZUCG+WkLk/AZD/vYnUmqpCEeLSsAFr9fwJ5WpK5ICpREJMwOGoMPbkd2Nd
-	 UkQzQBFKRNigbHZOUoLCW0p8dN1PVghksdMpSRdWyDLJt2A3IkkVCYQmbPgZqTTkMKAsM
-	 diEqkYs+iXPEhx+W5dFf/HoHjRRNuCTguTmZrNEsbdDZFau8Jlv7392QgqhnGvSMuR4cn
-	 YbII6rFRF9X4KCEI+3f92AXb+NnLMxXlLyeC5wbKjG3lzbiGI83FKZ5dX28NfdKR59w==
+	t=1798846839;
+	b=0wVjhVW2IXkEG2SzY+lGKtKqwV4KimEeFFdPqJAAOwUT+yGJdpI6Tkg8lk3c3c7O0X/D
+	 8bC44vZsU3lAy3VOhBT6lfW0GKrwTSr13xQ6j+K8lutewjkveA62iiamPTzfABDqLquSa
+	 mHt732kRgb/dvxb6bM2/YWsEcXf2y3lv6yiR1I+jAGztFXAVbk/Nu8YLLZdo/CRtf1GAu
+	 TXpF0uLL72y7RePBeluuZfeKZBwbpQBDrRsNubWXEhpLH8Vk94BeRkqO29Elecf4bGew+
+	 +j2zq4YHaINv4fVI2a3WsI6am8Zt53hVKmNL+ygE2nnHmTnNQ402rbSslkeQHYOtF1g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798846527;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=lUNGuPp3cgj+rpwFOTEpJs2KrmG4Emn5ygWCy375Uuo=;
-	b=o6FNZ93Jhig4VulNC6aHNzkF34U+BuTb5q/PkVUFrdn4hhf31wMnP9b3Ew3V5vjdYp0J
-	 abTuyaTsv+qfG+ldXnGRRtKYPIA/4z0D30b2Vt+rwdtBVxlgPn+GeeXgJakh4kJBzzaB6
-	 +VUE/vvjZMe2vCGDxISZIlDdiD457LOuXLNOWxMnvDSMYVBMwUUCJDlqHqKOGLzcFytfT
-	 xZxhNhcRZa/VjxUsJHtPoLm87OjyhpTHj6225pUEL7+dmeHN7981PkvPjYlpuY5v0hf8y
-	 zlaJGuq2WPbJJmQFjcm701+tl7+Ldjk3BflQCTylRu0CgahqGKSMpdVWcvTA//D2uPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798846839;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=a3JVGJI/djgyhuaQadymQZgUKV8tcxcNYGVTN4niJa0=;
+	b=U/VzARtL2QUz3Z8bHMFzlNXf/ZwcQIqi+3mekoJSx2UhRhXVgDY/bdAyW7bkBvro5RgV
+	 bDAfli8YTAkeZWMhhuCNeA1d/24/1XaeydvD4iBJzfuQ1wzqE6PJTYRVNcqpX4VsSZTWv
+	 gNJeCHQ/0YzKYmXjy9hby5zxmahSs1+s8HmjJU9n1aIPcmNlujGkQtgses1LtxJq81+Ux
+	 YZ/alOsYOI9gtM6DV8ALNNN9aowJ95byjrZQXIhbrs5TvpI0GRWSb71c6AYGPBIG7jBQH
+	 +P4IiePf7QcmV6TWdDiC0bFBbrdoFqEyUqofrfntgy9StBcNvtRnFG9Suse0bNhsWFQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uc4oq94r;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNrbvC2a;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA316606A683;
+	Fri,  1 Jan 2027 23:40:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNrbvC2a
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798846839;
+	b=xFWbk1Yr7w+nnBDJhTcYkpt5pNVFtnUgp2qHxURULEJdiDjmCsuHv+qe55FqBda5vFOE
+	 1W/1YHRocH4Y7V9xszNtIsKtXBfVQVoQo70W82PUvQaYte574yFGY5rF8E1dDvezYLtXs
+	 oO9rZTvyz8VKI4rYFnMkITreNpmRUONfVYbM/N5jLY5S7hlvXMMcMNAu3Xdk/foIAn6Hx
+	 0XmFFhUphUFxiAx6xRiDF4d0KAmc/IBUJil76LZW6qODLxoFWTbz2hluQRlby6tq9b6AS
+	 /B1sMJzgVpaex5sBmv53DQ9fRj+G2mUkpS6jAqObVOTRy07m+UBDcSlhazXMn6eMprQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798846839;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=a3JVGJI/djgyhuaQadymQZgUKV8tcxcNYGVTN4niJa0=;
+	b=ejm7kZSL5GJ0UfPUhlDYki3xVstfsiL0tnB1i2VfVkMcqn+lOumfRWsGiMKlvCdMhHzS
+	 3sS0W/zMYzE8tbEQSl0azNPzEyqX0UEEN1C5zKK3vKyLM9CDug6WxSnQ2oKCyDIHXeA5l
+	 D2Kuj4T2g3UU/vYotnpAxGDG3tOkN0FbVEuXLBeILkBnGJZ89iFZ1vFJ+p2YCnm4XvrIM
+	 o4I5jYzC7DaZzMqYmiFxcLPcLqVJ0sKae61hZFVO+LnThhaJfS+flOgp4xDikrVeAofff
+	 C4NivL4S4Pof2tY/rO7JLMb03r4s/UaZNTDI008wnYpxIcFY8RF2KXmwOZI/dmisYgQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4122606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 23:35:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4122606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uc4oq94r
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c55abbe80d3so1249470366b.3
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 15:35:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798846525; cv=none;
-        d=google.com; s=arc-20260327;
-        b=paeMMSAoppdu0AZt+hWT3ekcLyBUBAOTKf2hsdvLiaqtXIZ3fSne3sq8bSnDFFNoAQ
-         jEA71LFi4KedS/2nQ+yDSrOeb4JqRjffUoj+6TcVIfCXfBnVZHLtGLZoJac4BG6MsmmL
-         H7tmITCphnV+e7tGq9WFwhiganiSrwfkcNlHvPMzUQpv8JW9QZpb0GNj6T5npGQmcJ75
-         Jv3i3fLK+t4oQkbjY5u/PxyD7zi7ilaK0rPBfQMqDJbzRnllxURF3Ic7AeQEXaTE3wCI
-         EFLGImag+WZp6owQTIIDVMyMdeLGnHkn6AQhWEVAAQGjV1iKPcwnlOQSmGr9tj65ZdxR
-         NXnA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=lUNGuPp3cgj+rpwFOTEpJs2KrmG4Emn5ygWCy375Uuo=;
-        fh=QPbvM0TEcQr+UcSk053qWunJsDom6N+69b3RyHWToZs=;
-        b=CfZUMs/IjlT7+qEQccVOfudCkoHOCA/b62wlSEKhuowhEbTUkjExc5+Elq4DkI6lGw
-         TWrh/7u4xv9r6x6FlJsM6cyLXHbP9e9zOflfqkJxVY3shvllJJbYw2FMX7lxPRC+8pcs
-         aYaTh5ozy6Ly41ZbMvqx9R9XkQn3pttFwwVz/WdQYNEAUyqGQrg640LFeeSZRkBAeNPD
-         yqMKqCnD3yjabqtRDDauJqL9qc+MlIm7l65rXP9E/f6r4jycRYPbhXB2RTkKMJ6Y3xZN
-         VQop/aTi7Up2waGRiKSijygew09je5rUz4Qp+mmnud/w5E/RZyetng6jRoUAsLxzmy5Y
-         UEdQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798846525; x=1799451325; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lUNGuPp3cgj+rpwFOTEpJs2KrmG4Emn5ygWCy375Uuo=;
-        b=Uc4oq94rEz661Pt0PZzI6WLyFdtllGKJd3W/p4Ub7mhkgYk7JtWkrMWyi52JmFtkOl
-         1w3lTwnxn2c9naYk5nyrYUOtlEmp+SzEqfgpwIEwAH7gIwxFUvTpGPkuzMHvap0o627u
-         T/diUITj7u2w69ALeFp8LDgTEu9+xOw7sL43jVEUxEAJozunecsaJQYud33QPaOsk7DP
-         wcKhCERFIJTUY0BTes0QqQpfBWCM6q0kFwsZHKWj69XGRvwQ1rbjykF+JzpAKWl31UR0
-         HrqRe8Q5UauLlZpePmbSZwOmLk8cquBtRHXFLaowBgW4MXDc5kNLDJ8Ta2d6ZGe0dDIN
-         fkWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798846525; x=1799451325;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=lUNGuPp3cgj+rpwFOTEpJs2KrmG4Emn5ygWCy375Uuo=;
-        b=McNutR+hYEYVqAMWpJB5xirH/pXwwtSum5+dGzm7eAIlYJpzVxWbpjNu4g+o39OYRG
-         6XYF4lXTpQnrpswGJbKWzFuqwtgzbN3npLjmXAfFn4JVZ7s9gersrGaXdE6wZCAkxBDo
-         ayWWUFgBUjt4xStiomVdxPjr+RZ7CZM8IqK37fey18QA3Q3lnbXmvZGMduQh3TAHTQiu
-         j7CKdxDnIp01vfGi/7fi9EfnfPFUI2odsrZmSoAMs9QTzPCGAIMoRSxJuD954HXJ51js
-         5HZ9lEPZaeNq7cwkqYrCfh/fv84vefgdP4S9hfjANoY4jti7Yz5K01NocufytJzXgR5T
-         VHYA==
-X-Forwarded-Encrypted: i=1; AL+hErH3U22Lqx9rL1D8tz/jcQ1bwd+crR2yyTrfSqYOQv2xoxvvNVBWn1Ae3nmw+5PXxm63/wjkkj3tVq7H5DU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGonbi2vvTescgtZUl6FtI9PGNdn++hDCX5K5ZZsNPZ9RRfAmuK
-	d/oLWd8c1ZDOiNd4xdw6GFmqNgjtkvZrJ5SYx3VxZUBhnqEqaS0YETsNiA/al4cR4d5f09J3bLy
-	zspLogcZfX2z34YWaYhzQnv+MbVgZgto=
-X-Gm-Gg: AZFdTZfuGc649X/baKP4B0Kacb/JxNcLZ3KJ/iWIjA0q+5gPqW2xxhi4oMTbL92Np2j
-	fnQKC+5u4/oIOgk5OeETcJahkd2rrjptnuyaNUE/1XZ0lQJjCQ8WchWSMyu3jlBJpFXYwSaJddg
-	LInT1uJ5wblHxZvbCr/UxrjMQNAXUoE2L+TIXQUniIt8kFTq0Db+cZ+LcZf392A1JNZtx/PDqg4
-	6xeYcnojPbgssi6GC9XmaFgVOwJX9yIDSCRLL1rmgVYj2vbXqNtAYzFP39CbFFyeyRU5+k1XwGC
-	k6k14XGlxwkJle9B74PwmYkFBsS5NWcHfUYZOCYAGjTuf42nZFKhX3ClSp6cWO+4tS7JAhoTYHb
-	Uqi4O1n9Uspf0bVFn7y3WHvFO7yjp/YNfDDOq9K373sUA8NBbeM+GLNlwtosgb+4TGcIRtcd5ki
-	3rfgMrD2Q4GbFxooQ=
-X-Received: by 2002:a17:907:cf87:b0:c56:8cdc:84d1 with SMTP id
- a640c23a62f3a-c59ea5fee3amr1673745566b.2.1798846525000; Fri, 01 Jan 2027
- 15:35:25 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2A7C31F000C4;
+	Fri,  1 Jan 2027 23:40:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798846839;
+	bh=a3JVGJI/djgyhuaQadymQZgUKV8tcxcNYGVTN4niJa0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=KNrbvC2aOyyrXqD5Kd7P4mAuZnFJRytT2Rl4HWKqc9N8BcbW3uBUIkI4PnN5qji2w
+	 5pDvn9tIhDmGAbxPbSEItKbMKn3iubnCZSV7mDec3i5789DIBSiA7pwwlC/L6v3SYI
+	 81BtVkOAf+DISG1mVnMnnqSfT93MSfAwYicD1s3DoKGABKJILc0u5QF+oFC8nmI8au
+	 aphAh7NqlYhX3R8B9dbg0g5fA1LvLvvevD0Ki2D23IBMw2jocZ5WMpB8mf/Wq8c4WG
+	 o/b5AVY5vv6be0HphZzPfdvb3WBLhOxB3wyRGobv52jpc/0BX0FHS57U74iv46dZXc
+	 S4p5Tc3vbiSSw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A9E3359372;
+	Fri,  1 Jan 2027 23:40:38 +0000 (UTC)
+From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
+Date: Fri, 01 Jan 2027 23:40:25 +0000
+Subject: [PATCH 1/6] libceph: define CRUSH MSR rule opcodes, types and map
+ tunables
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,169 +83,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com> <d369538d-bee2-4550-a661-983e4be1aa1e@yahoo.com>
-In-Reply-To: <d369538d-bee2-4550-a661-983e4be1aa1e@yahoo.com>
-From: Luiz Angelo Daros de Luca <luizluca@gmail.com>
-Date: Fri, 1 Jan 2027 20:35:12 -0300
-X-Gm-Features: Aa3M54qxADXwc9fsEYOKSsm9oBQDRLKMZGaVpx8v6edRJ8htS9LCvqDupsI2GKg
-Message-ID: <CAJq09z76+qiND+zmEUH2g7Ji7v4+EUm-PdkFmLtmubxd9-j1hw@mail.gmail.com>
-Subject: Re: [PATCH net-next v25 04/15] net: dsa: realtek: rtl8365mb: set
- speed for family D
-To: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org, 
-	davem@davemloft.net, edumazet@google.com, pabeni@redhat.com, 
-	linux@armlinux.org.uk, maxime.chevallier@bootlin.com, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, alvin.sipraga@analog.com, gusfmora@gmail.com, 
-	kuncy7@gmail.com, fabianotassotti@gmail.com, gabonpivovich@gmail.com, 
-	contact@c127.dev, o.rempel@pengutronix.de
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-libceph-crush-msr-v1-1-6ac953081b7b@uk.ibm.com>
+References: <20270101-libceph-crush-msr-v1-0-6ac953081b7b@uk.ibm.com>
+In-Reply-To: <20270101-libceph-crush-msr-v1-0-6ac953081b7b@uk.ibm.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Alejandro Pacheco <ale@alepacheco.dev>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Alex Ainscow <aainscow@uk.ibm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798846836; l=1970;
+ i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
+ bh=yYlMMYacY0SEJJLACdl/yRsQvHuE1ejVkVtALNV4u1s=;
+ b=x/1V6aMHKp4Hy1YB4oGJnzfRFThWGRJWrvbAZ5EMTBw5TsYKpWh2NC2CTUrAGNzfs5ENwYReY
+ BZBXg38k/wUAiLvqre90+W1BPxq1rUa1NvXJYQRBsjasDmQJPJvhoUA
+X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
+ pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
+X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
+ auth_id=1568
+X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
+Reply-To: aainscow@uk.ibm.com
+Content-Transfer-Encoding: 7bit
 
-> --- a/drivers/net/dsa/realtek/rtl8365mb.h
-> +++ b/drivers/net/dsa/realtek/rtl8365mb.h
-> @@ -23,6 +23,10 @@ struct rtl8365mb_family_info {
->  const struct rtl8365mb_family_info *
->  rtl8365mb_get_family_info(struct realtek_priv *priv);
->
-> +int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-> +                                    bool link, int speed, int duplex,
-> +                                    bool tx_pause, bool rx_pause);
-> +
->  static inline bool rtl8365mb_is_d(struct realtek_priv *priv)
->  {
->         return rtl8365mb_get_family_info(priv)->family == RTL8365MB_FAMILY_D;
-> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-> index d124702..5c2e470 100644
-> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-> @@ -346,6 +346,8 @@
->  #define RTL8365MB_PORT_SPEED_10M       0
->  #define RTL8365MB_PORT_SPEED_100M      1
->  #define RTL8365MB_PORT_SPEED_1000M     2
-> +#define RTL8365MB_D_PORT_SPEED_2500M   5
-> +#define RTL8365MB_D_PORT_SPEED_MSB_MASK        BIT(2)
->
->  /* External interface force configuration registers 0~2 */
->  #define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG0               0x1310 /* EXT0 */
-> @@ -364,6 +366,26 @@
->  #define   RTL8365MB_DIGITAL_INTERFACE_FORCE_DUPLEX_MASK                BIT(2)
->  #define   RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK         GENMASK(1, 0)
->
-> +/* bits[13:12]; bit 13 reserved, no defined speed value uses it yet */
-> +#define   RTL8365MB_D_DIGITAL_INTERFACE_FORCE_SPEED2_MASK      GENMASK(13, 12)
-> +
-> +#define RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG_BASE           0x12c0
-> +#define RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG(_port) \
-> +               (RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG_BASE + (_port))
+From: Alex Ainscow <aainscow@uk.ibm.com>
 
-Are these really digital-interface-only registers? The vendor SDK names
-them MAC_FORCE (0x12c0 + port covers all ports 0..7). Also, please keep
-the naming consistent between the two pairs (_REG_BASE/_REG vs
-_EN_BASE/_REG_EN).
+CRUSH multi-step-retry (MSR) rules, used by erasure-coded and stretch
+placement, add three rule step opcodes (SET_MSR_DESCENTS,
+SET_MSR_COLLISION_TRIES, CHOOSE_MSR), two rule types (MSR_FIRSTN,
+MSR_INDEP) and two crush_map tunables (msr_descents, msr_collision_tries).
+Define them in crush.h to match the userspace CRUSH; the decoder
+(osdmap.c) and the mapper follow in later patches.
 
-> +
-> +#define RTL8365MB_D_DIGITAL_INTERFACE_FORCE_EN_BASE            0x12c8
-> +#define RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG_EN(_port) \
-> +               (RTL8365MB_D_DIGITAL_INTERFACE_FORCE_EN_BASE + (_port))
-> +
-> +/* Per-port force-mode enable. The vendor RTL8367D API
-> + * (dal_rtl8367d_port_macForceLink_set()) treats it as an on/off switch for
-> + * the whole forced configuration: all bits set when the MAC is forced, zero
-> + * when it is not. The meaning of the individual bits is not documented.
-> + * This driver always forces the MAC, as on family C, so all bits are set
-> + * on every call, including link down.
-> + */
-> +#define RTL8365MB_D_DIGITAL_INTERFACE_FORCE_EN_ALL_MASK        GENMASK(15, 0)
-> +
->  /* CPU port mask register - controls which ports are treated as CPU ports */
->  #define RTL8365MB_CPU_PORT_MASK_REG    0x1219
->  #define   RTL8365MB_CPU_PORT_MASK_MASK RTL8365MB_PORT_MASK
-> @@ -1729,6 +1751,92 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
->         return 0;
->  }
->
+Written with the help of Claude Code, an AI coding assistant.
 
-This is only used inside rtl8365mb_main.c and converted back to static in
-patch 15. Avoid exporting it temporarily in rtl8365mb.h just to silence
-the unused-function warning; static __maybe_unused is cleaner (or
-introduce it when it is first wired up).
+Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
+---
+ include/linux/crush/crush.h | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
-> +int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-> +                                    bool link, int speed, int duplex,
-> +                                    bool tx_pause, bool rx_pause)
-> +{
-> +       u32 r_tx_pause;
-> +       u32 r_rx_pause;
-> +       u32 r_duplex;
-> +       u32 r_speed;
-> +       u32 r_link;
-> +       int val;
+diff --git a/include/linux/crush/crush.h b/include/linux/crush/crush.h
+index 7d243b9b1093..8e52fe745a5f 100644
+--- a/include/linux/crush/crush.h
++++ b/include/linux/crush/crush.h
+@@ -62,7 +62,13 @@ enum {
+ 	CRUSH_RULE_SET_CHOOSE_LOCAL_TRIES = 10,
+ 	CRUSH_RULE_SET_CHOOSE_LOCAL_FALLBACK_TRIES = 11,
+ 	CRUSH_RULE_SET_CHOOSELEAF_VARY_R = 12,
+-	CRUSH_RULE_SET_CHOOSELEAF_STABLE = 13
++	CRUSH_RULE_SET_CHOOSELEAF_STABLE = 13,
++
++	CRUSH_RULE_SET_MSR_DESCENTS = 14,
++	CRUSH_RULE_SET_MSR_COLLISION_TRIES = 15,
++
++	/* choose variant without FIRSTN|INDEP */
++	CRUSH_RULE_CHOOSE_MSR = 16
+ };
+ 
+ /*
+@@ -95,6 +101,13 @@ struct crush_rule {
+ 
+ 
+ 
++enum crush_rule_type {
++	CRUSH_RULE_TYPE_REPLICATED = 1,
++	CRUSH_RULE_TYPE_ERASURE = 3,
++	CRUSH_RULE_TYPE_MSR_FIRSTN = 4,
++	CRUSH_RULE_TYPE_MSR_INDEP = 5
++};
++
+ /*
+  * A bucket is a named container of other items (either devices or
+  * other buckets).  Items within a bucket are chosen using one of a
+@@ -268,6 +281,11 @@ struct crush_map {
+ 	 * device fails. */
+ 	__u8 chooseleaf_stable;
+ 
++	/* total descents for MSR rules */
++	__u32 msr_descents;
++	/* local collision retries for MSR rules */
++	__u32 msr_collision_tries;
++
+ 	/*
+ 	 * This value is calculated after decode or construction by
+ 	 * the builder. It is exposed here (rather than having a
 
-u32 val;
+-- 
+Git-155)
 
-> +       int ret;
-> +
-> +       if (!rtl8365mb_get_port_extint(priv, port))
-> +               return -ENODEV;
-> +
-> +       if (link) {
-> +               /* Force the link up with the desired configuration */
-> +               r_link = 1;
-> +               r_rx_pause = rx_pause ? 1 : 0;
-> +               r_tx_pause = tx_pause ? 1 : 0;
-> +
-> +               if (speed == SPEED_2500) {
-> +                       r_speed = RTL8365MB_D_PORT_SPEED_2500M;
-> +               } else if (speed == SPEED_1000) {
-> +                       r_speed = RTL8365MB_PORT_SPEED_1000M;
-> +               } else if (speed == SPEED_100) {
-> +                       r_speed = RTL8365MB_PORT_SPEED_100M;
-> +               } else if (speed == SPEED_10) {
-> +                       r_speed = RTL8365MB_PORT_SPEED_10M;
 
-A switch (speed) (and switch (duplex) below) would be cleaner than a
-chain of if/else if.
-
-> +               } else {
-> +                       dev_err(priv->dev, "unsupported port speed %s\n",
-> +                               phy_speed_to_str(speed));
-> +                       return -EINVAL;
-> +               }
-> +
-> +               if (duplex == DUPLEX_FULL) {
-> +                       r_duplex = 1;
-> +               } else if (duplex == DUPLEX_HALF) {
-> +                       r_duplex = 0;
-> +               } else {
-> +                       dev_err(priv->dev, "unsupported duplex %s\n",
-> +                               phy_duplex_to_str(duplex));
-> +                       return -EINVAL;
-> +               }
-> +       } else {
-> +               /* Force the link down and reset any programmed configuration */
-> +               r_link = 0;
-> +               r_tx_pause = 0;
-> +               r_rx_pause = 0;
-> +               r_speed = 0;
-> +               r_duplex = 0;
-> +       }
-> +
-> +       val = FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_TXPAUSE_MASK,
-> +                        r_tx_pause) |
-> +             FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_RXPAUSE_MASK,
-> +                        r_rx_pause) |
-> +             FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_LINK_MASK, r_link) |
-> +             FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_DUPLEX_MASK,
-> +                        r_duplex) |
-> +             FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK,
-
-> +                        r_speed &
-> +                        RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK);
-
-Use FIELD_GET() with a value mask (e.g. RTL8365MB_D_PORT_SPEED_LSB_MASK)
-instead of bitwise &. RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK is a
-register field mask and only works here by luck because it starts at bit 0.
-If the line exceeds the column limit, use a temporary variable.
-
-Best regards,
-
-Luiz
