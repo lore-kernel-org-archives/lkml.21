@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762832;
-	b=Jxk63Us5mvDmk5E3d8e070VAvTMgaorrcOhlXoV2T+6SfgwePa4+lkM03evpxzfFzh5H
-	 lEMDxUhkIsigZ5ClytkLMKLyYDHXgK8fLA1nq8PrpauWUWrGll67lOSqJunE7nH/qqj0B
-	 z4qLcW9S6P2kAehPLOFYAyXt83voWmFL1Cp27mmEtSuHA2/1zn7FlNdYQHpnxq8JfhZTI
-	 PAEITHC3BUMe5BS5Fafiv+GCPTvRP0WFS3HFta+Cs87xsmVYQmqosbVaWgbuu4PBtugvf
-	 KLaRYbZUbQk02XFyAAbhaKRZZfuM3VrvUXY7OaMUReeSKx4b/MWoDDZ0GnN6B0SfjSQ==
+	t=1798762846;
+	b=cRaRRo8W+Ydz07AD2y2fsdQviDq+lG+yacDtvABARIEno8IwrTo9SkEJ/oFQe0bRQueV
+	 4Owy03C/Sf4rTFjKLIih8k78JAbPWd+pyjsgFgtra60Sbvg3QGrJeaHVl8uciEGbepklJ
+	 N6n6j/A6GnCKQYHKQheKvPwuLjYaPfcnCXfPCDe55SV+OhRn4Tzgqt87fEzJ3U0MqIspk
+	 H0nL0LZTnBpA9c67Br8IkRbbFZtm14+9zNUnBbib+Aldn+leVw6iM2NTm0UciB4Nv6+dz
+	 N7QsiZlHxXJ0iYcX3UBTBNGaNtt47B3jYzwpyTL7h1xrR9Vc/lqrmzfHNv3Yyqxp2aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762832;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=kDVxQ3qatxhwZoqXcy0EXpeqbGJ7r6F3+yeeGkBmOuA=;
-	b=nqmujipu2LWz+G6k4SoLpwLgKpzxu55psib81ver1eJ1cTLR2B4tRq36sIn8TNH+dTGf
-	 h4jpJZjLxNSlfpqKysEvT/snAy1JnH4NAslSp4YIIaApR3za8pCq63K1mpMpxO1zxB1Rw
-	 ltH9GxPsWQVCFLqn8YE/MOcbjpxpflRbmLMhamra1xw2vTBWVU41BFHT6Ym59j4Ely6+g
-	 tzboY5LcKTx9SUALQ8Zu6vWK8fEr8sckrSgF1q/6ETlbUgihAwMqH4KpJrAGHqpbaQNpL
-	 hCX27qFk2+67HigUfKuw3G5cerOzk7wQqs67RyWKkvKi+CfC3cdS9e96iTzCNZh2LxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762846;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=/k5zorNro95YuL4pQS3e88o4TkzNdF/c2iIcy6nTJD4=;
+	b=XfrYzJC/9qvV1MPL+SI4IBNUXS6f4oDay6OV30Az4Aa99jw0ecDZXMR6gasiYVuqGYot
+	 AjpSP1gFm8orKmBgDhf1gTuDV8R2KX9R+7MSgAJgGtOsYE3I5+xEWUAdYDPOTB/KEQ0lB
+	 7qHV26GJuznpFQnjqU2kfrOKwBknsWdS+7Ix8C5Sinqc8dIvje6oPC6NYHAIbGeDU9zSD
+	 fKe22Me0Zvnpa1fWvMUCWmZwGuRCc7Rqaj9rqpZhEdpkAhonF0xjT+VkM7b+qqnsYNZk+
+	 5VMesRAZpIGr/zntM/J0c7roWo2+ryAxbiBF86h25wBH1FVN0gZDziqY/E3+vWyKwXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z7A4JQEm;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PGg7H71g;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C22606A688
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:20:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95C22606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB274606A684
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:20:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB274606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z7A4JQEm
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PGg7H71g
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bf4c07bef1so1592415e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:20:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798762832; x=1830298832;
-  h=date:from:to:cc:subject:message-id;
-  bh=kDVxQ3qatxhwZoqXcy0EXpeqbGJ7r6F3+yeeGkBmOuA=;
-  b=Z7A4JQEmhzl6tLQi/aKk6OSeOUOiSBAlbmL2fEsmpGKutK1tySnlpJGQ
-   wO+oo/fU8QB3mj/EgSiPdzKRl5XFx/K8pFVJPWVmXT616ZasMbSZ55cUM
-   h3h+M+xZnYVvqPIWeW2gxk9h0RdWNz499f6ZOJvgW8TBIFp2i58CzB3h5
-   4Llif+WKUK6/seCKO0eofKbc1B1tvoulNTp0qbYtTLTyvQa+kVzdb52C7
-   jgPrBOXqTAHMTXXr/e2eZra9FK7w12t1m408SHNXTo9MrHriQzLONUy8M
-   nV1LtmAU2JY5Cls45A/j4n3r629gMxEDIVheHaCnp2ZoX6aSn8gpnjSWn
-   A==;
-X-CSE-ConnectionGUID: GJJA322TR2mMykrukRk4eA==
-X-CSE-MsgGUID: A/DbJgIAQMCmfZrrcloNDQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7726244"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7726244"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 16:20:32 -0800
-X-CSE-ConnectionGUID: okETb9iNSX6NJ04zvX+ylA==
-X-CSE-MsgGUID: gN5AxCSVQr6TzwP3qlZ4oA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="21677952"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 31 Dec 2026 16:20:30 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjQNf-000000000ix-28hw;
-	Fri, 01 Jan 2027 00:20:27 +0000
-Date: Fri, 01 Jan 2027 01:19:50 +0100
-From: kernel test robot <lkp@intel.com>
-To: Daejun Park <daejun7.park@samsung.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Chuck Lever <cel@kernel.org>,
- Benjamin Coddington <bcodding@hammerspace.com>
-Subject: fs/nfsd/nfs4layouts.c:1068:1-20: nfsd4_fence_backoff()
- asserts &ls->ls_lock is held but lacks __must_hold(&ls->ls_lock) or
- __must_hold_shared(&ls->ls_lock)
-Message-ID: <20270101011652.OSE59Yrz-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1798762844; x=1799367644; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/k5zorNro95YuL4pQS3e88o4TkzNdF/c2iIcy6nTJD4=;
+        b=PGg7H71gknHz7ab3yioEHmOS6vezEl5BmiQSIM2JOWx/9bujUOB7qoXytP7KN2sS1f
+         lSXzTUAYcKr91jOeC5PkUYXikom87ltQMygX/wuqX33D35/yACbfSXLqZlc6M1bCp6He
+         oowZFU4m1CW0OmzSGJ0wHgdPv73+iByfWRvJWNQjjmP2RNQnTsA1BadY3Wvf/L6Y/Vhn
+         b5ZDKBztxY50XmjLk+nBZtvWs2d4dEXCU8a2xxbDtBuX2qN3/Iny2pn2zd6Hb5T2MR9E
+         gFpldsTFKq9qb+PbHLjD2R9P8MNysawqwuFAuXgTTXtUMsYivHhpK0wXyfi6mrOzYynd
+         mC5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798762844; x=1799367644;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/k5zorNro95YuL4pQS3e88o4TkzNdF/c2iIcy6nTJD4=;
+        b=m2GivXXNorHIeLptkTWvPD+luUoTBG2u9uHE9W3ZbV7vxQpbS++ztN8qRHT4fjyNhu
+         s5pP8Uep19c8M5BFhRmMwt2Novb1FoABCfam+mNKkikKCWMkoUqdWSl0JM+PfmxNz9+Y
+         GHgkmEgCEmvPNlMb5Nhm4YmnO/3x/w5eKQZ/aXYx6KhWQUyLV45uCjaeoYE3dCs5O6fF
+         z3py48WwiHaQImKxfugx/YrWmEq7r5YjxGGblJ2eaobbV/Xn3yPmCVVHzdceMxhAV35r
+         8LicmmpSZIXPgXPnWX/7zfeKlXwf3AWWryR5fxvAYahmQ0VKEnCliiOmdxXzD5zpbdGh
+         q70Q==
+X-Forwarded-Encrypted: i=1; AL+hErFWxm1hkVz9O45Hzit/d7Se8/ZcVVC8V1A2sV/DdhjYFV58066pXWcFC0lQGwM/ozJL/TmxBhfkWrEsSSg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+Uv9Hq7AzYZc/kFt2nhnJi9fmiknt8DZhuZhYeRpYXyC8ZMvi
+	JYHbOhLnCOa4oAenOH8bfXLbSK8coFJ/yzajasiwdKuPM2fFKyVBh5/Y
+X-Gm-Gg: AZFdTZcN7u4uFP4SgfJyxdcGLJ6z4VqZ86WiVfxBuxTju2ODCnp45/fBCoQ4QtL675S
+	Ryd+75xhFFTnsqM2+jRb5IluHUcDBFTw7MGFuGsoyxbsAxBwBRPXLOYFThNHmXWyJ3zTGBK84bI
+	Qh2BC3BEd9ezrfn215oTnkHGRRLAqIvfGedhb9CirP4ad1vQjvWoh84RwcmH0nc60MZbLHqrHyM
+	AZ/Hr2YKTzuS58x9iAlPbOJA9r87n/+3xVDZeln/0GuGRriAmYPGttAybPNlmKby8W6axKNxi43
+	exJnkhGDk1KXv8TvLhExeGCXWjyQOsCHMu0jhpgaq0fFLQN7otrT5AYSswiw5ycJz787/2UrO57
+	qi21AwtM0KNvGFoM8xlYuGGU/F+hrQxWtLJQ7SADTCtqfFh90ZZvPsTNUEEPtSnMapJUvbLTjjA
+	2KECWLZ2FqIrkTTjG2Nzm8BRegRcJH0hL6jod6EwjbGjCiOqBEcOukDxdqfu2HMDQrhjv8nXKaF
+	n0gaqjn8LextPfvVxr2SleIci0tKTQekop8aBKIhJKNepDpy+IsE74r8Mnv6UoFhFbzQvbd5Yj1
+	U3LWugHIYTy8RkewGDca4G81lViBl+TjI6A4j+Cmi+sQmzT2g0BGJPs60w==
+X-Received: by 2002:a05:600c:8b71:b0:4bd:c099:7cba with SMTP id 5b1f17b1804b1-4bdcf8dca05mr469360525e9.31.1798762844166;
+        Thu, 31 Dec 2026 16:20:44 -0800 (PST)
+Received: from [192.168.0.13] ([24.133.120.15])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm887858945e9.1.2026.12.31.16.20.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 16:20:43 -0800 (PST)
+From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+Date: Fri, 01 Jan 2027 03:20:37 +0300
+Subject: [PATCH] wifi: mt76: mt7925: Only walk the linear part of probe
+ frames
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,39 +91,97 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20270101-mt7925-p2p-headlen-v1-1-ee96681a4bf9@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CMBBG4Vchs3YSOlwUX8W4wPIXxmhtWjQmh
+ He3wvJbnLNQQlQkOhcLRXw06ctnmENBdur9CNYhm6SU1khl+DkfO2k4SOAJ/fCA5651rq5sfTI
+ lKIchwul3m16uu9P7doed/yda1x8V9w4EdgAAAA==
+X-Change-ID: 20261231-mt7925-p2p-headlen-96ff43c4810e
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Ryder Lee <ryder.lee@mediatek.com>, 
+ Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ James-LY Huang <james-ly.huang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762842; l=2843;
+ i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=8opIOkyiCaDyeM9MtQns5rUIJqXmbzYNEXVNlqmvpWA=;
+ b=qe+3flqVBdiMQoDEz+vcMIrLOnHj/uzaEDc3H1Yug2IyU6BsYpqWByg2nd5vyldd9GQDqFpBs
+ vD9LHektfeuAwVcQqJOGLdE6ZMOoqnO5YvaDWDLG9MZ1ZAMak+yXRNX
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
+ pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: ce46c3c3a2c91b7a4bfced04c18978b926031cd8 nfsd: run the fence script when a block layout lease break times out
-date:   3 weeks ago
-config: x86_64-randconfig-2105-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101011652.OSE59Yrz-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+mt7925_rx_drop_p2p_probe_resp() looks for the P2P and channel elements
+of a probe response through skb->data, with the element length taken
+from skb->len. On MMIO, frames that don't fit in the first RX buffer are
+continued in page fragments by mt76_add_fragment(), so skb->len can be
+larger than the linear part, and the element walk then reads past it,
+into skb_shared_info and beyond. A probe response larger than the first
+RX buffer, received while scanning or during a remain-on-channel, is
+enough.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: ce46c3c3a2c9 ("nfsd: run the fence script when a block layout lease break times out")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101011652.OSE59Yrz-lkp@intel.com/
+Bound the walks by skb_headlen() instead. Elements in the fragments are
+then not seen, which only means such a frame is not dropped here and is
+handled by mac80211 as before this check existed.
 
-cocci warnings: (new ones prefixed by >>)
-   fs/nfsd/nfs4layouts.c:424:1-20: nfsd4_recall_file_layout_locked() asserts &ls->ls_lock is held but lacks __must_hold(&ls->ls_lock) or __must_hold_shared(&ls->ls_lock)
->> fs/nfsd/nfs4layouts.c:1068:1-20: nfsd4_fence_backoff() asserts &ls->ls_lock is held but lacks __must_hold(&ls->ls_lock) or __must_hold_shared(&ls->ls_lock)
+Fixes: bf9493ce214b ("wifi: mt76: mt7925: drop probe frames received on a foreign channel")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
+---
+The read is out of bounds but only steers the drop decision, so nothing
+leaks; KASAN may still flag it. New in this merge window, so no stable
+tag. James, Cc'ing you as the author of the P2P series.
 
-vim +1068 fs/nfsd/nfs4layouts.c
+Based on current mainline (f69035c81d). Build-tested with LLVM=1 W=1 on
+x86_64. Not tested on hardware.
+---
+ drivers/net/wireless/mediatek/mt76/mt7925/p2p.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-  1065	
-  1066	static unsigned int nfsd4_fence_backoff(struct nfs4_layout_stateid *ls)
-  1067	{
-> 1068		lockdep_assert_held(&ls->ls_lock);
-  1069		if (!ls->ls_fence_delay)
-  1070			ls->ls_fence_delay = HZ;
-  1071		else
-  1072			ls->ls_fence_delay = min(ls->ls_fence_delay << 1,
-  1073						 MAX_FENCE_DELAY);
-  1074		return ls->ls_fence_delay;
-  1075	}
-  1076	
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/p2p.c b/drivers/net/wireless/mediatek/mt76/mt7925/p2p.c
+index 042a05de24..7dba97d0c3 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/p2p.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/p2p.c
+@@ -167,11 +167,15 @@ mt7925_rx_drop_p2p_probe_resp(struct mt792x_dev *dev, struct sk_buff *skb,
+ 	    !test_bit(MT76_STATE_ROC, &dev->mphy.state))
+ 		return false;
+ 
+-	if (skb->len <= hdr_len)
++	/*
++	 * Large frames are received into page fragments, so only the linear
++	 * part can be walked through skb->data.
++	 */
++	if (skb_headlen(skb) <= hdr_len)
+ 		return false;
+ 
+ 	ies = mgmt->u.probe_resp.variable;
+-	ies_len = skb->len - hdr_len;
++	ies_len = skb_headlen(skb) - hdr_len;
+ 
+ 	if (!cfg80211_find_vendor_ie(WLAN_OUI_WFA, WLAN_OUI_TYPE_WFA_P2P,
+ 				     ies, ies_len))
+@@ -253,7 +257,8 @@ mt7925_p2p_rx_drop_chan_mismatch(struct mt792x_dev *dev, struct sk_buff *skb)
+ 	struct mt76_rx_status *status = (struct mt76_rx_status *)skb->cb;
+ 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
+ 
+-	if (skb->len < sizeof(struct ieee80211_hdr_3addr) || !status->freq)
++	if (skb_headlen(skb) < sizeof(struct ieee80211_hdr_3addr) ||
++	    !status->freq)
+ 		return false;
+ 
+ 	if (ieee80211_is_probe_resp(hdr->frame_control))
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261231-mt7925-p2p-headlen-96ff43c4810e
+
+Best regards,
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
+
