@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827811;
-	b=Buoyyqs2DSAUR6UqxEYgqRoEYTibhvm8RKNtV+gkOEArwqdKSw4AtjsCF8ipEG2hK2Hs
-	 e1aKdNk2p6jvXOoNr3B+oTVyEGe6jeWAiOv0O+cNLXQ3aad+EWQQBAhInNijU16/NK0sg
-	 IYco6S9CIIeyZcU4OeFWzWtWX5+u71B5bpbXQj41TKkaae88T1b2O6KIWBcicRdFAnkI6
-	 1XiOFpAA+i67IMCIAktFkQtLy9DawrxWsdhVZYJsteQT0q4PYuZoM3JaJK1JE4uxN7jik
-	 vQNYMnlN0G0x7N9B/qu9nVRjDwbQ883GnZu6a6DRgg6JumNfvJEyMMneD/Xd9LUf55A==
+	t=1798827808;
+	b=t0ZXPHWEW4W060OHoMV4+zMQNUuI7n4oeKRKb0NH1tW9w33CXuYdRT+QyCg1tXd7u1iH
+	 MJjI1axZCCAnNjP3qF7bqisWGm0Oo0n6lEpfTNH/eQ+QYJeIax6XGo5oTWlyS2GN+zdKx
+	 A9vUKZ5Sc/PraT4LpI8pdGWlFrFcye7A2URKzG1cJOfQllnTjBMAmjVRyJ2EGoTgfqwSh
+	 9Sw1ugHULf99lrTzgEDbSY5wcN+eaYLwhIcN/PTwNgohPmMVxFpbCPIWlciLJqnwyH1WJ
+	 a2EQQ9jRzXEsstspx7cTm6/kgMKTBxxl6Ov9b5MOFR+gEyii8Jbm19LkD8F+BKExbTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827808;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aPhZwg0c/JiF3P1Q5aQXduCfgRh+ld5lVP9eVVOwTDE=;
-	b=Pxdq6THg8fXNH/Bwt8dwTpSa2KTqbGtqLHfzSOPYoeyYWexcqcV2WL0mPF03azW6BHYM
-	 FrrNt6Q50X3Ow4dmJA4sLuA9n4kpXhZkkiYl2r47KpdCz/7wFcMIRRvl/vO5bNy8p79Ra
-	 zwKKEqFzeKvEz2W+Cm9TMYunvX1ZXmTUW/ZizIT9ZM5Q1XM2k23zJao9jfHYIDRv6voc5
-	 BidM11nyeEd2jZppViW5JkFFlyvoZVOPXT5ANymDOSqYL7OFAjJSGuI+9zMLKl/ZyH89c
-	 lV61KKFH9SJx3TTUCK/dzX4YbQPexzWz6KQ/tZxuYKKjPRXBylhe/Z3Kfa99NgV6RyA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wPoISI5E6UapQd7WaXydBRVQ5dNvRtnVP7BscjA1iO8=;
+	b=q1/IvhEgPOYtIsNRNXYLlei0qJv09W6Cp/rsVfOyTmBYh4/rGRhe5x4QzFhwg0kepJmF
+	 92QT940bfkyTeQjaNjnEZ1UVQPrB0NArftYtPDT+cgf0W87MS8Xecx82C3GjcOIHtmDKE
+	 pVVmwFDFguOpDJt1TztuqNafl4ZD1p1XFWU2vPOkMrSBXjcdP19umFqU0ih6S/AUTu1eB
+	 fIGMPh310vlvyg18qI4jjbSooq9a3yOlw0wtuLutFtC5Wv1LHERFIx38Kt+cylx01170i
+	 wCDj4rnMOuSORwvcsKfF5n4kAGPZfL+pczIUtmsgO1fPiLZyl4a1h1hCSh+zxL5SlcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGfNXLi+;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qXTkMOTN;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B629A606A685
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 18:23:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B629A606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2018606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 18:23:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2018606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGfNXLi+
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso6747eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 10:23:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qXTkMOTN
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-387486ad5abso16994234eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 10:23:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798827810; x=1799432610; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aPhZwg0c/JiF3P1Q5aQXduCfgRh+ld5lVP9eVVOwTDE=;
-        b=GGfNXLi+kqoTxvDiNK07unxSWw/B17ikoUpaE5zHJR91Eap1eEh5dTY+CkC4sRoJfd
-         WL1gZYuJ5jHdo2r22Ama7cyiXnl+gWkfw/Mzo6IAPcfRJCgrmliEKYny6rLyEQ1Ia2kb
-         1xSFpdoX8zNQqeS4iu3E9e+etkFx/L32a5oNW62L1l8J4z4DJcnWAKEts7G3kTg6K2QP
-         8DxphOB/wPwDyPmFOyBeLm1sB9otw3h/XNOdiIHRzxGFe0+9N3IlGstdqcquaPHj+Lja
-         QiWhWz/9AiQWj7iq+gcHe4yPy3mI64KHaxwscMomo0ZaKyxpwbvH4R4T+HnxcsevKnhz
-         3n8A==
+        d=gmail.com; s=20260707; t=1798827807; x=1799432607; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wPoISI5E6UapQd7WaXydBRVQ5dNvRtnVP7BscjA1iO8=;
+        b=qXTkMOTNyUudb6pU66AnNGGyGEFhoRsJnvhBCdB5Ebiob/tJ29p/qv6z4GwvoxjVUj
+         UWs7AELLyWbt/LQQDd5gzp5kFB0uPNogbG+jFvwPcNMneqhIgJkzBaJrhccuR0tuYPDF
+         6L89XX4l5DpsMqyoY2A1A0BC63pZ6uVOFXxT9lOe0uYK10tYu5QIhojtcYaqDYMg0wcj
+         tdsGA99I+Hdh4p2FzJcntdJ7i2asg6wkfbEY7Xmx6uQybo3zQPNI+qRrBUyvHmaY2XjW
+         D0qIAVqxwJfKuwaAAEdAVhkX4SIxzheR+SZQHAR7LlO2jOL/1kXgj+A7sIuJCFacLIS4
+         +L/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798827810; x=1799432610;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aPhZwg0c/JiF3P1Q5aQXduCfgRh+ld5lVP9eVVOwTDE=;
-        b=a/ughAnsdSxsoSxauUi6iu/F0iT3RryNhCfIbBkPfh3aUAkoOWpH8KRofGcUzeCeaC
-         SGiY7Ljv61BCL0zf+x832yn35lctRzOlJfk6RiAbDyhbaA7EUR2ql66jT5FK0RzFIHe2
-         LkYSsQUoNjk5EiNx+osHQP8BPnFDhwjL9A7neehJRUGzWqbMlEoZYpjqosRVl0bAub/r
-         MnhjevFSjZouN+hFUHP/8E2Jk2loOVX5VwXHHRroSg/aArC8mYepUu1EH8qio82XDYe3
-         JhTLqpric9wpfyaGA211GX0fhUrVHM1PgHrVPBfwUpRrtgKibsPA30yaH7psBh5fJtda
-         UyKw==
-X-Forwarded-Encrypted: i=1; AL+hErG6YdD/33r2yWWiM8byZmeLI/fnrMdeX5Ul7VPt2hSATfHo5nwM73NX0pfPw8kcndPia9yOC1aZoGsDdpA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGw68LSHqKE5PSQq1fnmF2qIeMxSf3LzU7ZRYoffZ4HRWi18nbI
-	efTbFjH6/aCY6iNwwfJuwHxtkf51Tj3y6JLiXSmTCF5MgD7Z/gAaaCyV
-X-Gm-Gg: AZFdTZci2KEz5WKCOSCMpGER1QO4gN0aTbncu/DLjeC7VRN8bA+KbvSmRqdqJmDffST
-	p4TpNE2ZEN6k/wNhxkiLsbRMNAIOt/+weMQq8F1ps8rjlCNtrkxfncReGqcnTVj/HiCIAgzI1qQ
-	7Qay/FwKZuUfCBmxt+2aNdVvjqEJkSZInQPiiOB+rALflRaDPso73zW8VJVhj/c5chH2UQEJNmp
-	0p0o9aHm8eIBi5YH+JA0pdZb8UiQ6HRcBjrNLxwpGRmqOwXxSBfk37W0f6yrWUOB2hkpyTyn7qU
-	8FaJNuGA45sdFkrc/mzoq5q4rKzELrSPda5Ic2Tye0pQfpKDknVH5lBHiXDZoy6+g9iSmq2vBSB
-	cAONR/hbMIQzZHm7slk8WZ1cfIVJlLJAZyjKLmPrms+itYP9zS4UWRKIH1nKWSeDOL9dHd1/ZL9
-	TjCVqneNV3So2hHCWBbpF69tC/mwPedkWUNQU4RB4j2dwXWsdyb4ux8yn9avD0KcVBmEC2/cCRW
-	GxYlP1elBDLnCfhEmMxc/AHzugHP1UUnwM6UzGcHR5MiVBNY9vmFjJpRIms0hKGRskO4Bkybde+
-	ephnok9tWjL56qeYJDsScBvEi9nrMQjKARjZ1+juZLbYaaky0TQ62Dlkrawee5nzSaHaWFvmEbz
-	Fd+eMTGCKnTLGy+UxrwJBmuSnyuXsQnJLhwx2nrhICFfEVV5p4GGa8o8uAsYgR/mWmPNHKR7/hJ
-	8L+mxrh7Tn7czooA6B54SDtJOQNFjoFLQfuQng5HVyjhTdcWfPRXrgSGHasobTz9UOyslXmhzBO
-	N8bHq/H9jddn0+odfSwa+3DrRufXCJuc9+nOu0bzPc=
-X-Received: by 2002:a05:7300:50a:b0:38a:65f0:2bc with SMTP id 5a478bee46e88-38b27918350mr49479862eec.30.1798827809647;
-        Fri, 01 Jan 2027 10:23:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798827807; x=1799432607;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wPoISI5E6UapQd7WaXydBRVQ5dNvRtnVP7BscjA1iO8=;
+        b=O3qDHa3jbRpjrPXcpbaXlMlzeKgX5jpvEWSdVKKY1kuMK/3P/AGlO9k6EbKH1X3bX/
+         ycKONXFty/Wnlr+FDDbXaw+xz5Xnid36Ct4D9qtO0YK5Wv/m8r6O9gA+H0QNyyngC16P
+         3fbNL0gqA/j6ygpaIPuRvA8Ftd47DmWAZBd8yxqygoGwXngVsDLSaJoNMcV38I5n2in8
+         U1L9+iczbY9IapvRdP2qTW28q4V6EK+/ypMs2vMgBmz0pQmZI2dtK7XncErwlI9MGRpG
+         xhKfinEJPaG/xn4Ui6kGxka4YqOGVc1VnfCgRG1Q3ainqn8xYSs3JVDGL/DTI8shKN88
+         ZEDw==
+X-Forwarded-Encrypted: i=1; AL+hErFGZ5QVMlzFALG678FJCvhPmkHEQsCjc223zEXz+qrbNNimDnt47+R1xNfYNYvjd51f/XUnhG3U3UqT0SA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiieb+0RG9y60AtI9nHdYMHsY395YZY8PS2T9UR8oDaCjzYyFA
+	P/p01jceP9/N0zob8CwM2sZ4/n8dkPR/5611XUBJvV9ExV1uJqr46E1S
+X-Gm-Gg: AZFdTZeDC+IF1EZJgxQjm0u76YKYU9RCp/SMQMEVOcFN+DH5rbnDkQ0bSHsnGSb81sF
+	LzlNvyJRGnr/LyJ7S7ffDuAiMpf6wPc4CLBgFbPGbCOk1064OzQLffDTYV3K2diqh6zyTQSBOUz
+	D9NLIZQ+t9qwhP6lNYFperRw8a6A3dRGKY0brJVyIoYI4xGL5hDRMHHg16RLRb7SkOjT0ev2XOk
+	cmP0PpD+9jF2UkM5mq0PmIgOh/7k5tGjilfdQFqbxyawt2CsSqLvpQwKgErm6q7f8zqDSZ+RRkP
+	S8w/wBJzE+dhCjzK3vw2TAsmd5xG7C9pc3Pd1pnzvMieHdgqShAwrQkGRXaV2QfnrhWCCfrz4CK
+	Wqk8zFhL8eBExoQhEtjsNa7ddH1QMy7oaj3f/uPAWO1u6TujhTlTA9oPtOfvAksaLj86c9NBrHy
+	Op7yDg9NPQtiAjxyFv9v1Zb6cHfzprys0ty/Saxx9sRbWykfe7Epr00Tqk6/DptFt74mq0Fk40u
+	eS6Vq+btYiJA3yw2J0TUsabPzZD9a3ci9nKU8eg4UOWoEh0i5cX186gV0rkc1p2JxHtm/1mRKWN
+	773yJTxYUnqqWxwf3zw7LDxCV9ZxOR9DGuzsUOygqOxX5m8kRFGzl0/sx1p/4Zc1t+MCSVVYxN1
+	X6TdIIFf9/kcRUBSNaX2Wycg7drYkj//gqR/fpqAkEePt6qpkmlrHavyq+5GVocASKrumlsKLS6
+	chiWY6RVOkHX8MCXf8t2HYSQtvi0bj0g3PT7uz8XzlRYHeaYiMAGVaJl4xcY2NGlvUEB29dxfwE
+	E8/AOnXRizgXtnAgbC8UA==
+X-Received: by 2002:a05:7300:3210:b0:386:1e2e:ce0a with SMTP id 5a478bee46e88-38b2787ba02mr48973157eec.27.1798827806686;
+        Fri, 01 Jan 2027 10:23:26 -0800 (PST)
 Received: from JB-DELL ([70.9.97.251])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm81895974eec.27.2027.01.01.10.23.28
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm81895974eec.27.2027.01.01.10.23.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 10:23:29 -0800 (PST)
+        Fri, 01 Jan 2027 10:23:26 -0800 (PST)
 From: Ievgen Bondarenko <sactransport2000@gmail.com>
 To: Kees Cook <kees@kernel.org>,
 	Marco Elver <elver@google.com>,
@@ -95,12 +94,10 @@ Cc: Will Deacon <will@kernel.org>,
 	linux-hardening@vger.kernel.org,
 	rcu@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] lkdtm: Add tests for corrupted hlists
-Date: Fri,  1 Jan 2027 10:22:45 -0800
-Message-ID: <20270101182245.1976-4-sactransport2000@gmail.com>
+Subject: [PATCH 0/3] list: Extend CONFIG_LIST_HARDENED to hlists
+Date: Fri,  1 Jan 2027 10:22:42 -0800
+Message-ID: <20270101182245.1976-1-sactransport2000@gmail.com>
 X-Mailer: git-send-email 2.51.2.windows.1
-In-Reply-To: <20270101182245.1976-1-sactransport2000@gmail.com>
-References: <20270101182245.1976-1-sactransport2000@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,102 +111,78 @@ Content-Transfer-Encoding: 8bit
 
 From: Ievgen Bondarenko <hi@ibondarenko.com>
 
-Add CORRUPT_HLIST_ADD and CORRUPT_HLIST_DEL, which do for hlists what
-CORRUPT_LIST_ADD and CORRUPT_LIST_DEL do for struct list_head.
+CONFIG_LIST_HARDENED catches corrupted neighbours in list_add() and
+list_del(). But hlist_add_*() and hlist_del() have no checks, although a
+deletion from a corrupted hlist is an arbitrary write, too: it writes
+n->next to *n->pprev. This series adds the checks for hlist and
+hlist_nulls, and two LKDTM tests.
 
-Signed-off-by: Ievgen Bondarenko <hi@ibondarenko.com>
----
- drivers/misc/lkdtm/bugs.c               | 56 +++++++++++++++++++++++++
- tools/testing/selftests/lkdtm/tests.txt |  2 +
- 2 files changed, 58 insertions(+)
+Without patch 1, but with CONFIG_LIST_HARDENED=y, the new tests say:
 
-diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-index 7c799fef8..fd257c6c1 100644
---- a/drivers/misc/lkdtm/bugs.c
-+++ b/drivers/misc/lkdtm/bugs.c
-@@ -650,6 +650,60 @@ static void lkdtm_CORRUPT_LIST_DEL(void)
- 	}
- }
- 
-+static void lkdtm_CORRUPT_HLIST_ADD(void)
-+{
-+	HLIST_HEAD(test_head);
-+	struct hlist_node good, bad;
-+	void *target[2] = { };
-+	void *redirection = &target;
-+
-+	pr_info("attempting good hlist addition\n");
-+	hlist_add_head(&good, &test_head);
-+
-+	pr_info("attempting corrupted hlist addition\n");
-+	/*
-+	 * hlist_add_head() writes the address of bad.next to
-+	 * test_head.first->pprev, here target[1].
-+	 */
-+	test_head.first = redirection;
-+	hlist_add_head(&bad, &test_head);
-+
-+	if (target[0] == NULL && target[1] == NULL)
-+		pr_err("Overwrite did not happen, but no BUG?!\n");
-+	else {
-+		pr_err("hlist_add_head() corruption not detected!\n");
-+		pr_expected_config(CONFIG_LIST_HARDENED);
-+	}
-+}
-+
-+static void lkdtm_CORRUPT_HLIST_DEL(void)
-+{
-+	HLIST_HEAD(test_head);
-+	struct hlist_node first, second;
-+	void *target[2] = { };
-+	void *redirection = &target;
-+
-+	hlist_add_head(&second, &test_head);
-+	hlist_add_head(&first, &test_head);
-+
-+	pr_info("attempting good hlist removal\n");
-+	hlist_del(&first);
-+
-+	pr_info("attempting corrupted hlist removal\n");
-+	hlist_add_head(&first, &test_head);
-+
-+	/* hlist_del() writes the address of "second" to *first.pprev. */
-+	first.pprev = redirection;
-+	hlist_del(&first);
-+
-+	if (target[0] == NULL && target[1] == NULL)
-+		pr_err("Overwrite did not happen, but no BUG?!\n");
-+	else {
-+		pr_err("hlist_del() corruption not detected!\n");
-+		pr_expected_config(CONFIG_LIST_HARDENED);
-+	}
-+}
-+
- /* Test that VMAP_STACK is actually allocating with a leading guard page */
- static void lkdtm_STACK_GUARD_PAGE_LEADING(void)
- {
-@@ -904,6 +958,8 @@ static struct crashtype crashtypes[] = {
- 	CRASHTYPE(PTR_BOUNDS),
- 	CRASHTYPE(CORRUPT_LIST_ADD),
- 	CRASHTYPE(CORRUPT_LIST_DEL),
-+	CRASHTYPE(CORRUPT_HLIST_ADD),
-+	CRASHTYPE(CORRUPT_HLIST_DEL),
- 	CRASHTYPE(STACK_GUARD_PAGE_LEADING),
- 	CRASHTYPE(STACK_GUARD_PAGE_TRAILING),
- 	CRASHTYPE(UNSET_SMEP),
-diff --git a/tools/testing/selftests/lkdtm/tests.txt b/tools/testing/selftests/lkdtm/tests.txt
-index bec57a029..f86eb4346 100644
---- a/tools/testing/selftests/lkdtm/tests.txt
-+++ b/tools/testing/selftests/lkdtm/tests.txt
-@@ -15,6 +15,8 @@ FAM_BOUNDS call trace:|UBSAN: array-index-out-of-bounds
- PTR_BOUNDS call trace:|UBSAN: array-index-out-of-bounds
- CORRUPT_LIST_ADD list_add corruption
- CORRUPT_LIST_DEL list_del corruption
-+CORRUPT_HLIST_ADD hlist_add corruption
-+CORRUPT_HLIST_DEL hlist_del corruption
- STACK_GUARD_PAGE_LEADING
- STACK_GUARD_PAGE_TRAILING
- REPORT_STACK_CANARY repeat:2 ok: stack canaries differ
+  lkdtm: hlist_add_head() corruption not detected!
+  lkdtm: hlist_del() corruption not detected!
+
+With it:
+
+  hlist_add corruption. next->pprev should be pprev (...), but was 0000000000000000. (next=...).
+  hlist_del corruption. *pprev should be ..., but was 0000000000000000. (pprev=...)
+
+Cost: instructions per operation, counted with QEMU on x86_64, median of 16
+runs with some thousand operations each:
+
+                               LIST_HARDENED=n     =y    =y with this series
+  TCP connect, accept, close             39592  39652                  39868
+  TCP ping-pong, 1 byte                  14624  14713                  14714
+  UDP socket, bind, close                 6471   6474                   6489
+  create and unlink on tmpfs              9458   9455                   9500
+
+For fork() and exit() the difference is below the noise. The text of this
+small kernel grows by 16 kB (0.3%), CONFIG_LIST_HARDENED alone costs 39 kB.
+
+False positives would be the biggest problem of such checks, since an entry
+is not added or removed then. So the code which changes ->first or ->pprev
+by hand was checked, and the patched kernel ran with an Ubuntu user space:
+
+  - network namespaces with veth, bridge, vxlan, wireguard, tc, xfrm states
+    and policies, nftables with NAT, and conntrack including a resize of
+    its hash table, with TCP and UDP traffic
+  - ext4, xfs and btrfs on loop devices, and overlayfs
+  - kprobes and ftrace
+  - 73 different stressors of stress-ng
+
+There was no report, also not with CONFIG_DEBUG_OBJECTS=y and
+CONFIG_LRU_GEN=y, which both use ->pprev directly. With KCSAN I only ran
+the network part, and it found no data race.
+
+I also tested CONFIG_DEBUG_LIST=y with CONFIG_BUG_ON_DATA_CORRUPTION=y, a
+build with clang, and arm64 including protected KVM. The KUnit tests for
+lists pass on x86_64 and arm64.
+
+hlist_bl, which the dentry cache uses, is not part of this series. I have a
+similar patch for it and can send it next, if this is the right way.
+
+Use of tools: I worked on this with Claude Code, an AI coding assistant
+(model Claude Opus 5.6). I asked it to look for useful hardening work in
+the kernel, and to test the result in QEMU. It found this gap, and wrote
+the code, the test programs and the first version of the texts. I read all
+patches before sending them.
+
+Ievgen Bondarenko (3):
+  list: Check hlists with CONFIG_LIST_HARDENED
+  list_nulls: Check hlist_nulls with CONFIG_LIST_HARDENED
+  lkdtm: Add tests for corrupted hlists
+
+ drivers/misc/lkdtm/bugs.c               |  56 ++++++++++++
+ include/linux/list.h                    |  88 +++++++++++++++++++
+ include/linux/list_nulls.h              |  63 ++++++++++++++
+ include/linux/rculist.h                 |  12 +++
+ include/linux/rculist_nulls.h           |   6 ++
+ lib/list_debug.c                        | 111 ++++++++++++++++++++++++
+ tools/testing/selftests/lkdtm/tests.txt |   2 +
+ 7 files changed, 338 insertions(+)
+
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 -- 
 2.43.0
 
