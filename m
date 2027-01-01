@@ -1,65 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798815292;
-	b=lkdKRH/Enrp8FeSfAWSTTgxH67qyASjqa7MBJWJGwm/jktrCud99USzUeLTLtXZO7EvA
-	 0bqDstRIp4IXGx8JgLbjew/8ksgyp5F3dhFxNgeivqYEQoRMF1VGPsX5zGsLcJMBKwaUK
-	 OHT0BLz/eyu7EP9uuj82itOYuvy4tXrP5kwADzWlgb90JcJ1hSSpCUp8Fdq/qAYETm/PF
-	 3AkmuseKlYQD9HYpTm5T7bhkAZ1WOjn1dQ5gqfDau+1gaSYzP9Cblt0dhfe0ls3v7Eop7
-	 TRu+mt4KxK0r1GbmYPs61v3E+GTWAQ9LRxFBcNiF5BwrrC+iDz3fTD7/ma1dcAPy8Cg==
+	t=1798815453;
+	b=Lr/a8uTunYfh4WEXWEJVkz/QLM0YkHGyiQSpZNcKIzkP1fUDoo+ho7XE39LzJW099Wp7
+	 zo/kXOst9pFO9Z75oicfPPiFVeso80Lwo2iNg+F1O7B8Chm1a4Zbf9f8w1IbpFpux9qDJ
+	 UgbEXSX5rrrjqSareb58Ui+XesJpHitWtkiCBlkV+WOA21wy55QggqCnPbVRR6EImA37H
+	 8OKfXptvV/9J86SvMc+ynhso94GAfLlGx7oksPqY3jSXwv86C3wiWa/lchsiIUtClyoCC
+	 CHAALDNgUdA6A2tYazSpnpackPCxLYoMW2d3cdtR+dztd6Egb0Xw9j466oDTTL1yjdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798815292;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LPy9s9m5IhJKhSqySF/UFDPlOZmQuxu4J7Zvfue6JY8=;
-	b=BW+4+cjrbCwv6MWWBgLj0dw4MBo0/USSsb03fD5J5ULX6GjxO9GyF2YHjix7OILOl3ml
-	 HLrQjo2AS6u+c/7yEz6hMXGUTITE1mRMFpEKX/yL45nSdTi1W8C0kZW7cDoqkQ1Uneshf
-	 0QcddEbtCxFAVPO5sL0Mjej5nLsIv5MadmyKJU0NuYE/9RYF53LdJSztFD1GruSvxyP3/
-	 C1wrZvawpNuAuIf5y9VYfCaFkzg/4bKCyqcQvFxHXpqbwCBFVpqGr1mb3ClWEXpdzwusO
-	 MnsRx3zfr3mFzhuyAujtjdCDKPdC755aXixDddmR62Cqr9IIrppWp2HKPgP47dK7TnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798815453;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=Pji3vPOfF0IaPXsmnJT9Ju3UCRG8lneW78WJZDfQudA=;
+	b=L1SWD7dAdWFKuLpx01FZm6+OB9AkjiNh9LOyImr3ZBZkpf2b34IV+2o8MH3ni3VtZb+P
+	 AhKfFC9B0/V3bL1RfThy44bhBSTKifCnP0sa5Y6qRH/+ALev4vuu8YFz0j743a2HO3YTv
+	 JDdI7pOS9YwGTOVO939fJJ977ZYfhzuMb38MnVUIZkNZA14hwCDPVeHomAL52sj74S8ui
+	 nrRd9b59MmvE6TL+E/A+vDIAke4xlv2HjDpsqUNhCsZMfD3qS3td5nK8EPdZWhr8Afaou
+	 k9ol/j/Q9VLVlAPwgZDf2PBq7CP14lDbkvFeHhv2ESkv6NLnkWiLtGnF74MD7lOmEoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=XPEE9sk6;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFB43606A31F;
-	Fri,  1 Jan 2027 14:54:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFB43606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NpYXgSlV;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A91A2606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 14:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A91A2606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=XPEE9sk6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=XPEE9sk6+zSkWTKh/cD5NV07eRI1Nno8Achiwx1dZAzbuTLhSdMiqkVx2In66ojNBAn0Zo2Bor7i2
-	 vrHXGKxAFb2LdTixjg9Zs5KPcEfRVTbr+eSxCytSorANvyXnWCv1L1kQqKP5g5RE2CDYmBZgB0Nzb8
-	 TzwsaQAYWelj4KCM=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b37be36811-3c696;
-	Fri, 01 Jan 2027 22:54:46 +0800 (CST)
-X-RM-TRANSID:2ee46b37be36811-3c696
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from [198.18.0.60] (unknown[112.23.106.205])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b37be34548-108e6;
-	Fri, 01 Jan 2027 22:54:46 +0800 (CST)
-X-RM-TRANSID:2ee96b37be34548-108e6
-From: Xia Yan <yanxia@cmss.chinamobile.com>
-To: Tianyi Chen <hi@tychen.cc>
-Cc: bpf@vger.kernel.org, Quentin Monnet <qmo@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, "Daniel T. Lee" <danieltimlee@gmail.com>, Gyutae Bae <gyutae.bae@navercorp.com>, Siwan Kim <siwan.kim@navercorp.com>, yana06070@163.com
-Subject: Re: [PATCH bpf-next 0/3] bpftool: Insert TCX programs before or after a given program
-In-Reply-To: <179865921387.221884.17026784073691919368@tychen.cc>
-References: <20261230075055.e221eceb261d1f51.cover@cmss.chinamobile.com> <179865921387.221884.17026784073691919368@tychen.cc>
-Date: Fri, 01 Jan 2027 22:54:45 +0800
-Message-ID: <20270101145445.03a4e2dd84e22c77.tianyi@cmss.chinamobile.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NpYXgSlV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=Pji3vPOfF0IaPXsmnJT9Ju3UCRG8lneW78WJZDfQudA=;
+	b=NpYXgSlV8cAiPfBfOU+7+qSOsN0EewosYJgzL7abUgdxMq7KkX1Shay1NLcEix
+	iDN6xne2Vfo13LQQc3ibwP91lDl0i7buwaC7D0V6ahFo7Fw86BnxHoZ53Wf3/3t+
+	qx7cu2mNMpQqkIhqYwIwoqxH/SgLfLdtWjD7N2aj+XPGs=
+Received: from [IPV6:2409:8900:1fd7:d05e:a482:c103:eba6:e327] (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDnbxW7vjdrESV5TA--.17432S2;
+	Fri, 01 Jan 2027 22:57:01 +0800 (CST)
+Message-ID: <f9410958-427f-4ca9-af61-90d31bc17f45@163.com>
+Date: Fri, 1 Jan 2027 22:56:59 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,28 +54,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: fix recursive locking and self-deadlock in named
+ stream paths
+To: Yihuai Zhang <ptilopsis@cuc.edu.cn>, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20270101123927.901984-1-ptilopsis@cuc.edu.cn>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20270101123927.901984-1-ptilopsis@cuc.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnbxW7vjdrESV5TA--.17432S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3XFW5CFW7KF1UXFWfuw4Uurg_yoW7CF4Upr
+	W7C393Kr12yFy0g3s2vw4FvFy0kF1xGw4UKr1DAayIyws5Xr1FqFW0kF1kCF1rKrWrWw42
+	qF45Xw1ruryDZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UwyCAUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6R2HUms3vr1p+gAA3t
 
-Hi Tianyi,
 
-Thanks for the Tested-by and for checking the link case.
 
-> Both fixed here. Turns out "" also works as "dev" though:
->
->   bpftool net attach tcx_ingress id "$p" "" lo prepend
+在 2027/1/1 20:39, Yihuai Zhang 写道:
+> NTFS allows named $DATA streams on both regular files and directories.
+> When creating or unlinking a pathname named stream (mounted with
+> streams_interface=windows), the VFS caller holds the parent directory's
+> i_rwsem with subclass I_MUTEX_PARENT (&type->i_mutex_dir_key/1).
+> 
+> ntfs_create_named_stream() (and ntfs_remove_named_stream()) calls
+> ntfs_stream_update_base_time(), which acquires base_vi->i_rwsem using
+> inode_lock_nested(base_vi, I_MUTEX_PARENT). When base_vi is a
+> subdirectory, it shares &type->i_mutex_dir_key and triggers a lockdep
+> recursive locking warning on subclass I_MUTEX_PARENT:
+> 
+>    WARNING: possible recursive locking detected
+>    syz.1.240/1213 is trying to acquire lock:
+>    (&type->i_mutex_dir_key#9/1){+.+.}-{4:4}, at: ntfs_create_named_stream+0x986/0xcc0
+>    but task is already holding lock:
+>    (&type->i_mutex_dir_key#9/1){+.+.}-{4:4}, at: lookup_open+0x41d/0x1cc0
+> 
+> Furthermore, because . and .. are not rejected as base names in
+> ntfs_stream_path_parse() and the root directory (FILE_root) contains a
+> self-referential . entry in its $I30 index (while windows_names is off
+> by default), opening .:stream with O_CREAT resolves base_vi == dir and
+> deadlocks on dir->i_rwsem on the same thread. A crafted $I30 entry
+> pointing back to dir_ino->mft_no has the same effect.
+> 
+> Updating ctime/mtime via inode_set_ctime_current() and marking the inode
+> dirty via mark_inode_dirty() do not require base_vi->i_rwsem (and MFT
+> writeback serializes on mrec_lock), while several callers of
+> ntfs_stream_update_base_time() already hold stream or parent inode
+> locks. Drop the unnecessary base_vi inode lock in
+> ntfs_stream_update_base_time(), reject . and .. base names in
+> ntfs_stream_path_parse(), and reject self-referential directory entries
+> in ntfs_stream_lookup_inode_by_name().
+> 
+> Fixes: 48996054b706 ("ntfs: add named stream ioctls support")
+> Fixes: 3f11c48d4f94 ("ntfs: add pathname access for named streams")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
+> ---
+> Discovered with a customized syzkaller instance and tested on mainline
+> 72b3a0e6557f (CONFIG_NTFS_FS=y, CONFIG_PROVE_LOCKING=y, KASAN) across
+> subdirectory named-stream create/write/read/unlink, regular file named
+> streams, and -EINVAL rejection of dot/dotdot base names with zero
+> lockdep warnings or hangs. An LLM assistant was used to help minimize
+> the standalone reproducer and draft the patch/changelog; all changes
+> were manually reviewed and verified in QEMU/KVM. A standalone reproducer
+> has been sent privately to the NTFS maintainers.
+> 
+>   fs/ntfs/named_stream.c | 11 +++++++----
+>   1 file changed, 7 insertions(+), 4 deletions(-)
+> 
+> diff --git a/fs/ntfs/named_stream.c b/fs/ntfs/named_stream.c
+> index 8ad2fc37751e..2848734c1524 100644
+> --- a/fs/ntfs/named_stream.c
+> +++ b/fs/ntfs/named_stream.c
+> @@ -86,17 +86,14 @@ void ntfs_stream_inode_refresh(struct inode *vi)
+>    * ntfs_stream_update_base_time() - Update base timestamps after a stream change
+>    * @base_ni: base inode containing the stream attribute
+>    *
+> - * Update the base inode's mtime and ctime and mark it dirty. The helper takes
+> - * the base inode lock.
+> + * Update the base inode's mtime and ctime and mark it dirty.
+>    */
+>   void ntfs_stream_update_base_time(struct ntfs_inode *base_ni)
+>   {
+>   	struct inode *base_vi = VFS_I(base_ni);
+>   
+> -	inode_lock_nested(base_vi, I_MUTEX_PARENT);
+>   	inode_set_mtime_to_ts(base_vi, inode_set_ctime_current(base_vi));
+>   	mark_inode_dirty(base_vi);
+> -	inode_unlock(base_vi);
+>   }
+>   
+>   /*
+> @@ -207,6 +204,10 @@ int ntfs_stream_path_parse(struct ntfs_volume *vol,
+>   
+>   	path->base_name = (const char *)qname->name;
+>   	path->base_len = colon - qname->name;
+> +	if ((path->base_len == 1 && path->base_name[0] == '.') ||
+> +	    (path->base_len == 2 && path->base_name[0] == '.' &&
+> +	     path->base_name[1] == '.'))
+> +		return -EINVAL;
+>   	path->stream_name = (const char *)colon + 1;
+>   	path->stream_len = qname->name + qname->len - colon - 1;
+>   	return 1;
+> @@ -274,6 +275,8 @@ struct inode *ntfs_stream_lookup_inode_by_name(struct inode *dir_ino,
+>   
+>   	if (IS_ERR_MREF(mref))
+>   		return ERR_PTR(MREF_ERR(mref));
+> +	if (MREF(mref) == NTFS_I(dir_ino)->mft_no || MREF(mref) == FILE_root)
+> +		return ERR_PTR(-EIO);
+>   
+>   	inode = ntfs_iget(vol->sb, MREF(mref));
+>   	if (IS_ERR(inode))
 
-I missed that one. In v2 [1], net_parse_dev() rejects the empty string.
-I reran your command and checked that the program order and chain
-revision stayed the same. I added the case to the TCX selftest.
-
-> I tried Sashiko's suggestion to handle this in is_prefix().
-> That caught this one too, without breaking "pre" or "over".
-
-I tried that too, but it made "prog tracelog ''" abort in a JSON
-batch. I kept the checks in net.c. "pre" and "over" still work.
-
-[1] https://patchwork.kernel.org/project/netdevbpf/cover/20270101124817.822fd55ae1d04112.cover@cmss.chinamobile.com/
+Hi Yihuai,
+    Both problems are already fixed on ntfs-next, by Namjae's "ntfs:
+lock named streams and base inodes in rename order" (8f2594c03330,
+merged today).  It takes the base's mrec_lock here instead of the
+inode lock, which removes the lockdep warning, and open("d/.:s",
+O_CREAT), open("d/..:s") and open(".:s") return -ENOENT at once on
+8f2594c03330, so the self-deadlock is gone as well; I checked both,
+with no lockdep warning.  The patch therefore no longer applies on
+ntfs-next.
+    The -EINVAL for "." and ".." is still worth having:
+Windows refuses those two as stream bases as well, and today they fail
+with -ENOENT from the lookup, which reads as a missing file.  The
+check on the MFT reference is not needed,
+ntfs_stream_lookup_inode_by_name() already returns an error when the
+entry resolves to the directory itself.
+    Could you send the check in ntfs_stream_path_parse() on its own, as 
+a separate patch?
 
 Thanks,
-Xia
-
+Baolin
 
