@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798841918;
-	b=llQwhG9VBxrdnqHd189i8JmSWTQCBTFoZ8l2pdyzJcAQW0AjmnMh1H9JVK/CSyMHcI2J
-	 2Texyrun0vwpOG5jVwuveQvTHLeMv991nVE9YHPObEhnu4WkvT+PaEZT3viVh3y6TtdoJ
-	 QweoKBBa7XhDanWIcwR5y/K1FBpUWfQdwmG3gg7lri14F+OXp9Pv5P/bMNhXrY2KQ2XN4
-	 24K4DAe0mpvSmIyHHN4cf+OMCqe2n4jqBN1Ues7wf7Evr91LARmrUOg3Z3Ge0YZ8iH5tE
-	 He1KQez+6nM4FA1qeu+EGi9Foq/FFPcnbCHFLFA/elAkbsuoIQ8abfJrwfGSmAMvHiA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798841918;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:DKIM-Signature;
-	bh=6rjXtg5QeUzhHVmyuvjodvljKKx+cYNVeEz+XxjyF50=;
-	b=N/tm9y57SoztaW6EyV9J25BFMmdaF5NhAbFUhYO6RcPz3Gi3gl9RyNYGK6JlaJtHkSkt
-	 AVpa/CoGq0fIm4sar0LWp0RfZiDpvfJOSAmzq6K3iNLwSHIPHX+ibd4ZxzXCNJa56JrAB
-	 axxheh35qk4L5DNoAdCKe0QTOmWoyaXPwa0cDgsGsKkQXQNA0tQxzpL6UfsjynTNY61Eg
-	 H97YIzdqE5QyYLfdbYdCY4JbhGKqdTQRABWdFKwM699B6k8xjSMKRll5VVNBWaBrwgNxs
-	 64q9nw6h0J7qPV7/lLYAL6ubVzoMoDYRSbuaYyZ289Bcapm2GeS+K4gyhHvTmt+Yzbg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=n6O+MCUs;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798841955;
+	b=pOqgwxdOoHp6GwRuKbWR58j3o33+oKY7jAAe0za87/W8czm7bR/KMVeLpLcaZtw0HohY
+	 MFr4hsc4mfyM3Y2RmKLIVhNToK3/QYtPIvBYckyToM4uljgPzO4IQDN9jT21qtiTas3YF
+	 it9NxNLKTvIT+wuQjEbEwMcP+Z6pnit5BqBdwxKleXT63g8g0XlnaS6PiXEkhD9z49pc7
+	 +cbba6NxolmBzKe/jC7DyTVAPt5uKM1YTIGJRcSQghdz3MbQavn5EW/4G+RWxLX+OOnMs
+	 IVRox4o9z3zqBBekMV1hEhpnct5ZICv9ezIEL2JUaLaTT5M/rj1dSq4Q48hN2tsLlcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798841955;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WMsXfKd8uWrh21HPZIm8gFDnqKI0FWlU5yEdjwwbxQw=;
+	b=ndl+Hk7gOWmIA7srzQCgQoiqi621OpcVva6zhORVtBS9e8BGaP9zF5PYRzvVGcVkSBBn
+	 g7ksAkZKCA5STGlXrkYnLDx1VyGxShDBhjyOhPFDbqjXK71bj847otA2s/IzQWgr/2Yjh
+	 I+rnGF+TOQ5zq7mclT2jHtdnKqCdqalZWMqqWUNHZj/3HdZ/e2qkXhqFbfaLUPUlmG3Y3
+	 vd8Bp2n63mPoiABUzxqld6W+Rkk+bBW6aPAjJFWmarcDDWWR/NHReVkC7NJEp9aEvpI05
+	 KweB5BZULKDg4O+zl9psuEv8c/6OD0mXeqOKpg41XG4hk9CZPxTDoJyQS94bMIDUY0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8USdYME;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D08606A68C;
+	Fri,  1 Jan 2027 22:19:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8USdYME
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798841955;
+	b=nhKEnEBss0F3hxVjJ4HZkoiuSw8Ndo1tXitpdFi/QUP+02jXqkPL4aFIBYtm09bZsDQX
+	 KUoeuIGz/y14x10UQR3WSREMmsdqIPqiBdIEjRo4LSshXy1vwNoZOToKz+fXZaBvCl8jA
+	 dfdg4GMvSN01dvkWGAJBTcFrM18ahaGQK5lt48xpAOYP8soJZ4AZd8aQQy+IkGPvmQ76C
+	 vj4KA33JOcC7QYEDr0i+2DkIEUfHgaV4WvRbcus2mV9H9+Br/LMc3JzBwHPM5xofS5kaE
+	 T4FujJiy78KE6+EwHlo4vkah59pY2t7gmThTxdKb5hby/fk4yYePmWXzAPp1HP1gJLw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798841955;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WMsXfKd8uWrh21HPZIm8gFDnqKI0FWlU5yEdjwwbxQw=;
+	b=V98uP61sLolMiWhIk+S6RWrwd8v/N0q+9Iaak5+Gy1ObzNa0hWlwWPaFOKydAVTdpoCF
+	 qXPJavwlky/UcBvHGZBtMUtT2HEuXrgxWs2ayZV65icBohCvxnmtnXzSJuieAuTx28WjS
+	 nlhis4nk6XOWz/F7RRKg8kWi+xzoqZH/nqDqLYyRTVoEHmCQ9OTha2YuSBer9l61cIECm
+	 6jU6BdNsjRTTSdbci2SZoS3Xp/cjMbRNjZYZCZzVkocxzoQotLfjdL5pApEAljbyH4JB/
+	 yaY8J1QUVyqqeXdeBtGVcQWNEq774Bnx0Qf5tHyL6TBYHxon5uK3TUL0EOn4X08pvHQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C6F2606A31F;
-	Fri,  1 Jan 2027 22:18:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C6F2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=n6O+MCUs
-Received: from abreu.speedport.ip (p57bd9057.dip0.t-ipconnect.de [87.189.144.87])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 7D56F4C442F958;
-	Fri, 01 Jan 2027 23:18:14 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	=?UTF-8?q?N=C3=ADcolas=20F=2E=20R=2E=20A=2E=20Prado?= <nfraprado@collabora.com>,
-	linux-clk@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] clk: mediatek: pllfh: Do not warn about a missing FHCTL node
-Date: Fri,  1 Jan 2027 23:18:07 +0100
-Message-ID: <20270101221808.159997-1-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
+	by smtp.kernel.org (Postfix) with ESMTPS id B4E951F000D0;
+	Fri,  1 Jan 2027 22:19:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798841955;
+	bh=WMsXfKd8uWrh21HPZIm8gFDnqKI0FWlU5yEdjwwbxQw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=L8USdYMEfC4TN7JoYvrwJy1vK2jRXIfe3NDIpdmqYrqvTM1THo9KrO5oGOZT1M74Z
+	 OkOHOeYmh3zdtFdzQCKmDwlwQ+okQ4BEPULzomtI96n0C9h4fxnD187ZgJziNncfS7
+	 jWf8X4uXnCtYBBK1ZG2PzmeuDX1LmpsDuxyeOskgyW2fezOf3kVgEyd5U8EBrAaBDr
+	 Km5yRE6zI62cAfq6H1srnayUgfsh0ULkoR2xJsz2ypMxQae9bD9zbn2bKxbrdD1Bga
+	 HXl7RzW56umOgPZTzfphp2bTaGjPePHoOcD3t6Qw6JzuTvWmTYoWaXplYB6VC6NIAh
+	 TPI0vlhrvRMYw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 465FE5935C;
+	Fri,  1 Jan 2027 22:19:14 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Fri, 01 Jan 2027 22:19:11 +0000
+Subject: [PATCH 2/2] drbd: reject an online verify request when no
+ verify-alg is set
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,84 +83,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798841895; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=6rjXtg5QeUzhHVmyuvjodvljKKx+cYNVeEz+XxjyF50=; 
-	b=n6O+MCUsmEcNgcybKQ4pShorB3y3xT3MorWl/G3a9noAMHoWWimBWlpsusYQOqYzGcYhPZD9AkHL
-	VIELv8ma4NfbI7MrIqfamjfJ3Tg+sFQ2/ktWYpugNdNI3Oal1rLrSz/R59OLbTIEH0iZPUgFAWDELa
-	sYDPENZ/ub4mnVyxut7uSCIRuFSXL1j9xkO7nQk8CYsgfO7UY4cZ9+VTDivfzvAhOEHY0pjMkvYCdC
-	Zw8IO2jfOIQQmjhpqaRhYq9rK6JX0q1ri7PjPjsyXUTt44swh/Glge+0N4dfTbMYvgREC13zjaJVQM
-	qCU2mwDrPBoDp0kVzs/EURMu/SU4o1Yg==
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-drbd-peer-checks-v1-2-b3f9fec9a6f7@jamessawyer.co.uk>
+References: <20270101-drbd-peer-checks-v1-0-b3f9fec9a6f7@jamessawyer.co.uk>
+In-Reply-To: <20270101-drbd-peer-checks-v1-0-b3f9fec9a6f7@jamessawyer.co.uk>
+To: Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
+ Jens Axboe <axboe@kernel.dk>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798841952; l=1487;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=8V3PARLOCclF6TQ3ggKL5jCgffv2yJF7ZkU5PXYCAfU=;
+ b=vLxxqy2qz/6ZE9K+hFNPSyravZ1xLgRbVquAooSnA7ZYM9FFIP/9/+6TD1vXUEM2NGA5MkfB+
+ NoP02UqLiEVC/encpyHqO6FpfaEsE9Jqtql7nkGojCX7bg2Hda7YoHQ
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-On the Acer Chromebook R13 (MT8173), Linux logs the warning below on each
-boot:
+From: James Sawyer <james@jamessawyer.co.uk>
 
-    cannot find "mediatek,mt8173-fhctl"
+P_OV_REQUEST makes the worker compute a digest with the verify-alg of
+the connection. It is optional and not set by default. In that case
+w_e_end_ov_req() passes a NULL tfm to crypto_shash_digestsize() and the
+worker dies. The resource then cannot connect or disconnect until the
+next reboot.
 
-Frequency hopping is optional. Without the node, all PLLs are registered
-with the normal operations, and nothing is wrong. Commit bb7b3c8e7180
-("clk: mediatek: pllfh: Don't log error for missing fhctl node") lowered
-the level from error to warning for this reason. It kept the warning to
-hint at nodes missing by accident. But only the device trees of MT6795 and
-MT8186 have such a node, so all systems with MT8173, MT8192 and MT8195
-print the warning, and their users cannot do anything about it.
+Check for the algorithm in receive_DataRequest() and drop the
+connection if there is none.
 
-Print the message with the level info, and say what it means. Use
-dev_info(), so that the message names the device.
+Tested on arm64 with KASAN and on x86_64 with v7.0: the request now only
+drops the connection. On arm64, a verify request still gets its reply
+when verify-alg is set.
 
-Tested on the Acer Chromebook R13, which now logs:
-
-    clk-mt8173-apmixed 10209000.clock-controller: No "mediatek,mt8173-fhctl" node, PLL frequency hopping is not used
-
-Cc: Nícolas F. R. A. Prado <nfraprado@collabora.com>
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Fixes: b411b3637fa7 ("The DRBD driver")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
+ drivers/block/drbd/drbd_receiver.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Notes:
-    Code and commit message were written by an LLM (Claude Opus 5.6 in Claude
-    Code), which also ran the tests. The tested kernel was commit 4282ca8931bb8
-    with this patch, further fixes, and an out-of-tree GPU driver.
+diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
+index 57ff22a3f1b79..48636c277f721 100644
+--- a/drivers/block/drbd/drbd_receiver.c
++++ b/drivers/block/drbd/drbd_receiver.c
+@@ -2757,6 +2757,11 @@ static int receive_DataRequest(struct drbd_connection *connection, struct packet
+ 		break;
+ 
+ 	case P_OV_REQUEST:
++		if (!connection->verify_tfm) {
++			drbd_err(device, "peer requested online verify, but no verify-alg is configured\n");
++			goto out_free_e;
++		}
++
+ 		if (device->ov_start_sector == ~(sector_t)0 &&
+ 		    peer_device->connection->agreed_pro_version >= 90) {
+ 			unsigned long now = jiffies;
 
- drivers/clk/mediatek/clk-pllfh.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/clk/mediatek/clk-pllfh.c b/drivers/clk/mediatek/clk-pllfh.c
-index ae56d4ad66dc8..b5ce47beb4b95 100644
---- a/drivers/clk/mediatek/clk-pllfh.c
-+++ b/drivers/clk/mediatek/clk-pllfh.c
-@@ -69,7 +69,7 @@ static struct mtk_pllfh_data *get_pllfh_by_id(struct mtk_pllfh_data *pllfhs,
- 	return NULL;
- }
- 
--static void fhctl_parse_dt(const u8 *compatible_node,
-+static void fhctl_parse_dt(struct device *dev, const u8 *compatible_node,
- 			   struct mtk_pllfh_data *pllfhs,
- 			   int num_fhs)
- {
-@@ -80,7 +80,8 @@ static void fhctl_parse_dt(const u8 *compatible_node,
- 
- 	node = of_find_compatible_node(NULL, NULL, compatible_node);
- 	if (!node) {
--		pr_warn("cannot find \"%s\"\n", compatible_node);
-+		dev_info(dev, "No \"%s\" node, PLL frequency hopping is not used\n",
-+			 compatible_node);
- 		return;
- 	}
- 
-@@ -269,7 +270,7 @@ int mtk_clk_register_pllfhs(struct device *dev, const u8 *fhctl_node,
- 	int i;
- 	struct clk_hw *hw;
- 
--	fhctl_parse_dt(fhctl_node, pllfhs, num_fhs);
-+	fhctl_parse_dt(dev, fhctl_node, pllfhs, num_fhs);
- 
- 	base = of_iomap(dev->of_node, 0);
- 	if (!base) {
-
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 -- 
-2.56.1
+2.98.0
+
 
