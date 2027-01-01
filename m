@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798770104;
-	b=f2LMluk98/MDy1dJ6NW9Qn9h6UktENZPjrJTT9WhntYSHx2+1VO4vHfWxbZ2krImvkz7
-	 BGvUJHZzhYzsXMxvnyiPy/2KT023jZxYy2qIIJPmk5NPYTFsQoYozCrIS62mXYmd8EgaI
-	 9eiBDFh/GpTSGNdMGPGDrkRU1t0HKNF5c/unnsl5+D+Hj384byeQWe59f445Aqy+sNcx+
-	 POFu0IaIoLcBxndARWb/YHLfzOK9dHq1DGuDQPF1e6dgK7Seoyp93LG9hIcZOikpvCDXF
-	 JWEzAnaOODmqsXkDxTQiRCJF6JqseKbkHU5KjJETSOgw68v7HY8piYbdMNFzzmJpfxQ==
+	t=1798770248;
+	b=ZX5Y/GDMwDzAExE4KKgsjzUrhVm+Alz7X0ZGhoXlY6HBZ7731PYyUGG06fLy46czyYvL
+	 diAhtrz+/Yb8dfnw3WnOykIlCRQ63LlvG6TSqTbrsW6+HAPTFDIHpj+6L3L9Pgygg5rsT
+	 PMRsrv8H+mUzwbjTevE+hQjtM8dPbIYEgEHwRLog9KwmFLOqzDzR3uhCVQ7nCFDx7b65x
+	 FTaElNMbbo7fYUqs7dtaBJ2dWqsUPwtUG4vAL7em7SuUNSSelqcrAx/XcHOAmCggx07fe
+	 ti62uH3l1QpSNHRgNwywJRmFkF0g24cmoDGq+8l8Wy1nO6QIpjuf664KBJmuVNa+WZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798770104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798770248;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yMs9+slXANtS+fbuOxElRb1+decgvadi5oleIvYqBWo=;
-	b=OqRWyjbzX2TEnszjj+6n4TaHbTR111/GSZQiGufeCYBp2HXDapikVwdeY5/4S19fU+mH
-	 0B6xZOyrHSEu/8F/Ak3vaXTyFweC1SrnJQ8QVag6to25/WRcy8SZJEnvSsH+hfLoT2MR1
-	 0euyNFp2MMImmXj4qoNzDu4+JB1MSwvEwThsnvGILOopha6LxrUtc9zV7Lb9kvA/Hn0jF
-	 h6fJOYYOUdp8TBHNjdnZoCCLyIk3EJR9YiqfuWuYWPvZf6c9H6Buf8uMTlTocTVbLHwHi
-	 OQwLce0EovYcKJPN3RKUAD/oQ6HlNYOcmazg1o9NlD8sOGmId35K8QQ8l1aStFl+qqg==
+	bh=GPCqNPXVPfpy2nAPh3MmB2C9njWalEOvXjVCUUOorcI=;
+	b=a5ey0pSclUfoUL5sqmzRRuIT5PpaQCjMzU3RcSAdI3ELEWBIb6GlRkaYFn2NrIMxFUak
+	 8vqECwMCAui5OekOlQUl+Vy7SeEWv5cBuXYVM3b7YCqbS16mgPnRRc2HN/wPklZbjphSC
+	 q8AeI/KRE255PCmOaoFPG8Waf6e5ZSRszt2b6oSIFSyRIniTaIqLCdLIh4D70pp0rERSD
+	 /B0VC6nyc+nBqIdkLDjcmqBzHo1RjA6LxGv71X5+YB1jWw6r6MsXMBA/tQHcDLjZZGVCe
+	 CmoxYYbaIKJ77m2CDTDH7qgm+qvjQfH4m/QDuUMONmoyI5iHZjiqZo8GcdGazxfWEzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="LIy5A/Yf";
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSbib1bd;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA68E606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 02:21:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA68E606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28F2606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 02:24:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E28F2606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LIy5A/Yf
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f59b2ae0f8so10608855ad.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:21:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSbib1bd
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3bce8d457d5so208741a91.2
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:24:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798770102; x=1799374902; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798770247; x=1799375047; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yMs9+slXANtS+fbuOxElRb1+decgvadi5oleIvYqBWo=;
-        b=LIy5A/Yf/WI/tfLL+uuM3a4ix9VBJ8BVFxHkHu/HCEUN70uvVfNGVN82vCBuu0W5s4
-         67jp2GYC9/wzu6fOb35h7k2wGHRKMhoLYGg2mlO7jAaMwR4abVKRpKuN3bZstAe8gBtW
-         epc+n3hdrBwuzRWVOIxcSShlD9xrjOjVKKd1N9vV6qUow4kwESKTKQYy6U0Vbe1UikLJ
-         l5vz5oLNjlqnoCSqGOO9vr4lH8l0Rdm10WApDy0fz3r4HbLYEG3J0rVbHgEFTnenGj/D
-         maTU/ly/6H75+Rh4kpSrVCzCuLyxkqVbnvUVKUmWOCIQnERGa/kSOaxSYwIv5c05dKAh
-         85Aw==
+        bh=GPCqNPXVPfpy2nAPh3MmB2C9njWalEOvXjVCUUOorcI=;
+        b=OSbib1bdnzCO7lIUzyg8vZBBG9cnnoXKT2AAqaxBeDnCLeQW6+6yBuWkuf2nolHmR2
+         F7TXYlErOb1s91sN3ygmWqMVQt+zOPOIbqLfe9AhD83p3O9XBXt/SL5h/mLE6FPt8NY/
+         KmDsOmDgHY7V3dA866RHhqeQulXNhSUZn+2JJOL6Itz7UyD8LnVBXiQ5VKw9gt15oWk9
+         hOpWFjDEniVt2lfNrrCAS6V968gODqkoSWkduY2iKO8EZy7YdJFFyt9PT27Sw9dUzbLp
+         QWlVyel42/3rSzY+h5JaU7ZlPMwHjK6K7ggrHEJRymR8FoQ/1hVv2aepcJiuEyWFe++o
+         2yPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798770102; x=1799374902;
+        d=1e100.net; s=20260707; t=1798770247; x=1799375047;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yMs9+slXANtS+fbuOxElRb1+decgvadi5oleIvYqBWo=;
-        b=gLFe+WaYVuGR303Q+bzNyIKDI15d9tCdtg7jCaOZOm+Oozk0MUjN+R1+YxBcIPSFab
-         5a2BlL7wBvEJD4XrUq45RHh1OFlAAX3OI4y1nV5MRtQWygSDlyTfLHZExKm3XCoXNoni
-         2C/lJcqTe8HKYXmsJ5TUq62qCJHhLAA9CONUQ0vW2erppK0FiwS+J2o3mHVzsWhBdWjD
-         wegFRewuY58StrfgFucO6NkGoXaMce3+EtUoFM9sFcY+AAeY/U7Zwue/ioPvBRvxHSjz
-         xNS6XZi39j/EKDNHb7gC0i0Oyh3i9v5VEUcepDAHXchLB68OlvbRO1Hwy04Gcp7VkXzf
-         5QXg==
-X-Forwarded-Encrypted: i=1; AL+hErFL31YfEm+kU9BHy9qvgVlBaFXjUu51SwV0sVPwZllTrAyFDcMTku8tZ9CSz9nKJcnRYsaPftStYfZThcs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHs8iRBWRn3iHN1CWO2eeuTqMDR2m+hk1olPjHfbFJ1A9NCxF6b
-	PR10JQRRK8iPf59XEOi7mixjtk/abg5TNUmB2pMzqmUfQD5NsqtlZnle
-X-Gm-Gg: AZFdTZc02GoAO4H2HkuCbGVG8mY4W5/Xwl/6OoZiYELv+rnxOz/hYbbX9OYZWvqXUb7
-	UJmCa/3vPw6ybopAWmmA6erY92JtHNvk4Qbk0hHE+UJu7Ffw4h6HOt1BP8AyI8jYTNeA2qLkBUz
-	Y9Gpgn93AP9VhE/BHDFLeh/7h/ccKu40/XASXocL5Do9wCf0xSJktCa8HEWeTjGLZ5JjukNc0Kf
-	NhMNxszpz42hXZfYAYVRAHrOL5L6u+UL3DSFgIw0uSdieUoGroZuBE8yIwldBLOS2LqkKqeRpos
-	85TedckX1H9+1UGgNMy12xRbj/ix+bLNGxnUftqYbFML+Sf6ObXD/Uql329QkOPAcNYhxzoIpBq
-	UeSWWIjBC/tvadX4/m4qZ+jnIw8v/4b7yBdQg5733sQepmaO8jDzXHjMbTEx9aDyEZ+gRBaVKWn
-	CnzYnTQk7FVBRuEz126TIcHE++FfWxHNkZoy0H9TozMnRhvQrjHQqTWiZyV5HC9DzxAS7ZHCmoQ
-	cEpdskR5zPG/tOGuHaY5ZZP1nSQ8gZrHMRDQDNNkU9JVBriWApiqLjtoP6kkoSgClYziaiyOigB
-	1zEi7/NkmRDE5Ta7EvwhT6GFKz5y+NIl3rkcebqi7f/fblpJqlqDFNyYOjHbv+ghPlgmS+A=
-X-Received: by 2002:a17:903:32cc:b0:2f7:2bb0:95e7 with SMTP id d9443c01a7336-2f771b01ebamr421520725ad.0.1798770102113;
-        Thu, 31 Dec 2026 18:21:42 -0800 (PST)
+        bh=GPCqNPXVPfpy2nAPh3MmB2C9njWalEOvXjVCUUOorcI=;
+        b=Wuhv1be1DbLxEUWb6QtH/IVvzef9V8h2JeppBZJj78sDEQ2KPklvOB1wc4x5LZkyh0
+         BD6ntgr62PKhH3CzshSaaUBLifuJAH6pvQSqnJoA7rO2F5RPQkiFpj1VmMh/o7UBW6ZO
+         Dt0RCeIbURGlPG6MSfaw83aK6DOBBeUkt2dUNZV1CZna3q+sY+k2o6BsaR2d8Uwr2Nt0
+         85NGrucQcnq6AZd9MaKuTJIMj14eIISALUVbgEAlkW3yBK47f7My8ZLDH8ZbGBXdq9az
+         hq1FSzenhzfV0uC2IRpBDjM1litvShjKiTbKdyNHJxMLVK2jaa3Uwx5tIjR0hJ70/NkT
+         7ruw==
+X-Forwarded-Encrypted: i=1; AL+hErHJCD9ubdNPWkdiOWl2kSgoy8YVavRR3s38sTzaWvQrfyYf/YZ6rxTot2RtAnOqCtyophumHWYZylGXchU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEupFsgeMUyAbc8LQUsg+esffrM5gMmJmL9nr0lwur1CQtu1VHi
+	7wb/lsFpIrchZn21b8jlIQkQKT5e1t/x/dvYfkG/UI8ncX6WO+aBS6ePwYQ7rg==
+X-Gm-Gg: AZFdTZcwx5idfBBLP6V17vQO6GgSvUyAVJeOeyuVzCfjSrsoAWrb8P2QIKVm56pU9Gu
+	3tTUPQ3iHi5mlR1NYw60fUdTtUsv5L8vhPtLK6ekoUVzZNsHiGeUOVIUECFRvDNXITn1BrZF1uH
+	Aueb5WIqpG7lfi1CLLTK2J/rcHJG9FSsS3yPSNvUv0TzBVv4nUfS2L6WxMRLgKGzW9CwDXidIcM
+	sNeTTd47NXz6/q3P4YpzukWS7aZG0qm3HhxNwZzDOPwLps1x0lPFio4zJWYfbcpasQLJ+hHEZwD
+	oGbE3jebPx7Pb6DgN4bleQj5VguKe1jL8C+4JidMglCBTuzVKqbbmFwXUnVE6X2hSZo3KZzKnV5
+	cb7RdAWoPzuMc/DgqNJNPtgEGj4eJPvdXFfcaO4/U0CXPQyAZq+l/hiKnOF58vzZNWwjOgq5s3P
+	Dfaf9R6aDFDrX3VZwNzQtN6lBtIyoQ6SaQjAbULeFsdSUneZ5UTVg0qyGjCf/TFAsaCJ9BSzmLP
+	x9tGAL7IvQeW9DyOoPO0yCwZ1dIMylSo6tIQNYgvQ2FCeLVonJ5/fimCg3HKW+3d25NcgNAWEER
+	3elQi6kFNoJ6Cy1aICjeceLklBv3R9tbxbZK+Hw3FAL8qiPte4cbESWCBQsXvGbSfEyKqcE=
+X-Received: by 2002:a17:90b:4b0d:b0:3bb:885b:cdde with SMTP id 98e67ed59e1d1-3bbbb459400mr41373499a91.4.1798770246719;
+        Thu, 31 Dec 2026 18:24:06 -0800 (PST)
 Received: from security.datascience.hku.hk ([175.159.181.20])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f792a6050dsm188408705ad.5.2026.12.31.18.21.39
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb71eab5csm8305096a91.0.2026.12.31.18.24.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 18:21:41 -0800 (PST)
+        Thu, 31 Dec 2026 18:24:06 -0800 (PST)
 From: Junzhe Yu <junzheyu1@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: stable@vger.kernel.org,
-	Piotr Kubik <piotr@kubik.pl>,
-	linux-leds@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: Junzhe Yu <junzheyu1@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Imre Kaloz <kaloz@kernel.org>,
 	linux-kernel@vger.kernel.org,
-	Junzhe Yu <junzheyu1@gmail.com>
-Subject: [PATCH] Revert "leds: trigger: gpio: Use GPIOD_FLAGS_BIT_NONEXCLUSIVE"
-Date: Fri,  1 Jan 2027 02:21:38 +0000
-Message-ID: <20270101022138.1392-1-junzheyu1@gmail.com>
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: mac80211: check the replaced context in ieee80211_chsw_switch_ctxs()
+Date: Fri,  1 Jan 2027 02:24:03 +0000
+Message-ID: <20270101022403.1426-1-junzheyu1@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261229110708.623785608-1-junzheyu1@gmail.com>
-References: <20261229110708.623785608-1-junzheyu1@gmail.com> <b3b03e82-8081-4925-b645-7cf67bb26d4b@kubik.pl>
+In-Reply-To: <20261227140507.36801188-1-junzheyu1@gmail.com>
+References: <20261227140507.36801188-1-junzheyu1@gmail.com> <20261231170758.5067-1-kaloz@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,72 +102,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 26e15f2558f66b6747ef981df8054d0d92d01b60.
+Commit a1dc648aa76d ("wifi: mac80211: remove chanctx to link
+back-references") turned
 
-GPIOD_FLAGS_BIT_NONEXCLUSIVE is the deprecated "shared GPIO" path of
-gpiolib: when the line is already owned by another driver,
-gpiod_find_and_request() returns the descriptor as a borrowed pointer,
-without taking a gpio_device reference or a module reference of its own.
-gpio_trig_deactivate() and the request_threaded_irq() error path of
-gpio_trig_activate() still call gpiod_put() on that descriptor, which
-frees the line under its owner and drops references the trigger never
-took.
+	if (!list_empty(&ctx->replace_ctx->assigned_links))
+		continue;
 
-With a line owned by another driver (gpio-sim plus a consumer holding
-the line through the chardev) and two LEDs wired to it, every
-"gpio" / "none" trigger round clobbers the owner's label, marks the
-line free, and drains the gpio_device refcount; the eighth round dies
-with:
+into
 
-  BUG: KASAN: slab-use-after-free in gpio_device_find
-  Read of size 1 by task repro
-  Freed by:
-  device_release
-  kobject_put
-  gpio_trig_deactivate
-  __led_trigger_set
+	if (ieee80211_chanctx_num_assigned(local, ctx) != 0)
+		continue;
 
-Piotr has confirmed this and reproduced the use-after-free of the
-gpio_device independently. The SFP sharing described in the reverted
-commit message does not work in mainline anyway: sfp_probe() requests
-its GPIO interrupts without IRQF_SHARED, so when sfp owns the line the
-trigger's request_threaded_irq() fails with -EBUSY and the error path
-frees the line sfp still uses, and when the trigger comes first sfp
-fails to probe. The gpio-shared-proxy mechanism is not a drop-in
-replacement either: it creates no proxy for "trigger-sources", and the
-proxy hands out the real line's interrupt, so the sharing Piotr wants
-needs more work on top of a revert.
+in ieee80211_chsw_switch_ctxs() and its error-rollback loop. The count
+has to be taken on ctx->replace_ctx: it is the links still assigned to
+the old context that decide whether the pair may be touched here.
 
-With this revert the trigger fails with -EBUSY on an owned line, as it
-did before the commit, and the owner's line is untouched.
+At this point link_conf->chanctx_conf has not been repointed to the
+replacement yet (that happens later in ieee80211_vif_use_reserved_switch()),
+so the count taken on ctx is always 0 and the guard never skips. Every
+replacement pair is then processed, including pairs whose old context
+ieee80211_chsw_switch_vifs() already swapped in the driver with
+CHANCTX_SWMODE_SWAP_CONTEXTS. For those, drv_switch_vif_chanctx() has
+set new_ctx->driver_present = true and old_ctx->driver_present = false,
+so switch_ctxs
 
-Link: https://lore.kernel.org/linux-leds/20261229110708.623785608-1-junzheyu1@gmail.com/
-Link: https://lore.kernel.org/linux-leds/b3b03e82-8081-4925-b645-7cf67bb26d4b@kubik.pl/
-Fixes: 26e15f2558f6 ("leds: trigger: gpio: Use GPIOD_FLAGS_BIT_NONEXCLUSIVE")
-Cc: stable@vger.kernel.org # 6.12.y, 6.18.y
-Acked-by: Piotr Kubik <piotr@kubik.pl>
+  - calls ieee80211_del_chanctx() on the old context, which hits
+    WARN_ON(!ctx->driver_present) in drv_remove_chanctx() and returns
+    early, and
+
+  - calls ieee80211_add_chanctx() a second time on the replacement,
+    which has no driver_present guard; drivers that allocate chanctx
+    drv_priv there get an unbalanced second add.
+
+Reproduced with mac80211_hwsim (HWSIM_ATTR_CHANNELS=2, two APs on
+different channels, a channel switch of both to the same third channel so
+that the reserved context carries one switch and one assign):
+
+  WARNING: net/mac80211/driver-ops.h:1012 at ieee80211_del_chanctx+0x458/0x530
+  RIP: ieee80211_del_chanctx
+  Call Trace:
+   ieee80211_vif_use_reserved_switch
+   ieee80211_link_use_reserved_context
+   ieee80211_csa_finalize
+   cfg80211_wiphy_work
+
+With this, the sequence switches both interfaces silently, as before
+the regression. The sibling occurrence of the same change in
+ieee80211_vif_use_reserved_switch() was already fixed by de3c5142349c;
+these two were missed.
+
+Link: https://lore.kernel.org/linux-wireless/20261227140507.36801188-1-junzheyu1@gmail.com/
+Fixes: a1dc648aa76d ("wifi: mac80211: remove chanctx to link back-references")
+Cc: stable@vger.kernel.org
+Tested-by: Imre Kaloz <kaloz@kernel.org>
 Signed-off-by: Junzhe Yu <junzheyu1@gmail.com>
 ---
- drivers/leds/trigger/ledtrig-gpio.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
----
- drivers/leds/trigger/ledtrig-gpio.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ net/mac80211/chan.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/leds/trigger/ledtrig-gpio.c b/drivers/leds/trigger/ledtrig-gpio.c
-index 3b3e686..fc911df 100644
---- a/drivers/leds/trigger/ledtrig-gpio.c
-+++ b/drivers/leds/trigger/ledtrig-gpio.c
-@@ -86,8 +86,7 @@ static int gpio_trig_activate(struct led_classdev *led)
- 	 * The generic property "trigger-sources" is followed,
- 	 * and we hope that this is a GPIO.
- 	 */
--	gpio_data->gpiod = gpiod_get_optional(dev, "trigger-sources",
--					      GPIOD_IN | GPIOD_FLAGS_BIT_NONEXCLUSIVE);
-+	gpio_data->gpiod = gpiod_get_optional(dev, "trigger-sources", GPIOD_IN);
- 	if (IS_ERR(gpio_data->gpiod)) {
- 		ret = PTR_ERR(gpio_data->gpiod);
- 		kfree(gpio_data);
+diff --git a/net/mac80211/chan.c b/net/mac80211/chan.c
+index 9cba795..407d7f4 100644
+--- a/net/mac80211/chan.c
++++ b/net/mac80211/chan.c
+@@ -1881,7 +1881,7 @@ static int ieee80211_chsw_switch_ctxs(struct ieee80211_local *local)
+ 		if (ctx->replace_state != IEEE80211_CHANCTX_REPLACES_OTHER)
+ 			continue;
+ 
+-		if (ieee80211_chanctx_num_assigned(local, ctx) != 0)
++		if (ieee80211_chanctx_num_assigned(local, ctx->replace_ctx) != 0)
+ 			continue;
+ 
+ 		ieee80211_del_chanctx(local, ctx->replace_ctx, false);
+@@ -1898,7 +1898,7 @@ err:
+ 		if (ctx->replace_state != IEEE80211_CHANCTX_REPLACES_OTHER)
+ 			continue;
+ 
+-		if (ieee80211_chanctx_num_assigned(local, ctx) != 0)
++		if (ieee80211_chanctx_num_assigned(local, ctx->replace_ctx) != 0)
+ 			continue;
+ 
+ 		ieee80211_del_chanctx(local, ctx, false);
 -- 
 2.53.0
 
