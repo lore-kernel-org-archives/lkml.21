@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798839026;
-	b=lb/DE2i8SJla+2ZUEJj7bBiYDSDTttuA2GsiecDiuaZVqiqWAeZTz49Eq048UNiM86jo
-	 Feb82lYo607JALWYX57SU6PPODmHDoZrCC9PK2i5KmU3nutdV5/TH9qDv2K3xlQd5g38z
-	 2TyDfoln1MiTaoFe095naTC8MZnOvJU40fPgepdSKgXn1xbxmCLPopvLWg6em66TyoR48
-	 hjX10lXZKV54rxbGE5i7kL/+x9V8Nmh3xyYuakLY6w0bvCYdqcg2bcXT1vr1doQYUI792
-	 wQ5VsOu7tCIY97RAhOfJ/1nDYbobH5sODfM9RZa62PwER7qeyW2FbHqxYDFmEQFfIBg==
+	t=1798839687;
+	b=AOv6e+zhROe8abiQ4ygVCjjtzHIosiA3ELuB0fjUtb993GxTEtx/ZWMgCzOo7AIaCuW+
+	 qLd+mIGL0uSYRg3VEc2O22SDjnlIcJuPgQ59OGoNakUW5HW1i6KOf5izSuqxxQhidV6p2
+	 ggV5+9irv35+A1YfYspYmny6HFcrtK74oivmwosYykJgcAWIxaKWXtPaAhcaNhYbOR9/N
+	 qAtXrpraNx28m4VKcCxFR1RqiILnDvWlQ4wCu0ZMNH1gOGqZ/pAAXm2i9lq8RdNdSzO2R
+	 YfYKbVYFQZDTvuM39RmraMCnKguUS648kpYUbPXoxJY4cu1H5Qz6aw7gYRxuvyvUrpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798839026;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=4A+PRFXsr6mRJTe+VWRvi7sPkJtG4tagmbcd5iQL4VI=;
-	b=xXDT56RmH1vmcArECNg/EJNG5kAjuJ6amglBzdRXGpbadDKkH5hsStbwhcOstzkDQlUY
-	 7iDwWzPuGsc7//0JQf+GDpx/6so5ws05r0LmtHiRrJtSELbiWkg0R/MWIXrIA6b9X2kH/
-	 NRuMzml1J/sFKXjJXtN4I9wOPoUF+jFJP3mYiZ5YYZSANeNvTEfymfp4Uzl51JPN/hGbP
-	 BQxNOI6JliPOmJzZ4ovFG+VWlBHaDDdLSVGoQGzGCOMjAnASZEOO17Z9On3+cw/FxjdQV
-	 1GAzXOeTrQP0IzkPLTthK/2qqhghJno0NAiott/hBOtLI4I7L82Fxft1jK1gnojAT7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798839687;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rc8P4rJXkxcF7eqphuUHCb6IClh2TkBmMvPsGYL6cd0=;
+	b=h3VG0mCfSPC0RvMv1cM8yg/1kAKhUshzljRsKTzkBOXV5MtpSnDSAQA3RrZQ5rdkjbGU
+	 Qi6IKW6F1C1jMZMpgKQy567mJFXh2CK/e84msPXddA9MC6vmnOJYUPXsyR3wE5cuVAAuu
+	 7UNVmcYC+Cgy158MzrcCGlWBKhlRmHlr9rY1GoqKYS1ACj9TAyb4p82H5IGQRVUC8MnKK
+	 cGlEmbFDv1Yolj5+vQ1QJ7QwihoJi92ALh4B7bCrm6jLa8pVfVCWLUQnsyzrLZdFJLjBQ
+	 n0MYEgmE3KhdF2sJ0Z6pYzBQeN/2btC/jqR++C9WcHAIRHUJhTxCWGFuLKymuRERqEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSXUs2Jh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=minlexx.ru;
+	spf=none smtp.mailfrom=minlexx.ru;
+	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=sM74Msit;
+	arc=none smtp.remote-ip=31.31.198.150
+Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9390E606A31F;
-	Fri,  1 Jan 2027 21:30:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5947E606A31F;
+	Fri,  1 Jan 2027 21:41:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5947E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSXUs2Jh
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A43DF1F000CA;
-	Fri,  1 Jan 2027 21:30:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798839026;
-	bh=4A+PRFXsr6mRJTe+VWRvi7sPkJtG4tagmbcd5iQL4VI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZSXUs2JhQoxzB0A/lWEEh1OzrsrXPRJbpUdRjZiB0hXV9vI8Na1e6ze+6Ab62EqzP
-	 OJMRSuG/uoUzKJHgxbz2IxobiYu60Q5wrRPZr1hu+IuTRWrDGpoVlmjHM5p2wg+xHz
-	 4utGX+5v2kCQbsbrSHe7UN+osoG9tMwtiR2y3PV6kzFnAuZ8rk781NEMUrRPbTFk1Z
-	 RKLaVOaCIPrkUerHSktrJwAATE/m7DBZNUhdohA/VZ6A/KEFx4b+8PeYgIlYawbDEz
-	 9uxSfydtgEwXWnHerzNOkQFxoL6WXba+bmTgNkNidtGx96zqzPdQ8zuAh61O4Oz5D8
-	 YLOPM6l44Y8OQ==
-Date: Fri, 1 Jan 2027 22:29:54 +0100
-From: Nicolas Schier <nsc@kernel.org>
-To: Koenraad Koster <luciferalinux@gmail.com>
-Cc: Nathan Chancellor <nathan@kernel.org>, linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] kbuild: deb-pkg: metadata overrides and usrmerge
- modules layout
-Message-ID: <azga0g15mUkNVwbu@levanger>
-Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
-	Koenraad Koster <luciferalinux@gmail.com>,
-	Nathan Chancellor <nathan@kernel.org>, linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-References: <20270101194429.798828-1-luciferalinux@gmail.com>
+	dkim=pass (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=sM74Msit
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
+	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
+	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=rc8P4rJXkxcF7eqphuUHCb6IClh2TkBmMvPsGYL6cd0=; b=sM74MsitC+DxNDXF4Te23Hi8RJ
+	wrK2NjSnHzpmlKE2BWsjsKJj/oS3SrZcDY4ex5Ccvf2Mqrm6t5w3FvqpcDuQrIjicjjq4FTRWAdmX
+	chasAjgDjpRpzICouJ/jP7aHXOmX/OjBZkeGJ5NeyfZMV3IpMeFg6s89KdVuX0Xdd9O4=;
+Received: 
+	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(envelope-from <alexeymin@minlexx.ru>)
+	id 1xjkN9-00000008uuF-2lFA;
+	Sat, 02 Jan 2027 00:41:16 +0300
+Message-ID: <3067aabf-264c-44a4-a782-084305fa419a@minlexx.ru>
+Date: Sat, 2 Jan 2027 00:41:14 +0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,60 +58,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="sTHsP7lNU/WqkYG9"
-Content-Disposition: inline
-In-Reply-To: <20270101194429.798828-1-luciferalinux@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 4/4] drm/msm/a5xx: Use the downstream GPU idle timeout
+ on A508, A509 and A512
+To: fabricioakio@gmail.com, Rob Clark <robin.clark@oss.qualcomm.com>,
+ Sean Paul <sean@poorly.run>, Konrad Dybcio <konradybcio@kernel.org>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
+ <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Paul Sajna <sajattack@postmarketos.org>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+References: <20261107-a5xx-gpu-pm-v3-0-e2480408abea@gmail.com>
+ <20261107-a5xx-gpu-pm-v3-4-e2480408abea@gmail.com>
+Content-Language: en-US
+From: Alexey Minnekhanov <alexeymin@minlexx.ru>
+In-Reply-To: <20261107-a5xx-gpu-pm-v3-4-e2480408abea@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 11/7/26 23:26, Fabricio Akio via B4 Relay wrote:
+> From: Fabricio Akio <fabricioakio@gmail.com>
+> 
+> The A508, A509 and A512 took the 250 ms runtime-PM autosuspend delay
+> of the A530, raised there because quickly cycling that GPU's power
+> hung the system. Qualcomm's downstream driver powers these GPUs down
+> after 80 ms idle, qcom,idle-timeout, on SDM630, SDM636 and SDM660
+> alike.
+> 
+> Use 80 ms for these three, so the GPU powers down, and releases its
+> CPU latency request, sooner after its last work.
+> 
+> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Tested-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+> 
+We've received some not very well explained complaints about this change
+(although I didn't see any issues with 80 ms so far) in some AI-assisted
+PR [1]. Only this:
+"Raise the Adreno 508 (A508) GPU idle suspend timeout from 80 ms to 250
+ms to prevent premature GX/CP power-collapse transitions between
+interactive Wayland compositor frames on SDM630."
 
---sTHsP7lNU/WqkYG9
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Could there be some difference between how compositing works in android
+and linux/wayland?
 
-On Fri, Jan 01, 2027 at 08:44:27PM +0100, Koenraad Koster wrote:
-> This small 2-patch series improves Debian kernel packaging in kbuild
-> (scripts/package/mkdebian and scripts/package/builddeb) for modern
-> Debian 13 (Trixie) and derivative distributions:
->=20
->   1. Allow overriding the generated debian/control Homepage field and
->      initial debian/changelog entry via KDEB_HOMEPAGE and
->      KDEB_CHANGELOG_MSG, falling back to the existing defaults when
->      unset.
+Waiting for further clarifications for now, but I just wanted to leave a
+note here, maybe do not apply it yet..
 
-The Debian packaging here is not meant to be state-of-the-art with
-regards to Debian packaging, but targets on usability for individual
-testers.  I strongly recommend to do downstream packaging downstream.
-Thus, I think patch 1 takes a wrong direction.
+[1] https://github.com/sdm660-mainline/linux/pull/292
 
->   2. Install non-UML kernel modules and the linux-headers build symlink
->      under /usr/lib/modules/${KERNELRELEASE}/ to align with Debian 13+
->      usrmerge (DEP17) packaging layout.
-
-Thanks!  It's really time to integrate usrmerge.  I'll try to review
-within the next week(s).
-
---=20
-Nicolas
-
---sTHsP7lNU/WqkYG9
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAms4GsQACgkQB1IKcBYm
-EmlxJRAAnvp/+q95tW2cIaRT7Q27iEdLCYIimhGSD8+lGfemgVZlKOqkJO2BG4GL
-aOZ/DWO2M9Otv+mDai8P3AWDhY9w0+H8zWrYYmr+yMyxTOqt4Y64F7MfcwEgYfbR
-8iq901HpVXWJwwIxyYytXpJ12jwaagG+Pehe6Zj+K7SJBMzc3JrzZDXoZkWHAiPX
-5XAsqCDEJWFD7ThUDG8A+HiHHJI4ZuQ1gcKZf8WdTAMHNbU6ObzH2MZSm8/bWSQZ
-pII0I/rIXuCU9BbPLYXgHI1Ff65Vg0PKoo/Hxys+UbhqrF++r7cfsWroyU8oFEAr
-ybJQc3StGCM754AcNhdybZnALcIKaOV4OLfMvLs99tRLsLEHL41lHh6mAtdjNk45
-fxY2Fu+wKKpepqsuK2/MfuSpisT4OC9/baOhMdZclVPHCDA3FrQBZIqmt6dR0Utp
-Rq1m/VNDNNuSoGS6DP4jWF7fDeLYPzdBSniZ7BY+hnc1+aL/yrzvvKWqHLUc7lXi
-Kqj5sU/6Fl1XkuO6NCLVKrOHB+mo8ci+vxGE72JyZ9dCabbDavNwP+Vk8kJCuwM8
-oLQMzGKHWhdejUyJRQ/auRGG2+vb1sJxm6BqwAWADI76goqADA75JjzLH3OFCAYC
-XVUrdbWGDbD0CV2sk31yfu3nYHL5sdfCtOsvbPS4NcC72EdNJuI=
-=PTEw
------END PGP SIGNATURE-----
-
---sTHsP7lNU/WqkYG9--
+--
+Regards,
+Alexey Minnekhanov
