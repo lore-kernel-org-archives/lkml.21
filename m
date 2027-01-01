@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798842493;
-	b=A/RHqQ7YPc84TENIj5ke+8EC1Dtmm7STIZ1nFpdDPlOwxDrXq8yT5iLXIH+FG+2YQdBY
-	 U+CMnQKQVpOwy47x4zeGpGjxBgVcR8etvt5OoZnf1Yg6e3jyLpYW4RMq4BfOUUACt08G6
-	 5h7iuM2CtgKHy2LPQ+MWv5EG3ifbB6WhGlnoV4bTEF8Mo06Z1xXbfbvI0qGK/Pzu122Sv
-	 OkUyEJptnM/f6qVEw9WqxY9E9jpcuE1EkCB3kX4uR9C2ACyOUgg8sLizI/ieO4DYElDWf
-	 0GulPQxko2y2sdCvss7/SSpG/wWUfypHw5mOZg26yhVtI5wVA+LG2nWKeemssf0g0Xw==
+	t=1798842614;
+	b=2wWmayc7f+bHsK0IVS5Bp88K21omckGCqXGN6spOxJGj5DH6EeSambZIxlSPrKdgND3B
+	 X846JhNTf85BZa4PanoJDesR6xUn5FJCUjYL0TjFGC9NYsLtYQBNdoXFmlPvtyZBgrPTp
+	 AJnd7PBMGdxRPwvMXyTrKI9s53bEiVA3adNUtgnASIHPB00p/ZNXppLQhxvTyhNM+k9Dh
+	 UCCxdHKpDPWujezWgSQFVThKjzABYfnK9qo0AQdgtWpFPtLhcGCgVD1Rr3uXVaBMdGi0Q
+	 ByotdFkB6VXcXc0KA/BWq3LjzKcm3IBSJ7vsg/vF5qFtJwdgvV2SFeN0vlmuMmVqlcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798842493;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=ItA3Db3IubViXWO5epuKGR8uCpQ4Y1Txc7Pawnaamq4=;
-	b=n9IBr/oKQi57+YvQFUJ682kviEMdtKSvUhfK4Xzz6JGNyEivLeepWWoIRN+1dVau/hZx
-	 KCo5EWWnNaIA1pp9wxLOlwtfWDjKTdtXJNrjo79c2xtlS5DEjnHe1mGLWnBCRFHOTUJ24
-	 dUG8mo4/Zz92L5i3wPOJYqA1L5qGScDumOeI1GBSK7mv/s8B9tY5LVGqxrNMu7L0aXnUR
-	 5WV0Vrk5dpwQny9W1+xx/AZLoMFbl5pLoNPBqL23RWYDSBSiz2XLyF2rgZx0ZfwP1B+ps
-	 0UAUvfoF35YXFpI8+oge4tZeGvPBy5zjnkMvKnXsmf4/DrriBxsGkhwKw0JTX5wcb0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798842614;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=0l8GrfwJJS09xc80r2K6yy8AJAJpR5IdSv8X3sFlx1w=;
+	b=uZqIj70TGFC8PA7EH/IXGnCI1Morz0ihbYUb/+5s8dNBnLN0jI2BakrTqlSQyU1eaWN9
+	 AhtRpMPHdevzubKIBQRgiHKWt559qTd20l3JiFw4wpHdn2EIX7t4Av+HVgiFwmXk1cufB
+	 y8Duzr8dVrtqfCk9yH5BjMQ4IypE8wrlIJ3/mNzCeG+92PjIzClxXG0aWZ0dLgFp/vmW/
+	 IyrcyuoTwCT0FUnDjZLDbBeJRvRPT8ZIHa7mvHgVi/cvXpCEse7cZEXO0EM+Lj7uwzALh
+	 PLHBWzWBQZXchU46/uCpcTyacSCM6ZlLup3i6ILEDme5XO57RDedFbqOzXOB77FQ9rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=mfeGGrCI;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtarYH3G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A878606A31F;
-	Fri,  1 Jan 2027 22:28:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A878606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA3E606A31F;
+	Fri,  1 Jan 2027 22:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=mfeGGrCI
-Received: from abreu.speedport.ip (p57bd9057.dip0.t-ipconnect.de [87.189.144.87])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id E29F44C442F958;
-	Fri, 01 Jan 2027 23:27:55 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Mark Brown <broonie@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	linux-spi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH] spi: mtk-nor: Lower level of error about missing interrupt to debug
-Date: Fri,  1 Jan 2027 23:27:49 +0100
-Message-ID: <20270101222750.160532-1-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtarYH3G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4A31F000C4;
+	Fri,  1 Jan 2027 22:30:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798842613;
+	bh=0l8GrfwJJS09xc80r2K6yy8AJAJpR5IdSv8X3sFlx1w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UtarYH3GQRft7tbwzDHYIa2J14MndpCrD+UU+DmVDEnFowg1Z6Hy6tinXhv9Djxbj
+	 aapXW35B7m3GqoXFjklGCqM7E4M5R6B7Co386K/J7hHsGbibVGaaqm+W/3XY7v+CVS
+	 GB4lnJXnBdeDP5HGuVghWx9CQrp5Iynf/C4W0QJeakaMu2WUW3UXzG3utf2P8Uvjet
+	 tRChTII+qg9fg8TxcBzVNxxuVk83U9nCdeg0Q3v0o+bqZr+ywgU/5v3SlkwgpcYxr2
+	 kvELl1wYqtD7SMLKAywzHrj49Ch7xPEmsJUok9VwuGRVhjlHVysQ0p1XyuOzOtb86E
+	 RASx6XsAcPJ+g==
+Message-ID: <bbf6c27681fe49b3ceaa40bf34c723000ca4e02c.camel@kernel.org>
+Subject: Re: nfs: use i_size to decide EOF for direct reads
+From: Trond Myklebust <trondmy@kernel.org>
+To: Quan Quan6 Wang <wangquan6@lenovo.com>, Anna Schumaker <anna@kernel.org>
+Cc: "linux-nfs@vger.kernel.org" <linux-nfs@vger.kernel.org>, 
+ "linux-kernel@vger.kernel.org"
+	 <linux-kernel@vger.kernel.org>
+Date: Fri, 01 Jan 2027 17:30:12 -0500
+In-Reply-To: <KL1PR0302MB5202FCD4F8E5876259770EA88622A@KL1PR0302MB5202.apcprd03.prod.outlook.com>
+References: 
+	<KL1PR0302MB5202FCD4F8E5876259770EA88622A@KL1PR0302MB5202.apcprd03.prod.outlook.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,62 +63,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798842476; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=ItA3Db3IubViXWO5epuKGR8uCpQ4Y1Txc7Pawnaamq4=; 
-	b=mfeGGrCIi2xVf1OperI0MxU49fCnvOQCUbk7CBbHWYlycugnUouAanQ9pmns2qLqHPi+lfKAsE4X
-	C2RivmrUg1sAM9G2lTF5Ph0Ok10Dl7qAR0yWSri3l+PJeQ9UK1gGW43Y2TIsCYZJuKvZpt+/ZpOqvm
-	0PyOYUERTdwL5jyfNGmUxt0CoQ2mQUfGBEKI+mrvTVT/fEJ2P0up1kbalt7Y/OCv5tNsCpyCFR0g+X
-	YyXJ1/pdS1FkPr1zBJexy6lSseqtW51rXLyWQZpynwy0eFLvIE/nKn7c+AkxU0yx0fbt6PKvFOIvmf
-	Hi/uSmUUdMCEZLqNsUhxtNWitUJLN/yg==
 
-On the Acer Chromebook R13 (mt8173-elm), the driver warns on each boot:
+On Mon, 2026-12-28 at 07:39 +0000, Quan Quan6 Wang wrote:
+> From 9d796c463bafd456cb992c954c7ca2477035d8a3 Mon Sep 17 00:00:00
+> 2001
+> From: wangquan6 mailto:wangquan6@lenovo.com
+> Date: Mon, 28 Dec 2026 05:53:03 +0000
+> Subject: [PATCH] nfs: use i_size to decide EOF for direct reads
+>=20
+> Buffered NFS reads determine EOF from i_size in filemap_read(): a
+> short
+> read or an EOF flagged by a data server is handled as a hole and
+> zero-filled as long as the offset is below the client's view of the
+> file size (RFC 8881 section 13.10).
+>=20
+> O_DIRECT reads only trust the eof flag of the READ reply, so a pNFS
+> data
+> server whose backing file lags behind the metadata server's i_size
+> makes
+> the direct read return 0 (EOF) early, e.g. a 20K sparse file is
+> reported
+> as 4K when read with bs=3D4096 iflag=3Ddirect.
+>=20
+> Make nfs_direct_read_completion() apply the same i_size based rule:
+> when a data server reply reports EOF below i_size, treat the missing
+> bytes as a hole, zero-fill the user buffer, count the bytes up to
+> i_size
+> as read and do not truncate the request.
+>=20
+> Also make nfs_readpage_result() use hdr->mds_offset instead of
+> hdr->args.offset so that good_bytes is computed in file offset space:
+> pNFS layout drivers may have translated args.offset to a data server
+> offset (dense file layout).
+> ---
 
-    mtk-spi-nor 1100d000.spi: IRQ not available.
+Sorry, but hard NACK on this! A pNFS layout is not a licence to trust
+the client's cached attributes; that would be a delegation.
 
-The binding does not require the interrupt, and the device trees of MT2701,
-MT7622, MT7623, MT7629 and MT8173 do not have one. The driver then polls
-for the end of the DMA transfer, so nothing is wrong, and the user cannot
-do anything about it. Errors other than a missing interrupt still fail the
-probe.
+The whole point of O_DIRECT in NFS is precisely to allow uncached I/O;
+that means that the client should not trust its own cached attributes
+like i_size except if also holding a delegation.
 
-Print the message only for debugging, say what the driver does instead, and
-add the missing newline.
-
-Tested on the Acer Chromebook R13: The warning is gone, and the flash can
-be read:
-
-    # dd if=/dev/mtd0ro bs=64k count=4 2>/dev/null | wc -c
-    26214
-
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
-
-Notes:
-    Code and commit message were written by an LLM (Claude Opus 5.6 in Claude
-    Code), which also ran the tests. The tested kernel was commit 4282ca8931bb8
-    with this patch, further fixes, and an out-of-tree GPU driver.
-
- drivers/spi/spi-mtk-nor.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/spi/spi-mtk-nor.c b/drivers/spi/spi-mtk-nor.c
-index 0d5752ed085e2..423698aef6f0b 100644
---- a/drivers/spi/spi-mtk-nor.c
-+++ b/drivers/spi/spi-mtk-nor.c
-@@ -902,7 +902,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
- 			ret = irq;
- 			goto err_disable_clk;
- 		}
--		dev_warn(sp->dev, "IRQ not available.");
-+		dev_dbg(sp->dev, "no interrupt, polling for DMA completion\n");
- 	} else {
- 		ret = devm_request_irq(sp->dev, irq, mtk_nor_irq_handler, 0,
- 				       pdev->name, sp);
-
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
--- 
-2.56.1
-
+--=20
+Trond Myklebust
+Linux NFS client maintainer, Hammerspace
+trondmy@kernel.org, trond.myklebust@hammerspace.com
