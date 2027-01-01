@@ -1,62 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798805510;
-	b=vqBP4IqgNoeWR+8iVLPMTSMaIGI+owdrmf5isKVldCrlVuHV1/QKbjDMFeagj3ku7Umt
-	 5X4G1cW8y8gR/YVZHbSQymLi7d3+QVYP3BjQt/hCfXUJ4JApTeReABokIoPuLwxoBYThZ
-	 FEqW+Ge/au4nQDW066w6x8SM4cqskCetE3CPz2Xe7mA6gzZWTmpAr6wLzr7Y8ZcniMfr5
-	 skPZ1Gtkn7hO5kxfLYfXonqecF8soP11E7AOST/JJb5gIUTr/uGcIC/4XqzVlnpei9DhV
-	 2XrxzUPNuqdOqzvL//OG9GTP2ccd0rRWFx2o6/YlkF4edoQRrUzAE3qinj6FilLJiUA==
+	t=1798805870;
+	b=cnWJBYactyLXcFcZEGcBoyd5Mef53pLF0DLI+2HQkuo5Ut962oP/IXoy9LFXYJlW7SL1
+	 i7iTQ5WpFdtZSnYTbl91ERwyK40Bh1bMmU31JcvGjJhYiCYzcZtEFyjEva+O5X4jyP2mu
+	 OvsanF17vDrmuNFz7wwkdl1X0dsKptkEMOJ0HQx76SORgBJsvFPeIiObLbHRo5gKxrqnt
+	 XyLahqGgJMq4Z5X3XeEEK/TrPK4SEcNGp+t21X15njLslqT4OaqAADLwwMY5sPVG9t/+y
+	 SHX5d9V1IR0gYiv5G9TxDVcOH5UjSN0HH9ZtIVX8Akldwq7x9BMamF+WGJYy1Mrr10w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798805510;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Info-Out:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=/JICvKOFxwvsxHtWrmcdxTujOKA1j1rB8k4P07G3grQ=;
-	b=kr16wfNnS8MlC/x65XRoqYXq0v2+ZJrLyF5VCVByNj6jqZvUexwv8HfkNu4KNSorDiUJ
-	 wkKfCQC4TqpdKPHwbDix8NUUM1I2mpFWs75VJEKpxc3Bm7FmexgiougrOIZJn8+BNgBKo
-	 D3nsCDhCRaM9qe1F/NGRdA2TwEh88Lk3VeNS33b44gOO9GDW8zoRpRO43BVrfccjIGv4W
-	 /v3QxbzFUAhlLhUhRO7+wsAn3qFAhFuoX2CI8KR800eo4gbHK3o7ewGXx+sPxntiKs+CL
-	 lzSGrpeCl3T2QSdvRfc2ognhj1enxtjNYxt+yXaLDJnbNVSko1GacH3T/5k/OMNV+RA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798805870;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
+	 Subject:Message-ID:User-Agent;
+	bh=mAMyBz7QosCkLMj4onZ9H+QNY5+25snEedJu0LQVAvo=;
+	b=H9pLYieNn7GHTY6MDOruSxEwftmIadRqA1X0Y2K+lyLtsFbyYQd5pa73HuFAkgEp6D8x
+	 F5nQ1KIx2WLa5fF+ZPV6levDovofy4P0ZMbDMP7uKFTjkIUdi7Yly/RT2QDO8bDemzRUg
+	 iXhm/5tnBC2pFMGeBLcIxsp/XOL4Tg1MHiqxpf8O32Chp4BfMtDhA9m6RbKcWJI+96PgA
+	 WcrzsT1ed2dUSL+yRhquA0NQLlJ0LdVP9Xnh3zEuoAMQXw5VgZRTJR1wpeVZAmeRpUNrp
+	 uYawqHdCVfzwlAbb0zzeJy/o3skO5x6YO16r/rInMulcJo1oxqaVWhEgPPAgZUrHByQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=macfixer.at;
-	spf=pass smtp.mailfrom=macfixer.at;
-	dkim=pass header.d=macfixer.at header.i=@macfixer.at header.a=rsa-sha256 header.s=sig1 header.b=ILFGlIMQ;
-	arc=none smtp.remote-ip=57.103.78.116
-Received: from outbound.st.icloud.com (st-2002d-snip4-3.eps.apple.com [57.103.78.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iI24VFgk;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5853A606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:11:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5853A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=macfixer.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=macfixer.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11B0D606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:17:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B0D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=macfixer.at header.i=@macfixer.at header.a=rsa-sha256 header.s=sig1 header.b=ILFGlIMQ
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPS id 97D8E1800168;
-	Fri, 01 Jan 2027 12:11:46 +0000 (UTC)
-X-ICL-RepId: 01a2d129-c9e6-7921-b1e0-bdc4a15328b7
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=macfixer.at; s=sig1; t=1798805508; x=1830341508; bh=/JICvKOFxwvsxHtWrmcdxTujOKA1j1rB8k4P07G3grQ=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=ILFGlIMQODXUqJFXi+zVaBv/KIAdFBzH0zWphG4A7OAXbhgIh31M8BXbyBhpt7At6oArXs+zfS/aNroXtxPZE9tVZHuYBuZv3WqIkNXVBX9wN387Ljwio8ZleI4XfSEAKPO5Lfk9c0dPbLykX5dR5DYiTd9NoO+mo2T9jPTyBvgphisXIqp+jOBojW3Dq5xFNyvb9wYm48HgWBntBZREESugzvupsOKlj1U75iWLOe+H2rdwzCPmKHG6hk2LjGZM9kbPT3I0zEQIdLRwRTUw8Fo2kdbb0/ZA7JOUt1eJ5SOMItLDECGvPICfjnG99YiarL27iT3ndiGzKiAooDr9WQ==
-mail-alias-created-date: 1649092896769
-Received: from heidi-MacBook.telekom.ip (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPSA id 0A0D4180020A;
-	Fri, 01 Jan 2027 12:11:44 +0000 (UTC)
-From: Michael Kobler <office@macfixer.at>
-To: Armin Wolf <W_Armin@gmx.de>
-Cc: rafael@kernel.org,
-	Len Brown <lenb@kernel.org>,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] ACPI: SBSHC: Fix stalled battery updates on MacBook4,1
-Date: Fri,  1 Jan 2027 13:11:41 +0100
-Message-ID: <20270101121141.48406-1-office@macfixer.at>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261226131418.12050-1-office@macfixer.at>
-References: <20261226131418.12050-1-office@macfixer.at>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iI24VFgk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798805871; x=1830341871;
+  h=date:from:cc:subject:message-id;
+  bh=mAMyBz7QosCkLMj4onZ9H+QNY5+25snEedJu0LQVAvo=;
+  b=iI24VFgk90Td4d7wLY4JgCrMuTuIUEbnGBFVyDiktD5w7/X8/5WIpXVZ
+   JsBYlCG8MNIauwj6Szihb5zMDUyvHebMtERlqCSFW8rs3NkgOwaB6c6/q
+   IkqHQ0eok6o+7sw6J0DxpzpLHY9VUy+kqdKG1LqPOjAe5oORW8SBfy4s0
+   QFRlGEK2T0ZahAhB+gKpM1a/D5cdSQ1GQiOurvZ32OuQ8VoOKPrVu+7HV
+   Qu6Pvo0CUUTVWu9VyBSnlijiWg8pGrH2+e+3Q8dWJ2hyni3+5FQSIZ7Lm
+   KCosMJWYhsu2BAC6KeV/ekYK843D019T/oXR5oF6ZsfdzZPIPhGakIkB8
+   Q==;
+X-CSE-ConnectionGUID: GhE+3US/TDOIdwwwrps+6w==
+X-CSE-MsgGUID: ZSi5Y1ZKQPiD/jyFrD1vJQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7675585"
+X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
+   d="scan'208";a="7675585"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 04:17:50 -0800
+X-CSE-ConnectionGUID: kJGOb2uwTKCEFKV35hGALA==
+X-CSE-MsgGUID: r04ImQwgSSWSEOjS3fdKgw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
+   d="scan'208";a="18252661"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa001.fm.intel.com with ESMTP; 01 Jan 2027 04:17:48 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjbZp-000000000w7-3QOv;
+	Fri, 01 Jan 2027 12:17:45 +0000
+Date: Fri, 01 Jan 2027 13:17:13 +0100
+From: kernel test robot <lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Alexey Kardashevskiy <aik@amd.com>, Xu Yilun <yilun.xu@linux.intel.com>
+Subject: drivers/pci/tsm.c:173:1-26: pci_tsm_connect() asserts
+ &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
+Message-ID: <20270101131221.9QXNd1So-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,91 +80,154 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: 2pi4xw4VBRPuBNZpGL01VNNC1S6futnC
-X-Authority-Info-Out: v=2.4 cv=aev0Dhot c=1 sm=1 tr=0 ts=6b379803
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=yaxh6YJ_awPas7vOTcGR:22
- a=8LzPSA9oDpZ29W11igkA:9 a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA0OCBTYWx0ZWRfX3x/heppn2oc9
- Zixf4of2no0sQCscyMPNXrSC426WPfiicbTkLCq2ZheKx8ky8uboQks09vZjq2TQZgHxT7Gisvr
- PdNUKf2HkMpl34Q6dmFK31bl6KE584YUKCpUs5nJJXTETOSRQSlMM+kZmTY2T3OFbwSI1k+pWYz
- L3I9Z9XcFjgOhRUW74aidgT38XiSNigv6lPkL6wNZxCu34mLnsDTxJD050VOrs3vvb5HF16qxhz
- 0Ok7MGgi4bNS8T/2AYvJDOmXJpPcSUwP5XmFng49+roEGbICYHZp/TE+1zaHf8WpGqZ6VjKtlpL
- 3xBU3I6YNyfCN08MnHTmE6FEsSloOodnvQhfbZFasvYtd8vK1F0MnRMvm4QcJk=
-X-Proofpoint-ORIG-GUID: 2pi4xw4VBRPuBNZpGL01VNNC1S6futnC
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA0OCBTYWx0ZWRfX9U4cplQK0c4A
- u73ym22ZhgUR6tQPPVLPwdUD4K2YBZ8FCxxGGIJN9kNcdBYXixGpjkJxjEttslfoIJMhobjYUBW
- RMUmcYxDNHYqiBwLStYter+oZdCQsU0=
-X-JNJ: AAAAAAAB7i01t12x0Z+La5h+t12UbOp7r6ClPgOPeu/tUOa1EUE4NsY3zLhVQ4CZfoFaNF
- zq8IYC7tfOmLOOjzYt/0holYU/9a/S/8FocNhGcovH0oU0KYVeLjFFA6oCs+XA3GiCffCw
- oqs+jr+gCQ6sRSWZN03+lYz1XdrciqwwsK1a86GgPhpbGvjEYzJRmMGfsr7dm+daclf7fS
- WveG7ijUAvPaIEnv1XS8UqQbJa9ATSJytCgQo/Ia9Deqai1EHiyJ4oZVmHRX5rQlsHKN7M
- o5wFF2o4NRyRXGPGaQMmoy9M9P8IzeuVMGl6wXmuHLgzd7AEE3LwcsaefEnB2oHxGsNrq6
- T+lyIKuoWrn5/FAplVoiC7TpRZHD6gw3iBxXeREOnzIGmxIa4D73n9EaoImEdw5A4mvMRS
- S3qq26ouQyuRN0hLoJNyMkVpaIHpmlgjS4XuihNQYbrwYo+K5ZIpjcG+sUmpAaWVuMlNXi
- Jvzg5a7SbTuveERdh1voDaxldfZWhrBAMv6CXRTcsg7bYxg3mII4Io2CQT3i74GuQ0nzVj
- oXwYJixlfb81LnKTSX1nVsGvpRx/zO56qaT2G3Ir9xkc1mnYNlISt7oq4PurpNIcXYMEXU
- DLZB56MmOnVP/xqPgmxiSEt5Pu/es3tNk4p8XbD3N3lgH8MT/+/B7Wtzj5948pqDnuuGOm
- cvrb2HEF9Y23EOOSucSbYnQ3xE4FNaTJXzMCHPEw14j/DegaKAItsso+omkiecsYZtmVUT
- 0fS19idjaGXrLYGQQgu2K30LOF8qpqJMbdLdZOHzbYrGXVsKBjDjoEgF1Bvb5hryzk9YPp
- Wq2UxlIkNi+T1sWGGOPzxLh6y07VsjRUmD60KIsnq6gJIut04lLduGbe+9k6zsNZaDnNk/
- Axd30cLes31EEqxq038OEQJ84ZWWFc+Ck/l2KEws1MDPH3Gcu/5nKYdeB6rtM88CAncE3F
- jnf4RAR7d674B1TYs6l1lnnfnZ+QnjjlmLPKOPGExdtuO+k2Ih69gXv1NCTTzoSApyDdUb
- Vm2442z1gk3+fUNyQCt/172wiDNtFom4baWG+EChj11vAfDskcn4dGX4zSUlAz7UyMn0Wh
- vwYyLJ82OpQrIVovSgGd6nSet1Yx8McgHX61oQ1yHN2lytcI2EPxZ0JRUBTkweCW87p01A
- FHcUdA5Zk5ATapb6yNGxmVemcG33DVaa532L0mGHG2fojRH62Lxy8Ihr5Cjy/OZBA/adl+
- vF5Z76ws3s6iK2Skm4hPYTE=
 
-Hi Armin,
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 3225f52cde56f46789a4972d3c54df8a4d75f022 PCI/TSM: Establish Secure Sessions and Link Encryption
+date:   1 year, 2 months ago
+config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101131221.9QXNd1So-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
-(Sent again as plain text, because the mailing lists rejected my first
-copy. Sorry for the duplicate.)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 3225f52cde56 ("PCI/TSM: Establish Secure Sessions and Link Encryption")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101131221.9QXNd1So-lkp@intel.com/
 
-> Please check if replacing smb_hc_write(hc, ACPI_SMB_STATUS, status.raw)
-> with smb_hc_write(hc, ACPI_SMB_STATUS, 0x00) inside smbus_alarm() fixes
-> the issue.
+cocci warnings: (new ones prefixed by >>)
+>> drivers/pci/tsm.c:173:1-26: pci_tsm_connect() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
+>> drivers/pci/tsm.c:279:1-26: __pci_tsm_disconnect() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
+>> drivers/pci/tsm.c:552:1-26: __pci_tsm_destroy() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
 
-It does. Thank you!
+vim +173 drivers/pci/tsm.c
 
-I tested this today on the MacBook4,1 (kernel 7.0.0-56) with a module
-that can switch between both values at runtime. It also has my patch 1,
-so that the old value can be measured without blocked workers. Idle, 8
-seconds for each step, in this order:
+   164	
+   165	static int pci_tsm_connect(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+   166	{
+   167		int rc;
+   168		struct pci_tsm_pf0 *tsm_pf0;
+   169		const struct pci_tsm_ops *ops = tsm_dev->pci_ops;
+   170		struct pci_tsm *pci_tsm __free(tsm_remove) = ops->probe(tsm_dev, pdev);
+   171	
+   172		/* connect() mutually exclusive with subfunction pci_tsm_init() */
+ > 173		lockdep_assert_held_write(&pci_tsm_rwsem);
+   174	
+   175		if (!pci_tsm)
+   176			return -ENXIO;
+   177	
+   178		pdev->tsm = pci_tsm;
+   179		tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
+   180	
+   181		/* mutex_intr assumes connect() is always sysfs/user driven */
+   182		ACQUIRE(mutex_intr, lock)(&tsm_pf0->lock);
+   183		if ((rc = ACQUIRE_ERR(mutex_intr, &lock)))
+   184			return rc;
+   185	
+   186		rc = ops->connect(pdev);
+   187		if (rc)
+   188			return rc;
+   189	
+   190		pdev->tsm = no_free_ptr(pci_tsm);
+   191	
+   192		/*
+   193		 * Now that the DSM is established, probe() all the potential
+   194		 * dependent functions. Failure to probe a function is not fatal
+   195		 * to connect(), it just disables subsequent security operations
+   196		 * for that function.
+   197		 *
+   198		 * Note this is done unconditionally, without regard to finding
+   199		 * PCI_EXP_DEVCAP_TEE on the dependent function, for robustness. The DSM
+   200		 * is the ultimate arbiter of security state relative to a given
+   201		 * interface id, and if it says it can manage TDISP state of a function,
+   202		 * let it.
+   203		 */
+   204		if (has_tee(pdev))
+   205			pci_tsm_walk_fns(pdev, probe_fn, pdev);
+   206		return 0;
+   207	}
+   208	
+   209	static ssize_t connect_show(struct device *dev, struct device_attribute *attr,
+   210				    char *buf)
+   211	{
+   212		struct pci_dev *pdev = to_pci_dev(dev);
+   213		struct tsm_dev *tsm_dev;
+   214		int rc;
+   215	
+   216		ACQUIRE(rwsem_read_intr, lock)(&pci_tsm_rwsem);
+   217		if ((rc = ACQUIRE_ERR(rwsem_read_intr, &lock)))
+   218			return rc;
+   219	
+   220		if (!pdev->tsm)
+   221			return sysfs_emit(buf, "\n");
+   222	
+   223		tsm_dev = pdev->tsm->tsm_dev;
+   224		return sysfs_emit(buf, "%s\n", dev_name(&tsm_dev->dev));
+   225	}
+   226	
+   227	/* Is @tsm_dev managing physical link / session properties... */
+   228	static bool is_link_tsm(struct tsm_dev *tsm_dev)
+   229	{
+   230		return tsm_dev && tsm_dev->pci_ops && tsm_dev->pci_ops->link_ops.probe;
+   231	}
+   232	
+   233	/* ...or is @tsm_dev managing device security state ? */
+   234	static bool is_devsec_tsm(struct tsm_dev *tsm_dev)
+   235	{
+   236		return tsm_dev && tsm_dev->pci_ops && tsm_dev->pci_ops->devsec_ops.lock;
+   237	}
+   238	
+   239	static ssize_t connect_store(struct device *dev, struct device_attribute *attr,
+   240				     const char *buf, size_t len)
+   241	{
+   242		struct pci_dev *pdev = to_pci_dev(dev);
+   243		int rc, id;
+   244	
+   245		rc = sscanf(buf, "tsm%d\n", &id);
+   246		if (rc != 1)
+   247			return -EINVAL;
+   248	
+   249		ACQUIRE(rwsem_write_kill, lock)(&pci_tsm_rwsem);
+   250		if ((rc = ACQUIRE_ERR(rwsem_write_kill, &lock)))
+   251			return rc;
+   252	
+   253		if (pdev->tsm)
+   254			return -EBUSY;
+   255	
+   256		struct tsm_dev *tsm_dev __free(put_tsm_dev) = find_tsm_dev(id);
+   257		if (!is_link_tsm(tsm_dev))
+   258			return -ENXIO;
+   259	
+   260		rc = pci_tsm_connect(pdev, tsm_dev);
+   261		if (rc)
+   262			return rc;
+   263		return len;
+   264	}
+   265	static DEVICE_ATTR_RW(connect);
+   266	
+   267	static int remove_fn(struct pci_dev *pdev, void *data)
+   268	{
+   269		tsm_remove(pdev->tsm);
+   270		return 0;
+   271	}
+   272	
+   273	static void __pci_tsm_disconnect(struct pci_dev *pdev)
+   274	{
+   275		struct pci_tsm_pf0 *tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
+   276		const struct pci_tsm_ops *ops = to_pci_tsm_ops(pdev->tsm);
+   277	
+   278		/* disconnect() mutually exclusive with subfunction pci_tsm_init() */
+ > 279		lockdep_assert_held_write(&pci_tsm_rwsem);
+   280	
+   281		/*
+   282		 * disconnect() is uninterruptible as it may be called for device
+   283		 * teardown
+   284		 */
+   285		guard(mutex)(&tsm_pf0->lock);
+   286		pci_tsm_walk_fns_reverse(pdev, remove_fn, NULL);
+   287		ops->disconnect(pdev);
+   288	}
+   289	
 
-  value  charger    SMB_STS  alarms  EC GPEs
-  0x80   plugged    0xc0     1265    36760
-  0x80   unplugged  0xc0     1272    36606
-  0x80   plugged    0xc0     1272    36449
-  0x00   plugged    0x80     0       0
-  0x00   unplugged  0x80     0       0
-  0x00   plugged    0x80     0       0
-
-The loop stopped as soon as I switched to 0x00. After that, each charger
-change raised only one or two alarms.
-
-I also tested the 7.0 driver without my patches, with only the write
-changed to 0x00. It was idle as well (0 alarms and 0 GPEs in 10
-seconds), alarms still arrived when I plugged and unplugged the charger,
-and no kec_query worker was blocked.
-
-One more detail: when I booted on battery, the machine was quiet even
-with the old value. The loop seems to start with the first real alarm,
-for example a charger change, because ALARM then stays set.
-
-So I would drop both of my patches and send a v2 with only your change.
-smbus_alarm() would still take hc->lock in EC query context, but with
-only a few alarms that did not cause any problem here. If you would
-still like to have patch 1 as well, please tell me.
-
-Is it OK for you if I add this tag to v2?
-
-  Suggested-by: Armin Wolf <W_Armin@gmx.de>
-
-As before, an AI assistant (Claude) helped me with the test, the
-analysis and this mail.
-
-Thanks,
-Michael
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
