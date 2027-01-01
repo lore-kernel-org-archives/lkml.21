@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798840451;
-	b=ZsnN4qr/DK83z8D9O0kE3D0jsJugFue6tAI6oAap3MQ0QO+wPimBUk097J+ZmVUTKR1W
-	 nBJ0Rz0GSExhxKqWn08PR9DSU/4t6WPjpo4skUl9wJAa+6SyTuM7vGWRdy/PKa2iaFGNx
-	 YokizNfgYmAL49TvZfUaW5A9mVgRE05iJ+4aV7M5eHrK9MvrUM6d1cr1MoZUY/qpOM9KI
-	 8Z92rj+dGYGjIB7B3nQ0jN6BikxN5SKEtiTaO3g6yASfi1VLC3C+AzvM2Z/mYCyyG4RNi
-	 G8ZM72Ir0+W+OrhaFO9yxuBlMA6KAJfDsTfcQdqqtiM3/sQKU6TnetHGglvNxiHu44Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798840451;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=vtlBN/X+vUMeIbgRsexrlgeNyEG4rddzEPLuFSay4OM=;
-	b=i8VcOPvNVepSDxAwSU1dlMsYJWKHBcrisy9gV5ICUbZqG4nevcO0oyJ8bNuWFSOfk8Iu
-	 ZpZ5g+rRYiBQ0Q0bKuRu4ZcDwimihFVEQI+dxbbPYIRfG0bGEHadAXyEFuqbqIHdnMSzN
-	 6NkFkpDSjW9mWTUVVjxV52U3WVlgspxpBINgsG/0RFXbdQRAIBJ3dXrmXctDaqBFq5oPh
-	 tfbtQ5Rii2ZM+I4v7B3Ksmi/03ceHq/7Y5eNzxnt2hXYkf3UjPncLlYf8AaD6GxgcYtSY
-	 Qgd/iEAjuedMPvs7a1W54xiRUPkpG9PP4YmDq2QuuheXPTDWOO30n1fUy/G9BzAfcYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JXQlq58Y;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798840704;
+	b=zU3uBUpllmNa3gw1IM4R9OqqSb0mj+JYIVHu6ctlXRNu/XuWdQ0Rd/ti7184IXOHBM1/
+	 eGvwKIQNG5z55kvxvNaSVpkDs4Id54ipOOxBGoF4RjNiWurxJl58gF8i8FOVE/HKfWlB1
+	 CoGDKwG4ym/NfOqWQhoK9blrx3zJeuN6wPNnlJ/2mmovVqmP/fD0Dz5OLnFalNIiWGDaX
+	 te/+AYZxO+NkOpJSmX95/OhD0wSqBYvOl02bZRlemDWp5P7vKIAxPn1fQY47ZtDxqUfgK
+	 qMbFU/B4Pjohr3lN0UtTFkFCF41uRGLw9VxVyp6MVlbhuaFHa+ldnJBzhmYLuB0bLhw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798840704;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3RybI44BMa2c8WjBaSdIPO1+6PmDng218YP9j8YjHoI=;
+	b=X1y/GbBRwVDI0bbU+qRksU/+qBUQX4XhU9YAc0Qa1Dm6D6xu/D6D37+JM/Lb5fF1yrnm
+	 huE+0eJ3MkEqQIVheAfvngF+wRQrQts450P7/dNOvJJcXb88LuHnRTPiTl2j9Bek9iN18
+	 j/c6gZI5ZqSg48jkhtO8MvyLY80XgHJKl0E0l1iRS2L4Gty9016hVSgfeMm9OlIJqtEQG
+	 wrPOpF/NEmKju20UIAu621AZnkAV1uduxXq+QJXAcaTjYce7YtryTdPI8paEy9JAYjah3
+	 SGmVTXbaUFm+BLlv9VmvEVVprbAZIWT2/n5K69X1kDGKjOmzUkYEW3BKlswNIc4aEJg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gf47vGaZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F24DB606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 21:54:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F24DB606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECDF606A686;
+	Fri,  1 Jan 2027 21:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JXQlq58Y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798840450; x=1830376450;
-  h=date:from:to:cc:subject:message-id;
-  bh=vtlBN/X+vUMeIbgRsexrlgeNyEG4rddzEPLuFSay4OM=;
-  b=JXQlq58YEmNeiG4jUB6dPu0QFbO74etmcv8Qprh5v8gzp+7IUGkBs/jY
-   vAslrmOLMYdYltbrZJcak2G+M7HJGpZDCABvAJnTiKsDm4FaYLpdb8dtD
-   9x7GB/CFKAwIthJTqDaZ4hJubn4zEUfahFuUzftmlmVh4nGtYjoWnxWTM
-   x9aYQS0suXFKiueCSEm4eb0/izXEm1GWQCHLEeOoAV9sg+L7Y8sXgbfT7
-   FeN0RfQFyA1JRvWVr14n9gjVWc3HDYC3rDNTwnZUKk2LFmY27kNaep8+H
-   6Du/l3Zbg25rAaafoEBMxVl2K+EadtJa4wTcaQLPiD58o7PflS63aKrHw
-   Q==;
-X-CSE-ConnectionGUID: YY0N+b6pRRKEliv6asSWgg==
-X-CSE-MsgGUID: beJhrRwaQRuSKxvW68HjJg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7547490"
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7547490"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 13:54:09 -0800
-X-CSE-ConnectionGUID: daBQS/3PTKirdnL5gw4cFg==
-X-CSE-MsgGUID: i+PFPiO+QIepGZVLyI7AUw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="21042306"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 01 Jan 2027 13:53:54 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjkZL-0000000012V-3Yfn;
-	Fri, 01 Jan 2027 21:53:51 +0000
-Date: Fri, 01 Jan 2027 22:53:49 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hermes Wu <Hermes.wu@ite.com.tw>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Hans Verkuil <hverkuil@kernel.org>
-Subject: drivers/media/i2c/it6625.c:674:1-20:
- it6625_read_audio_info() asserts &it6625->it6625_lock is held but lacks
- __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
-Message-ID: <20270101224930.99m9qsBI-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gf47vGaZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798840704;
+	b=R05arVH7AU4GCcIYMrnlMzVcuCMIgXtQwny0gOajRy3a99VFC9BOxbwQ6e3ZbOy/95jZ
+	 L/JUvKHsn8uz8ONMG0RH3j837F+kZM5XE1prf0Hrq19jKoZXsv2VSXTOqXh0AuxCxc7/Z
+	 pqfv5CVVi3gUWWc3PMA2SqINwXSyM0OU+wdEZyLQMeGKH3ZOVD0Qy/2+PKE7ZuoZyjpyS
+	 rsa+t2Q/3QMXcn9yL1I2iR402qxim2kgdvwDqhde2hzgyo5Z0SDIDVXLqPItnASkkjTiO
+	 tv96leUafCDtl/zDJXwMFDnKy0baaxoWQNsMKuZFx94nBQaichfq8tK0klmSh0JyFGQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798840704;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3RybI44BMa2c8WjBaSdIPO1+6PmDng218YP9j8YjHoI=;
+	b=Yvx0lmjk3n/LbURJHMzRxg70G4hAbYUOuzGj/+8O2V1MBFCZKytN8yJVgAhaIxYbWx78
+	 gopKnEGw8/0R0yQpVYOB0QN/d+muQV63VJb5ea464vcgI4UUEe5RsC3f4QpqiMQY0uMqA
+	 BTeSFuE8p/hykVn/S26i+qHqcfhL478ha0v8DrkaGv9LsgZRoUf+jYaDePiTAGnMgipdE
+	 4Rg74V9yttmZP6DrOPMvGfEOcKNwDyL8b3MIpBDoorLAKCuC253MdcDhVWqW0pGq1hrNn
+	 WBK+ZJcl0wXpSNQJg1UnV17CSE48mQ/drvW5gE1wf/iCuTg4dUxEGHdvoekwL9YfINQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E6CE01F000C4;
+	Fri,  1 Jan 2027 21:58:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798840704;
+	bh=3RybI44BMa2c8WjBaSdIPO1+6PmDng218YP9j8YjHoI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gf47vGaZ7I4wvGZUWetYY057CJTLgi8RJZ2MD+C6gaGEJ8kberFZyUmhV9MV1sW8e
+	 wUn5H7TWRXUfW74zbfvgUEi7RImQ3cSykoClkJNCZH74UAnltmoAkqFvcWkZ2QKL/N
+	 OOvVwMOKde02RqAgOOtEniqDg2HqsJcGdI5zp2dc0BrMWFoiJKEUKuVsmqGJTyP9qo
+	 AW7xGxTNKZa2wCd5glZ1Q74ACSh18iQ2kUsrqwy0j5GKqDDDsk5XeoaGya5jU+ds17
+	 3NLrJ9OF3n/4P+sJn9aML27McsdNh6KZGMIRw2DEH2CyjdFSHAUt+Bho2Ksdq4r/hO
+	 WGDFgC6pxbxHQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 76DA5551EA;
+	Fri,  1 Jan 2027 21:58:23 +0000 (UTC)
+From: Peter Favrholdt via B4 Relay <devnull+linux.how.dk@kernel.org>
+Date: Fri, 01 Jan 2027 22:58:23 +0100
+Subject: [PATCH] ACPI: TAD: Clear expired timer wake status on resume and
+ shutdown
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,73 +82,173 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-acpi-tad-clear-wake-status-v1-1-af0d583f4f80@how.dk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQqDMAwA0F+RnBdoA+Lcr8gOWc1ctqHS1CmI/
+ 76qx3d5K5hEFYNbsUKUn5oOfYa/FBBe3HeC2mYDOaqcdx45jIqJWwxf4YgzfwQtcZoMSyKqKyp
+ rd2XIwRjlqcuRN/fTNj3eEtI+wrb9ATDdnf5+AAAA
+X-Change-ID: 20270101-acpi-tad-clear-wake-status-52229725908a
+To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>
+Cc: linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Peter Favrholdt <linux@how.dk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798840703; l=4730;
+ i=linux@how.dk; s=20261224; h=from:subject:message-id;
+ bh=P62FcdzOrd0zM+F4w/jPV0aPg4Af5HCMpcW+eHkNWek=;
+ b=YFwT7LPX31zlpPp+6YPEeHvRVSdnPydPJHDLl7XNZITVMKNS1M3tCFNut+ETMplKm3ZC8GNGB
+ mmZFc9TiUW1AymMCphMIMKIt4gVZuGW/7vOl0ZgYGs8MEggm7HBwcJT
+X-Developer-Key: i=linux@how.dk; a=ed25519;
+ pk=cbkfs6tFdODedO7bUx/BY9J8nSjRKU9ajNzIcwblsC8=
+X-Endpoint-Received: by B4 Relay for linux@how.dk/20261224 with
+ auth_id=1987
+X-Original-From: Peter Favrholdt <linux@how.dk>
+Reply-To: linux@how.dk
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 76d9281c6e20b48e4f442e1b3d5a267768ae819f media: i2c: it6625: decode audio status fields with FIELD_GET()
-date:   4 weeks ago
-config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101224930.99m9qsBI-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+From: Peter Favrholdt <linux@how.dk>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 76d9281c6e20 ("media: i2c: it6625: decode audio status fields with FIELD_GET()")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101224930.99m9qsBI-lkp@intel.com/
+Per ACPI 6.6 Section 9.17.8-9.17.9, the platform sets wake status bits
+in _GWS when an AC or DC TAD timer expires or wakes the system, and
+OSPM is responsible for clearing them via _CWS.
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/media/i2c/it6625.c:674:1-20: it6625_read_audio_info() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
-   drivers/media/i2c/it6625.c:1006:1-20: it6625_enable_stream_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
-   drivers/media/i2c/it6625.c:1024:1-20: it6625_set_mipi_config_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
+Currently acpi-tad only calls _CWS during driver removal or explicit
+sysfs writes. After an RTC wake from suspend-to-idle (where
+DPM_FLAG_MAY_SKIP_RESUME may also skip .resume) or when an alarm
+expires in S0, the uncleared _GWS wake latch can cause embedded
+controllers (such as on the Lenovo Yoga Pro 9 15N1X11) to immediately
+wake the system back up upon entering S5 for hibernation
+(HIBERNATION_SHUTDOWN) or poweroff.
 
-vim +674 drivers/media/i2c/it6625.c
+Clear non-zero _GWS status via _CWS in .complete and .shutdown
+(leaving any unexpired future alarm with _GWS == 0 intact), and clear
+stale _CWS status when programming or disabling alarms in
+acpi_tad_rtc_set_alarm().
 
-   662	
-   663	/*
-   664	 * Sample the audio status. REG_RX_STATUS is always read; the stream
-   665	 * description in 0x6B-0x6E is only read while audio is present, otherwise
-   666	 * info->stream is left untouched. read_ok is false if any read failed.
-   667	 */
-   668	static void it6625_read_audio_info(struct it6625 *it6625,
-   669					   struct it6625_audio_info *info)
-   670	{
-   671		u8 buf[AUDIO_INFO_LEN];
-   672		int val;
-   673	
- > 674		lockdep_assert_held(&it6625->it6625_lock);
-   675	
-   676		val = it6625_read_byte(it6625, REG_RX_STATUS);
-   677		if (val < 0) {
-   678			info->read_ok = false;
-   679			info->vid_stable = false;
-   680			info->present = false;
-   681			info->avmute = false;
-   682			return;
-   683		}
-   684	
-   685		info->read_ok = true;
-   686		info->vid_stable = val & B_RX_STABLE;
-   687		info->present = val & B_RX_AUD_ON;
-   688		info->avmute = val & B_RX_AVMUTE;
-   689	
-   690		if (!info->present)
-   691			return;
-   692	
-   693		if (it6625_read_bytes(it6625, REG_HDMI_AUDIO_INFO1, buf, sizeof(buf))) {
-   694			info->read_ok = false;
-   695			return;
-   696		}
-   697	
-   698		info->stream.fs_code = FIELD_GET(M_AUD_FS, buf[0]);
-   699		info->stream.channels = FIELD_GET(M_AUD_CH, buf[1]);
-   700		info->stream.type = FIELD_GET(M_AUD_TYPE, buf[2]);
-   701		info->stream.multi_stream = buf[2] & B_AUD_MS;
-   702		info->stream.is_3d = buf[2] & B_AUD_3D;
-   703		info->stream.i2s_wl = FIELD_GET(M_I2S_WL, buf[3]);
-   704		info->stream.out_if = FIELD_GET(M_AUD_OUT_IF, buf[3]);
-   705	}
-   706	
+Signed-off-by: Peter Favrholdt <linux@how.dk>
+---
+ drivers/acpi/acpi_tad.c | 59 ++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 54 insertions(+), 5 deletions(-)
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+diff --git a/drivers/acpi/acpi_tad.c b/drivers/acpi/acpi_tad.c
+index 72ede7f59..16cc5e38c 100644
+--- a/drivers/acpi/acpi_tad.c
++++ b/drivers/acpi/acpi_tad.c
+@@ -403,7 +403,7 @@ static ssize_t acpi_tad_policy_read(struct device *dev, char *buf, u32 timer_id)
+ 	return acpi_tad_wake_read(dev, buf, "_TIP", timer_id, policy_specval);
+ }
+ 
+-static int acpi_tad_clear_status(struct device *dev, u32 timer_id)
++static int __acpi_tad_clear_status(struct device *dev, u32 timer_id)
+ {
+ 	acpi_handle handle = ACPI_HANDLE(dev);
+ 	union acpi_object args[] = {
+@@ -418,10 +418,6 @@ static int acpi_tad_clear_status(struct device *dev, u32 timer_id)
+ 
+ 	args[0].integer.value = timer_id;
+ 
+-	PM_RUNTIME_ACQUIRE(dev, pm);
+-	if (PM_RUNTIME_ACQUIRE_ERR(&pm))
+-		return -ENXIO;
+-
+ 	guard(mutex)(&acpi_tad_aml_lock);
+ 
+ 	status = acpi_evaluate_integer(handle, "_CWS", &arg_list, &retval);
+@@ -431,6 +427,15 @@ static int acpi_tad_clear_status(struct device *dev, u32 timer_id)
+ 	return 0;
+ }
+ 
++static int acpi_tad_clear_status(struct device *dev, u32 timer_id)
++{
++	PM_RUNTIME_ACQUIRE(dev, pm);
++	if (PM_RUNTIME_ACQUIRE_ERR(&pm))
++		return -ENXIO;
++
++	return __acpi_tad_clear_status(dev, timer_id);
++}
++
+ static int acpi_tad_status_write(struct device *dev, const char *buf, u32 timer_id)
+ {
+ 	int ret, value;
+@@ -738,6 +743,7 @@ static int acpi_tad_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *t)
+ 			return -EINVAL;
+ 	}
+ 
++	__acpi_tad_clear_status(dev, ACPI_TAD_AC_TIMER);
+ 	ret = __acpi_tad_wake_set(dev, "_STV", ACPI_TAD_AC_TIMER, value);
+ 	if (ret && t->enabled)
+ 		return ret;
+@@ -747,6 +753,7 @@ static int acpi_tad_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *t)
+ 	 * as the AC alarm timer.
+ 	 */
+ 	if (dd->capabilities & ACPI_TAD_DC_WAKE) {
++		__acpi_tad_clear_status(dev, ACPI_TAD_DC_TIMER);
+ 		ret = __acpi_tad_wake_set(dev, "_STV", ACPI_TAD_DC_TIMER, value);
+ 		if (ret && t->enabled) {
+ 			__acpi_tad_wake_set(dev, "_STV", ACPI_TAD_AC_TIMER,
+@@ -938,13 +945,55 @@ static int acpi_tad_probe(struct platform_device *pdev)
+ 	return 0;
+ }
+ 
++static void acpi_tad_clear_timer_status(struct device *dev, u32 timer_id)
++{
++	unsigned long long retval;
++
++	if (!__acpi_tad_wake_read(dev, "_GWS", timer_id, &retval) && retval)
++		__acpi_tad_clear_status(dev, timer_id);
++}
++
++static void acpi_tad_clear_wakeup_status(struct device *dev)
++{
++	struct acpi_tad_driver_data *dd = dev_get_drvdata(dev);
++
++	if (!(dd->capabilities & (ACPI_TAD_AC_WAKE | ACPI_TAD_DC_WAKE)))
++		return;
++
++	PM_RUNTIME_ACQUIRE(dev, pm);
++	if (PM_RUNTIME_ACQUIRE_ERR(&pm))
++		return;
++
++	if (dd->capabilities & ACPI_TAD_AC_WAKE)
++		acpi_tad_clear_timer_status(dev, ACPI_TAD_AC_TIMER);
++
++	if (dd->capabilities & ACPI_TAD_DC_WAKE)
++		acpi_tad_clear_timer_status(dev, ACPI_TAD_DC_TIMER);
++}
++
++static void acpi_tad_shutdown(struct platform_device *pdev)
++{
++	acpi_tad_clear_wakeup_status(&pdev->dev);
++}
++
++static void __maybe_unused acpi_tad_complete(struct device *dev)
++{
++	acpi_tad_clear_wakeup_status(dev);
++}
++
++static const struct dev_pm_ops __maybe_unused acpi_tad_pm_ops = {
++	.complete = acpi_tad_complete,
++};
++
+ static struct platform_driver acpi_tad_driver = {
+ 	.driver = {
+ 		.name = "acpi-tad",
+ 		.acpi_match_table = acpi_tad_ids,
+ 		.dev_groups = acpi_tad_groups,
++		.pm = pm_sleep_ptr(&acpi_tad_pm_ops),
+ 	},
+ 	.probe = acpi_tad_probe,
++	.shutdown = acpi_tad_shutdown,
+ };
+ MODULE_DEVICE_TABLE(acpi, acpi_tad_ids);
+ 
+
+---
+base-commit: 7161004595a766697526af856704f9cebad77ff6
+change-id: 20270101-acpi-tad-clear-wake-status-52229725908a
+
+Best regards,
+--  
+Peter Favrholdt <linux@how.dk>
+
+
