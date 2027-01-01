@@ -1,92 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798785307;
-	b=JBedRfj/KbwbrGukoC3rcRsqv7it0E2hCFPQLx1EzZ982uksG9ZRgiWPOI1yzyqc9r3a
-	 Dh+NaUHamLifj9xjfViwtlQUng81R8qUGx9PpTuZfxSLWDiSkLFbwdHUgHeBdIQyAQuoY
-	 P8ZvSJ8h6GTdqFYfYRM2B9EaoE7BsGVgTMRDCshkMW9VkGfk/Ma2QiUbVhbOb7duTchlF
-	 ai1pJoZ5dRAhMUNvZeskydADdVdcw9b1+ASSp14vZwib/JNRj/XAE/K87rEhb81X+E/O1
-	 0Bqv/PJq/v00ExPG+vcnAvOlUknRR8aLZyS6lK4qdH/hiZi/jTG+EADZbGSRmyKO3bg==
+	t=1798785340;
+	b=N4zCf/SSEmlaTWNPZE/+r9CVqMX4TE5JYQcJ3Zd7aynHaNAGPGA36Jfdvs1+UUOJQ+LH
+	 hUCtqTQbClz6QNbBqdkST3qdLWB2BX6MY1v3y3dlukqh3+LdF5SgUHfXe9oKZXUh2QMHn
+	 cZyLdzcRYiKMy7wLJwlusxaKLmsgGU2RBhUCJWVDiQ/8uRWrzm7yImKjIUaXGdNvaeqt7
+	 SsF0Mi9O/lpAwUSR3+b7/4Q8lRElERgfDeZL1C6mquCNCroc1Tm0QTV1TQst68XDsTzba
+	 TdPrcM3olZhReynxKcLc4Eu26lvvYmffZAU4rLHLLOE3gKxe/itD8jfVCqM/cy/0XAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798785307;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=x3/5TVXoxSJFOsGCD0zL8GWJKVkjFzfwA2f4hm6wUqI=;
-	b=DRDtiNxRBYeZq5goyHPPMDnDZGMNfCFQ+JK9X9Sz4uB8uY3n88hRFUxEiZFY6fp153Ll
-	 p7VJ/6sBsv8h7QOS8fbl/6Qgjv0kljbIfAsZm86h3rUmvaf2Bc6XIEvc+MmvG/hdwHKgI
-	 zveCo2VISGRyVwNrCxzREgQ1O3U932JFA4zJFI5KZPLdjqCfuD3uBThr2tAioullPv0nL
-	 k6M3j5RF2CxnnMzn4JMjTUAzB40whX9acDwiNWafXanDqlXFWqwgQp787BzjhznLm1lsK
-	 MaXLyxpQjikTW36W5s1JBYFTkDEPOukAVjrPVBUH25FUqnimdE5veBDK80+OLP7KdXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798785340;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cEnB+dlf2zbJ2B3qE9gUl81VY2+p3nJVUJzzdFioGmE=;
+	b=NfnbAWCz1fDRR/MiZDu57FVYPeRGDKSNfcZof41YBzqCThr941dRQhAIiF7788XgeqnS
+	 m2h/4XLwONejSy+ZAT/yVzIhSjdmrc+RFY00U9PaTxZ4UZZOZ8r0eoHiglV0nTaMNEDno
+	 cRQ1IxeQM4SdVN/GctogklahWpcL6XXAgXdg+PDT1zPE818mOb5dPy12Hymu0ClygBJdb
+	 IXqY/3axoSjNhzoTHelg20EY1oRp+Y5htf2Td/A7Jo2BbhLY+vaRun0dV1uZD7aKpHlaj
+	 TYE03xzTeWkxA/JVNRKB+cWkE7WoAUH3ZcwW+/FjVRkgsuFxplwerg1vqc3HOboAwKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=io+MTdf8;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IYGI2jXc;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9C3606A689
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 06:35:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F9C3606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22ACE606A683;
+	Fri,  1 Jan 2027 06:35:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22ACE606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=io+MTdf8
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38abd922fc3so13730066eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:35:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IYGI2jXc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798785306; x=1799390106; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=x3/5TVXoxSJFOsGCD0zL8GWJKVkjFzfwA2f4hm6wUqI=;
-        b=io+MTdf8zuPYxzY2nFvNZt5oC8CwesSpNWqFjEs2dSCZNKQ6X/1QTmxF/4MiNb2nYz
-         DSXOIYQXvRSu0UdUND6FUlUBbSD8UlPUDTbldDb9qZ3QvNFvaRZ9GjHMoOgb02tlXorV
-         CgDMVjgGqwW4Hd5hHH2JoxzLJSkr0kR5uof4VHQF7KMDBxulGKrKxB35s95FaBZT9QdR
-         OsbxdWQC6PoCpUlOyt+YrxeVfdnJgSao6MP7IhJ1TGY0FMLhaCoFFXr/p5N8jX/lD6AU
-         4Wcu7rtlYUkKlZ02pyCDm7DgAHEcKH158i6X8JR+0M214XIpkgg4ktjcwU4oNRTnG7OV
-         CSrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798785306; x=1799390106;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x3/5TVXoxSJFOsGCD0zL8GWJKVkjFzfwA2f4hm6wUqI=;
-        b=EJ7SgmpUX7UBJvDCFQWM8ngtxlY4HtIbHbVHKMJnZT1syZiYtdLKvZz9Tv3X4h+8Y9
-         C1pq2h3T73u+4TeF2GVN/nsm7HpzG4d52jGLVD1hqaSMm2rLiDX7EUQUQ8Z+qcU1dDyu
-         8zQ7uqzVOzqyPxHAdGrwOHAsXSskraKb9yeAbwTHGDCwEVm8Y+MvycoIeXyw8YpBoWux
-         cpQ5UFQ/8DTe9BrKdFJwn0fw72STQdPu8+CMx5utzcAkOW9a/5l8m3T8xoYFdKwCxkYu
-         r5zZF4JvAgkj6XEmgAihPFPSeTWWm9Bq7DK1dzyWTV1I9g4K9+PDxM6N19OeDCG/7a65
-         ZcdQ==
-X-Forwarded-Encrypted: i=1; AL+hErGKlUFsdOSTsPqscu6vO18w5WeVNHzu3tSrpqhA4nTNiwrfymN+PtxRiD+6tcRqZO4aM0hldG5j70xdkMA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4qAJ6AL48+/w/FCGWt/sxuXOkJODxMckDvNqnqjN/XeeAtzdS
-	YOI+be6HdmTLvWUZsZvy4q+YClmvNPpIUlrqvkijY9aVND9uMHQSFo5G
-X-Gm-Gg: AZFdTZcH15FwUuuW5p+607x0vy4FKCbgBeoXBqY+hQqWSbv1pYvkJFTmumvH7bmhNRR
-	8/U0A3x0kebyWXibDckJwAKs1hIdhPc84mSiA4WfFU768Pf4e0EHaKnAnn+S1u6w9b/57XmuI3D
-	xVdNdEVWDz1F9lY6ijsYsM0VuplfJA6k75NdoRcUiwZJfuWti80jIL0pGRmsV2wSefc7Y0nHDkn
-	nXPEe6R6PoHdaGRg/q2zWT7W1O9VDy95KjbZX/+oXhjKY8RIWCMywhfFDQzzYkw1EWSr+Pg9lXm
-	CgxZBH39foqtswaUUKFuZfNFAWbh5gKOk4K9hMfIVJptuwySt+sAfTHGEaXnz/nfZm2dfXfSCRH
-	HIjjNYqEP1dUGUogVFWTFf9xiaun6Rc/C6/I4+efwgff2s6LTwLEJT1MLlzfz4RROyRQ0T8g/+t
-	aS9ZgRvi6T2xrd/HnwHLp4LyqGDfVlqPJZVEmk5j7Xu+hslun/rax5QMtAozM5/EpYpiXQtt4Hv
-	getddB6nWvGfjgfOre4+9j8bHCI6D7FsAzMg8gT9EnKPnK31kKptIFNWt5qd2uVm+2tf7m0IyDO
-	BD1K3fW/cmqeccwvCs7h5/6+VuqguxvdGQgdBPz2SwIV3zbpUZRWGM6aIhl4wLxfLbNyPwKbKvP
-	MCAmDNEZdSGALFDTAVQ==
-X-Received: by 2002:a05:7300:818d:b0:369:5583:bf4c with SMTP id 5a478bee46e88-38b278fca2fmr53848400eec.28.1798785306135;
-        Thu, 31 Dec 2026 22:35:06 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:1b41:9285:a955:108a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm83259766eec.25.2026.12.31.22.35.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 22:35:05 -0800 (PST)
-Date: Thu, 31 Dec 2026 22:35:02 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Anthony Picos <anthony15picos@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Input: xpad - add support for LeadJoy controllers
-Message-ID: <azdJE203tSpqyGf1@google.com>
-References: <20261231222811.180522-1-anthony15picos@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798785339; x=1830321339;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cEnB+dlf2zbJ2B3qE9gUl81VY2+p3nJVUJzzdFioGmE=;
+  b=IYGI2jXcKyrbdMmQLcBR44yb4bVnXxWQclULoBRiVMnj9WOkTC2E1rZo
+   ljX7/koIqM7OPzLkgs85SGVfn9ADQ8wVIojBAz5Keh46C3Up/IZR0qyW2
+   VXAM5XC99AQlaUPIuuP9hpQlOj+EBwp0AbA1UVZhu+RRpM2ZsL02sXURU
+   CaIX3eleSfJD79XPMkACi+eInFksLo6KmPOwpoxQt1coF/ocYujOn02Rv
+   ol/ZEMoD9NxA430dGkVgwEPzXWE7hsYMjgahBsyNOCyLZJ3kOU+jXg4RP
+   qg0O66MmCVAXH2VDYP7UOM5PKTQv1wDLNz8l5pN3akk2VEuq+Qpb7GUVK
+   w==;
+X-CSE-ConnectionGUID: CRR0ATQAQlO2Rkymxn+jHQ==
+X-CSE-MsgGUID: YYM1cRe9TLylMAaHRc42/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7580073"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7580073"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 22:35:39 -0800
+X-CSE-ConnectionGUID: 3zxwYXbHQASalOZl++wnBg==
+X-CSE-MsgGUID: fREIKAViSfukIBoWysSHzA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="22984818"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa013.fm.intel.com with ESMTP; 31 Dec 2026 22:35:36 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjWEf-000000000pn-3aN3;
+	Fri, 01 Jan 2027 06:35:33 +0000
+Date: Fri, 1 Jan 2027 07:34:54 +0100
+From: kernel test robot <lkp@intel.com>
+To: Yuansheng Yang <0xbeac@gmail.com>, Lucas Stach <l.stach@pengutronix.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Russell King <linux+etnaviv@armlinux.org.uk>,
+	Christian Gmeiner <christian.gmeiner@gmail.com>,
+	etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4] drm/etnaviv: quiesce GPU and disable IRQ before
+ destroying workqueue
+Message-ID: <20270101072629.LOEKU38q-lkp@intel.com>
+References: <20261230092928.1506460-1-0xbeac@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,21 +89,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261231222811.180522-1-anthony15picos@gmail.com>
+In-Reply-To: <20261230092928.1506460-1-0xbeac@gmail.com>
 
-On Thu, Dec 31, 2026 at 05:28:11PM -0500, Anthony Picos wrote:
-> Add the USB ID 4131:3519 used by LeadJoy controllers. The device
-> exposes a standard Xbox 360 interface (ff/5d/01) but is not bound
-> by xpad because the vendor ID is missing from the table.
-> 
-> Tested on a LeadJoy Saber Plus by binding the ID to xpad through new_id.
-> 
-> Claude (claude-opus-5-6) was used to diagnose the problem and to
-> help write this patch and changelog.
-> 
-> Signed-off-by: Anthony Picos <anthony15picos@gmail.com>
+Hi Yuansheng,
 
-Applied, thank you.
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Yuansheng-Yang/drm-etnaviv-quiesce-GPU-and-disable-IRQ-before-destroying-workqueue/20261230-172928
+base:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+patch link:    https://lore.kernel.org/r/20261230092928.1506460-1-0xbeac%40gmail.com
+patch subject: [PATCH v4] drm/etnaviv: quiesce GPU and disable IRQ before destroying workqueue
+config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101072629.LOEKU38q-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101072629.LOEKU38q-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+   drivers/gpu/drm/etnaviv/etnaviv_gpu.c:1190:1-20: etnaviv_gpu_fence_alloc() asserts &gpu->lock is held but lacks __must_hold(&gpu->lock) or __must_hold_shared(&gpu->lock)
+>> drivers/gpu/drm/etnaviv/etnaviv_gpu.c:1866:1-20: etnaviv_gpu_abort_events() asserts &gpu->lock is held but lacks __must_hold(&gpu->lock) or __must_hold_shared(&gpu->lock)
+
+vim +1866 drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+
+  1861	
+  1862	static void etnaviv_gpu_abort_events(struct etnaviv_gpu *gpu)
+  1863	{
+  1864		unsigned int i;
+  1865	
+> 1866		lockdep_assert_held(&gpu->lock);
+  1867	
+  1868		for_each_set_bit(i, gpu->event_bitmap, ETNA_NR_EVENTS) {
+  1869			struct etnaviv_gem_submit *submit = gpu->event[i].submit;
+  1870	
+  1871			gpu->event[i].fence = NULL;
+  1872			gpu->event[i].submit = NULL;
+  1873			gpu->event[i].sync_point = NULL;
+  1874	
+  1875			if (submit)
+  1876				etnaviv_submit_put(submit);
+  1877			event_free(gpu, i);
+  1878		}
+  1879	}
+  1880	
 
 -- 
-Dmitry
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
