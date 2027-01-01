@@ -1,77 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798805870;
-	b=cnWJBYactyLXcFcZEGcBoyd5Mef53pLF0DLI+2HQkuo5Ut962oP/IXoy9LFXYJlW7SL1
-	 i7iTQ5WpFdtZSnYTbl91ERwyK40Bh1bMmU31JcvGjJhYiCYzcZtEFyjEva+O5X4jyP2mu
-	 OvsanF17vDrmuNFz7wwkdl1X0dsKptkEMOJ0HQx76SORgBJsvFPeIiObLbHRo5gKxrqnt
-	 XyLahqGgJMq4Z5X3XeEEK/TrPK4SEcNGp+t21X15njLslqT4OaqAADLwwMY5sPVG9t/+y
-	 SHX5d9V1IR0gYiv5G9TxDVcOH5UjSN0HH9ZtIVX8Akldwq7x9BMamF+WGJYy1Mrr10w==
+	t=1798805875;
+	b=vzQELYQceb6gYIjUMyeLbE33PqBIv8deUJlue+OI+Q5qv47X4XSGTGDPgjLyrr5ZlgS8
+	 V57fs2UYcyUpIXAtSv0DXQBI5GzE78vg5JlZvaJYnwvuCCuX4XXW2E9Izg9Ba3sTuhRPr
+	 reW6cudWA++VYmcCWzzNkmW9AEFhwPy7zDZ6LLx865gmRIH5ncno62IKNIytl5nMCwSXm
+	 yZaPlDrUlGHpvHvCmkhAJ1zFjkDkAr046ekvkb4xfdNH9m9sifB0H5L0on6siJ1z5HmhJ
+	 LyAa7vLdebuBhPejzchKCmnHaocj2JDKJpqSnJG8Q0TxXZ1hxykiskzAMiaFSmSSEgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798805870;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
-	 Subject:Message-ID:User-Agent;
-	bh=mAMyBz7QosCkLMj4onZ9H+QNY5+25snEedJu0LQVAvo=;
-	b=H9pLYieNn7GHTY6MDOruSxEwftmIadRqA1X0Y2K+lyLtsFbyYQd5pa73HuFAkgEp6D8x
-	 F5nQ1KIx2WLa5fF+ZPV6levDovofy4P0ZMbDMP7uKFTjkIUdi7Yly/RT2QDO8bDemzRUg
-	 iXhm/5tnBC2pFMGeBLcIxsp/XOL4Tg1MHiqxpf8O32Chp4BfMtDhA9m6RbKcWJI+96PgA
-	 WcrzsT1ed2dUSL+yRhquA0NQLlJ0LdVP9Xnh3zEuoAMQXw5VgZRTJR1wpeVZAmeRpUNrp
-	 uYawqHdCVfzwlAbb0zzeJy/o3skO5x6YO16r/rInMulcJo1oxqaVWhEgPPAgZUrHByQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798805875;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1sTq0rZNvFKOHDRCMSYKNaONrm9D4JYJbnsayPWKtKU=;
+	b=32aAKLMD8gdaIjsVXvWuTRI7tkSf+ewLGDqyEFORzcmUvItOh/V2UJ1cX+us2GbdfJwq
+	 348NUzvz3kFGSjtlDRqxjcecti1jPPIss4aHimOjAJwsm+rXzMJeLFFYHulXqoLjOxgGY
+	 lFcQD7DWwoKqE/lU+aZ7IPw8ZnAmzGLJP0PatGDNX5S97Xdals1TDTeGuC7K7cs7eia5L
+	 HdU+ht8DXYH7OUfCnEHNgWgN1gJb2/JVz/fov/GppTMpNA2DcZstsz78EjKEDnsDIIuxA
+	 ubMVCh+aUiXJIJvZvi+GTcSDnnxeOFRu9DjfESRVtVyHXDWET/wNEqwtHo5g82DyRBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iI24VFgk;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNxWwu1P;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11B0D606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B0D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA506606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:17:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA506606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iI24VFgk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNxWwu1P
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1d6df6071so3966190a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 04:17:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798805871; x=1830341871;
-  h=date:from:cc:subject:message-id;
-  bh=mAMyBz7QosCkLMj4onZ9H+QNY5+25snEedJu0LQVAvo=;
-  b=iI24VFgk90Td4d7wLY4JgCrMuTuIUEbnGBFVyDiktD5w7/X8/5WIpXVZ
-   JsBYlCG8MNIauwj6Szihb5zMDUyvHebMtERlqCSFW8rs3NkgOwaB6c6/q
-   IkqHQ0eok6o+7sw6J0DxpzpLHY9VUy+kqdKG1LqPOjAe5oORW8SBfy4s0
-   QFRlGEK2T0ZahAhB+gKpM1a/D5cdSQ1GQiOurvZ32OuQ8VoOKPrVu+7HV
-   Qu6Pvo0CUUTVWu9VyBSnlijiWg8pGrH2+e+3Q8dWJ2hyni3+5FQSIZ7Lm
-   KCosMJWYhsu2BAC6KeV/ekYK843D019T/oXR5oF6ZsfdzZPIPhGakIkB8
-   Q==;
-X-CSE-ConnectionGUID: GhE+3US/TDOIdwwwrps+6w==
-X-CSE-MsgGUID: ZSi5Y1ZKQPiD/jyFrD1vJQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7675585"
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="7675585"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 04:17:50 -0800
-X-CSE-ConnectionGUID: kJGOb2uwTKCEFKV35hGALA==
-X-CSE-MsgGUID: r04ImQwgSSWSEOjS3fdKgw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="18252661"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 01 Jan 2027 04:17:48 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjbZp-000000000w7-3QOv;
-	Fri, 01 Jan 2027 12:17:45 +0000
-Date: Fri, 01 Jan 2027 13:17:13 +0100
-From: kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Alexey Kardashevskiy <aik@amd.com>, Xu Yilun <yilun.xu@linux.intel.com>
-Subject: drivers/pci/tsm.c:173:1-26: pci_tsm_connect() asserts
- &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
-Message-ID: <20270101131221.9QXNd1So-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1798805874; x=1799410674; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1sTq0rZNvFKOHDRCMSYKNaONrm9D4JYJbnsayPWKtKU=;
+        b=TNxWwu1PSfTd1m1YMs3W7EiSi636LJKbycnI297O8WgerVynW6b6jpIwvuz6ji5XgY
+         eAa1ipmo3Wt+v6BINnW7IfO7jX4ELCn7jhmh4znpxstNthcP0z9uHnLB8DVB5ezlACGu
+         b6blyoDzveCo7LMrNsCChIw61r9KIs4GEY79O2exjWpKDkdw7Kdfu+JI+BRK+cGfAyVe
+         ZYCYEUEVs4sn+ITtw+3XWGS2eUZ64rCVl/1Ba2BYtrfNomlBe2osr34RaBqI/+KyOmKE
+         PvjZYGM9qKYfEjis9sQzFyQJrRIo057LMAaDS9pYKZldU1V3+VJQ4xsL2C4VFYRnmfd9
+         9xqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798805874; x=1799410674;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1sTq0rZNvFKOHDRCMSYKNaONrm9D4JYJbnsayPWKtKU=;
+        b=f1FHXTAREPW1mTzULc+xSn/oaAxhjpf5vIPkLECzLYoc7GoZrXgJZ9iQSlics9desO
+         18RWd9vlbR9Tpyv3+Fhp/6XsxCr1lHz5LeC8pMnBIB3nsZUSEslHNKStu9FBaNH7Ank+
+         myTZKUyPTVAkWky/s/0bcx9wGje3OHggHEKW44e9f1X/k2lM/GBCJjymB+xjCCcuoVWZ
+         Ro8mhrKrPXlY8Ac0prupvOQ5a8ByIt8xw6yQsUGVRGU36WFOi3bJhiq/HrV+FIZ9Xw4H
+         q1FR2F0L4gqmjVrHseVMFGYBvsDovDoyMmr54eckEv3aCWb3x8E6dmIedGEp4IMxUpD7
+         oxTQ==
+X-Forwarded-Encrypted: i=1; AL+hErFpdIL0mBdmLwGhVd1tvM6LZ0ld0Wy8FVlwi4z/lyyp107VL1jcKM6jPAOPFdN6aTRJTiEFY7XqkNiMYc4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKK8RxI80iADWVDuonajlLmVYsWwwBUUFbiNx3bzU2QdN+8kGq
+	MwgnNFAY27z8iBv+uGHmcld8SCrdAPVDWfKdzZZJv9ju2zAo8zVRgwRaTQdbJ3bR
+X-Gm-Gg: AZFdTZd0f4r6L98UifUd8bZk0KRv3+8eI9NVyrvTWKJkjrAcSOuAzT1x/RnzCitoYvR
+	Nsk8z2ZPtBW+B5KT8DkIUl0kTG9tdOTckwCiR8L1J87is5ABzzd8RVoXWshnJxyWYUDwp87KdPy
+	sjB+olenbLgauKk8ULDhGWF9/XrYCPySjqr+v4M177rIg2PPOc3z0CzHR1Ow1U57utesuiWBEaE
+	SM+DjuBgnIdeZkCAYNJujWZFVMMnFM72dR6NtCPfDn9TwsjICtXAe/LiDKFRAoJTG/rLmb5bu/A
+	rNaf/0Q/eiNfrZ9QcnRF+MwtRQzCXcOTu1OJ2bzQyFi8eL+dka4alaSePYskm3MHzeCAosiF/PD
+	NuuLqo95mtZfH0L2A6RINCzDyYaK9IEW8kD8rQ8YI3tfBOyCrMsSyve1tWqxZVhF/6vUWds0nhz
+	fenTbLPblHXuYetyGLE6ocmHDjLnAY2eZz95eKA7VlPBaTFXJa14ft2MKO06yW87A8BdK7j8WC0
+	XKysqC+3qlRIcWYcaDCQYUp/x77VwTtvD3jUVFn6iC7+zOaYQ/MeuN/xMb34riWkCpZp2LXIqIm
+	LI6oELEpeZUVj6+9AxZe3zLSaOBWErz6fnzzG1pr71l1+4NXcgu2
+X-Received: by 2002:a17:90b:1c09:b0:3b9:744d:1f5a with SMTP id 98e67ed59e1d1-3bbbb8dde74mr23956188a91.50.1798805873904;
+        Fri, 01 Jan 2027 04:17:53 -0800 (PST)
+Received: from [172.25.0.2] ([112.10.199.210])
+        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3bc6a3879ecsm31893113a91.4.2027.01.01.04.17.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 04:17:53 -0800 (PST)
+From: Qijun Xie <xqjun0315@gmail.com>
+To: rostedt@goodmis.org,
+	mhiramat@kernel.org
+Cc: mathieu.desnoyers@efficios.com,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] tracing/boot: Leave tracing unchanged on invalid tracing_on input
+Date: Fri, 01 Jan 2027 12:17:52 +0000
+Message-ID: <179880587203.954938.9208053365269342550@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,154 +95,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 3225f52cde56f46789a4972d3c54df8a4d75f022 PCI/TSM: Establish Secure Sessions and Link Encryption
-date:   1 year, 2 months ago
-config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101131221.9QXNd1So-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+A malformed tracing_on value can turn off boot-time tracing. For
+example, the following bootconfig enables the event but records no
+initcalls:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 3225f52cde56 ("PCI/TSM: Establish Secure Sessions and Link Encryption")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101131221.9QXNd1So-lkp@intel.com/
+  ftrace.tracing_on = 1x
+  ftrace.event.initcall.initcall_start.enable
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/pci/tsm.c:173:1-26: pci_tsm_connect() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
->> drivers/pci/tsm.c:279:1-26: __pci_tsm_disconnect() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
->> drivers/pci/tsm.c:552:1-26: __pci_tsm_destroy() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
+kstrtoul() leaves its output untouched on error. After reporting the
+error, trace_boot_set_instance_options() still tests the initial value
+of zero and calls tracer_tracing_off().
 
-vim +173 drivers/pci/tsm.c
+Only change the tracing state if the conversion succeeds. This also
+makes the initializer unnecessary, as the buffer_size option assigns
+its own value before using it.
 
-   164	
-   165	static int pci_tsm_connect(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
-   166	{
-   167		int rc;
-   168		struct pci_tsm_pf0 *tsm_pf0;
-   169		const struct pci_tsm_ops *ops = tsm_dev->pci_ops;
-   170		struct pci_tsm *pci_tsm __free(tsm_remove) = ops->probe(tsm_dev, pdev);
-   171	
-   172		/* connect() mutually exclusive with subfunction pci_tsm_init() */
- > 173		lockdep_assert_held_write(&pci_tsm_rwsem);
-   174	
-   175		if (!pci_tsm)
-   176			return -ENXIO;
-   177	
-   178		pdev->tsm = pci_tsm;
-   179		tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
-   180	
-   181		/* mutex_intr assumes connect() is always sysfs/user driven */
-   182		ACQUIRE(mutex_intr, lock)(&tsm_pf0->lock);
-   183		if ((rc = ACQUIRE_ERR(mutex_intr, &lock)))
-   184			return rc;
-   185	
-   186		rc = ops->connect(pdev);
-   187		if (rc)
-   188			return rc;
-   189	
-   190		pdev->tsm = no_free_ptr(pci_tsm);
-   191	
-   192		/*
-   193		 * Now that the DSM is established, probe() all the potential
-   194		 * dependent functions. Failure to probe a function is not fatal
-   195		 * to connect(), it just disables subsequent security operations
-   196		 * for that function.
-   197		 *
-   198		 * Note this is done unconditionally, without regard to finding
-   199		 * PCI_EXP_DEVCAP_TEE on the dependent function, for robustness. The DSM
-   200		 * is the ultimate arbiter of security state relative to a given
-   201		 * interface id, and if it says it can manage TDISP state of a function,
-   202		 * let it.
-   203		 */
-   204		if (has_tee(pdev))
-   205			pci_tsm_walk_fns(pdev, probe_fn, pdev);
-   206		return 0;
-   207	}
-   208	
-   209	static ssize_t connect_show(struct device *dev, struct device_attribute *attr,
-   210				    char *buf)
-   211	{
-   212		struct pci_dev *pdev = to_pci_dev(dev);
-   213		struct tsm_dev *tsm_dev;
-   214		int rc;
-   215	
-   216		ACQUIRE(rwsem_read_intr, lock)(&pci_tsm_rwsem);
-   217		if ((rc = ACQUIRE_ERR(rwsem_read_intr, &lock)))
-   218			return rc;
-   219	
-   220		if (!pdev->tsm)
-   221			return sysfs_emit(buf, "\n");
-   222	
-   223		tsm_dev = pdev->tsm->tsm_dev;
-   224		return sysfs_emit(buf, "%s\n", dev_name(&tsm_dev->dev));
-   225	}
-   226	
-   227	/* Is @tsm_dev managing physical link / session properties... */
-   228	static bool is_link_tsm(struct tsm_dev *tsm_dev)
-   229	{
-   230		return tsm_dev && tsm_dev->pci_ops && tsm_dev->pci_ops->link_ops.probe;
-   231	}
-   232	
-   233	/* ...or is @tsm_dev managing device security state ? */
-   234	static bool is_devsec_tsm(struct tsm_dev *tsm_dev)
-   235	{
-   236		return tsm_dev && tsm_dev->pci_ops && tsm_dev->pci_ops->devsec_ops.lock;
-   237	}
-   238	
-   239	static ssize_t connect_store(struct device *dev, struct device_attribute *attr,
-   240				     const char *buf, size_t len)
-   241	{
-   242		struct pci_dev *pdev = to_pci_dev(dev);
-   243		int rc, id;
-   244	
-   245		rc = sscanf(buf, "tsm%d\n", &id);
-   246		if (rc != 1)
-   247			return -EINVAL;
-   248	
-   249		ACQUIRE(rwsem_write_kill, lock)(&pci_tsm_rwsem);
-   250		if ((rc = ACQUIRE_ERR(rwsem_write_kill, &lock)))
-   251			return rc;
-   252	
-   253		if (pdev->tsm)
-   254			return -EBUSY;
-   255	
-   256		struct tsm_dev *tsm_dev __free(put_tsm_dev) = find_tsm_dev(id);
-   257		if (!is_link_tsm(tsm_dev))
-   258			return -ENXIO;
-   259	
-   260		rc = pci_tsm_connect(pdev, tsm_dev);
-   261		if (rc)
-   262			return rc;
-   263		return len;
-   264	}
-   265	static DEVICE_ATTR_RW(connect);
-   266	
-   267	static int remove_fn(struct pci_dev *pdev, void *data)
-   268	{
-   269		tsm_remove(pdev->tsm);
-   270		return 0;
-   271	}
-   272	
-   273	static void __pci_tsm_disconnect(struct pci_dev *pdev)
-   274	{
-   275		struct pci_tsm_pf0 *tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
-   276		const struct pci_tsm_ops *ops = to_pci_tsm_ops(pdev->tsm);
-   277	
-   278		/* disconnect() mutually exclusive with subfunction pci_tsm_init() */
- > 279		lockdep_assert_held_write(&pci_tsm_rwsem);
-   280	
-   281		/*
-   282		 * disconnect() is uninterruptible as it may be called for device
-   283		 * teardown
-   284		 */
-   285		guard(mutex)(&tsm_pf0->lock);
-   286		pci_tsm_walk_fns_reverse(pdev, remove_fn, NULL);
-   287		ops->disconnect(pdev);
-   288	}
-   289	
+Made with an AI coding assistant, reviewed by the submitter.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Fixes: 8490db06f914 ("tracing/boot: Add per-instance tracing_on option support")
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
+---
+Tested on x86-64 QEMU with lockdep. With initcall_start enabled, the
+example above recorded 226 events instead of none. Separate instances
+with a non-numeric value and an overflowing value behaved like the
+control instance after the fix. All three diagnostics were preserved.
+Also checked 0, 1 and 2 and ran the 06-instance boot-time selftest.
+
+ kernel/trace/trace_boot.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/trace/trace_boot.c b/kernel/trace/trace_boot.c
+index 2517759e79..a1a97c2b35 100644
+--- a/kernel/trace/trace_boot.c
++++ b/kernel/trace/trace_boot.c
+@@ -28,7 +28,7 @@ trace_boot_set_instance_options(struct trace_array *tr, struct xbc_node *node)
+ 	struct xbc_node *anode;
+ 	const char *p;
+ 	char buf[MAX_BUF_LEN];
+-	unsigned long v = 0;
++	unsigned long v;
+ 
+ 	/* Common ftrace options */
+ 	xbc_node_for_each_array_value(node, "options", anode, p) {
+@@ -45,7 +45,7 @@ trace_boot_set_instance_options(struct trace_array *tr, struct xbc_node *node)
+ 	if (p && *p != '\0') {
+ 		if (kstrtoul(p, 10, &v))
+ 			pr_err("Failed to set tracing on: %s\n", p);
+-		if (v)
++		else if (v)
+ 			tracer_tracing_on(tr);
+ 		else
+ 			tracer_tracing_off(tr);
