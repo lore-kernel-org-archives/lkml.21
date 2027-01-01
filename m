@@ -1,58 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.63
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798816066;
-	b=U+vEOox73KcSIyBN9XcsXdP00TsGokUj1n2nLcgxIv90QVBtN2T/D3VcV+UfZbQ7jIuU
-	 NGwjqw1TwViO2K1M6mjZrcl2DC4YGdBssMw2HZPyhm8cWgCuCpN8zoWR9YRae0G0TSnx3
-	 E9SYeLPObKfAlpXb3zS7gxIomjXBbkVdsTqYYwAEj6KUkgX0/RruO9dm7Wtn/jREPBy6R
-	 8Jbr9vg2Jc8nV1NaU6YjRGFFM3WVP2Nx0AzzPxAypWxcHmcjrepNgwou5b9cBF3zH+wWz
-	 9a7fsbquAcjLsck9WGzZJ68Fd/610pVL8K4sVkZ/s3Kz4Zmlu+wGZFclyu6rYrFB6iA==
+	t=1798816090;
+	b=5C3LSUXD0TAEUnye2lqhBuv/gvDb3wIgbR6QnSsIAozc94It1QG96ow/FV8M1iwnUjT5
+	 +DJqmdaC5JKylz59Ltm36SH/pErFE1fJnKQwjSfm7o1T60k/7eqH0Byou4ddJFCiB25Re
+	 UVTFLycu1SwCp84KA5YzdyuDebrXG0CZBawlMOyUULztjwReVppWjTkTrqvvLI1IJE3a7
+	 IJyz766E5RPjJPFgBSjcTTjlaZ0wFiXZ3F7yW4qddSOsjVeiUOz6ha1dkV3alKVLWVOu/
+	 WFkkFdL/XpBYrl/oeo6lxc3VPJWHTtFMsGrXVTwBRUUjLeEuKR6qjzev95uHy0ZQrJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798816066;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UoYMBCQE05OmhI0qNrhTClmP/BXFUHpW9HRUaAUrGik=;
-	b=xHY3RVX1/KqcwlCVUwRe33u8Nf3Rp4m2YPaATVMd7a+KzGBqNKFmMZvl7uOKzLmfZI3X
-	 uw3ns46Kp10Xbuu9VbS+2VNb3diA9Nhc2zJjiIk65tlZlG39+hdBTb1AAc5STUKy2I+vY
-	 Qdwky6VEpwl7zZv7F5FUn8U1m9VclLkEuaa4l8N8PjiHI8xFN0zLV73kfNZQbNwfnVncC
-	 ffKQK3ouBA8nyXHNeMz+pfNk/Sqq4a3WHnQqP9eGpW5Tf4GKsBTNpKWMQtiiEfrgAnJQI
-	 ujGWwXALx0uBg/WftDxSHA1ROjUEbpWN7P9ZWG8dTwQxIQzFUa7pjH9QH/qIHS4OgRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798816090;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=CyS35MxuulBfpnojwbc2fwo6TwpkgJAhmOXpYTAQDrA=;
+	b=MpkCgbB/TdaolTuVr0DSTtBxVfMQq8GmNaFJ96CeGSErM73BNL6KXwFcmBrsHM8Yuw7b
+	 I706LRVydOGeLgj5/e2T7OKZgMhutjQ5bApZ5qO4WeZQKKi+Km1VsyD0gsrmcICCJIKFW
+	 rgLB2lrGJd00t5CBz5+VPkG5EWrsoFGjTFe8sXnyP1LtG1dkZpPgE8QFVIh8SVT3o3vCq
+	 h+rlHg4UUOo+BTbnHIsnBs6IWQDZTvY9EBOm/glZEM327i4tc4DsDQ607jo/11oxmKW6I
+	 ye/P3icg/rX2jqWGyeHO4c9ijCNIXleptUWUhCYdZNVqOUHMyvzW6VG90NGIZkXgufw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hitmux.com;
-	spf=pass smtp.mailfrom=hitmux.com;
-	dkim=pass header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=clDPrDvA;
-	arc=none smtp.remote-ip=115.124.28.63
-Received: from out28-63.mail.aliyun.com (out28-63.mail.aliyun.com [115.124.28.63])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8705606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 15:07:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8705606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hitmux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hitmux.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=clDPrDvA
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=hitmux.com; s=default;
-	t=1798816054; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=UoYMBCQE05OmhI0qNrhTClmP/BXFUHpW9HRUaAUrGik=;
-	b=clDPrDvAPWLTqKxFq8J+zPenOidO4QcP81kTdO4UmBO3T7gXcYFzhxTnjn4IwCPJt50BZ+uONuWJMZsqKwJeYob2wQNh9D/L+YeZidcz+ozqK2ZoIiz3NKT7g6y4HBsvtvqlzNr/fxoj3KzfW44VnDyUvpq5gHWGZrCWkccmL9TshGP7mwm40EbiHbGGpAuFS1LtM1UlJ0sPgrTyEF63EQNGQJ43E30XnrF5T+D4T22WV+AXFSdU9b5dHZi8gP5Y5yCzIYWS9JWZxBV2NgQ16+5els6yWi3JrETIPZFrP6FIeH7U8qRX9DCYe21rQe4cfSNm6CYHotal5ke3Y7dzKw==
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.9243618|0.1074569;CH=green;DM=|AD|false|;DS=CONTINUE|ham_alarm|0.00518157-0.000893418-0.993925;FP=13642594712928453814|1|1|1|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=ck@hitmux.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kb44Q1R_1798816050;
-Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kb44Q1R_1798816050 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 01 Jan 2027 23:07:33 +0800
-From: Cao Kai <ck@hitmux.com>
-To: Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>
-Cc: linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] nvme: use XArray for namespace lookup in nvme_find_get_ns()
-Date: Fri,  1 Jan 2027 23:07:28 +0800
-Message-ID: <20270101150729.837996-1-ck@hitmux.com>
-X-Mailer: git-send-email 2.47.3
+	dmarc=pass header.from=csu.edu.cn;
+	spf=pass smtp.mailfrom=csu.edu.cn;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB94E606A31F;
+	Fri,  1 Jan 2027 15:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB94E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
+Received: from klc666$csu.edu.cn ( [100.64.42.9] ) by ajax-webmail-app2
+ (Coremail) ; Fri, 1 Jan 2027 23:08:04 +0800 (GMT+08:00)
+Date: Fri, 1 Jan 2027 23:08:04 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
+To: Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] blk-mq: NULL pointer dereference in blk_mq_map_swqueue() when
+ hctx reallocation fails
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
+ 20230419(ff23bf83) Copyright (c) 2002-2027 www.mailtech.cn csu
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,295 +51,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <2e5ca3de.14140.1a2d1cb33bb.Coremail.klc666@csu.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:FEDFygDXe8pVwTdrM8K6AA--.22672W
+X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAggSAms10xwMTgABsI
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkKw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-nvme_find_get_ns() performs a linear SRCU walk of ctrl->namespaces on
-every call.  Since NVMe-oF target passthrough
-(drivers/nvme/target/passthru.c) invokes nvme_find_get_ns() on every
-non-admin I/O command, controllers with many namespaces pay an avoidable
-O(N) linked-list traversal per I/O, and nvme_scan_ns() incurs O(N^2)
-lookup cost during rescans.
-
-In 2020, Chaitanya Kulkarni proposed replacing ctrl->namespaces outright
-with an XArray [1][2].  That conversion stalled over deletion-time
-allocation complexity and the broad synchronization churn of rewriting
-all list iterators across freeze, multipath, sysfs, and ioctl paths.
-
-Take a minimal-risk incremental approach: keep ctrl->namespaces intact
-for the existing SRCU list iterators and list_splice_init_srcu() bulk
-detachment, and add an auxiliary struct xarray namespaces_xa to struct
-nvme_ctrl for bounded-depth logarithmic radix-tree lookups (depth <= 6
-for 32-bit NSIDs) in nvme_find_get_ns():
-
-- Place namespaces_xa immediately before srcu in struct nvme_ctrl so
-  nvme_find_get_ns() touches both in the same cacheline on 64-bit
-  non-debug builds (growing struct nvme_ctrl by 16 bytes, from 3136 to
-  3152 bytes).
-- Index namespaces_xa by nsid - 1 across lookup, insert, and delete
-  (with an early if (unlikely(!nsid)) return NULL; guard in
-  nvme_find_get_ns() and a WARN_ON_ONCE(!ns->head->ns_id) check in
-  nvme_ns_add_to_ctrl_list()), so single-namespace controllers
-  (nsid == 1) store their entry inline in xa_head without allocating an
-  xa_node, and power-of-64 namespace counts (64, 4096) avoid an extra
-  radix-tree level.
-- Lookup uses xa_load() under srcu_read_lock(&ctrl->srcu) followed by
-  nvme_get_ns(), preserving struct nvme_ns lifetime guarantees against
-  synchronize_srcu() before kfree(ns).
-- Insertion uses xa_insert(..., GFP_KERNEL) under ctrl->namespaces_lock
-  in nvme_ns_add_to_ctrl_list(), rolling back cleanly with a warning on
-  error.
-- Deletion uses non-allocating xa_cmpxchg(..., ns, NULL, 0) in
-  nvme_ns_del_from_ctrl_list() (idempotent across double-removal paths
-  from nvme_remove_nsid_range() / nvme_remove_namespaces() without
-  clobbering a newer ns reusing the same nsid) and xa_destroy() before
-  list_splice_init_srcu() in nvme_remove_namespaces() and in
-  nvme_free_ctrl().
-
-Verified on linux-next (next-20261221) with W=1, Coccinelle lock checks
-(including must_hold.cocci), blktests nvme suite (004-006, 008, 010,
-014, 021-022, 026-028, 031-038, 040, 051, 053, 055, 058), concurrent
-passthru I/O + rescan/disconnect/PCI unbind-rebind stress on both
-non-debug SMP and LOCKDEP+PROVE_RCU+KASAN+DEBUG_ATOMIC_SLEEP kernels,
-and 1-ns / 64-ns passthru + nsid=0 rejection smoke tests on the v3 tree
-(0 warnings/splats).  All runtime tests were run in QEMU/KVM VMs
-(emulated NVMe PCI + nvme-loop/nvmet passthru); physical NVMe hardware
-has not been tested.
-
-In a 4-vCPU non-debug KVM VM with a 256-namespace QEMU NVMe controller
-exposed via nvmet passthrough over nvme-loop (4 symmetric AB/BA rounds;
-46k-84k calls/run via ftrace function_profiler; untraced 4k randread
-fio io_uring QD=32, 4 jobs; 256 namespaces use a 2-level XArray under
-both 1-based and 0-based keys):
-
-  nsid | nvme_find_get_ns() avg (base -> patch) | fio IOPS (base->patch)
-  -----+----------------------------------------+-----------------------
-     1 |  243.2 -> 374.1 ns (+53.9%,  0.65x)    | 36.3k -> 35.1k ( -3.2%)
-    32 |  775.2 -> 317.4 ns (-59.1%,  2.44x)    | 39.8k -> 40.9k ( +2.8%)
-    64 | 1319.1 -> 336.4 ns (-74.5%,  3.92x)    | 38.1k -> 38.3k ( +0.4%)
-   128 | 2696.6 -> 287.2 ns (-89.4%,  9.39x)    | 37.3k -> 40.0k ( +7.2%)
-   256 | 6826.7 -> 319.4 ns (-95.3%, 21.38x)    | 33.9k -> 41.2k (+21.6%)
-
-[1] https://lore.kernel.org/linux-nvme/20200720133454.GA2837@lst.de/
-[2] https://lore.kernel.org/linux-nvme/20200814065711.GA2070@lst.de/
-
-Signed-off-by: Cao Kai <ck@hitmux.com>
----
-Changes in v3:
-- Index namespaces_xa by nsid - 1 across lookup, insert, and delete,
-  with an early if (unlikely(!nsid)) return NULL; guard in
-  nvme_find_get_ns() and a WARN_ON_ONCE(!ns->head->ns_id) check in
-  nvme_ns_add_to_ctrl_list(), so single-namespace controllers
-  (nsid == 1) use XArray's zero-node xa_head fast path and power-of-64
-  namespace counts avoid an extra tree level.
-  Reported by Sashiko AI review:
-  https://sashiko.dev/#/patchset/20270101091232.759663-1-ck@hitmux.com?part=1
-- v2: https://lore.kernel.org/r/20270101091232.759663-1-ck@hitmux.com
-- v1: https://lore.kernel.org/r/20261231093555.468837-1-ck@hitmux.com
-
-Changes in v2:
-- Pass struct nvme_ctrl *ctrl explicitly to nvme_ns_add_to_ctrl_list()
-  and nvme_ns_del_from_ctrl_list() and annotate both with
-  __must_hold(&ctrl->namespaces_lock), fixing the must_hold.cocci
-  warnings reported by kernel test robot while keeping Clang context
-  analysis happy at all call sites (including nvme_remove_nsid_range()).
-  Report: https://lore.kernel.org/oe-kbuild-all/20270101015406.FYQ1mvDR-lkp@intel.com/
-
- drivers/nvme/host/core.c | 87 ++++++++++++++++++++++++++++++----------
- drivers/nvme/host/nvme.h |  2 +
- 2 files changed, 67 insertions(+), 22 deletions(-)
-
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index cb2773773..145e022d3 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -4321,40 +4321,70 @@ static int nvme_init_ns_head(struct nvme_ns *ns, struct nvme_ns_info *info)
- 
- struct nvme_ns *nvme_find_get_ns(struct nvme_ctrl *ctrl, unsigned nsid)
- {
--	struct nvme_ns *ns, *ret = NULL;
-+	struct nvme_ns *ns;
- 	int srcu_idx;
- 
-+	if (unlikely(!nsid))
-+		return NULL;
-+
-+	/*
-+	 * xa_load() acquires regular RCU internally for xa_node traversal,
-+	 * while ctrl->srcu protects struct nvme_ns lifetime up through
-+	 * nvme_get_ns() against synchronize_srcu() before kfree(ns).
-+	 */
- 	srcu_idx = srcu_read_lock(&ctrl->srcu);
--	list_for_each_entry_srcu(ns, &ctrl->namespaces, list,
--				 srcu_read_lock_held(&ctrl->srcu)) {
--		if (ns->head->ns_id == nsid) {
--			if (!nvme_get_ns(ns))
--				continue;
--			ret = ns;
--			break;
--		}
--		if (ns->head->ns_id > nsid)
--			break;
--	}
-+	ns = xa_load(&ctrl->namespaces_xa, nsid - 1);
-+	if (ns && !nvme_get_ns(ns))
-+		ns = NULL;
- 	srcu_read_unlock(&ctrl->srcu, srcu_idx);
--	return ret;
-+	return ns;
- }
- EXPORT_SYMBOL_NS_GPL(nvme_find_get_ns, "NVME_TARGET_PASSTHRU");
- 
- /*
-- * Add the namespace to the controller list while keeping the list ordered.
-+ * Add the namespace to the controller XArray and ordered list.
-+ * Index namespaces_xa by nsid - 1 so single-namespace controllers
-+ * (nsid == 1) use XArray's zero-node xa_head fast path.
-  */
--static void nvme_ns_add_to_ctrl_list(struct nvme_ns *ns)
-+static int nvme_ns_add_to_ctrl_list(struct nvme_ctrl *ctrl, struct nvme_ns *ns)
-+	__must_hold(&ctrl->namespaces_lock)
- {
- 	struct nvme_ns *tmp;
-+	int ret;
-+
-+	lockdep_assert_held(&ctrl->namespaces_lock);
-+	if (WARN_ON_ONCE(!ns->head->ns_id))
-+		return -EINVAL;
-+
-+	ret = xa_insert(&ctrl->namespaces_xa, ns->head->ns_id - 1, ns,
-+			GFP_KERNEL);
-+	if (ret)
-+		return ret;
- 
--	list_for_each_entry_reverse(tmp, &ns->ctrl->namespaces, list) {
-+	list_for_each_entry_reverse(tmp, &ctrl->namespaces, list) {
- 		if (tmp->head->ns_id < ns->head->ns_id) {
- 			list_add_rcu(&ns->list, &tmp->list);
--			return;
-+			return 0;
- 		}
- 	}
--	list_add_rcu(&ns->list, &ns->ctrl->namespaces);
-+	list_add_rcu(&ns->list, &ctrl->namespaces);
-+	return 0;
-+}
-+
-+static void nvme_ns_del_from_ctrl_list(struct nvme_ctrl *ctrl,
-+				       struct nvme_ns *ns)
-+	__must_hold(&ctrl->namespaces_lock)
-+{
-+	lockdep_assert_held(&ctrl->namespaces_lock);
-+
-+	/*
-+	 * Use pointer-matched xa_cmpxchg() with gfp=0: storing NULL never
-+	 * allocates, and double removal from nvme_ns_remove() after
-+	 * nvme_remove_nsid_range() / nvme_remove_namespaces() is a safe no-op
-+	 * that cannot erase a newer ns reusing the same nsid.
-+	 */
-+	xa_cmpxchg(&ctrl->namespaces_xa, ns->head->ns_id - 1, ns, NULL, 0);
-+	list_del_rcu(&ns->list);
- }
- 
- static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
-@@ -4364,6 +4394,7 @@ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
- 	struct gendisk *disk;
- 	int node = ctrl->numa_node;
- 	bool last_path = false;
-+	int ret;
- 
- 	ns = kzalloc_node(sizeof(*ns), GFP_KERNEL, node);
- 	if (!ns)
-@@ -4425,7 +4456,14 @@ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
- 		goto out_unlink_ns;
- 	}
- 	blk_queue_rq_timeout(ns->queue, ctrl->io_timeout);
--	nvme_ns_add_to_ctrl_list(ns);
-+	ret = nvme_ns_add_to_ctrl_list(ctrl, ns);
-+	if (ret) {
-+		mutex_unlock(&ctrl->namespaces_lock);
-+		dev_warn(ctrl->device,
-+			 "failed to add nsid %u to controller namespaces: %d\n",
-+			 ns->head->ns_id, ret);
-+		goto out_unlink_ns;
-+	}
- 	mutex_unlock(&ctrl->namespaces_lock);
- 	synchronize_srcu(&ctrl->srcu);
- 	nvme_get_ctrl(ctrl);
-@@ -4444,7 +4482,7 @@ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
-  out_cleanup_ns_from_list:
- 	nvme_put_ctrl(ctrl);
- 	mutex_lock(&ctrl->namespaces_lock);
--	list_del_rcu(&ns->list);
-+	nvme_ns_del_from_ctrl_list(ctrl, ns);
- 	mutex_unlock(&ctrl->namespaces_lock);
- 	synchronize_srcu(&ctrl->srcu);
-  out_unlink_ns:
-@@ -4511,7 +4549,7 @@ static void nvme_ns_remove(struct nvme_ns *ns)
- 	del_gendisk(ns->disk);
- 
- 	mutex_lock(&ns->ctrl->namespaces_lock);
--	list_del_rcu(&ns->list);
-+	nvme_ns_del_from_ctrl_list(ns->ctrl, ns);
- 	mutex_unlock(&ns->ctrl->namespaces_lock);
- 	synchronize_srcu(&ns->ctrl->srcu);
- 
-@@ -4637,7 +4675,7 @@ static void nvme_remove_nsid_range(struct nvme_ctrl *ctrl, u32 start, u32 end)
- 		if (ns->head->ns_id >= end)
- 			break;
- 		if (ns->head->ns_id > start) {
--			list_del_rcu(&ns->list);
-+			nvme_ns_del_from_ctrl_list(ctrl, ns);
- 			synchronize_srcu(&ctrl->srcu);
- 			list_add_tail_rcu(&ns->list, &rm_list);
- 		}
-@@ -4840,6 +4878,8 @@ void nvme_remove_namespaces(struct nvme_ctrl *ctrl)
- 	nvme_change_ctrl_state(ctrl, NVME_CTRL_DELETING_NOIO);
- 
- 	mutex_lock(&ctrl->namespaces_lock);
-+	/* Destroy before list_splice_init_srcu() so its SRCU GP covers xa. */
-+	xa_destroy(&ctrl->namespaces_xa);
- 	list_splice_init_srcu(&ctrl->namespaces, &ns_list, &ctrl->srcu);
- 	mutex_unlock(&ctrl->namespaces_lock);
- 
-@@ -5309,6 +5349,8 @@ static void nvme_free_ctrl(struct device *dev)
- 	if (!subsys || ctrl->instance != subsys->instance)
- 		ida_free(&nvme_instance_ida, ctrl->instance);
- 	nvme_mpath_uninit(ctrl);
-+	WARN_ON_ONCE(!xa_empty(&ctrl->namespaces_xa));
-+	xa_destroy(&ctrl->namespaces_xa);
- 	cleanup_srcu_struct(&ctrl->srcu);
- 	nvme_auth_stop(ctrl);
- 	nvme_auth_free(ctrl);
-@@ -5353,6 +5395,7 @@ int nvme_init_ctrl(struct nvme_ctrl *ctrl, struct device *dev,
- 
- 	mutex_init(&ctrl->scan_lock);
- 	INIT_LIST_HEAD(&ctrl->namespaces);
-+	xa_init(&ctrl->namespaces_xa);
- 	ctrl->dev = dev;
- 	ctrl->ops = ops;
- 	ctrl->quirks = quirks;
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index 18c8c3cbf..b3e7c117b 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -17,6 +17,7 @@
- #include <linux/wait.h>
- #include <linux/t10-pi.h>
- #include <linux/ratelimit_types.h>
-+#include <linux/xarray.h>
- 
- #include <trace/events/block.h>
- 
-@@ -409,6 +410,7 @@ struct nvme_ctrl {
- 	struct blk_mq_tag_set *admin_tagset;
- 	struct list_head namespaces;
- 	struct mutex namespaces_lock;
-+	struct xarray namespaces_xa;
- 	struct srcu_struct srcu;
- 	struct device ctrl_device;
- 	struct device *device;	/* char device */
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
--- 
-2.47.3
-
+SGksCgpJIGFtIHJlcG9ydGluZyBhIGtlcm5lbCBOVUxMIHBvaW50ZXIgZGVyZWZlcmVuY2UgaW4g
+dGhlIGJsb2NrIGxheWVyIG9uCkxpbnV4IDcuMy4xLiBEdXJpbmcgYSBsaXZlIG5yX2h3X3F1ZXVl
+cyB1cGRhdGUsIGlmIGFsbG9jYXRpbmcgYW5kCmluaXRpYWxpemluZyBhIHJlcGxhY2VtZW50IGhh
+cmR3YXJlIHF1ZXVlIGNvbnRleHQgKGhjdHgpIGZhaWxzLApfX2Jsa19tcV9yZWFsbG9jX2h3X2N0
+eHMoKSBvbmx5IHdhcm5zIGFuZCBsZWF2ZXMgaGN0eHNbaV0gPT0gTlVMTC4gVGhlCmNvZGUgc3Rp
+bGwgdXBkYXRlcyBxLT5ucl9od19xdWV1ZXMsIGFuZCBibGtfbXFfbWFwX3N3cXVldWUoKSB0aGVu
+CmRlcmVmZXJlbmNlcyB0aGF0IE5VTEwgaGN0eC4KCkkgZmlyc3Qgb2JzZXJ2ZWQgdGhpcyBkdXJp
+bmcgZnV6emluZyBvZiB0aGUgbnVsbF9ibGsgY29uZmlnZnMgaW50ZXJmYWNlCm9uIDcuMy4xLWNm
+dXp6LWRlYnVnbGlzdCAjNCwgd2hlcmUgZmF1bHQgaW5qZWN0aW9uIHdhcyBub3QgZW5hYmxlZDsg
+dGhlCmhjdHggYWxsb2NhdGlvbiBmYWlsZWQgZHVyaW5nIHRoYXQgcnVuLiBGb3IgdGhlIGRldGVy
+bWluaXN0aWMKcmVwcm9kdWNlciBiZWxvdyBJIGVuYWJsZWQgQ09ORklHX0ZBVUxUX0lOSkVDVElP
+TiwKQ09ORklHX0ZBVUxUX0lOSkVDVElPTl9DT05GSUdGUyBhbmQKQ09ORklHX0JMS19ERVZfTlVM
+TF9CTEtfRkFVTFRfSU5KRUNUSU9OICg3LjMuMS1jZnV6ei1kZWJ1Z2xpc3QgIzUpIGFuZAp1c2Vk
+IG51bGxfYmxrJ3MgaW5pdF9oY3R4IGZhdWx0IGluamVjdGlvbi4KCkFuYWx5c2lzOgpJbiBibG9j
+ay9ibGstbXEuYywgX19ibGtfbXFfcmVhbGxvY19od19jdHhzKCkgZG9lcywgZm9yIGVhY2ggcXVl
+dWUgaW5kZXg6CgogICAgaWYgKG9sZF9oY3R4KSB7CiAgICAgICAgb2xkX25vZGUgPSBvbGRfaGN0
+eC0+bnVtYV9ub2RlOwogICAgICAgIGJsa19tcV9leGl0X2hjdHgocSwgc2V0LCBvbGRfaGN0eCwg
+aSk7CiAgICB9CgogICAgaGN0eHNbaV0gPSBibGtfbXFfYWxsb2NfYW5kX2luaXRfaGN0eChzZXQs
+IHEsIGksIG5vZGUpOwogICAgaWYgKCFoY3R4c1tpXSkgewogICAgICAgIGlmICghb2xkX2hjdHgp
+CiAgICAgICAgICAgIGJyZWFrOwogICAgICAgIHByX3dhcm4oIkFsbG9jYXRlIG5ldyBoY3R4IG9u
+IG5vZGUgJWQgZmFpbHMsIGZhbGxiYWNrIHRvIHByZXZpb3VzIG9uZSBvbiBub2RlICVkXG4iLAog
+ICAgICAgICAgICAgICAgbm9kZSwgb2xkX25vZGUpOwogICAgICAgIGhjdHhzW2ldID0gYmxrX21x
+X2FsbG9jX2FuZF9pbml0X2hjdHgoc2V0LCBxLCBpLCBvbGRfbm9kZSk7CiAgICAgICAgV0FSTl9P
+Tl9PTkNFKCFoY3R4c1tpXSk7CiAgICB9CgpXaGVuIHRoZSBmYWxsYmFjayBhbGxvY2F0aW9uIGZh
+aWxzIHRvbywgdGhlIGxvb3AgY29udGludWVzIHdpdGgKaGN0eHNbaV0gPT0gTlVMTC4gU2luY2Ug
+dGhlIGxvb3AgcmVhY2hlcyBzZXQtPm5yX2h3X3F1ZXVlcywgdGhlCiJpICE9IHNldC0+bnJfaHdf
+cXVldWVzIiBlcnJvciBicmFuY2ggaW4gX19ibGtfbXFfcmVhbGxvY19od19jdHhzKCkgaXMgbm90
+CnRha2VuOyBpbnN0ZWFkIHEtPm5yX2h3X3F1ZXVlcyBpcyBzZXQgdG8gc2V0LT5ucl9od19xdWV1
+ZXMuIFRoZSBjYWxsZXIKdGhlbiBpbnZva2VzIGJsa19tcV9tYXBfc3dxdWV1ZSgpLCB3aGljaCBp
+dGVyYXRlcyBxLT5xdWV1ZV9od19jdHggYW5kIGRvZXMKY3B1bWFza19jbGVhcihoY3R4LT5jcHVt
+YXNrKSBhdCBibG9jay9ibGstbXEuYzo0MTgyIHdpdGggaGN0eCA9PSBOVUxMLApjYXVzaW5nIGEg
+Z2VuZXJhbCBwcm90ZWN0aW9uIGZhdWx0IC8gS0FTQU4gbnVsbC1wdHItZGVyZWYuCgpDYWxsIHBh
+dGg6CgogICAgbnVsbGJfZGV2aWNlX3N1Ym1pdF9xdWV1ZXNfc3RvcmUoKQogICAgICBudWxsYl91
+cGRhdGVfbnJfaHdfcXVldWVzKCkKICAgICAgICBibGtfbXFfdXBkYXRlX25yX2h3X3F1ZXVlcygp
+CiAgICAgICAgICBfX2Jsa19tcV9yZWFsbG9jX2h3X2N0eHMoKSAgIDwtIFdBUk5fT05fT05DRSBh
+dCBibGstbXEuYzo0NTk0CiAgICAgICAgICAgIGJsa19tcV9hbGxvY19hbmRfaW5pdF9oY3R4KCkK
+ICAgIGJsa19tcV9tYXBfc3dxdWV1ZSgpICAgICAgICAgICAgICAgPC0gTlVMTCBkZXJlZiBhdCBi
+bGstbXEuYzo0MTgyCgpSZXByb2R1Y3Rpb24gKDMvMyBkZXRlcm1pbmlzdGljIG9uIHRyaWdnZXIs
+IDAvMSBvbiBjb250cm9sKToKMS4gTW91bnQgY29uZmlnZnMgYW5kIGNyZWF0ZSAvc3lzL2tlcm5l
+bC9jb25maWcvbnVsbGIvc3l6X2hjdHguCjIuIFdyaXRlICIyIiB0byBzdWJtaXRfcXVldWVzLCB0
+aGVuICIxIiB0byBwb3dlci4KMy4gRW5hYmxlIG51bGxfYmxrJ3MgaW5pdF9oY3R4IGZhdWx0IGlu
+amVjdGlvbjoKICAgd3JpdGUgIjEwMCIgdG8gaW5pdF9oY3R4X2ZhdWx0X2luamVjdC9wcm9iYWJp
+bGl0eSwKICAgICAgICAgIjEiICAgdG8gaW5pdF9oY3R4X2ZhdWx0X2luamVjdC9pbnRlcnZhbCwK
+ICAgICAgICAgIi0xIiAgdG8gaW5pdF9oY3R4X2ZhdWx0X2luamVjdC90aW1lcywKICAgICAgICAg
+IjAiICAgdG8gaW5pdF9oY3R4X2ZhdWx0X2luamVjdC92ZXJib3NlLgo0LiBXcml0ZSAiMSIgdG8g
+c3VibWl0X3F1ZXVlcyAoc2hyaW5rIDIgLT4gMSkuCgpBcyBhIGNvbnRyb2wsIHNraXAgc3RlcCAz
+IGFuZCBydW4gdGhlIHNhbWUgc2hyaW5rOyBpdCBjb21wbGV0ZXMgY2xlYW5seQp3aXRoIG5vIFdB
+Uk5JTkcgYW5kIG5vIGNyYXNoLgoKU3VnZ2VzdGVkIGZpeDoKRG8gbm90IGxlYXZlIE5VTEwgZW50
+cmllcyBpbiBxLT5xdWV1ZV9od19jdHggKGFuZCBkbyBub3QgdXBkYXRlCnEtPm5yX2h3X3F1ZXVl
+cykgd2hlbiB0aGUgZmFsbGJhY2sgaGN0eCBhbGxvY2F0aW9uIGZhaWxzLiBUaGUgdXBkYXRlCnNo
+b3VsZCBiZSBhYm9ydGVkIGFuZCB0aGUgcHJldmlvdXMgaGN0eCBjb25maWd1cmF0aW9uIHByZXNl
+cnZlZDsgZS5nLiwgdGhlCnJlcGxhY2VtZW50IGhjdHggc2hvdWxkIGJlIGFsbG9jYXRlZC9pbml0
+aWFsaXplZCBiZWZvcmUgdGhlIG9sZCBvbmUgaXMKdG9ybiBkb3duLCBvciB0aGUgcm9sbGJhY2sg
+cGF0aCBtdXN0IGJlIGFibGUgdG8gcmVzdG9yZSB0aGUgcHJldmlvdXMKY29uZmlndXJhdGlvbi4g
+VGhlIGV4aXN0aW5nIFdBUk5fT05fT05DRSgpIGlzIG5vdCByZWNvdmVyYWJsZS4KClJlbGF0ZWQg
+ZGlzY3Vzc2lvbjoKVGhlIGZhY3QgdGhhdCBoY3R4IHJlYWxsb2NhdGlvbiBmYWlsdXJlIGNhbiBs
+ZWF2ZSBOVUxMIGVudHJpZXMgaW4KcS0+cXVldWVfaHdfY3R4IHdhcyBhbHNvIG1lbnRpb25lZCBp
+biB0aGUgdGhyZWFkICJbUEFUQ0hdIGJsay1tcTogZml4Cm51bGwtcHRyLWRlcmVmIGluIGJsa19t
+cV9ydW5faHdfcXVldWVzIiAoUGVpeWFuZyBIZSwgMjAyNi0xMi0wMikuIFRoYXQKcGF0Y2ggYWRk
+cmVzc2VzIGEgY29uY3VycmVudCBjYWxsZXIgKGJsa19tcV9ydW5faHdfcXVldWVzKSBhbmQgdGhl
+CnByb3Bvc2VkIHFfdXNhZ2VfY291bnRlciBhcHByb2FjaCB3YXMgcmVqZWN0ZWQ7IHRoZSBzeW5j
+aHJvbm91cyBOVUxMCmRlcmVmZXJlbmNlIGluIGJsa19tcV9tYXBfc3dxdWV1ZSgpIGluc2lkZSB0
+aGUgdXBkYXRlIGl0c2VsZiBpcyBzdGlsbApwcmVzZW50LgoKVGhpcyBjYW4gYmUgcmVwcm9kdWNl
+ZCBvbjoKSEVBRCBjb21taXQ6IDc5YTkwNzYwOWQ1M2Q1Y2Q2NDViNDJjMTE1NTBkMjk1ZDQzYWJm
+OTkKZ2l0IHRyZWU6IHN0YWJsZS9saW51eCAodGFnIHY3LjMuMSkKa2VybmVsIHZlcnNpb246IDcu
+My4xLWNmdXp6LWRlYnVnbGlzdCAjNSBQUkVFTVBUKGxhenkpIChRRU1VIHg4Nl82NCwgS0FTQU4p
+CnJlcG9ydDogaHR0cHM6Ly9wYXN0ZWJpbi5jb20vcmF3L1hHOEJwTnA2CmNvbnNvbGUgb3V0cHV0
+OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvcWhQbU1RcjIKa2VybmVsIGNvbmZpZzogaHR0cHM6
+Ly9wYXN0ZWJpbi5jb20vcmF3L0xhWWFMYzJaCkMgcmVwcm9kdWNlcjogaHR0cHM6Ly9wYXN0ZWJp
+bi5jb20vcmF3L241VHpzNGRYCgpbICAgMTYuMTA4MDQ3XSBBbGxvY2F0ZSBuZXcgaGN0eCBvbiBu
+b2RlIDAgZmFpbHMsIGZhbGxiYWNrIHRvIHByZXZpb3VzIG9uZSBvbiBub2RlIDAKWyAgIDE2LjEw
+ODMwN10gLS0tLS0tLS0tLS0tWyBjdXQgaGVyZSBdLS0tLS0tLS0tLS0tClsgICAxNi4xMDgzMTVd
+IFdBUk5JTkc6IGJsb2NrL2Jsay1tcS5jOjQ1OTQgYXQgX19ibGtfbXFfcmVhbGxvY19od19jdHhz
+KzB4M2RiLzB4NmMwLCBDUFUjMTogcmVwcm8vMjYyCi4uLgpbICAgMTYuMTgyNzM4XSBPb3BzOiBn
+ZW5lcmFsIHByb3RlY3Rpb24gZmF1bHQsIHByb2JhYmx5IGZvciBub24tY2Fub25pY2FsIGFkZHJl
+c3MgMHhkZmZmZmMwMDAwMDAwMDEzOiAwMDAwIFsjMV0gU01QIEtBU0FOIE5PUFRJClsgICAxNi4x
+ODcwNDBdIEtBU0FOOiBudWxsLXB0ci1kZXJlZiBpbiByYW5nZSBbMHgwMDAwMDAwMDAwMDAwMDk4
+LTB4MDAwMDAwMDAwMDAwMDA5Zl0KWyAgIDE2LjE5MzY3Nl0gUklQOiAwMDEwOmJsa19tcV9tYXBf
+c3dxdWV1ZSsweDExNS8weDEzMzAKLi4uClsgICAxNi4yMTI3NTVdICA/IF9fYmxrX21xX3JlYWxs
+b2NfaHdfY3R4cysweDNiZS8weDZjMApbICAgMTYuMjEzODE3XSAgYmxrX21xX3VwZGF0ZV9ucl9o
+d19xdWV1ZXMrMHhkYjUvMHgxMmIwClsgICAxNi4yMTg5NzFdICBudWxsYl91cGRhdGVfbnJfaHdf
+cXVldWVzKzB4MjJjLzB4NDAwClsgICAxNi4yMjAwMjhdICBudWxsYl9kZXZpY2Vfc3VibWl0X3F1
+ZXVlc19zdG9yZSsweDEwNC8weDFkMAoKQmVzdCByZWdhcmRzLApMaW5nY2hlbiBLb25nCg==
