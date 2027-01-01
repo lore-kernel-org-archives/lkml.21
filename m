@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798763949;
-	b=sXhLvgDdJiHKJTsvts/eWwvni98rlxO6E5R5YiHn55NGi0jrHlMIooo/eWCcgUZXZ0o2
-	 clbsnrSs3a9EyD83ld16Q3JdS9j12oTJM9zvUshdSUKwuhFbLYtLsw6cBpvtxdbVslbK0
-	 8ldINE/3iLKpfrE9g3RZXVDJKigxH3jHcNrMrWQU9IAWh8iCMHnZhTMkZ5y3UGl9bcZwn
-	 u53+PWyHc6tQc/I2LqQyGRoIQPKdz0wqvJeKWQVNqJudb1INKNJjdKE8oNybvGxMI2CLx
-	 UNXHnbTGA9GYgblbz6oamEBKA9C5qDsj+sZUkxwL0OLI2s9tDwTbEtRYknrl8pBtQ1g==
+	t=1798764093;
+	b=DdaaQgsZQPzAs6wSZ2BWWEUpHt8JxGLjJlvLRy53i0HFKc60ldsvTAjghti3NRj++Vt5
+	 egBlyaotYAREDjVtDyBSrVvZGwpNnt7xLC24k43Sqr2va+p37uwvjoQRX3eauBsYc8o6W
+	 TNnn/D8AIpmjKX+MDSiOsvKYJKpKAONgDKtydIhN/0tFY3jf+VtEIz6n+GQQcjrY1isaq
+	 0JFAjcAL6iG2xQakR/aQqkasezC53Hr6XBaKRPobnuvVzYU3NXKDZxd3WLdw9qGZ5CTDH
+	 9bpcysf2ZVtt5gRNGSc/dTDokrnlrZLyKNDWlphggRbaKq9xkyhSFm1u5GqHcZNoTQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798763949;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=C+pHBk8XSuXgbR9qEvF+4HxyMxamOM0aVmeXMT9K6wU=;
-	b=JaPExF33M0m+bHnKgng/qsCY1ej2zCT+vY2T/v79xs15axXnR3XhrSn4nHHihlHOMHEh
-	 j88ElL0tXGlwo+jFASUP26cipoJii1c9vGJz7hKSSCSAYfRNBfxOxTThhEuX4WsYNC9YN
-	 tVcTK0WTLUv4URfeTJYraEDIUcKkL/IdI6L7ZuvIp/qD+6EVuYQoTrGKsweqASr8jH0un
-	 Ynn1sCVuM+3Hn/6zGTY7mnsjd8ft80cEtck+oDcvjHxT83Z0W45OAkW9jBtoatHDwY1EO
-	 APBtSTS1AKu14nAxkiFt5nbmAuog/LwStsLhSR0NqtFCpiye79FDMiQBVJo09T6KDiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764093;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=JxtOXtjuNuFf0dZSj7tvB9SufBN2NBrKWpWPDMMD/DU=;
+	b=vgKx2QPlxl+Ple1oYiIbJMSxgFBmw62qOgDa1VJYFkd+AoiaJpdOVv30osatBaZPSPOl
+	 rZEDSllR/8Vx623bqMDwULlijgTgfeBbV0nVPCAAeS0UcMGd/vfNS2W4pDf9li7HMQgXF
+	 ikq5zSKkGadKvrub5RtOElUTmdgtw6O5vUoqrABlIgqVUwPVv5+MTWXK9/bFc0XJ+75eu
+	 6rOxGMwK2ayYLhMZKNgfVNx9d4kcL3IjOM+iJ0iA3AqWj7/T3DMIdcpOiGgS9tQ5WE8p8
+	 vNBx4Z1lC1pMdFGRCBhB0vMPV9RlUPmkiqN3ozAFpAmqnViux5YLK9GJA0oO80nLFIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJbUjtLT;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fnsIIKiu;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7415606A68E
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:39:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7415606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47352606A685
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:41:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47352606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJbUjtLT
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so69354035e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:39:08 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fnsIIKiu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798763947; x=1799368747; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=C+pHBk8XSuXgbR9qEvF+4HxyMxamOM0aVmeXMT9K6wU=;
-        b=TJbUjtLTOI0CxRdz6tK3/CZJ6+wfdY62iF7dj6Xb+qUW86d/rxfejnElgbx/0FXJBO
-         FDk46A+ckQBN8SbYMqr9SmerY04LNvJEzC1R3tK+fo2a8FQVsC4Kmf71qRqALXIZUDiA
-         ofGiXZC8A4si9ZSvNjXLYfMCFgZW+SxHc2upjjD/oAdT+xiLbri3WEbkcteIgroAFYNG
-         q/pZplwr2zmyem9FxYzJfJILSf2dRq/fwKlJXno4W7hul4A5DMzXxgi1SGbPwqAKD3tX
-         XkkT134CeeogueGFCgIE6zGXS8jPJNB5xLeoknjz6ZlRSjalmeu/v/PPGesz+o6ocsHJ
-         CEfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798763947; x=1799368747;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C+pHBk8XSuXgbR9qEvF+4HxyMxamOM0aVmeXMT9K6wU=;
-        b=FsDgjocw6aXNu3T1qvBvKTnSRcw05/CvTpA9Igbi90eDheq6Fu0N+nw+cdWHW0Sg5q
-         2UGguHIxqHvWSzWfOOWWTS/HsAsA0VDKR1SRaGZePC8sEa9zU6ET/qIjOhwzQjRyF3kj
-         mC56S6oodS6s50xgR8/AjMWICCkixZAXAd2MSt+mYlGWLzCO/o6jsoXWU8OeQD4j1e5y
-         4VjY1IMNLW1ZZxKnQBTxeDZeRpjybQ7YEyUlFFLH/5JbC7l9Gl3uVHyS+TmeiFnaYNEu
-         zeOX06RUircoQb9HVJqsEzvFYgzKKYhokKu4HrtmQh2Qomc7Cynz7DjCm8iE0q3xVc5g
-         HXtQ==
-X-Forwarded-Encrypted: i=1; AL+hErGM5bvWOGISXwh7N3m3RM6FGZhhRl0q3btTYIyj62LQrR/IQgF1LV2AEZ8Vr2iQ1wOGB48RwcSW5S0YSc8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDpJ3OYv/UvAw4GocY8dG3AspeZMYdgLp+IxbKQi6mpRkqeTRj
-	qS8Zl9agjz4G9EohQr/0d3eu5azInEhPEsjeDgpq0KT+pLyqENIPgth1
-X-Gm-Gg: AZFdTZe4D/mY9QcJNJ5fMRbDZmlnn8HzHfhl5EnfmV3ZEIP87QAikEK9i/tDwNgZFlM
-	3OZZxHnYCxzaYdEw3Dw297owEeKYGFIl9SGSNODLLzRjm0wxMRKIZTrZmMYK/1o5ICdi3i3e3IV
-	X7HGGqZx2I/h4BarFkjozcw9r7dy8yyHQlikNma3TSVpjZ0z9avLe5rbUFoY8hgj/alqxa1oIkU
-	V2uwsvKyWCZEbC0cbDt5NF5TRcQHBQvse/HEJOEusRvQKGJSdWWgCc0hKuJwsOl4As61NeGnszJ
-	gRdrvBImhFQLH87aO9YFh+X+GWDHrLnso0E6I7LfHNrTfn9LOMyTVy4+Mfyt3gq6piq8Sb7Vs+S
-	/bCAt6OQe7BigA80kafkjguj4rfCCLZavnqh3iG/2zBXRQXxpec27VONQJV/QBGN3NDhl9JbmaW
-	gK0+5XVz1mxT4BEpiM+1FQKSzmr4wz4uB0hOa1HA5/LedcFIq2SDaU7pMkfSsl0m4nuhRqOgEZP
-	TN3PauceYlMOopyhZiEMjG8tZgGNEJ7ZrDYytPSCg5q+fwz1RxDqZt9XiosMI1v9v6mW1wD43A7
-	KgluNXNvVC3Jg8JIsxuUYDJR6A5ujh5gSYuC5pocbs1ogsnyc4xEVL7IWAtaq+1DKpf+gh17oRE
-	=
-X-Received: by 2002:a05:600c:37c3:b0:4bd:cc46:8669 with SMTP id 5b1f17b1804b1-4bdcf8d62f3mr533475945e9.22.1798763947236;
-        Thu, 31 Dec 2026 16:39:07 -0800 (PST)
-Received: from archlinux.tail29d403.ts.net ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm907823515e9.8.2026.12.31.16.39.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:39:06 -0800 (PST)
-From: =?UTF-8?q?Orkun=20Emin=20Sar=C4=B1?= <sariorkunemin@gmail.com>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	ath12k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH RESEND 1/2] wifi: ath11k: Fix the tailroom check when reassembling RX fragments
-Date: Fri,  1 Jan 2027 03:39:03 +0300
-Message-ID: <20270101-ath-defrag-tailroom-v1-1-b3a4af0e74bb@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20270101-ath-defrag-tailroom-v1-0-1a5d81b509ec@gmail.com>
-References: <20270101-ath-defrag-tailroom-v1-0-1a5d81b509ec@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798764092; x=1830300092;
+  h=date:from:to:cc:subject:message-id;
+  bh=JxtOXtjuNuFf0dZSj7tvB9SufBN2NBrKWpWPDMMD/DU=;
+  b=fnsIIKiuNtJ0854a0VN5VeyJ1UDa57uZBvMvOE9IKgo5Fg6w7bSJ4XHr
+   B814zN2oUzAIqW+PkvhRGJjZkpCawFnovmp4+9nz41K7ZMtPY02ZSKhuA
+   UMFOlN4lotBDFTRX9jhrS4Qr2wH8joSGSQRqXArR38E8VsRjju5MloKLS
+   5oKL6tf3hpAqnGFspxh+Wu7b78fmAEVs0bdP08PJpAkNrH9A/eizGCOga
+   iZKRhs08P2BA7D/z3rfHS4XJanTvBKOG1ivM82e75MTzy1KRZBo60UcJg
+   jxw4/q891gMdUqFyDiHJbwY9xYeLrS9GHffubRV5zkJhVWuaDlZA3FvDV
+   w==;
+X-CSE-ConnectionGUID: AYz+HjWoTpG7Yn3MG8ysqA==
+X-CSE-MsgGUID: G/j7nSTATE2Cc5KgsLxzbg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7700059"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7700059"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 16:41:32 -0800
+X-CSE-ConnectionGUID: u0Jea8azQradfj+aurT/ng==
+X-CSE-MsgGUID: uO4Y6vvTQSSCbCiWeM5pCQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="18170943"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa001.fm.intel.com with ESMTP; 31 Dec 2026 16:41:31 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjQi0-000000000jT-0Ckd;
+	Fri, 01 Jan 2027 00:41:28 +0000
+Date: Fri, 01 Jan 2027 01:40:28 +0100
+From: kernel test robot <lkp@intel.com>
+To: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Matthew Brost <matthew.brost@intel.com>
+Subject: drivers/gpu/drm/xe/xe_migrate.c:292:1-20:
+ xe_migrate_fence_set() asserts &m->job_mutex is held but lacks
+ __must_hold(&m->job_mutex) or __must_hold_shared(&m->job_mutex)
+Message-ID: <20270101013858.JbJWPqoV-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,58 +81,38 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798763848; l=2102; i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id; bh=OtcVBshk7NnGPBy60JrjLIMoX01u54w0OazPiTapzK8=; b=5beAIv/98DgXVb1bSxIK9iIoL8K0XGBxYdG0aSXiXWqQw6Z047qrAxbzvVxRx6Gf6MFFTKfWH DcFogeUTfcaAGxwRNZ++YutKgFaEYDNVMp39fviP+c79f/SY+IE/Lna
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519; pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
-Content-Transfer-Encoding: 8bit
 
-ath11k_dp_rx_h_defrag() expands the first fragment when
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 78dcd686da6d0988b665291339f88ad522be911e drm/xe: Centralize migration fence updates
+date:   5 weeks ago
+config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20270101/20270101013858.JbJWPqoV-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
 
-	msdu_len > DP_RX_BUFFER_SIZE + skb_tailroom(first_frag)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 78dcd686da6d ("drm/xe: Centralize migration fence updates")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101013858.JbJWPqoV-lkp@intel.com/
 
-and then appends the other fragments to it with skb_put_data().
-msdu_len is the length of all fragments, the first one included, so
-what has to fit in the tailroom is msdu_len - first_frag->len. The
-check instead allows for an extra DP_RX_BUFFER_SIZE (2048) bytes that
-are not there: below the threshold nothing is expanded, and above it the
-expansion is still short by DP_RX_BUFFER_SIZE - first_frag->len.
+cocci warnings: (new ones prefixed by >>)
+   drivers/gpu/drm/xe/xe_migrate.c:280:1-20: xe_migrate_ulls_enabled() asserts &m->job_mutex is held but lacks __must_hold(&m->job_mutex) or __must_hold_shared(&m->job_mutex)
+   drivers/gpu/drm/xe/xe_migrate.c:286:1-20: xe_migrate_ulls_toggle_enable() asserts &m->job_mutex is held but lacks __must_hold(&m->job_mutex) or __must_hold_shared(&m->job_mutex)
+>> drivers/gpu/drm/xe/xe_migrate.c:292:1-20: xe_migrate_fence_set() asserts &m->job_mutex is held but lacks __must_hold(&m->job_mutex) or __must_hold_shared(&m->job_mutex)
+   drivers/gpu/drm/xe/xe_migrate.c:671:1-20: __xe_migrate_job_push() asserts &m->job_mutex is held but lacks __must_hold(&m->job_mutex) or __must_hold_shared(&m->job_mutex)
+   drivers/gpu/drm/xe/xe_migrate.c:693:1-20: xe_migrate_job_push() asserts &m->job_mutex is held but lacks __must_hold(&m->job_mutex) or __must_hold_shared(&m->job_mutex)
 
-So once the appended fragments need more than the tailroom of the first
-RX buffer, about 2 KB with a short first fragment, skb_put_data() runs
-past the end of first_frag and hits skb_over_panic(), unless allocator
-rounding happens to leave enough slack. For example, a short first
-fragment followed by two fragments of about 1200 bytes each: every
-fragment fits in its own RX buffer, but the reassembled MSDU doesn't.
-The fragment sizes are chosen by the transmitter, i.e. the associated
-station in AP mode or the AP in station mode.
+vim +292 drivers/gpu/drm/xe/xe_migrate.c
 
-Compute the missing room from what is actually appended.
-
-Fixes: 243874c64c81 ("ath11k: handle RX fragments")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
----
- drivers/net/wireless/ath/ath11k/dp_rx.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 6d95f7b343..73e6c4e204 100644
---- a/drivers/net/wireless/ath/ath11k/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -3387,7 +3387,8 @@ static int ath11k_dp_rx_h_defrag(struct ath11k *ar,
- 		msdu_len += skb->len;
- 	}
- 
--	extra_space = msdu_len - (DP_RX_BUFFER_SIZE + skb_tailroom(first_frag));
-+	/* msdu_len includes first_frag, which is already in place */
-+	extra_space = msdu_len - first_frag->len - skb_tailroom(first_frag);
- 	if (extra_space > 0 &&
- 	    (pskb_expand_head(first_frag, 0, extra_space, GFP_ATOMIC) < 0))
- 		return -ENOMEM;
+   289	
+   290	static void xe_migrate_fence_set(struct xe_migrate *m, struct dma_fence *fence)
+   291	{
+ > 292		lockdep_assert_held(&m->job_mutex);
+   293		dma_fence_put(m->fence);
+   294		m->fence = dma_fence_get(fence);
+   295	}
+   296	
 
 -- 
-2.98.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
