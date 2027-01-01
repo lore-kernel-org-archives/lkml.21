@@ -1,115 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798774862;
-	b=ZwK2w1jWmigS/GpewWVDx9Lh1gg1whEFIhnHsDGM4dr/zBB+5DYHhV6KvwTKz8akGy9x
-	 tjrQoh3S+TLrori+m8FIUgPPXILx5PqQGsboOWgK80tpNZ0r3kguyqZkWLyToxRB0AZ2/
-	 zWCbH9fT49Rvj+K0/rSuFLU7v3bsHqffTUA0yseH3DSJbZG9Yjzdkin0RwPlxnX8ADi3x
-	 l3lIuvizLQhrqYRRtPHGHg5AfL72dYL7t0+R85AHM6NidSCbDTt5X03+uJs9YwwhgoM1J
-	 /YRz0AkNSRUm419en7s0GCYrj+mPg7r5qPII6JcRpBmHuM6FwqjclZXJzqhYOSJz5OQ==
+	t=1798775317;
+	b=N/ddPCUn4JNC5Jj1VP8yGSylNfylEUmbGqDlQ/wjm4awfoiayCBjddWoPYpWRsO1rRCb
+	 PvQFTY4bANiHx4qCqOpzPMgsPiBPEMpcSz1ylijiz6UXaL5U1H8poAnJF96yLSPUdSjIb
+	 V+TLI8Kci7b0PA7JXcEInVzVQvp2u3X5ALH9yRCj07Lza2jt7Q8IsMcOsJNvoOERSlM1T
+	 zjGhRRKIZociz8yc9k5Y23H0FfnRuX6PoXGbC7zm69iVPlxGdIkIJ2+9J8j3/mL4pne6+
+	 hwjazZnWbXzOMgTOu9XTKNPeVVaeGIbDJfLrxXQ5WEoy7M598J0BwalwrxbaOd4WKmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798774862;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=A9EAJjTtrPqV1Iburs5mYFlpFBVClbX9Y6K3/z4nBjk=;
-	b=oc56Gr1KoEQCFXJlHQ6zHwH8zLtl5aeOZDRloXTGFT7UIjRdQ0y8Fq4UL70lw29P8iY6
-	 nenaUifnHeUvh3A/o6IHI+ydgmYUqBS7NbU3TFBE+Lc0EAji+x2HxRlmvvzCSqO9iz8Qf
-	 1Pj6TALTzz+yCw0L5DjVLC6rzYr4ZoKsbQDSygfYu9LoUN6X8utNMuM2oy8GJLjOrqKec
-	 NVGEDCF1DrNOs6xUGsCr1HkFpYeFMlw8KHfTUK2chysBmuV+eoc8JZyl8vwsJFGy7MskO
-	 5/bcohzRsMrwFq0vBNjRnYD0rgrbmQFR6JhiL9PUIS0Lx/mc9Tk1CBefTHze4F8xUrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798775317;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=urnCeeMf51tsdOtmZ+uHxPu910XSp1kCCRsN17JbYJM=;
+	b=PRG7DL98CjK9M1+TER7/45l4or7M0eh/yLSJTt2AigTkpI/GbDZjDsjMwW9TIJb2ksvb
+	 kOp+Zv7hbaCvAPqYQmi7JNxUz115LSxNRLajpkaKtiUA17/2gPeGp1wu+cj+jv1gEYObr
+	 8PSGkuIO/5YJLB/X/Nx4nPc3MB+hK8uu/A4yaX3A4QVEMWGSundgTo8i80AQL6UymQ/VD
+	 OaqPb7MTLu39J4pmDCLTgNCl64Zfv3lmoPb1qFH9fFGZfw903vK9KO64u7alr0Qcs+hbT
+	 8lAdoN/f+IrW38BIu7MSGHn6MSbsU3AqPw15PRCtsmdcbxQvf0GaMvLoTqX546Dgs+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=polyxeno.com;
-	spf=pass smtp.mailfrom=polyxeno.com;
-	dkim=pass header.d=polyxeno.com header.i=@polyxeno.com header.a=rsa-sha256 header.s=fm2 header.b=TK7LBxir;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="fDpRrrv/";
-	arc=none smtp.remote-ip=202.12.124.149
-Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="lYw9Eda/";
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D897606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:41:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D897606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=polyxeno.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=polyxeno.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2314C606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:48:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2314C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=polyxeno.com header.i=@polyxeno.com header.a=rsa-sha256 header.s=fm2 header.b=TK7LBxir;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fDpRrrv/
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.stl.internal (Postfix) with ESMTP id 72C031D0019E
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:41:00 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Thu, 31 Dec 2026 22:41:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=polyxeno.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1798774859;
-	 x=1798861259; bh=A9EAJjTtrPqV1Iburs5mYFlpFBVClbX9Y6K3/z4nBjk=; b=
-	TK7LBxirLtxIUUz3DOT68rcLukRTVSpvza76xl7I3X5JnVT+kZkcasRHFsPwIUyY
-	1qiJA7EL979e94wneg/SbYXUCpo9FYKbXM9oanW3z8OJ/3wqYO9XQZcYNRCmT8m0
-	S3oiZ2f5Zf0ZMsoW/8Eu6Cs/h7CRxPhAFlgN6CR6wJWIzTPntmwjrB0xEeOnhbay
-	VHkX1yiwvyViU0HwGihMMbzfF3i7XwWmdmZounnwhl76WxrcRlhR9L/YsIarJkGh
-	xLPFI8snhjnbhg2zkPDXEr/i8UdD2/DecGqnPY5cudMG3Ghwq717Cn5FrZdGirY5
-	btOS3CadVaEr/tNdvYnSng==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798774859; x=
-	1798861259; bh=A9EAJjTtrPqV1Iburs5mYFlpFBVClbX9Y6K3/z4nBjk=; b=f
-	DpRrrv/JxXvCV1iVEEgBleA0mr77crk3uZszrLqqNomWk8NqOZT1hVSdTtPQNYLE
-	6M7AVf6e4jq1Kh8o85x+T74+wvPhYLF1wLPP0BVT5/AutiDJpAdvoalBlTE6PMrH
-	SX9VC+A9CCJ247l9mrdmRa0lM0cnn8yj1Jy0JePBti6ikpjGUJJOf2cjkx9G5qjB
-	GmUUX52XOL2C13f66IyJH3WQRJsmWBb/+AOx3Ya+JNUW9PP2f6ISXXUhDU6OZoC/
-	eZodI1L8e4hY/gGCuoy9Bes0tufNJtm3GXPVDRfsElmgev+jwcxD6vJzgNUQDwOH
-	P/RujWwK3g1sAHE22bYyA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=polyxeno.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798774859; d=polyxeno.com;
-	mf=PGdlcmdAcG9seXhlbm8uY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:vvka4Up9tE4hU7+db9JkUlfTg4R/infCezSMe2ERZPdyieb
-	f6io8ZZF2GwCSCCqQvBLDhFzSfYtYtk5NHMx+GQF81hmSVflYg3cskrxDZqlRs/W
-	oFkaE2lW3LrTTwTHySFGqeLT97BbnsbXQ9MZe6hklngRHyGw+ZStYZJlT8hPnxEA
-	XX8CCtACRZUEPH/dhUvVG6lk4oWSdb2fcB+TRMWHawAUFlysE+0vGx/Ovr9XmdmY
-	BnH3YYYkl7kbzgC9kzEcsH2iuV6pWvVqvgWCALqbi9sSs0v0dhmLbL46p4UwlSDj
-	dc8hwUp2Mib+7/ZZISZjPInDFiK9gaHsbh9YL7w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:xX9P2DGwaCFOH+SQ5GCPAptcDbTdREu/zWZ39LyDmEk=:9DxlYgHHLkpEFBpFoeRv9DEDjGsUffyTyJtX/QcyhSo=;
-X-ME-Sender: <xms:SiA3a1y11mOC9mtkX0VwmiPhk1fAlZJRlfNjXROf9JCC1hYNmRMtdw>
-    <xme:SiA3a-lPGUaXeyarAfIgDm0_ijivroomRlvlAkehEngYLcb6jcILaYifirkxrUUOU
-    oinQ2_nr9jF0QkIm1IzUG29LcpU7nRju6SKFiHjtswEXck7zIge8F4>
-X-ME-Received: <xmr:SiA3a2kr1LXS0Kx95_IjxT_QDVimB7MIMq4Tggf9tAzj-t_e3fb0UUqHRBWSX1mDzER1xLtvfXivty6snoFvN_YHGoj_MtExiDcsHM6edg>
-X-ME-Proxy-Cause: dmFkZTEqs3jqIerdiiDW5FYvQY8XaGHMyTtuhD0eeULL3Zt53B3Agcoffvw0YyUZ5qhXlC
-    eKYy001oIOzzaH57eiBr9RSe1zjaCQuyvhqc74/ZlmgUlvNQA9WMv52Z7BLOEtb3u/O/Bi
-    nxEcvLpCdwg//bSpaG5LUazYBPQXxtS87Li1InfHt+Drsns+l1Z8E0a/dDLDbAWPIEgzhd
-    EzxyxLVH0c9IY46uzn5GCkidmMQD/cWqOrbnoVvZf1OAIyAvcxqoVEWEdGKVnseOVLk7oS
-    d/i8sAu/NQ0hfx6H/UCam+c/TcNphixYzpHw5l89VigvpkYFmxpgTJXLJcuivmXVvAZneS
-    brZlGdTl6y0kLtoTOAFu8vPPiYjOzBSrGTIS0eeEq9hzOhAKIHv269WANiuVCt1buENMeo
-    djkCXAJ9/bKUm925KBMKiOwtvMiN2OjmPFNGsXnFgBUf2IrT1Qru4byu7z0+Q+x5Ui4hiz
-    hCMFQpxb/XeuGN+w3PDZOlukxqSpoxDPIIPzbFqRwgpZ3qJF9d/X/WnXUeK66pcBXzEXZF
-    iOH1Rb8fo6zXpu62xUIZGtOF3B/qd7GBSwW6Jh0/ebt2W3pezTzSJEN9CWQfsgFbBQ0MHZ
-    HI/9tkzgOICESD3suTS+0O3Oq5pRcGI/ohIKZtq7jGjXiSl01vH9kU4SKR+Q
-X-ME-Proxy: <xmx:SiA3a4zwUqyAECaBmnhKvd3pLunp842oStYYztRlSHTaRKQ-Js0ApQ>
-    <xmx:SiA3azqqhhpVpLxtkDeS-TzI-jinvt_de5LGFg8UCakPfsHAn0b9-g>
-    <xmx:SiA3a_6ajIBwrXzt-tjY46WUESpOqE0B1eidQSafI1RBOVzOzYPsWA>
-    <xmx:SiA3aycOiiAtmhs8vndzO0CETK94DyoWySvbUO0BiTy8TEgW_cR99w>
-    <xmx:SyA3awRq4Wjaij-NKmYXj8aK21L2q2Dq2yXk_e-MIcnx0RXr30Ylv48a>
-Feedback-ID: i09fe4b60:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 31 Dec 2026 22:40:55 -0500 (EST)
-Message-ID: <5d17bec0-fd23-44d0-b556-37a0eb74dced@polyxeno.com>
-Date: Fri, 1 Jan 2027 13:40:52 +1000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lYw9Eda/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798775317; x=1830311317;
+  h=date:from:to:cc:subject:message-id;
+  bh=urnCeeMf51tsdOtmZ+uHxPu910XSp1kCCRsN17JbYJM=;
+  b=lYw9Eda/CqHBgA2J8FzN++SQl7NknB4uV4HNF64gmdvLXzgM/RWwxG6z
+   F3mfAMxCI+10cCTZk/WPCyc8cILqo9in75JXCJjQkyvxNBF3IFF2greFB
+   Aa+aT5rlyoLe3ixcTB2oZNDECDDhMLYmrdbxPFhEDag76kotE7TzRXAn/
+   RZHPlwt1uwLwFG2Uc859pc9W5H9bOQM/IbvnG2EQr8izj34wq8EDIro6V
+   hQ4dsYEh6U0YHfXtbNtccxf1c5d+w5sbX9I4xMd6JiSo+uJ1+ejdzqOD1
+   loZpjcTXT5kvHu+Rbs4eGYEqrZytx8wRjZz0Mfy4xb6qY05ZCPs8y2Qki
+   g==;
+X-CSE-ConnectionGUID: VnjX638KQbye37/XslhOjw==
+X-CSE-MsgGUID: DBRX+59VSBCTmmVbvOsSog==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7552611"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7552611"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 19:48:36 -0800
+X-CSE-ConnectionGUID: qDg9jtXMSaeQEITCPMSc0Q==
+X-CSE-MsgGUID: 3V46l1WDT3Oy3QTYijWgvg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="21701089"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa010.fm.intel.com with ESMTP; 31 Dec 2026 19:48:33 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjTd1-000000000n9-29uf;
+	Fri, 01 Jan 2027 03:48:31 +0000
+Date: Fri, 01 Jan 2027 04:47:48 +0100
+From: kernel test robot <lkp@intel.com>
+To: Jiasheng Jiang <jiashengjiangcool@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ David Sterba <dsterba@suse.com>, Boris Burkov <boris@bur.io>
+Subject: fs/btrfs/block-group.c:3765:1-20:
+ btrfs_maybe_reset_size_class() asserts &bg->lock is held but lacks
+ __must_hold(&bg->lock) or __must_hold_shared(&bg->lock)
+Message-ID: <20270101044440.5ZvH64lP-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,106 +81,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] Make sun3 work again.
-To: "Dr. David Alan Gilbert" <linux@treblig.org>,
- Daniel Palmer <daniel@0x0f.com>
-Cc: sammy@sammy.net, geert@linux-m68k.org, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org
-References: <20260924111851.3501100-1-daniel@0x0f.com>
- <azWiibkZHDtSAlSe@gallifrey>
-Content-Language: en-US
-From: Greg Ungerer <gerg@polyxeno.com>
-In-Reply-To: <azWiibkZHDtSAlSe@gallifrey>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi David,
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 5870ec7c8fe57a8b2c65005e5da5efc054faa3e6 btrfs: reset block group size class when it becomes empty
+date:   11 months ago
+config: riscv-randconfig-r2100-20261230 (https://download.01.org/0day-ci/archive/20270101/20270101044440.5ZvH64lP-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
 
-On 31/12/26 10:32, Dr. David Alan Gilbert wrote:
-> * Daniel Palmer (daniel@0x0f.com) wrote:
->> Short version: Have a QEMU fork that can emulate all of the supported
->> m68k machines via the magic of LLM. LLM also fixed the ones that had
->> bit rotten. This series makes sun3 work again. Commits are cleaned
->> up but I have intentially left most of the comments intact as the LLM
->> debugged it not me.
-> 
-> Nice! I've just booted this on one of my real Sun 3/60s (log at bottom).
-> So,
-> 
-> Tested-by: Dr. David Alan Gilbert <linux@treblig.org>
-> 
-> Some questions below:
-> 
->> Longer version:
->>
->> I am reworking some stuff in my m68k tree and have added SMP etc.
->> I wanted something to test I haven't regressed all of the other
->> machines so I gave claude the qemu and kernel sources and told
->> it "emulate all of the supported m68k machines, try to boot
->> their native OS first, netbsd if there is a port and then linux."
->>
->> It took a few weeks from what I remember (emulating 030 macs is
->> hard apparently...) but it was able to do it mostly. Some of the
->> natives OSes use the MMU in weird ways and it gave up trying to
->> model some of that in QEMU. It's pretty sure it can boot Linux
->> on anything with an m68k CPU now. It even created Palm Pilot
->> emulators and tested the 68000 Palm Pilot support.
->>
->> While doing the QEMU work it also fixed up some of the machines
->> so they work again.
-> 
-> Is this a separate qemu from:
-> https://github.com/MelkhiorVintageComputing/qemu-sun3
-> 
-> That's the one I've been using the last few days and some of that
-> was posted to the upstream qemu (but I don't think has done
-> in yet).
-> (I'd spent the last few days hand finding the memblock_ fix 
-> and was stuck on the min/max_low_pfn when I found your patch!)
-> 
->> I sent a patch for Apollo a few weeks ago.
->>
->> This series fixes sun3 to the point you should be able to get
->> something to print out over serial.
-> 
-> Yep.
-> 
->> With some further patches to add a real serial driver and
->> it gets to my nolibc based userspace:
->> https://gist.github.com/fifteenhex/e97322216d5e85e7a54a2adfcba08e32
->>
->> The real serial driver is a lot of code so I have kept that
->> out of this series.
-> 
-> Do you have a git with your other patches in - do you have just the
-> serial or anything else?
-> 
-> What config and bootloader have you been using?
-> I've been using Sammy's 2006 build of netboot and found out the hard way
-> that it crashes if the kernel size is bigger than about 2.2MB; and it
-> took me a while to boil the config down until it fits.
-> I see you have compressed kernel patches for other 68k, are you using
-> that here or booting a different way?
-> 
-> Now, to find a userspace!
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 5870ec7c8fe5 ("btrfs: reset block group size class when it becomes empty")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101044440.5ZvH64lP-lkp@intel.com/
 
-If you are looking to build a really simple minimal user space, I have a bunch
-of scripts that build a full linux system from scratch.
+cocci warnings: (new ones prefixed by >>)
+>> fs/btrfs/block-group.c:3765:1-20: btrfs_maybe_reset_size_class() asserts &bg->lock is held but lacks __must_hold(&bg->lock) or __must_hold_shared(&bg->lock)
+   fs/btrfs/block-group.c:4785:1-20: btrfs_use_block_group_size_class() asserts &bg->lock is held but lacks __must_hold(&bg->lock) or __must_hold_shared(&bg->lock); check prototype
+   fs/btrfs/block-group.c:700:1-20: load_block_group_size_class() asserts &caching_ctl->mutex is held but lacks __must_hold(&caching_ctl->mutex) or __must_hold_shared(&caching_ctl->mutex)
 
-    https://github.com/gregungerer/simple-linux
+vim +3765 fs/btrfs/block-group.c
 
-It primarily came out of my need to build and test the nommu elf2flt tool across
-various architectures. But it has kind of expanded to cover binutils/gcc version
-testing across various architectures as well. It has targets to build uclibc or
-musl based mac targets (to run under qemu) - with only the library and busybox.
-They build shared libraries for that target, but would be pretty simple to
-modify for static I think.
+  3762	
+  3763	static void btrfs_maybe_reset_size_class(struct btrfs_block_group *bg)
+  3764	{
+> 3765		lockdep_assert_held(&bg->lock);
+  3766		if (btrfs_block_group_should_use_size_class(bg) &&
+  3767		    bg->used == 0 && bg->reserved == 0)
+  3768			bg->size_class = BTRFS_BG_SZ_NONE;
+  3769	}
+  3770	
 
-Regards
-Greg
-
-
-
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
