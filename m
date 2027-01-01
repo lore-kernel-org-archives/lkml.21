@@ -1,66 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798784373;
-	b=kadRL6bbJioWlYaqw9/RRMI90EhuTlw5GgdFKaJWCUBYRxJfH+2QW9VdQfopZu+lrWBG
-	 ZUw3p2eW5fosEUHlh8DXZeB2LIqyQmDxGx8BNIasDHjJ7wYg5Rlldo/cpUqTlqI4cuGCD
-	 F59CwatRVZwHS9LnegoofnciCok43piTHESU5DpS+DMyGK8ifmS3AxWdnbMe3fpriZIqP
-	 vf300R4QhZhFDIxgrlw6RPidyURd+G5xLo/bmAvq0jKgGKj6LhMV3kpIJWQCdjkQjJ3qN
-	 J26Z4iWbA2GZNjAFI5Wrb3UIxOe2kK/A6cB+xFfd/bINVOJwqI6QfksZjuoeh9+otEQ==
+	t=1798784537;
+	b=O17vkih2xXmATbo1uqasAoWhNhoSsI8DuM4SZRnpUKFQxcckTN8LO9Yg1xl3ybR4HpuI
+	 q3fQRGtPhiPoRs/Ui/cbNikF/vPpLlWl94t4gkQNyGxUdxB/uIFQyqoq1LV83xYE6SJd5
+	 vadUrstjABrL2geisrqE3kYB7cK9OZxERS0usLiNa5MnJ0Ab7yZ0f2dXzI6eqhAThlcEw
+	 9bhIapqhyhoTx4AZ2SlNK24a4fa6lFEV0rSkr28NUuqNh2RNQU/70R0IU3ryU+pEFPQXe
+	 3G0wxVrIFAyk/kxHn1vaT6pT8QIZ/GYwj4H9XYP7hxqKCM9GVHrdXt6nVvlZob6YpBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798784373;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=VCGGjWkperPA/urKYJBXUVd1uFHncxEk8b8txIy9uNB/iJPqzLYP1cAZ7GvgNudq/eVk
-	 j5+DjUZyYG7JbrtIvSwL8daA+pz3U4vd7gWJ7NYcd3/F2fW5TgX5s3xQ0MTDlZhMbXPU3
-	 WAsUIAXFCMleGs92B5i83ykVychsk5084HuKKDdhrT6ZvuZ0l0VveSBnA86+KTkdugE4w
-	 c71NQv4S2D95hOKpW9Hgp7+8AN1lusKkCBLJ76UFbnxk16nDTmV2Bw2kA7zxWl6phyKis
-	 6yUgB8SSkjddeNADU1ft3CZfmPjaV+lFf2oywfEO7TnbkMLuUhSwzsgFgdRdrr7gVHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798784537;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=9SAHoQFGxMx2EkjZAhgeW+rVMXLbvxZlnPvXQrmBYFE=;
+	b=gdcCnECPJpLHJ0z4Oah2VweydAD3Rby7tcnxAKSrpB5japHBw2SUCv8VcaVCIqMQAIeH
+	 eUC+u5IVtuZZzsJujujr6YUgYrtpPbTvNQdbUJ0gc4OPzdok/h163GUi7ns1OhOHWobdq
+	 MCD60b0P6Ii8A9cf3eJbFAImFZWJBbaPq7P4U4B0mdLddjMI6h3u+mM4Px3jdFCYZ+KFW
+	 Zl1k0FGZGM+NNnoJjY425voFajc5WPoVt+jRrHwFumsiF4fnWSG1LvC5vjkuE7Ilf/167
+	 tx7gFivIRrGeA1uf42VFiEG2NBE2eS7GsAk6gvZTzWI833L+ydNrVj3Dg9p2xmrhO1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVbuTrbM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lx1TZIyM;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 054A5606A31F;
-	Fri,  1 Jan 2027 06:19:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD2C606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 06:22:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BD2C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVbuTrbM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABD861F000CA;
-	Fri,  1 Jan 2027 06:19:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798784372;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aVbuTrbMIw2vzIvF9jG0c0++7n8XVO0hlcKRCcg8KElPt/2KLKDNfCRJxlM8F3AL/
-	 TIJI1yHN00E1wDUnBN9I7Y5iR5Ce4S75WHor4wMXocsXE89FX27FVTApuVy42R+OVz
-	 qzLNxoBBTZwt+HI1qsqN5/07kmpjVg8+72aKQ+2VrrHjaeYZuhSeHOYoFxH2ySZCZZ
-	 /OnY0A4TFSKMtnMwlMKjINIorH/NNqSTA3/CKZu+SW9eDCVXQj6En1hSKHxJPYrTog
-	 V4mFyqdtqr1i7RYJY56D6qrWT/yGG7t4MkPlt7oMfR8zNUvxOB2VIgV178oY4H8eMR
-	 yu8yItqJ6JpiA==
-From: netdev-bot+sinfo@kernel.org
-To: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Mahanta Jambigi <mjambigi@linux.ibm.com>,
- Willem de Bruijn <willemb@google.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
- Jakub Kicinski <kuba@kernel.org>, Sidraya Jayagond <sidraya@linux.ibm.com>,
- Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Paolo Abeni <pabeni@redhat.com>, Dust Li <dust.li@linux.alibaba.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Tony Lu <tonylu@linux.alibaba.com>, Simon Horman <horms@kernel.org>,
- linux-rdma@vger.kernel.org, Wen Gu <guwen@linux.alibaba.com>,
- Hidayath Khan <hidayath@linux.ibm.com>, Wenjia Zhang <wenjia@linux.ibm.com>,
- linux-s390@vger.kernel.org
-Subject: Re: [PATCH net] net/smc: recheck a connection after the failover's
- wait for a send slot
-Date: Fri, 01 Jan 2027 06:19:31 +0000
-Message-ID: <179878437124.3287.8323613973012141816@kernel.org>
-In-Reply-To: <20270101-b4-disp-c8aa3180-v1-1-1888b6accfc1@proton.me>
-References: <20270101-b4-disp-c8aa3180-v1-1-1888b6accfc1@proton.me>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lx1TZIyM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=9S
+	AHoQFGxMx2EkjZAhgeW+rVMXLbvxZlnPvXQrmBYFE=; b=lx1TZIyMUwQnyFIVxq
+	ATwgDOB4btInZm4z16gZ28FEMfnf3W5dFbZiXZDxMReYZMDP8B7S4zSqxmfCiqnk
+	Vh7a7S7q5WMmO74iOcZpFILvndG1ARZsLo6SwoksEwzXMVv9ncTWYBQ9fA2NPRR4
+	SwYbKxxArX6CaGghAvnnwSX0Q=
+Received: from workspace (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDXSHD2RTdrhcLNPA--.22822S2;
+	Fri, 01 Jan 2027 14:21:43 +0800 (CST)
+From: Chi Zhiling <chizhiling@163.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>
+Cc: exfat@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Chi Zhiling <chizhiling@kylinos.cn>
+Subject: [PATCH v2] exfat: lock metadata buffers against raw block device reads
+Date: Fri,  1 Jan 2027 06:20:26 +0000
+Message-ID: <20270101062027.730998-1-chizhiling@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,22 +62,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgDXSHD2RTdrhcLNPA--.22822S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZryxuw1UXFW8Kry5Cw1xZrb_yoW5GFWDpF
+	43Ka9agrWDXwn7WF13Kr1Fva4Sv3s7Jr18C3y3G3Wjvrn0ywnY9ry8trnY9FW2y3sIvF1F
+	vF1qgrWru3ZrG3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jnF4iUUUUU=
+X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC2xk41Ws3Rfl2oAAA3Z
 
-Hi!
+From: Chi Zhiling <chizhiling@kylinos.cn>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+exfat_zeroed_cluster() and exfat_mirror_bh() write into buffers from
+sb_getblk() without holding the buffer lock.  A concurrent raw read of
+the block device, as exercised by generic/076, shares those buffers, so
+an in-flight read completion can overwrite the cleared or copied
+metadata before the buffer is marked dirty, and the stale data is then
+written back.  Freshly allocated directory clusters showed
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+  ERROR: /p0: other entry(type: 0x58) follows unused entry
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+and fsck.exfat reported a corrupted filesystem; the FAT2 mirror of a
+two-FAT volume could be corrupted the same way.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+Hold the buffer lock across both updates, marking the buffer uptodate
+and dirty with exfat_update_bh() while locked.  The optional
+synchronous write stays outside the lock because sync_dirty_buffer()
+locks the buffer itself.
+
+Fixes: 31023864e67a ("exfat: add fat entry operations")
+Signed-off-by: Chi Zhiling <chizhiling@kylinos.cn>
+---
+
+Changes in v2:
+- Fix the error that Sashiko reported
+
+v1: https://lore.kernel.org/exfat/20270101050359.715646-1-chizhiling@163.com/
+
+ fs/exfat/fatent.c | 30 +++++++++++++++++++-----------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
+
+diff --git a/fs/exfat/fatent.c b/fs/exfat/fatent.c
+index ebeecbe45e61..4583b2a28bdb 100644
+--- a/fs/exfat/fatent.c
++++ b/fs/exfat/fatent.c
+@@ -19,15 +19,22 @@ static int exfat_mirror_bh(struct super_block *sb, struct buffer_head *bh)
+ 	sector_t sec2;
+ 	int err = 0;
+ 
+-	if (sbi->FAT2_start_sector != sbi->FAT1_start_sector) {
+-		sec2 = sec - sbi->FAT1_start_sector + sbi->FAT2_start_sector;
+-		c_bh = sb_getblk(sb, sec2);
+-		if (!c_bh)
+-			return -ENOMEM;
+-		memcpy(c_bh->b_data, bh->b_data, sb->s_blocksize);
+-		err = exfat_update_bh(c_bh, sb->s_flags & SB_SYNCHRONOUS);
+-		brelse(c_bh);
+-	}
++	if (sbi->FAT2_start_sector == sbi->FAT1_start_sector)
++		return 0;
++
++	sec2 = sec - sbi->FAT1_start_sector + sbi->FAT2_start_sector;
++	c_bh = sb_getblk(sb, sec2);
++	if (!c_bh)
++		return -ENOMEM;
++
++	lock_buffer(c_bh);
++	memcpy(c_bh->b_data, bh->b_data, sb->s_blocksize);
++	exfat_update_bh(c_bh, false);
++	unlock_buffer(c_bh);
++
++	if (sb->s_flags & SB_SYNCHRONOUS)
++		err = sync_dirty_buffer(c_bh);
++	brelse(c_bh);
+ 
+ 	return err;
+ }
+@@ -404,9 +411,10 @@ int exfat_zeroed_cluster(struct inode *dir, unsigned int clu)
+ 		if (!bh)
+ 			return -ENOMEM;
+ 
++		lock_buffer(bh);
+ 		memset(bh->b_data, 0, sb->s_blocksize);
+-		set_buffer_uptodate(bh);
+-		mark_buffer_dirty(bh);
++		exfat_update_bh(bh, false);
++		unlock_buffer(bh);
+ 		brelse(bh);
+ 	}
+ 
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.53.0
+
