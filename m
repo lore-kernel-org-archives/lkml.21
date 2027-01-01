@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762589;
-	b=Zzbqz7W7WRKYpv+BWxUhutj6t0ZGGT2d7uz2O3LvoAWx83SP7fRz32D/GYy3lL+A6i9p
-	 W69DJf/MVnXKhBTUY0W4+hqxgvURwKq5y6zOkBAzV3M4I65WxRd1cWuttosrQd0IZd15h
-	 ITSxzQ+GiHa4Xu/4luN0n7nGeZRTKxbbiYM90ds1bwfjxtvCvxQ1cj/rK99DA6PAKa1s6
-	 P05Y8L99f5YLVEHCTFYHvC+3OuUa9W1nS9aZLqTBdPkB/qvbMq8tDImz6eHpqVwrTc4B5
-	 n0ZIWkha+mTPrCJOwOIl364rO1eHRpbNhVRxeLiUlgF9byx0r7HOy5KQfvJSzklYIyw==
+	t=1798762601;
+	b=El1NJZHFrnRHpAoXtzD6PjOZ8xh9haIISH1lYBF7El9wFsZLe0MV7jqa/xsZEYx8RW6M
+	 7H/i2zaQ4hYgWdY3a/QgTm6xR4LxkePj3glSdZMUy2G3dCwLo1M+CCgiHcDOgHyRvh92A
+	 t4HOhfHAtiOnKeaBv1q7EDgRyj7oLBgiagcXrUk45tatuxkmwuHMf8/4YeGSm+URa5kdR
+	 3M7gkc9JmE5vByyavgdm0igUK9vfG8z5Y9115/5DC6kAMtdDAFwvSMc+QMrrsmniCxpYG
+	 htkJkJuBX6Q/npTu8YioRkesiKVxoTyBqLFf2nlvr1yW6n91jcBOGmx7KYP5yRpvlGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762601;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=l/Iw8bO11CgNlSw9O6kMTCHJqowAsMCWsFeSlQIAM04=;
-	b=5P0+hUx9vkW0S7DaXS9GM0tYo5a4EfDvk7xPYrf9DNly0sDiyR1el4uqrqjX0ErjmVwP
-	 pNMgqzZI5YY3oNCnIkyl8StKLEW6FmBF5p829VHJiHX16X7gEwhKGvKcZip74g3Nx5pQW
-	 Z5/FGnEWEO0kJQp4pYNyYZVMfAMn2ZOc9Hy7uC0IM/QM40xL4E/E1BBmuluzlXCXFd6PZ
-	 zT4ne0hJKjb2GGOYuRUuPnrLPz4FxnqPTRAvT+1JOtHm5BNWhSK3rxw/NxOluqdPdlXb4
-	 ci4bujAY1IWsujTJqBscj+WfPhgrbA0as0G+iAk98WFQY64RbBd9wD77frr3IPmFzOQ==
+	bh=5aaxXqYp9TpJLOZNxcIJcuqYr3tYTsEbhUXvfxawOZw=;
+	b=BfrBnZT/Ke/hCPaPgHHeHB4po1OtezcebOJbMnPdJwC572jwIFLgdbAOE4jLb+h+/Kc0
+	 Qz5I9vuHp1P+5qlx4nBvqJwBKws8I9DjDzgNKzRPFtL8RRRZn71D2u9VVoIXhiaEYVEdD
+	 OrkXCpObox/Em572ZMnnvM+LVAyIc5MQwKFFsUU3yerFOTgvYyQDmBwGoSd1UxqkNRtkT
+	 iSW2KZWDDo73TInfPyAZeODvGflkBaf6Xq6GvOj+tBkljt67YTQuFHYCfwY3l5DKBP3zX
+	 I4m3THQk+VN2qSbU0Y/RcQBdS/XuPUAIJJzIxj0NRoeeJt07zpvaUeJRB1OagFZW42g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PVRwdbXA;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDkX9DLQ;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E9F1606A686
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:16:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E9F1606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DF0606A684
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:16:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01DF0606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PVRwdbXA
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4eff4679153so7262019f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:16:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDkX9DLQ
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-49d05d51553so59147495e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:16:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762587; x=1799367387; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798762599; x=1799367399; darn=vger.kernel.org;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=l/Iw8bO11CgNlSw9O6kMTCHJqowAsMCWsFeSlQIAM04=;
-        b=PVRwdbXAjNtA4fccD3+u4U3H/5G3eo5g/KOEERrL9yLu7BBTk3dPVhnyzj3ZoNu1/s
-         QymH9UkbLVfCMLxZ+wbDd2NHk31hT4uc/Uypk6lT1R+eIYTfw/rAT4ojyx5636Edrv7X
-         f5x9FwKtYvBNLkudTzhvyHkbCmRAlPHf2l3pmQ6bRHQq+JbsUeev4924G2N7q5HokGJl
-         LHIQgTVXvB3Faaoc9Jp737uzKqPlPcBy/poKvbQtCYHxhL55E7IoPzRztUkEGX63n7ta
-         x4TjJVtR6lC2t9ObnwKagU8GWUg30/EAx4MNcfuGP2rqYr1FTrjj5Vj+VvKLSmF4/8xf
-         bqww==
+        bh=5aaxXqYp9TpJLOZNxcIJcuqYr3tYTsEbhUXvfxawOZw=;
+        b=fDkX9DLQTLWnPOq6zolUMJW+flREi7m6+hVSVNId7IaT1SE9svT9/Hv+6K8tTpWZxX
+         arg8ZZh8Ywk0D82hV5FIa3YGRvjUka/h0e5srMwET9rEGkztosIqgTO9co728cw3+0Np
+         /9Zbrc67OD7pihTxSGtyVsvN4h+UEaFbrn9eRKrskpiXHAYSY1lAwR97oMmdkXCYyxmJ
+         nePR12z6Ile9BXxXxOC4A55I1/7PgSH+XWu1Y9hoFxVQJPBcTe54Ppi9/PhbxyjvDb77
+         ZmnH0ERVMUkovrTi2B1uvYdTCGKyGko8hTWpsYtwg76WkrQu7+tBB49L4ugPIV+3VLiM
+         NvZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762587; x=1799367387;
+        d=1e100.net; s=20260707; t=1798762599; x=1799367399;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=l/Iw8bO11CgNlSw9O6kMTCHJqowAsMCWsFeSlQIAM04=;
-        b=KPZK3kAYVI6Yshn82VyZmg4GEgLvcpLb59M/YL3Tp6BNumNa6NsYO218kXLbeNwExb
-         OOEkFV3jP/AqZ9O6Mx7a7iwmA74FGfmJ5VdfV3KwmYwMVzWvzRNXhBCLefGjvChPRNeo
-         g7b6lhyOcqJvgu/k+KKNapJR8NxpTu9JxnP1JiFVhKYuybLczDluckBe1P+ws61JYeZW
-         Q0lOj6WK94t8Zi2v3C6f8+UZdJObwRP5vPWuVr4zJiMRWZVJ7glOxfnjHdbOjvqUlyTG
-         Rda5by/6aQZQMKPhFQmanxuiUdypLfE9ZSSGcx5U59dTJTtW/UZVelJllzHY+i1UWPN6
-         SfuQ==
-X-Forwarded-Encrypted: i=1; AL+hErEVQx+bKY6Q7sBI+YO2AolnGVyxPKjISuHz2RNiEx/gi+DFk+HdHMBeoYGNFFJ6LkpeiujTrx7eElMsjk0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFhWme38ZkW6Y30irfexhofajIPl3rMu04Xyu5m0oDrug5Rugq/
-	PM0gl1ozclNkRIfs0HenoJssX9v1Qx/G4wrhVlv0GOpInpdY9eB21zjg
-X-Gm-Gg: AZFdTZfTfqBdKpzC9kSy/T9mScnagt+KcvSCotc+VkDDSXZfHbSJ1LT45bUrKQbBtyf
-	IR1PDyGSIAbCrYpRy5DNeYpoRQyIG3b2OFb/ZgEo3UUdXctgMCZhHyeOPlhNZ6XMiak1FW+NTUF
-	n/9+0E77OdRoQWTj/sD0GMS8x1LOJbdLdyLg3PatqRjm83JaYOdo83n9TqB+U8EUYIJ1Olpgkq8
-	lIwciXEori/pQumxElCM4fyFOMcQ+Z5vdTYuVkHn2yub/7SWI6bzO2vhe/nuc3bE2JbdoQTMFKT
-	ETEkMtznHyUcjgxQk23HNZyTrBY1JhGwJE9agMn1hgF9MMCWRQZcIuWAow3/e9EjqPJ9Wv8Vegy
-	qYtLu/QDLEhZB0suuqPh5GWTS8KyUEJmYoWOCSG5LINldt/57oW0qMnNSqgANeM9/nIqH7AdzFZ
-	K9mflymznKEsyzJsGLCaUHu240XY47b11jmT7bBUIaYxFC35P04KkS3Att4S/D96ApwC+HJYfLY
-	WwmkPN/baBbo9IPEdsJYaBng6n4AIQVhmD0FIsHNgCLkBQydDwf8T+kQ17Yo6mBhmoQu//bUepJ
-	jkDMTrF2bdeTAaBl/q5BjFxWzYEFM5csqEtkSb1SgO9TAELKTjI9VKYUeLE=
-X-Received: by 2002:a05:6000:1843:b0:4ed:dc99:c51f with SMTP id ffacd0b85a97d-4f00dbfff8dmr48857929f8f.23.1798762586698;
-        Thu, 31 Dec 2026 16:16:26 -0800 (PST)
+        bh=5aaxXqYp9TpJLOZNxcIJcuqYr3tYTsEbhUXvfxawOZw=;
+        b=foUclMUgBxsPAUTwjZhmseP9RIACXtUWpeYpcsPbB/xLtdppBL843OeUWPEt3+4wHv
+         oMAQMzKWduMde+pnjzMplHoJZhz22Lp9LyEMz9zjweSrXs8n1CFcr4Rk5sB2BF5+9ans
+         gh6Ah9Msh/oDIZwsrrwInsUlixHiPA6a7UjS89tr6Cc+u+NnSXCyR/OqbR+YHUHYONvo
+         pRVW4LwRIwGzjlwUN/LESwWv42H0C1gAjoA914wT2JWxuxGtahehxRt0jL+BkcNRRCy7
+         vsnyz8F0/uKJWAC547y9vBahhVCS08UC19GA54OW+a2ZB84Wi1yccZZxbW1TkvFn3LAz
+         NTww==
+X-Forwarded-Encrypted: i=1; AL+hErH5PEa+zeY1bVJsGzIpvgbXx0a3H0EVlZVe0qwWx/ZXHVXb+BpPy8Vc+lHIR6lLLnPpSrBexPEllywmqVM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFeshQheNnUkZBlaL7eF63nBG5WDxfVd6RRIosAQ2svFXoBETrH
+	U36jgTLLrbVPWfPOpIFILXBO/Fbhrxd3ejcQeS7UBFi0g4dTw6ci/DHNhNymyeOI
+X-Gm-Gg: AZFdTZcnPv3st95B6b9cNYjMPqtG1i3DK2ZbDWXLJh4FNHEsFWv3n5S4i9MHkutzZpM
+	XTeAuk9bpFmsO2h4LmVsfT1OdmKaH25WEmRQDt6Jj+WuwBDBhzHgSZnffLyl7q+N6D+N89xWyyV
+	2M0T8vqjo9/86NHfiHJ/OAcnaoCbj7QeupvIIunrFXlBSjMkgkmUiT+cCB1R7wNHG4OSmEoQHE9
+	H989I8Ox+7GJ+DRmV0EnZBOi9ka7NWPC+328pA5ac4/YLETBnDSLfmCXjgmrwDfMQ/8GCHODk0e
+	SJTG9Ub3ptrg4kRi/krVQNS+ZnKHnkCrCOwj15noTKEviiQi+TXhIltDYjir4fm+APtFkdanyA1
+	rUR/+5M4dTajyGZGveLki7YX6RBGnRaOK0hbjxidVne4CdfrDgRmW+MdCmtF6zkYlg4CmDEkdQA
+	wjLw9hXDqjPCpSKX22SpBW9HdI812PgK3FxTgT+nOuchJBYvuj4JJnYWrpSkQyOIiPpAz0sa+/W
+	zXdyQNixaCcAFTD3TBHJ/8lpGXdsr/Ct+OwzmM0T7R2XXSwKwv9VPH3HmmXwt6pUquqymzn17qs
+	IJk27l7kz5uXmXfBaASJhmZbyl0KhPKNvKwWnrYzqd87sPK/8IT/rxcz8A==
+X-Received: by 2002:a05:600c:6287:b0:4bb:e7b4:31e8 with SMTP id 5b1f17b1804b1-4bdcf80a2f5mr504589195e9.0.1798762599259;
+        Thu, 31 Dec 2026 16:16:39 -0800 (PST)
 Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm81303039f8f.17.2026.12.31.16.16.25
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm937980445e9.15.2026.12.31.16.16.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:16:26 -0800 (PST)
+        Thu, 31 Dec 2026 16:16:38 -0800 (PST)
 From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:16:20 +0300
-Subject: [PATCH] ublk: don't walk the spliced batch fetch list without
- evts_lock
+Date: Fri, 01 Jan 2027 03:16:33 +0300
+Subject: [PATCH] ALSA: usx2y: Check p4out_sent from the shared memory
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,93 +93,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-ublk-batch-cancel-uaf-v1-1-7edf6de478a9@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAyA4VcZORtYWpjoq4iHNKYuOqq0qwhj7
- 27djt/h/xcomk0LnLsFsn6s2Cs10KEDGTndFe3WDK53AznfYw3TEwPPMqJwEp2wckQlPhLJycf
- BQ2vfWaN9t+/lurvU8FCZ/zNY1x/dYL2MeQAAAA==
-X-Change-ID: 20261230-ublk-batch-cancel-uaf-e1a711c93f63
-To: Ming Lei <tom.leiming@gmail.com>, Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Josef Bacik <josef@bacik.io>, stable@vger.kernel.org, 
+Message-Id: <20270101-usx2y-shm-index-v1-1-a0b2b3c39bcd@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqEMAyF4atI1gZsZ3DhVcRFbaNGsEqjUinef
+ ToKb/Mt3p9AKDAJNEWCQCcLrz5DlQXYyfiRkF026ErXSn8qPCTqC2VakL2jiL0y37zB1cZCfm2
+ BBo5Pse1ey9HPZPd/Bu77B2LffI5zAAAA
+X-Change-ID: 20261230-usx2y-shm-index-b1a41a4fd6ac
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: Maoyi Xie <maoyixie.tju@gmail.com>, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762585; l=2863;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762598; l=2053;
  i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=59xneHlspJA+aUfqvsDaaPUfA/2UjwCC8XAvg1g47Uo=;
- b=rdB2EdqfBHZSiqME/6HXK5ifkmHxzcbM/vATGiARKCa+XDyH9BlUSDEtjX7Ci8kB7SB7sxM8A
- MdbrLyK4i/1BsQWGe8lOsekFmMpSk/4Kjt4Oj5qNzgrD5q7a/drwAm3
+ bh=xH+XbFphUCw3yJ+5qRrW/ZUh6wP++bhDha+CAX3pzGA=;
+ b=4QtBFruGmlX7MpaAqFBfRpc/hBZUJrU2h85k+gODGWtO2K5QzGYFiBTlQusxWwtX2igFth+RX
+ SfYA8MvlJTYANH4XukltED6z8bByKKk5QgsCabq91NBda9+JPQENtXS
 X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
  pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-ublk_batch_cancel_queue() splices fcmd_head onto a list on its stack,
-drops evts_lock and then reads the first entry without the lock. At the
-same time io_uring can cancel the same command from
-ublk_batch_cancel_fn(), for example when the server exits while
-STOP_DEV or QUIESCE_DEV runs. ublk_batch_cancel_cmd() then still sees
-fcmd->node on the stack list, unlinks it, completes the command and
-frees the fcmd. The stop path then passes the freed fcmd to
-ublk_batch_cancel_cmd() and reads fcmd->node after the free.
+i_usx2y_in04_int() picks the next US-428 output buffer from p4out_sent
+in the us428ctls shared memory, which user space maps writable. It
+checks p4out_last against both bounds but p4out_sent only against the
+upper one, and N_US428_P4OUT_BUFS is a plain int, so a negative value
+passes. The interrupt handler then copies from before the p4out array
+and sends those bytes to the device.
 
-Take each entry off the stack list under evts_lock before completing it.
-ublk_batch_cancel_fn() then sees an unlinked node and leaves the command
-alone, and io_uring_cmd_done() waits for any cancel that is already
-running under uring_lock before the fcmd is freed.
+Read p4out_sent once and also reject negative values, as is already
+done for ctl_snapshot_last in the same function.
 
-Fixes: a4d883755399 ("ublk: add UBLK_U_IO_FETCH_IO_CMDS for batch I/O processing")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
-Based on current mainline (f69035c81d). The window is small: the stop
-path has to be preempted between reading the entry and taking
-evts_lock. No reproducer was run. Build-tested with LLVM=1 W=1 and
-BLK_DEV_UBLK=m.
+Follows commit 686cb1ecf76b, which checked the playback head read from
+the hwdep PCM mapping. The capture head in the same file looks similar
+but is safe, because the comparison with ARRAY_SIZE() is unsigned.
+p4out_sent in the us428ctls mapping is compared with a plain int and
+needs the lower bound.
 
-Josef's "[PATCH 8/9] ublk: claim commands under ub->mutex in
-ublk_stop_dev()" from September took each fetch command off the list
-under evts_lock as part of a larger rework. That series was superseded
-by Ming's "ublk: don't dispatch to canceled io commands", which left
-ublk_batch_cancel_queue() as it was, so this is the minimal version of
-that hunk.
+Based on current mainline (f69035c81d). No reproducer was run and I
+have no US-428 hardware. Build-tested with LLVM=1 W=1 and
+SND_USB_USX2Y=m.
 ---
- drivers/block/ublk_drv.c | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ sound/usb/usx2y/usbusx2y.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index 4f6a337b81..35f6e34079 100644
---- a/drivers/block/ublk_drv.c
-+++ b/drivers/block/ublk_drv.c
-@@ -2956,10 +2956,23 @@ static void ublk_batch_cancel_queue(struct ublk_queue *ubq)
- 		list_move(&fcmd->node, &ubq->fcmd_head);
- 	spin_unlock(&ubq->evts_lock);
+diff --git a/sound/usb/usx2y/usbusx2y.c b/sound/usb/usx2y/usbusx2y.c
+index c33ee03755..a44023ffca 100644
+--- a/sound/usb/usx2y/usbusx2y.c
++++ b/sound/usb/usx2y/usbusx2y.c
+@@ -231,8 +231,8 @@ static void i_usx2y_in04_int(struct urb *urb)
+ 		       us428ctls->p4out_last != us428ctls->p4out_sent) {
+ 			for (j = 0; j < URBS_ASYNC_SEQ && !err; ++j) {
+ 				if (!usx2y->as04.urb[j]->status) {
+-					send = us428ctls->p4out_sent + 1;
+-					if (send >= N_US428_P4OUT_BUFS)
++					send = READ_ONCE(us428ctls->p4out_sent) + 1;
++					if (send < 0 || send >= N_US428_P4OUT_BUFS)
+ 						send = 0;
  
--	while (!list_empty(&fcmd_list)) {
--		fcmd = list_first_entry(&fcmd_list,
-+	/*
-+	 * ublk_batch_cancel_fn() may take entries off fcmd_list and free
-+	 * them, so only look at the list under evts_lock.
-+	 */
-+	for (;;) {
-+		spin_lock(&ubq->evts_lock);
-+		fcmd = list_first_entry_or_null(&fcmd_list,
- 				struct ublk_batch_fetch_cmd, node);
--		ublk_batch_cancel_cmd(ubq, fcmd, IO_URING_F_UNLOCKED);
-+		if (fcmd)
-+			list_del_init(&fcmd->node);
-+		spin_unlock(&ubq->evts_lock);
-+		if (!fcmd)
-+			break;
-+
-+		io_uring_cmd_done(fcmd->cmd, UBLK_IO_RES_ABORT,
-+				  IO_URING_F_UNLOCKED);
-+		ublk_batch_free_fcmd(fcmd);
- 	}
- }
- 
+ 					p4out = us428ctls->p4out + send;
 
 ---
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261230-ublk-batch-cancel-uaf-e1a711c93f63
+change-id: 20261230-usx2y-shm-index-b1a41a4fd6ac
 
 Best regards,
 --  
