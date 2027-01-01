@@ -1,97 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798840823;
-	b=CCeLiR48qILFq1b8XGjuA8FDzAKjNYUuA4ItIX/NZ6i6Szq3CzKtg66yl3T+7e89sj6z
-	 ARwjcRFbzTwanFrx9oaYaWR1cGcD6QgMO16eh7TtPFWmznKh/xlcTp/W+cEhZTn4ZaHyB
-	 cFZYHKxNUZLGXy9MwhKZjRJsX0rY+rljSb+K9BT5blG+tMpej8G+QMSzPLrd+zDdUhRap
-	 up8YB1itI53zbzmeU6WEs0Uz7cyBAajs0EMxbMSSLN7AUMLGHpWRm/1uF0I/2IfxnpGkx
-	 ZySxn2gECBfwQ+TEfyg0qa29kc0bDOJUpIQ+OBp3vSHF1+J8zddKF6wWawu618aZ4Wg==
+	t=1798841207;
+	b=sKM0tkQ5xINrUUhu7diFBTQdh9AbcDWCEi99utuAO9O7mongg9cZR9I0ho2TY9l3CmGp
+	 1wAoKP+Dtx9IYkQ5Mn1V7VJz67XsNETKwiCrdszxNl1NrrKGctfRnet6vKNKDTs2lW7Cn
+	 8WY20iCK8q32Mmz9l9U9gaqBPEtXqh4YOJVNXyT5huDz2IQN+aOXCcAUcbjE53Wr6kk0Q
+	 vhCSASKbGyhEJCf0tUmzjuIcrv2oujuF1gfUoRv/xwGwSRRa4xlPkDbBGuCJdSnMkE9bY
+	 ZDKoK1CRhlZgiUmdl4Q1/2VjYj6RZI5lq2u5YgQ64AJq4X4kXM0+qbQrnwKId+M6s5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798840823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=E3wX+wpCruEU7epvVO1TvFuzhH59ty/ym0BmhWADaKg=;
-	b=VxrrwFOTS3oIsJJtqKsG0xgQoIfa1EDkqbNe6h7wmAgUyvOi8vohtGaCK6s8aFLO/uQS
-	 U1dOVsEmT2+Kj4q4PIi9bq7BkXJqB2Lu6jnM+syAaWqUSKhlXeLf9oK522sdwA9fGvwOX
-	 nj5+K1jpugtCMz4oPqJa93tXNJHYEpHYaICHC54GMjnPUNLeHBgBdRR2NKMzJBSQbI2s/
-	 PN4lB5uv6nbqRwSH5MyWx8cBDLSQCitTFN7xeMv4qPpWdJ9u4LG+O5opJTQP6PFDf6Qiv
-	 8CNEkZCDrtmg173ti/E4G2shZ8IKxbUlCRmcz9ICXaKtluQylN98z32b6kfGKkEtrkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798841207;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=TYBhMz3J8GON6b+dto2+vgPdyKk4//U2HAP5x7A2giA=;
+	b=MoBi0iQSmtThkAhUxDOnu5/qdx5hHShQ+Te5tl6sz6B/7MTzWBZUQI+/mNt1od3zayU4
+	 vnY3HnkH6sjrmYjamEVtXKYwIBQL5maBkolvN33kZHD+rknhKSbvINFF9XmgJqYEUooFI
+	 PKnN1/CPYOStFeEw044lRLXF9xfgrNzb1dm/8VbIffGxKKYkxIAK+ShpHHTsE2xx9Gqs7
+	 E+fRAapVJwmvh+KxYGI9bPo/k3N6tXCJMp+RQmn5HuwHlh4j0iMKY0pKC4k0sfe5JWI2r
+	 +xW6JugBJb8S3f5fCmGRsJwMcc62X9UeHRkCqOPvgVV40EASkXeJmKmle8gMvzcBRgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ppaIp5xn;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=PBz6HhZp;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03651606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 22:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03651606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C36606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 22:06:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C36606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ppaIp5xn
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4efb90d8790so5753472f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 14:00:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798840821; x=1799445621; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E3wX+wpCruEU7epvVO1TvFuzhH59ty/ym0BmhWADaKg=;
-        b=ppaIp5xnmCzu11rZzcOqy0qWULVzVJ/9o6snIUHXELq4Luj+W5vofDbJGEJlS28w/O
-         elXqPbzVFXhNvGAQQPIONy7MXEwlNn+/Hg3FVKP1wJds52btWkSmOTR+68sgisfyOaT7
-         eSv3Fs4tM6zymff3kwd/T5Reh/h5cd80Hyevm1pnMh+n4yksVqz+B0TG+8iA7ozHis/A
-         500+pJvmcO8604RYhfkHBBA7V+TjXF4kOm46Snyyiswh86p+uYeCiHba92ySxSMJi/KC
-         m1H3C11n1Og5QZ16yGWEGQ9FqCUxbxdLKnOXVxj+kGpYNqbwMRZ5JkwnN3XTsTZJdTRu
-         OYYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798840821; x=1799445621;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E3wX+wpCruEU7epvVO1TvFuzhH59ty/ym0BmhWADaKg=;
-        b=Q7NHBsESxu93bishrP20SRBYb+Utt3cWa0GHI73ZFZCBVlePr9eQOAqSQhNZw1FeKG
-         kZ1LTGiuBA0JcebyFWr0B0/Li6LRXncz2EO0pS7YfKXbCzSAOY49SAPwB34pAvm6jWlM
-         ni/6dNe+mwocCK1JBIz6rpBHeR1Rhp+QTPrEWLru9MgMPAJhpFilama7i8Mr5PwCEJGZ
-         W4eN4neeSB6iPGdmIAl5Z/QVIqOilKBHNp/PhyhLw2F2LJ0b4GQPTHd2xszEWvGpFs5b
-         I/AmRuGJVT4sniaEE17O+OJvhki67Bq3z6D6uYphxCxi1e7dcSpStPHPvdLChTzKv6K2
-         y/Cg==
-X-Forwarded-Encrypted: i=1; AL+hErHM9+EpBZup4dc0AIqPXlxmsl+aA2+E/TFSGtbGbZl6kfV7ivnEj3LdaF6KTh8mqgTtW3yQk49301UKhzc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHP/Y8wQw6tBPYWeseqwm1tgnRHRfSuM7SkyxYT1JY61iyEA2nQ
-	Pwi7JTeFLa3NO8OM3b3CtFda9QJwlnpqJ+0QHjN5539ifnlIw3wvhfiaV2YANoWo
-X-Gm-Gg: AZFdTZdmWiXPnnt35vp9Pyym0wyLUzUufCIDhpufYtsRWugtqmL+3sD5EqBoD9S5y3t
-	rHANdU92jiqLVbM27MPKwOAycZG7r5UTJW/8ybImWrBMC8wppTZkaEuRruvVc0y67VQWn3JD4Pw
-	ZTcLti14dSJqbMmuDBZLz/Nfqg1h/PbVPXA0kqQblowwE1k+P9vEM3o+BNr0g9L/VN2KXtHKixp
-	Ot+JvrK4p+pJ1xQTa+AaQMQI9VqiOsD0FEwkL+JLDdX01oB+osUk2+wFszRg6YuCa+acgklewJB
-	KHLSOWBVXZuNdi0r2MU5lmP6RPpgDT1ctQ/UxoZYXZq9pcQajfMRJ1Dy3IayF4nZ/9zvqFl8hE9
-	CuvtU+05R1lo4V89uurU6Si444pFTLPsJPHdF0GuGZdxSpwjPCO1T1CY9jNqJtOksQy0hqXNJNW
-	sonnjWLcboh/xGmslhWnMrh6kheLkWU/oT0foacbIEj6SgAB7q9TwFRHMireDbVkxMh0d6FSaye
-	u30GnjgofgA8JMuNnhDHT1jMmNG7M402jbi0VK/osItEnwY4lGB8wH3MtTwhDW/f8sdMY9k+vhv
-	c9K0jYiHTBMEHuBuGx1B3f+XHKV50/Q90cqb/iYUv2p2Zp/eBWXSn8kAf7U113oVLVWgbx4U3g=
-	=
-X-Received: by 2002:a05:600c:e41a:b0:4bc:33bf:4a0 with SMTP id 5b1f17b1804b1-4bdcf85be78mr423822515e9.2.1798840821340;
-        Fri, 01 Jan 2027 14:00:21 -0800 (PST)
-Received: from localhost.localdomain ([89.16.219.173])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm697769305e9.3.2027.01.01.14.00.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 14:00:20 -0800 (PST)
-From: Stefan Dej <meteyou@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: dave.stevenson@raspberrypi.com,
-	jacopo@jmondi.org,
-	sakari.ailus@linux.intel.com,
-	mchehab@kernel.org,
-	jai.luthra@ideasonboard.com,
-	hverkuil+cisco@kernel.org,
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=PBz6HhZp
+Received: from abreu.speedport.ip (p57bd9057.dip0.t-ipconnect.de [87.189.144.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id CD0364C442F80E;
+	Fri, 01 Jan 2027 23:05:58 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Dafna Hirschfeld <dafna.hirschfeld@collabora.com>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Ryan Brue <ryanbrue.dev@gmail.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Stefan Dej <meteyou@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] media: i2c: ov5647: Reset HBLANK on mode change
-Date: Fri,  1 Jan 2027 22:59:39 +0100
-Message-ID: <20270101215939.11543-1-meteyou@gmail.com>
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH 1/2] drm/mediatek: mtk_hdmi: Fix NULL pointer race when reading the ELD
+Date: Fri,  1 Jan 2027 23:05:49 +0100
+Message-ID: <20270101220552.159228-1-pmenzel@molgen.mpg.de>
 X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -103,48 +69,88 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798841160; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=TYBhMz3J8GON6b+dto2+vgPdyKk4//U2HAP5x7A2giA=; 
+	b=PBz6HhZp2p6LNJWNxB65DCAj//nz7olzthp7XixkzIBIdcpv+NBKyX7A6yMUXevVppzm0JVaQfbr
+	GHdf7uUARzc1m1WnkTp5i06YOmMw8kRuSskITgLzxEw2nFrEGKNnUfFYic85mdMJNjK5lOmu8VurlM
+	S4JoQ4VDUJCUIqwCoA2zx4v40ovp45LgcygkGptKfO8MRDOpdZFF2SOkkgs3lzdU7bJbPHLy4oDuas
+	tkUPaMz7ByQnMGePAWG6rdl4nWn40n8AhK0mTM7Ht1UkUsXIRydHhUnIoDkPnLGWCD+K3O48/n93Bp
+	xhkJ49GJnjRjUiDQaJDyfzYMlFNgnaTA==
 
-ov5647_set_pad_fmt() updates the range and the default of the HBLANK
-control for the new mode, but not its value. As long as the old value
-is inside the new range, it stays active. The lines are then longer
-than the mode needs and the frame rate is too low.
+mtk_hdmi_bridge_atomic_disable() clears `curr_conn` before `enabled`, while
+mtk_hdmi_audio_get_eld() dereferences `curr_conn` if `enabled` is set. The
+audio codec calls the latter when a stream is opened, and nothing
+serialises that with a modeset. Opening a stream while the output is being
+disabled can therefore dereference a NULL pointer.
 
-Set HBLANK to the default of the new mode, as is already done for
-VBLANK.
+Swapping the two assignments alone would only narrow the window. So also
+read the pointer once, and check it before using it. The connector itself
+lives as long as the DRM device.
 
-Measured on a BIGTREETECH Pi 2 (RK3566) with kernel 7.4, each mode set
-after 640x480:
+Found by code review, the crash has not been observed.
 
-  Mode        before      after
-  1296x972    24.2 fps    32.0 fps
-  1920x1080   25.0 fps    32.4 fps
-  2592x1944   11.7 fps    15.6 fps
+Tested on the Acer Chromebook R13 (MT8173) with an emulated display: a
+test module signals the hotplug, and the EDID is overridden through
+debugfs. Opening 112 HDMI audio streams while the output is switched off
+and on 134 times logs no oops or `WARNING`. This only shows that the patch
+does no harm, as the crash has not been reproduced without it.
 
-The bug was found while testing the camera with the help of an AI
-coding assistant (Claude). It also wrote the fix and a draft of this
-changelog. The measurements were made on real hardware.
-
-Fixes: 87b2b6cef208 ("media: i2c: ov5647: Add control of V4L2_CID_HBLANK")
-Cc: stable@vger.kernel.org
-Signed-off-by: Stefan Dej <meteyou@gmail.com>
+Fixes: 2e4773915223 ("drm/mediatek: Don't support hdmi connector creation")
+Cc: Chen-Yu Tsai <wenst@chromium.org>
+Cc: Ryan Brue <ryanbrue.dev@gmail.com>
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 ---
- drivers/media/i2c/ov5647.c | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/media/i2c/ov5647.c b/drivers/media/i2c/ov5647.c
-index e1120ca688..998a36133d 100644
---- a/drivers/media/i2c/ov5647.c
-+++ b/drivers/media/i2c/ov5647.c
-@@ -814,6 +814,7 @@ static int ov5647_set_pad_fmt(struct v4l2_subdev *sd,
- 		__v4l2_ctrl_modify_range(sensor->hblank, hblank,
- 					 OV5647_HTS_MAX - mode->format.width, 1,
- 					 hblank);
-+		__v4l2_ctrl_s_ctrl(sensor->hblank, hblank);
+Notes:
+    Developed with the help of an LLM coding assistant (Claude Code, claude-opus-5-6).
+    
+    The test kernel was based on v7.4-23034-g4282ca8931bb with unrelated device patches. It also contained patch 2 and an ASoC hdmi-codec patch, which I send separately.
+    
+    The test module points the MediaTek CEC driver at a fake register page with the hotplug bits set, and calls its hotplug callback.
+
+ drivers/gpu/drm/mediatek/mtk_hdmi.c        | 5 +++--
+ drivers/gpu/drm/mediatek/mtk_hdmi_common.c | 6 ++++--
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi.c b/drivers/gpu/drm/mediatek/mtk_hdmi.c
+index 781177a1f190f..0001542f42027 100644
+--- a/drivers/gpu/drm/mediatek/mtk_hdmi.c
++++ b/drivers/gpu/drm/mediatek/mtk_hdmi.c
+@@ -1010,9 +1010,10 @@ static void mtk_hdmi_bridge_atomic_disable(struct drm_bridge *bridge,
+ 	clk_disable_unprepare(hdmi->clk[MTK_HDMI_CLK_HDMI_PIXEL]);
+ 	clk_disable_unprepare(hdmi->clk[MTK_HDMI_CLK_HDMI_PLL]);
  
- 		vblank = mode->vts - mode->format.height;
- 		__v4l2_ctrl_modify_range(sensor->vblank, OV5647_VBLANK_MIN,
+-	hdmi->curr_conn = NULL;
+-
+ 	hdmi->enabled = false;
++
++	/* Pairs with the READ_ONCE() in mtk_hdmi_audio_get_eld() */
++	WRITE_ONCE(hdmi->curr_conn, NULL);
+ }
+ 
+ static void mtk_hdmi_bridge_atomic_post_disable(struct drm_bridge *bridge,
+diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi_common.c b/drivers/gpu/drm/mediatek/mtk_hdmi_common.c
+index 8e8ea4111351f..0d3d5db441602 100644
+--- a/drivers/gpu/drm/mediatek/mtk_hdmi_common.c
++++ b/drivers/gpu/drm/mediatek/mtk_hdmi_common.c
+@@ -179,9 +179,11 @@ EXPORT_SYMBOL_NS_GPL(mtk_hdmi_audio_params, "DRM_MTK_HDMI");
+ int mtk_hdmi_audio_get_eld(struct device *dev, void *data, uint8_t *buf, size_t len)
+ {
+ 	struct mtk_hdmi *hdmi = dev_get_drvdata(dev);
++	struct drm_connector *conn = READ_ONCE(hdmi->curr_conn);
+ 
+-	if (hdmi->enabled)
+-		memcpy(buf, hdmi->curr_conn->eld, min(sizeof(hdmi->curr_conn->eld), len));
++	/* The bridge can be disabled at any time, so check the pointer, too. */
++	if (hdmi->enabled && conn)
++		memcpy(buf, conn->eld, min(sizeof(conn->eld), len));
+ 	else
+ 		memset(buf, 0, len);
+ 
 
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 -- 
-2.43.0
+2.56.1
 
