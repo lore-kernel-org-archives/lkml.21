@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798775773;
-	b=IUBAG4QEC1agSstJxbtbvVXlywJKEMvfO6XSXNH3HS89f1XT2KujoOVonN6rh3HxhCiM
-	 m5Dlqm4ijoYqYQQoQ2Kstr3XLcoBThipeXYthFbpwzznlUdAV0QLw13U/7sRPZG6oii/l
-	 CNW7mxI+lu11VAUL1s9VT/PHwvkeD/NkAQqBrc9m8DbmdQNM47woaiuyF4oCPL1NA/Ooj
-	 p0/vjbx+NQR8isG/t+RZkLZAngHpngQTxqmfuVsWCjOwkXmxkDJatC8wZNLIyL9LSSA+Q
-	 MvbfukLybKoolP15CIl9FCnQrqKsEKNUDnDhX+lmVB4KIrmN7eAgbmnFdTdK1OCJmxA==
+	t=1798775783;
+	b=uYk7sxlGli1J7pBOhqkNx45BLuJK0D23pr219QkF62V/show7jjN2Xm1Zc76hD5fsEDF
+	 GLDAmgEhNcLtOQSpNqtzX+SZjW7DapydsSWdNi6fSFpgXby7Fj/shcvgtUkaJofCn7F20
+	 P+zRpbDnhr6NIVrQr5hBEzQ69eZWdRgfkCxphWdeIPisJS822PxFKyV8Iov0F1OAKNLsn
+	 sAws/yD1bIsb7wv5StW5Vw3ckUbJVzm+1NGx6parPJKMlQlyeeTrELYApMgY8BKI+IoYd
+	 OW+CjI6qQ+sTTCCfrmII3WDAK2tpAwM07Igh9Xi4GWTVsB0WjqVSrhU0MkcGOVQdHdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798775773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798775783;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pDdtDFyAY8aOyZDZfpdF5rYOIXsH7fnpRB/8UcVZHaw=;
-	b=VDM9B9mGGvemtpsqxcWq4ibUXM8HvZ4UPEpll/gDUs3TNcI4ReRk3ncf8EJCQHr9wUes
-	 cTiGesMaIwLCITA6lCidasfUcyOMsdeWLfGnvcgaNZEokbrrA6LSFLvnQ98qeN071eytK
-	 MoMpsFBS4z2C6Au5dJMS0NkixI2MbxT5WhtIe6SLhr1lE460m1/gakLWGiVYhGbJadOk6
-	 o7NqBv96FG/IR2p2mf+USK5D5pHoijpZRXNRC1+2xkS37OtpEAWYsdaUHgVcCo9m+A0JG
-	 RSSnwYCGa1j7k3Wk6FyK5RJzoS63ZzxDJac778Yqd9fALYifqgW2HJm4ulCN5a0FXtw==
+	bh=EXaAVDF34+j/WQDKzcwPhEHbClFr1vusC3heS/1fqUg=;
+	b=1pi9HCrLXIfFcWLJqHxeb1+EHYelWG7zjThdnzxXLy897AWa68mBLy597zequdZBbxFa
+	 iXXQOFrgAng4cQ/psC7YFQ/i0j/busaAZfZC/6I1FBxgfEal6y+7dW9YCz4ybp+DD20G/
+	 ChbbjRgAWn1FcgD8Zj3JmbhCTUSCB9GdsrAEptqUY4CruokXepZuBMV5axzTZetdcGChH
+	 O2+EGseGxlSfGVgA65g4MAz/5DHGnHh9usCbKg0b/l3J09dd/lBTYXRT+OnwEX+DiDQ9V
+	 3P8YoLSizF/M3RSeuzJqkl4P6A+E8UwFGFQ5wT0ZUYNuIigoTRHeb3jBiZOWW8nycBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cR9pl3oN;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xso+Yr2O;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9223606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:56:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9223606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9987F606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 03:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9987F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cR9pl3oN
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce3f051738eso4969268a12.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 19:56:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xso+Yr2O
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so4196551b3a.2
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 19:56:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798775772; x=1799380572; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798775782; x=1799380582; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pDdtDFyAY8aOyZDZfpdF5rYOIXsH7fnpRB/8UcVZHaw=;
-        b=cR9pl3oNnjg+JKac+lcMDpKVTmGkdv2/TSPpvga3y/MmTb+gDYrLRl3pEJpd7P/cSf
-         yJSNugVdII+s1jyRS2QuV78nuli71uZxFpKvwvxVxYSz4V9dz5VTBLJ/gSowH4ct8iZe
-         bLasK/rNWVbfhknoxqfRsAOWbJPScENPEPmXT/deTDZamWQhweAOv4k3iWbfAwSD4U6g
-         bIVJluwpCu240x94b+wpwRUp+WLOh1ClsoTVt06ty1PuEarztEN/8Ybv3NFbVWxg7Elu
-         abQJT8sMVL3+pPWz6YBHDTulXOyFzbm/ysfgpxrqxQCzRcjPF3aXtxUgBllMqcIVH9Xf
-         MRzg==
+        bh=EXaAVDF34+j/WQDKzcwPhEHbClFr1vusC3heS/1fqUg=;
+        b=Xso+Yr2OoHP051NMGDdqhRNloK0NpPsGxlTXuwGEnEKEISlp8gHseqKSHZ6G/XjhqP
+         AayW7blKlVz/fCC+1WsriEGp/2EThWQJJEqnGGM20mnZSmsRuw9dPUEuO29so0E7JnQP
+         1itCHJdrCO4CS1K+bO3/mpVM+6unV0q4yZiNi4nwLzw/ifLBs31WouTSPpddEscI5IHA
+         0UEOIHW0v72cJq1tR+XlD6Sx/z6F6DrE5RTdJM6c66mkPxyd30BXmJq/kVLO6qUBhqt4
+         FytUSJWg3TqotAaD8l5DWrTKbsrCvTrGPAD9J+jyoJ69QOlul/akscchL1+Ath+zJtLM
+         gVHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798775772; x=1799380572;
+        d=1e100.net; s=20260707; t=1798775782; x=1799380582;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pDdtDFyAY8aOyZDZfpdF5rYOIXsH7fnpRB/8UcVZHaw=;
-        b=DmHk3QPHWr34gfqRkSlDSP03degpft+EuedgD0s47/92fhZ7rTwWhZcach+mUCidsT
-         VBlAUCfUDOE41vRh2fwV7CGNZFToAcmqbrLf9lHWWw57zSjpD4R2llciN2lpUWcoedCu
-         9V9llnhbYA7teJpGTpvYKHnL0caIxNpDbjAV0upLwiyIhMaGeHeoYq1M3rJ5Pcx2X4wG
-         olV/nhdjyPi8pJjYT+7kH+jCClWltzdNfsojSah3kiuKVGWr3ErZWBd8To3eFze8kzmr
-         OiTuvk0KMxEgkJ24RE65jNpr1kVHbv0VX0JDpyQlnp0N+aBhRWS0GinhjyVzttc/tQZJ
-         o11Q==
-X-Forwarded-Encrypted: i=1; AL+hErHCFJRTnBwvkzTHOZxwCAlxBiOyOVZVrG38+E4oyBYzMx5bT/rJ1RddkYWXypf2xQMi+18I8+APpVw++Ck=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlCm+CdKRuf5Z9xheN52PR2MQRufXVF9fV+q4B++rt1HHFxiAF
-	7g/Wjc1PIxhOVz/1Owu7wROnV2LATktHeUbalp1ekl8sHclllgvyypUD
-X-Gm-Gg: AZFdTZf4Vpl5gMoArNF1JvubknISj3lVHEeqkyUUFN043S5a1o53PT4HpKj3JGbRGOW
-	DgAw25DccsaE9f3sxY8PTKDWIacJCK58Mx4nr5AO3P6h4qr/m8to99ijQ+24zlFYSkWiIPg5YHG
-	4DrIdRF4Q/EGvTRIF9ThpRPGQAppz1Biy2iOuHQ490XE6oJWw1BWFL3ECeQ0mv1pOKA3dBotVQ0
-	JH1Uc0iU3Fj8fSw6MoLiZ6g9hFzLpfsm6/PhyPNDW3XzPIGGRuvSONiyioUp3xPVT161QEWaEF2
-	T/oIQrClLWHsZFs7mZFxW9Q351VLmX74R4hDVZnVb1u1NzPVMr6hUT9GTGN3p9SCgRt4Ap9GT5S
-	iAzkOoHJbfAiILYJKmlggiPvoCVbGnJK7AJZgm4+eoO0LXiXS+jjAODMeOaaUQUP++kDqgj1iEA
-	ycOFolG+yRIVB7rCqZA6Qw01zNnXwkzhXKrxjeRJtH12qAo7mjzWYpRpJUE02RsCPDS03wmK9Iu
-	yLWlJZfqI96tv7AaeriPPCzQ6+csjDnUFZQnO1WbQocboYRmDi2oJYwCetY0GQiUcxeK27KKQpE
-	Mj5J3McNBzakD885qlhPO94JLoW6MmtFf1hwrwm7wpUUxIK/S7Nc5nOAdKp9yy/s2TiB9+Rx3Gt
-	xe7kGzdbmdNnsXEEr8R8eYEb8mEaWRtShXAH1N2u7/uI38WEugmvGB9YZ8fV1nHY=
-X-Received: by 2002:a05:6a20:2588:b0:424:d0bf:e039 with SMTP id adf61e73a8af0-430dabf252amr30330272637.1.1798775771772;
-        Thu, 31 Dec 2026 19:56:11 -0800 (PST)
+        bh=EXaAVDF34+j/WQDKzcwPhEHbClFr1vusC3heS/1fqUg=;
+        b=vqUYoTKxTsX2rfa3bGwqyK+XJaWCuwFAdG2ERZ/1rYIl5H5mYLfClZr4aJLU37nNB6
+         KienxNW4oER8sjbvBUSEeAaD+sSAlppu+vqAwCQ1DZcWypKpjRmxyu7FgIZc/0fhl9vJ
+         BV+nLa+T4zmgcKhmKY0E5RNaWlm7h3VKnJQ9nD+j+LMdrxO8KOJidEcEdIr3cvanY04x
+         OISz9B9tdq0ukLuzzJ1xtUjo/s/OEy/p//xpXA4a8f/vLnD2pM3fGNBt2MO8sJPmauYD
+         y9I7JJAlohZa/dyYspgxEjxPwt6mGAlhAEdEL9dPFKJpAYQ4hnET1aYwVyQdDhjwpjlu
+         oblw==
+X-Forwarded-Encrypted: i=1; AL+hErG2DJvrUdXuK4+25OqTPb27Ym4s9lGVu/Pdll1bW0kNLRCcVRn78dP0BuXaXeww6GT3EEruXNn0I0ZOiP4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFjVcNTsr+1g8eO5oXlsmdJU2JgI3HF7XEx6wihdzoydS3rjIf
+	F3eI+6+ejAXGicHEYaYqF0qAl9urA70ETXELK94Hs5uXCwhv2fq9ECOX
+X-Gm-Gg: AZFdTZfhxMzR0n2X0xyZcuQLebx8hxkllOQQglw+ehwNZsnUdW+SKIf2EP18arPhQoI
+	b4r5Z/kTKeWAfW4nMqsD27uECetcj8eNi3qGElz5Mlz3bj5X0CatUNw8YC4p0W62ZcE4u6UZ8pG
+	pg1ikX3XwuSHvMz+2rjUpCVx6DChBOVHSb8GxYS+EuVzfnEAtolREZ08vdsdrET8hj1GeIdyljI
+	SIUIxD6/gq99WWvHbyIblz6klA3yPH2Kx2nxAmuGqmOehgQwYpSF/Ob6unTVfZW/Ue7BthEVybW
+	4dPT5XBxsKEY9nJxYfKEztnE5UytdD30CMwo0sMlf0CKDzGgYwYTxX5DrAIG4YimVjgviOQ8Zgr
+	7GF9VWK1k4hYNMkjW5+ac1/I7UeXb+TgZE6E+MNutQXv7GY+3ulE50xxtTYw+az3jx8xbGBDkZv
+	Eoljmowi8YvKW7dU9xBZz+OX3u8Av8zDgOfXwf7Pc7UDcaArU9J1no01lX/0X+V3w1oOQXnPi4+
+	d3pVJQMPPvtS4lxm+LmHGLAe5AxNB3nFGQ9Pjs7mBwUr19fR8oZBmP1okJ9II1D6dHdQekh61LW
+	e4HoZNxmGXOL8RsnWznR2IMegH7c6L5fnj3Mmrh1PFkjKXyzxQpD/yce4EwvhAoQv9+rFGQLdID
+	EP+kGLn/WGXKYw9pnny+zXLz1/vN7IzKJ1Is3VbTe8cFdnNcCmbhVj3gF2T+koE0=
+X-Received: by 2002:a05:6a21:8201:b0:3fa:6965:fbd7 with SMTP id adf61e73a8af0-430dd41af8amr28874837637.43.1798775781756;
+        Thu, 31 Dec 2026 19:56:21 -0800 (PST)
 Received: from flipper.lan (2403-580b-35b2-8-d504-77eb-9968-ab9.ip6.aussiebb.net. [2403:580b:35b2:8:d504:77eb:9968:ab9])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4d735c5bcsm951355a12.29.2026.12.31.19.56.06
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4d735c5bcsm951355a12.29.2026.12.31.19.56.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 19:56:11 -0800 (PST)
+        Thu, 31 Dec 2026 19:56:21 -0800 (PST)
 From: Kel Modderman <kelvmod@gmail.com>
 To: Mark Brown <broonie@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>,
@@ -96,9 +96,9 @@ Cc: Niranjan H Y <niranjan.hy@ti.com>,
 	Matthew Schwartz <matthew.schwartz@linux.dev>,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] ASoC: tas2783-sdw: find the calibration data of HP laptops
-Date: Fri,  1 Jan 2027 13:55:31 +1000
-Message-ID: <20270101035532.82702-2-kelvmod@gmail.com>
+Subject: [PATCH 2/2] ASoC: tas2783-sdw: read the speaker ID of HP laptops
+Date: Fri,  1 Jan 2027 13:55:32 +1000
+Message-ID: <20270101035532.82702-3-kelvmod@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20270101035532.82702-1-kelvmod@gmail.com>
 References: <20270101035532.82702-1-kelvmod@gmail.com>
@@ -113,92 +113,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-HP stores the factory calibration of the speakers in the
-SmartAmpCalibrationData EFI variable, in the format the driver expects,
-but under another GUID. The driver never finds it, says so in a debug
-message only, and leaves the calibration registers alone.
+linux-firmware names the TAS2783 files of eleven HP boards
+SSID-SPKID-LINK-0xUID.bin. The driver builds such a name when the BIOS
+has a SPEAKER_ID EFI variable, but HP calls it HPSpeakerID, under
+another GUID, and stores one ASCII digit. cs-amp-lib already reads it
+for Cirrus amps.
 
-On an HP OmniBook X Flip 14-kc0xxx (board 8EA1) the variable holds the
-right magic, the unique IDs of both amps and a valid CRC. The OmniBook X
-Flip 16 (board 8EA2) has it under the same GUID [1].
+Without the ID the driver asks for SSID-LINK-0xUID.bin, which
+linux-firmware does not have for these boards. Michael Coppola reported
+this for the 8EA4 and asked whether to read HPSpeakerID. Shan Rizvi saw
+the same on the 8EA2 and proposed to read it next to SPEAKER_ID.
 
-Try HP's GUID after the existing names.
-
-jml sent a patch for this in August, which was not applied [2].
+Do that when there is no SPEAKER_ID. An HP OmniBook X Flip 14-kc0xxx
+(board 8EA1) has '1' there, which selects 8EA1-1-0-0x9.bin and
+8EA1-1-0-0xC.bin. The calibrated R0 of its two speakers is 7.64 and 7.68
+ohm. Those files preset 7.25 ohm, the 8EA1-0-* ones 6.62 ohm.
 
 Found and written with Claude Code.
 
-Fixes: 4cc9bd8d7b32 ("ASoc: tas2783A: Add soundwire based codec driver")
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=222079 [1]
-Link: https://lore.kernel.org/r/20260824034153.50193-3-jml@carbonforge.ai [2]
+Fixes: 9d28c97118d8 ("ASoC: tas2783-sdw: use the BIOS speaker ID in the firmware name")
+Reported-by: Michael Coppola <m18coppola@gmail.com>
+Closes: https://lore.kernel.org/r/CANWVVqiK1i8aduXKxEihCUNhNgw=OsPEP1MNAzpRpKhvgqa7og@mail.gmail.com
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=222079
+Suggested-by: Shan Rizvi <shan@rizvi.nu>
 Signed-off-by: Kel Modderman <kelvmod@gmail.com>
 ---
- sound/soc/codecs/tas2783-sdw.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ sound/soc/codecs/tas2783-sdw.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/sound/soc/codecs/tas2783-sdw.c b/sound/soc/codecs/tas2783-sdw.c
-index 938ee69..1769e06 100644
+index 1769e06..5bd04fa 100644
 --- a/sound/soc/codecs/tas2783-sdw.c
 +++ b/sound/soc/codecs/tas2783-sdw.c
-@@ -46,6 +46,8 @@
- #define TAS2783_PROBE_TIMEOUT 5000
- #define TAS2783_CALI_GUID EFI_GUID(0x1f52d2a1, 0xbb3a, 0x457d, 0xbc, \
- 				   0x09, 0x43, 0xa3, 0xf4, 0x31, 0x0a, 0x92)
-+#define TAS2783_HP_CALI_GUID EFI_GUID(0x53559579, 0x8753, 0x4f5c, 0x91, \
-+				      0x30, 0xe8, 0x2a, 0xcf, 0xb8, 0xd8, 0x93)
+@@ -15,6 +15,7 @@
+ #include <linux/cleanup.h>
+ #include <linux/unaligned.h>
+ #include <linux/crc32.h>
++#include <linux/ctype.h>
+ #include <linux/efi.h>
+ #include <linux/err.h>
+ #include <linux/firmware.h>
+@@ -50,6 +51,8 @@
+ 				      0x30, 0xe8, 0x2a, 0xcf, 0xb8, 0xd8, 0x93)
  #define TAS2783_SPKID_GUID EFI_GUID(0xaa61eaaf, 0x6e83, 0x7523, 0xb0, \
  				    0xd0, 0x7d, 0xf7, 0x4b, 0xb2, 0x4a, 0x81)
++#define TAS2783_HP_SPKID_GUID EFI_GUID(0xc49593a4, 0xd099, 0x419b, 0xa2, \
++				       0xc3, 0x67, 0xe9, 0x80, 0xe6, 0x1d, 0x1e)
  
-@@ -672,13 +674,18 @@ static void tas2783_set_calib_params_to_device(struct tas2783_prv *tas_dev, u32
- 
- static s32 tas2783_update_calibdata(struct tas2783_prv *tas_dev)
+ static const u32 tas2783_cali_reg[] = {
+ 	TAS2783_CAL_R0,
+@@ -1195,16 +1198,26 @@ static const struct dev_pm_ops tas2783_sdca_pm = {
+ static int tas2783_get_spk_id(u32 *spk_id)
  {
--	efi_guid_t efi_guid = TAS2783_CALI_GUID;
- 	u32 attr, i, *tmp_val;
- 	unsigned long size;
- 	s32 ret;
+ 	efi_guid_t guid = TAS2783_SPKID_GUID;
++	efi_guid_t hp_guid = TAS2783_HP_SPKID_GUID;
+ 	unsigned long size = sizeof(*spk_id);
  	efi_status_t status;
--	static efi_char16_t efi_names[][32] = {
--		L"SmartAmpCalibrationData", L"CALI_DATA"};
-+	static struct {
-+		efi_char16_t name[32];
-+		efi_guid_t guid;
-+	} efi_vars[] = {
-+		{ L"SmartAmpCalibrationData", TAS2783_CALI_GUID },
-+		{ L"CALI_DATA", TAS2783_CALI_GUID },
-+		{ L"SmartAmpCalibrationData", TAS2783_HP_CALI_GUID },
-+	};
++	u8 hp_id;
  
- 	tmp_val = (u32 *)tas_dev->cali_data.data;
- 	attr = 0;
-@@ -687,10 +694,10 @@ static s32 tas2783_update_calibdata(struct tas2783_prv *tas_dev)
- 	 * In some cases, the calibration is performed in Windows,
- 	 * and data was saved in UEFI. Linux can access it.
- 	 */
--	for (i = 0; i < ARRAY_SIZE(efi_names); i++) {
-+	for (i = 0; i < ARRAY_SIZE(efi_vars); i++) {
- 		size = 0;
--		status = efi.get_variable(efi_names[i], &efi_guid, &attr,
--					  &size, NULL);
-+		status = efi.get_variable(efi_vars[i].name, &efi_vars[i].guid,
-+					  &attr, &size, NULL);
- 		if (size > TAS2783_CALIB_DATA_SZ) {
- 			dev_err(tas_dev->dev, "cali data too large\n");
- 			break;
-@@ -698,9 +705,10 @@ static s32 tas2783_update_calibdata(struct tas2783_prv *tas_dev)
+ 	if (!efi_rt_services_supported(EFI_RT_SUPPORTED_GET_VARIABLE))
+ 		return -ENOENT;
  
- 		tas_dev->cali_data.read_sz = size;
- 		if (status == EFI_BUFFER_TOO_SMALL) {
--			status = efi.get_variable(efi_names[i], &efi_guid, &attr,
--							&tas_dev->cali_data.read_sz,
--							tas_dev->cali_data.data);
-+			status = efi.get_variable(efi_vars[i].name,
-+						  &efi_vars[i].guid, &attr,
-+						  &tas_dev->cali_data.read_sz,
-+						  tas_dev->cali_data.data);
- 			dev_dbg(tas_dev->dev, "cali get %lu bytes result:%ld\n",
- 				tas_dev->cali_data.read_sz, status);
- 		}
+ 	status = efi.get_variable(L"SPEAKER_ID", &guid, NULL, &size, spk_id);
+-	if (status != EFI_SUCCESS || size != sizeof(*spk_id))
++	if (status == EFI_SUCCESS && size == sizeof(*spk_id))
++		return 0;
++
++	/* HP stores a single ASCII digit */
++	size = sizeof(hp_id);
++	status = efi.get_variable(L"HPSpeakerID", &hp_guid, NULL, &size, &hp_id);
++	if (status != EFI_SUCCESS || size != sizeof(hp_id) || !isdigit(hp_id))
+ 		return -ENOENT;
+ 
++	*spk_id = hp_id - '0';
++
+ 	return 0;
+ }
+ #endif
 -- 
 2.55.0
 
