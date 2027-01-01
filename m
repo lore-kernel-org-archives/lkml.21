@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798803677;
-	b=UQJ/IFZ0dFfxaE/Gi/qcX+v1bA8N8GCbkV+p5yO0GHN6VszwuCy/Y0r2SVJo0Mg11dUR
-	 FjK+ULhBqpQSEqMokGWmtUvVPpsSacwczCBtnlAjjmRkv6RHe4t1mXTiNW69MXKPVquGY
-	 WwWOtmzBCg90U4c2U4BXHZh4bJtbZy5E2SRW4+H8SqwjcHBQqNs9lndX4YpRsJY3BIrPv
-	 lKViQtjVmfshUx5cKM5Es0feWhbCPdNXrZc3knvrkjtQtI4HTDvSac/xDZV6q+c8AsWXU
-	 kAy1J9YZpC2wDKbvskgqualA19GUKhQj2nTs4ztXH6ak4LfsyOEpydHSXWDDNAuHTZA==
+	b=f9Q7qLNUVrT5g/TqMOK6v47XKwt5pnMO3Yh0p4lbuNAN9y7RDESIbuS75IfIQhSlK9Jc
+	 5fSv/o90bj8k5w7WHTbUKlC9zOhES3FKxhyT8i1YBDIYaY8pnKRSgDJQCaF24GqRWamky
+	 67CnuLNMMlBxdoZLXc6TviSNAdEtLnobBkglcUCWTykl6GFFeWiKIBJS65BOa/5onfpiq
+	 pP/W6a7o7hF6Wquamnm2l/ZZbA4fAeDFwSUbOL/08H75iiIw2CdSdiW3ELeZAf+I+taro
+	 4yay4ID/MvNa8NV2IV83kavPX3HUW/79zPXggowopk/ZUOZNcU/LGCp9Rz0qZ2F8Ucw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798803677;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2IhtFi+Z2SQ1q3QwicmSUk6zlL3zc7L5WEVGsSebyZ0=;
-	b=Q0Vy4fpnArty7eJKxsRAgqFkjvx8/BqmTjN/6yypDE4FFjX3znwp/iXnyBCTmRI2G+Vd
-	 T4mnXKalcn/BRi+YaTEElxv4Lk+OksgiUSjlpFj2uX5fus5C9c3h/xSyj4bsB/jSQT97e
-	 i9TSgJ7kh3drjIHwDouazxeyZ6wc17oflr8sWV/9fdl3ACKyfILbAVo1iAgNBVH6zn+BN
-	 aHqY/FHo2OZZAC5ZcuZ2bJalaJa6QqOXIMvrV5r53NAtZdqISqHrwJsoFV420R+NaGIns
-	 zv6IOJck44LebfQWvsAosbnEtq/HXkj3KlqYGFx042Bm8bNkexXk/B0FC5VkvU9lk1w==
+	bh=l9ro/RBUGyBeE77vE/O+J0HeH5mWTwgsU4z1YlLqgxg=;
+	b=ODVMZozAfGpcIaBHlg1zU8JlvQ4gTzNDZJ2AOZ04VfOSjobnUazD3/leWV1xgMZ8RZCP
+	 57L2OrC1HNTHOXtpgJ8mjMuAzqcwCSlw0R0JAYXXK+FgdPrEZ5/EVXLOdTDmVVxIOpjIH
+	 CyomThcSIeiv/q/V268XXwG6t6a/I1IxrrWjF+TL9JGgKWNbNyfqHbhg6sdxZqIiuvlQ2
+	 O4Gg+T3dqi9P/tmEwN2BJNcGCRGuSjNA1BpvtmHxlNWnkltnSNPvmtyiM7U/gwROHUnzo
+	 a57evgC0hB1WCAyDbXERtCgPG5ivpoD24W9xtJ5AkfjUDoGSHskx3E+oA688djHNOVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cwQ6b4Gh;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvkLci1d;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D963A606A687
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 11:41:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D963A606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F24606A685
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 11:41:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3F24606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cwQ6b4Gh
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso61283765e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 03:41:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvkLci1d
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bf3a271d7aso35392635e9.3
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 03:41:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798803674; x=1799408474; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798803675; x=1799408475; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2IhtFi+Z2SQ1q3QwicmSUk6zlL3zc7L5WEVGsSebyZ0=;
-        b=cwQ6b4GhHdmt/9HJGvqoN8iOc1aCiBSTrNPQcLDrP70Jz8ExhbZTJHaQVzpGNRu5S+
-         pY6dKHYOvAEdpc6leJDre4benLNx8IkrIcpaUXSXuSO66twiImMdTs1lASR2tV5e38lP
-         4EfvpCgDWgPkvMAg+mHXKCvFu3Stfw/+UDDvqH8xNAGM471Ft3qu2F/e/NDgcAncxH3B
-         MfoVf4oZCJeQZQeHgexVL0RmxdJqG8hqiripIuUt1Vs7THo+93ZWsIjiEoUw1bg3zra+
-         IoroPwDXw9vYR+RMRxsr+jhyUYD7fSjGy6VNAk87X686D0TcH3KC7k/231gr1Hb5qvuq
-         GOyg==
+        bh=l9ro/RBUGyBeE77vE/O+J0HeH5mWTwgsU4z1YlLqgxg=;
+        b=DvkLci1duSDeMlw/fHTW/6HUd5TKdF4J6DTudNL0x0tzmzbHA9VPiqt84Q8HHa5xyT
+         +mRDoy8fKJm+dE2BrcZpa+rZGvwgrySNbXwt7Lxp8wFpUI6XXrQYOu8LRVfnIOinkq4V
+         x4XrPXgrDif7SJ3fchAcWUn9JBQu49cNyO9bCABVLRcBsI4nQZRcjMoEcVMC8xE2IB7E
+         pugMiTYkGsSJwmjsOYaLmod6zObSQF0MNrsLAh/q1AXpJmCl3K7ZEwQKhPgjA2tzJK+0
+         fj+jtXNqHvwiOmj+q4w/94NuS89ItJT33au6hpLkijipwELdFB07SfQSpW5HE2P0cUG5
+         pO5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798803674; x=1799408474;
+        d=1e100.net; s=20260707; t=1798803675; x=1799408475;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2IhtFi+Z2SQ1q3QwicmSUk6zlL3zc7L5WEVGsSebyZ0=;
-        b=VeYjBWHFfH1MH+Na8Gg3ByEV1dPecKkrgUe0MxW70Zr0vfAByhbnnPoooRKseYNod8
-         pbe30O4Hb3ufZXPEsXoAfo/9uTBMFnC+8MADP72XwsAOlE9SmfGaKQbbYRricsOmOfaX
-         rr34noxPlj2QjPoE1HkJd69oSTnDFru9642sd082fFzmlob8KTGWeqTvHgBXvhBoFBqL
-         B76ele9HMH5yWqP+7NLJVsFPFP6shdCnootFhhMHVfRQhyXPwOfXGvXSWvq2I9eJzP3l
-         wcUTRbb6bNwickhFF/IRgkONNI5tVxtJiHwFsQiz2WIH+5c9RBppwI7H9bCYCqCj6nOO
-         6kuQ==
-X-Forwarded-Encrypted: i=1; AL+hErFn8JEoq+G6UX6VFp21wPd8lTSGxLoE403UBKxCn4ef4ONJ1PEy3aoCv3zkfyAZpcjUw+MGCc4sDcw6x04=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsvaNE21/0SBsB90V9TovbLkj1gs88AzR2+63wI3drYXs6wUaY
-	siX0/TiituNKyfkGg4x7cFUqAFbkzXeMrx102LP9di+2hysOe273AgcceOiTgpJZ
-X-Gm-Gg: AZFdTZf/Rcaf0vG1BOiXGCNsIoUDSN7EoMMKpXwWr+0rocPXF7Pf148oewiBdxBsteY
-	0mnPRDQ8On1h2SyeyUZQcp1DD6ZbGPGDhatNEdRmHdSkHILuDsKE7PtJRGSXlORq4qS9D8sA5eB
-	IBe2otMXSjLpLUdUxTg7HUb0J/Ok9Fes24VcoxwXAuwBiI4VOCUXANMhMIiux+Blkh5sJWViyXE
-	A4Gk2fumnUb3RA4Efmj4JODZllBdAsiUFqzKMfGoNBQWS+oSbBiYhvl5Pvyrv/cz+QiYBpEkFM9
-	oAdIC2sNyZKSd8XOAXtiKBva33NmbeO6PUXIoroKURtRP86JO26jvPR4ppkx13jJwvQU/Q9x4Su
-	2iiVhtBW2o/Vakrg08cbMIB8NWaKEijqfdHGg2fUQU6Hd5c0iDK/0AF/FcE6h6NwR/f9xgsYyu+
-	ZMneGE7nCJY6944P9q9q7BMdkUMFx+g5IWSF6JippoPUpqTY/xXtaf2WhnOwc6wBmYPkHlE13Po
-	CBYds8TTj9b+B6lwKpamzGh2i++6VzqaDOWuXKWrx4s9hhZ3k23I1Cx5i4leajHSwoom/sQcxCm
-	/Qh9eG3GCPFTSq+EZT90+iuJ0F5cKD19ESY=
-X-Received: by 2002:a05:600c:3ba9:b0:4bd:d2be:c89c with SMTP id 5b1f17b1804b1-4bdd2beca89mr426336505e9.0.1798803674207;
-        Fri, 01 Jan 2027 03:41:14 -0800 (PST)
+        bh=l9ro/RBUGyBeE77vE/O+J0HeH5mWTwgsU4z1YlLqgxg=;
+        b=fED8QQrWLb8dXUQSqBGn3qjEpHzDxv/Aju1JlkvwqT/YIrNP4mtO/YNQSeNaDfj617
+         XnXFnmRB+8PGrYBkyXofH+pqPLJUJVLHQabiYRBTKAXgbbDDWZ+XVLvxXdJ2/ii18Tap
+         EERf58uT34Dje7jFkHywzgxc5KBwyg8nYHfEsP7Yj5OzRHyGL/ar03xtvr30jL3jbhg6
+         7lmk9rAzJy7hknsTUVD41iiJT6mGbiKTwhFooUStvFLadSGXhAB8BejMKQ9xdas4ag92
+         Flr9VVrI6giq6R1MRrQE4OpuY79i+HOPC0ksIl7qAmQPmz1pQNT2UzsvHiaWXqYjTwcl
+         xo/Q==
+X-Forwarded-Encrypted: i=1; AL+hErGqUtQfSLSvT5zOh78bvkXyHV+uZGUMXGFRYs1Yo7hOYJA3n8I0vpa3a0b0asK9rjH2prGqFnDQudVqSa8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHF+de2nT3B6+nPghkMSkhgJC0IL+lk9G5YKZ8suj+lRI43JCwx
+	2B1AU3rqHrr6j8Rhm/2gw5B1aA22NXxYrEHG23AgfeNTpaAHfIZUKOK/
+X-Gm-Gg: AZFdTZdIQxezUxDfc0ipJTZpAXTzY5dgLok1WCKmR5n9hToi4HK4ce0YPTVVP5vnxpy
+	+jLgR+ThsoOIGbxrTUhu/ES2bqWKcVVAksrEGO5+5r0u1jl1rclOqOl9hDVsz85Dxsrl2tq/Hdf
+	KewwufwhQloo1AR+gIN6TAtoUlQEmWZhgyfjP/zW3Ia33jVLw+l5S3EzzGiOZ042aKa86Nr9XcR
+	fVasHd1H1k4kfRyzS2dortON80fweb/oi6kzwBpCHRTWULeZYoRoqNPHyLnsXaJKFNw6MiSHvHv
+	kTvFhHdC69okMs9BZN30g8RnsTqWLGD58By68k32KMjY24X+0hEGvhHeJsf42ibz0z4XnwIWBuW
+	jD+Gk6M9tzrlTxLd4fyKxJiuG5Kuur9nn+T6Amna+uXq40N/bbvZkxVYPz9s6AEGMQHRF6mnA2d
+	9a54gDKzfCBk0eOSkMtiXsCSjZ4TnqCcTWjXiyE8a8pVCz9vnZ0KOoUa5mNZbepjEdTECxKITL/
+	pRL26pAm6TJEPnkhYKehCPfvgxwgDarVtgET889Ur96yA9mq27CQfU+c4+RpPZ/TgenHnXCLle9
+	RVTmSaIk1buaF5etpjUfeh81zjTSL5gcavBC
+X-Received: by 2002:a05:600c:1381:b0:4bf:3357:2eef with SMTP id 5b1f17b1804b1-4bf335730e7mr256025965e9.33.1798803675206;
+        Fri, 01 Jan 2027 03:41:15 -0800 (PST)
 Received: from LENOVO.zte.com.cn ([178.135.16.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm1198588255e9.3.2027.01.01.03.41.13
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm1198588255e9.3.2027.01.01.03.41.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 03:41:13 -0800 (PST)
+        Fri, 01 Jan 2027 03:41:14 -0800 (PST)
 From: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
 To: Jaegeuk Kim <jaegeuk@kernel.org>,
 	Chao Yu <chao@kernel.org>
 Cc: linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] f2fs: don't reserve a block beyond i_size when punching a hole
-Date: Fri,  1 Jan 2027 13:41:09 +0200
-Message-ID: <20270101114111.455182-2-karimjobeily@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 2/2] f2fs: punch holes that start at or beyond i_size
+Date: Fri,  1 Jan 2027 13:41:10 +0200
+Message-ID: <20270101114111.455182-3-karimjobeily@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270101114111.455182-1-karimjobeily@gmail.com>
 References: <20270101114111.455182-1-karimjobeily@gmail.com>
@@ -101,102 +100,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) must not change
-the file size.  On f2fs the file is larger after a power cut when the
-hole starts inside the file and ends, not block aligned, in a block
-that lies beyond i_size:
+fallocate(FALLOC_FL_KEEP_SIZE) preallocates blocks beyond i_size, and
+punching a hole is a way to give them back.  f2fs_fallocate() returns
+without doing anything when the hole starts at or beyond i_size, so
+the blocks stay allocated:
 
-  # mkfs.f2fs -q -f /dev/vdb; mount /dev/vdb /mnt
-  # xfs_io -f -c "pwrite -q 0 500000" -c fsync /mnt/f
-  # sync
-  # xfs_io -c "fpunch 0 1000000" -c fsync /mnt/f
+  # xfs_io -f -c "pwrite -q 0 4096" -c "falloc -k 0 64k" -c fsync /mnt/f
   # stat -c "%s bytes, %b sectors" /mnt/f
-  500000 bytes, 8 sectors
-  # xfs_io -x -c shutdown /mnt; umount /mnt; mount /dev/vdb /mnt
+  4096 bytes, 128 sectors
+  # xfs_io -c "fpunch 4096 61440" -c fsync /mnt/f
   # stat -c "%s bytes, %b sectors" /mnt/f
-  1003520 bytes, 8 sectors
+  4096 bytes, 128 sectors
 
-The hole ends in block 244, which lies beyond i_size.
-f2fs_punch_hole() calls fill_zero() to zero the first 576 bytes of that
-block, and fill_zero() reserves the block to do so.  fsync writes the
-node block with the reserved block, and do_recover_data() extends
-i_size to the end of that block, because the inode does not have
-FADVISE_KEEP_SIZE_BIT set.  With a hole that ends 16G further, the
-file is 16G large after recovery.  Without a power cut, the reserved
-block stays allocated beyond i_size: these are the 8 sectors above.
+XFS, btrfs and tmpfs free the blocks.  ext4 has the same early return;
+a fix for it [1] and a generic test [2] are under review, and that
+test fails on f2fs for the same reason.
 
-Commit e8ed90a6d9a4 ("f2fs: keep isize once block is reserved cross
-EOF") stopped setting the bit for every FALLOC_FL_KEEP_SIZE request
-and set it where blocks are preallocated.  Commit 17cd07ae9507 ("f2fs:
-fix to set KEEP_SIZE bit in f2fs_zero_range") set it again for zero
-range.  Punch hole was left out.
+Remove the early return, which commit 14cecc5cd6ed ("f2fs: skip
+punching hole in special condition") added.  The first block of the
+hole can now lie beyond i_size too, and punch_fill_zero() skips it.
+An inode with inline data has no block beyond i_size, so return early
+for it as before, instead of converting it for nothing.
 
-A block that lies entirely beyond i_size has no data to zero, so do
-not call fill_zero() for it.  Nothing is reserved then, and the size
-stays as it is.  Today only the last block of a hole can be such a
-block, because f2fs_fallocate() returns early for a hole that starts
-at or beyond i_size.  The helper checks all three callers, so that it
-stays correct when that early return goes away.
+With this, the second stat above shows 8 sectors.
 
-An AI coding assistant (Claude) was used to write the power-cut test
-that found this, to find the cause, and to write this patch and its
-description.
+An AI coding assistant (Claude) was used to find this and to write this
+patch and its description.
 
-Fixes: e8ed90a6d9a4 ("f2fs: keep isize once block is reserved cross EOF")
-Cc: stable@vger.kernel.org
+[1] https://lore.kernel.org/r/20261213152842.56121-3-dingf3ng@gmail.com
+[2] https://lore.kernel.org/r/20261212075112.90119-1-dingf3ng@gmail.com
+
+Fixes: 14cecc5cd6ed ("f2fs: skip punching hole in special condition")
 Signed-off-by: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
 ---
- fs/f2fs/file.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ fs/f2fs/file.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index 52d645c3a..23a77ddf2 100644
+index 23a77ddf2..79925501c 100644
 --- a/fs/f2fs/file.c
 +++ b/fs/f2fs/file.c
-@@ -1517,6 +1517,20 @@ static void f2fs_truncate_pagecache_range(struct inode *inode,
- 	truncate_inode_pages_range(mapping, start, end - 1);
- }
+@@ -1538,6 +1538,10 @@ static int f2fs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
+ 	loff_t off_start, off_end;
+ 	int ret;
  
-+/*
-+ * Zero the part of a block that a hole covers.  A block that lies entirely
-+ * beyond i_size has no data to zero.  fill_zero() would reserve it, and
-+ * roll-forward recovery would then extend i_size to cover it.
-+ */
-+static int punch_fill_zero(struct inode *inode, pgoff_t bidx,
-+					loff_t start, loff_t len)
-+{
-+	if (F2FS_BLK_TO_BYTES(F2FS_I_SB(inode), bidx) >= i_size_read(inode))
++	/* an inode with inline data has no blocks to free beyond i_size */
++	if (offset >= i_size_read(inode) && f2fs_has_inline_data(inode))
 +		return 0;
 +
-+	return fill_zero(inode, bidx, start, len);
-+}
-+
- static int f2fs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
- {
- 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
-@@ -1539,19 +1553,19 @@ static int f2fs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
- 	off_end = (offset + len) & F2FS_BLKSIZE_MASK(sbi);
+ 	ret = f2fs_convert_inline_inode(inode);
+ 	if (ret)
+ 		return ret;
+@@ -2393,9 +2397,6 @@ static long f2fs_fallocate(struct file *file, int mode,
+ 	inode_dio_wait(inode);
  
- 	if (blk_start == blk_end) {
--		ret = fill_zero(inode, blk_start, off_start,
-+		ret = punch_fill_zero(inode, blk_start, off_start,
- 						off_end - off_start);
- 		if (ret)
- 			return ret;
- 	} else {
- 		if (off_start) {
--			ret = fill_zero(inode, blk_start++, off_start,
-+			ret = punch_fill_zero(inode, blk_start++, off_start,
- 						F2FS_BLKSIZE(sbi) - off_start);
- 			if (ret)
- 				return ret;
- 		}
- 		if (off_end) {
--			ret = fill_zero(inode, blk_end, 0, off_end);
-+			ret = punch_fill_zero(inode, blk_end, 0, off_end);
- 			if (ret)
- 				return ret;
- 		}
+ 	if (mode & FALLOC_FL_PUNCH_HOLE) {
+-		if (offset >= inode->i_size)
+-			goto out;
+-
+ 		ret = f2fs_punch_hole(inode, offset, len);
+ 	} else if (mode & FALLOC_FL_COLLAPSE_RANGE) {
+ 		ret = f2fs_collapse_range(inode, offset, len);
 -- 
 2.43.0
 
