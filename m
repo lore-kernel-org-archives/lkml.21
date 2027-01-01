@@ -1,47 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798806800;
-	b=DHfTRMPeInibZqO1bqEKdvlZgwrtJuH60q0r/Enertyh1SkCvE56btyCkSbfBEXS4e9q
-	 aqK4ylRZDi1YSH2d8vzg6pFp1ObrqlqDZrKnCqdTmtQdx8CglsV8W2Yj6FNnL79d6x/+o
-	 9E+nA4ZATdZJeb4t1A2cp1g+fmdUGlRUC2nMKWVam+gZ/0oeTDJMMl2IR6vbVytGnNYq3
-	 6L6lRu4P7Uzc5B/jjCAmufK8B/hgq9Tj4DXcm3Ax6tbBSO8QQXy0BlRueAC8RkJrFpe8D
-	 6KEzm7H5/4VESqZl+GD9e1NC1e+Xn2cpXDonKHtVbsy3dpWB6gfcj49QiKXyB/iTHAA==
+	t=1798806864;
+	b=3rt+UntlBy/D5VYKSbuZUezptNd88PrPjmR0qaOJgqF3aUzIpGzzwz2zVdCKF5sz3TkK
+	 XbMwAu+RoRgsG638iGCew76yjhFDV4byd79Qb5lWvR1Mb81WcorIn7ht/ogM8UTfdUAEr
+	 LuP+t1VgNN0C7/k3DctaVjkpS23HR/14eFuKa1Jq65r7z+o5DPmX695g5e/sUUi2IExEd
+	 lCK8QtUD8qVIjE9q7jYZokaB0lorjfV8ZHtCVYJIIYwzTk5xPgOj9KoytIUFDO3Mqgl9j
+	 oxDwvM1hedOyN7TXH67bJQNDpq14sBhhuek4eGu376371OfhU3tBIrFb/DylJi3/kiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798806800;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jk0xhNYnpGPLaTiZNts9THFTiAhArtGkrvLKeb9g7bM=;
-	b=CFZcUf282d389Ti3ZW4QuxPr3rhryAArjr0UAt4t5Rld+xtAzGPDeEu5u1StDvN8V9rN
-	 REgJrZSq1Zq3hBYTzWEUekHJvqsu1PsvuYn2ltbG2V/NK6pwqDacWvuMayqYZL1cDxi0q
-	 6yYg8pAMwfTQfVU/AWgHs4WA6dN/uuVIC9YCrnj6V8/HPf8mB0Zd/oUi1sKFaM8RSgye6
-	 mRmkA7gZc3E5HU3oGx9anG/H50eMc8CY2EdpY/YlVL8EZDCoYutd6m2EWAzGOjzItNL00
-	 DTKRM29rd+9q9CuTInwO0tTccm0ZCFHNdaAbZV0E77XJr3vifG/aiSce1dHUQRo7Euw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798806864;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=pbp4DKufxtnwVCvBvkkkfvhSuGVQcB0gMeyj1RABmxs=;
+	b=KC5B7dYZlUOWsTbANExD6Xbmht53yPNQmSd1M/JGLWblK67SqVkIU1J1CVvl0F6dUzuv
+	 BPTdYa93STP9+hEUuSRxinI81EdLut0Io/G6wbN/lMsUdD2csyw8UiXDxU0ScysAFqc7V
+	 /Lix+3k2yh08rqNEYUgP0g3O33w3G8pJ/8VziCEd+yBBbH+tBY3Fg5qxU3wvVYcJok7r/
+	 GcEonVWIxMRjH4JtACbIwQ0IaupoqzC6Bu8OScjITG4wOnhMl1lJ/v6YRSP26oO5HTWwH
+	 Kj7NJwNYx+4jIpKRQ7vxYjEdZDX0q+r2Sbz4dfO0bY1UXoLu9lrjC4E+Hi+MNmdjfQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGAPw2Ri;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cuc.edu.cn;
+	spf=pass smtp.mailfrom=cuc.edu.cn;
+	dkim=pass header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=XkAiIQJt;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73B8606A31F;
-	Fri,  1 Jan 2027 12:33:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E5A606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:34:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E5A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cuc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cuc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGAPw2Ri
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C08A1F000CA;
-	Fri,  1 Jan 2027 12:33:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798806800;
-	bh=jk0xhNYnpGPLaTiZNts9THFTiAhArtGkrvLKeb9g7bM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=eGAPw2RihwgHgRKgIW2FKzdN13T11B6JEVQaPJzLDfSnHA2Lc39HxcQdha3kyW96U
-	 s/LXsZc8dba1RH+CVu95jsZQVv/cJD93HYofZdQPhbkpnfYEbUZTmnpnj1RmJDHWpK
-	 kW+fEPWWrCDpL1SeCnbfa6lGwwIfm4BVTEPNCu3ks1RJHHXQ1vg6SC1JqwIDXT/LO6
-	 VhEjVFetJ/817C6QH/ggnR/7+ngrTtmOzvSZrUk172NGYb/SoXSPziegW89zLUMkZ+
-	 q//66GTKq9sTG639UrpNn2c4RvGSe4ydUT85SYp8k0KT+TSadF8hpIeTKrIeRITTUS
-	 sYmRDHCHNbgEg==
-Message-ID: <5c2f8a7a-7095-4934-b5d1-0efc61e52474@kernel.org>
-Date: Fri, 1 Jan 2027 13:33:14 +0100
+	dkim=pass (1024-bit key) header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=XkAiIQJt
+Received: from zyh-syzfuzzing.b903.lab (unknown [36.112.162.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72f34ffdb;
+	Fri, 1 Jan 2027 20:34:09 +0800 (GMT+08:00)
+From: Yihuai Zhang <ptilopsis@cuc.edu.cn>
+To: Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>
+Cc: linux-kernel@vger.kernel.org,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Yihuai Zhang <ptilopsis@cuc.edu.cn>
+Subject: [PATCH] sched/deadline: Avoid forwarding re-armed timer in dl_server_timer()
+Date: Fri,  1 Jan 2027 12:34:09 +0000
+Message-Id: <20270101123409.900929-1-ptilopsis@cuc.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,317 +62,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/i915/dsi: Use owned panel/backlight GPIOs in VLV MIPI
- sequences
-To: Michael Anderson <mwwa919@gmail.com>,
- =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>
-Cc: Jani Nikula <jani.nikula@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, intel-gfx@lists.freedesktop.org,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, brgl@kernel.org
-References: <20261018-vlv-dsi-owned-gpios-v1-1-3ca18bcda670@gmail.com>
- <atYPlC-f2AQEjYWS@intel.com>
- <CAL-Wm=OR8FRGC6Vv-5+4u6aUrnPH=jP8RfSOqKXjvwhEyXWREA@mail.gmail.com>
- <CAL-Wm=Oe8WjkpjsET0z6Zw1egRAue73piKoDjm_go+2f8hxamA@mail.gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <CAL-Wm=Oe8WjkpjsET0z6Zw1egRAue73piKoDjm_go+2f8hxamA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2d13e48c903a2kunm9a1a0aa7ae25c
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQh5LVk1ISRhNSUpMHk8ZGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlITVVKSklVSk1JVUlJTllXWRYaDxIVHRRZQVlPS0hVSktJSE
+	5DQ1VKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=XkAiIQJt5QViG+S2kExYjWehRfFYWa6mrMP3xsrdsRXhAo9jU5gHsRv8AeJG5hwndF4YPg/bMFFNpw5iRHvy1nLJnHDXUoTGniLfdYSZTcJEja8+l7v8mU/dxIcfslrt04qm22EkD/G38Pc6x1k158Q5L3s4dfX7Vwn0SyzMEfE=; s=default; c=relaxed/relaxed; d=cuc.edu.cn; v=1;
+	bh=pbp4DKufxtnwVCvBvkkkfvhSuGVQcB0gMeyj1RABmxs=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi,
+When a deferrable dl_server timer expires, __run_hrtimer() clears
+timer->is_queued before invoking dl_task_timer() -> dl_server_timer().
 
-On 1-Jan-27 11:10, Michael Anderson wrote:
-> Hi Ville, all,
-> 
-> I hope everyone had a joyous holiday season. The open question was
-> whether to skip
-> requesting the panel/backlight GPIOs when the VBT sequences drive
-> them, keyed on the GPIO numbers the sequences actually use. On this
-> tablet that is pin 10 only.
-> 
-> If that approach sounds right, I'm happy to write it up as v2 and
-> test it on the WT8-B. The VBT and logs are in
-> https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17402
+Inside dl_server_timer(), rq->donor->sched_class->update_curr(rq)
+propagates elapsed runtime into the server via update_curr_dl_se(). If
+that depletes the server's remaining runtime while deferred and
+throttled, update_curr_dl_se() calls hrtimer_try_to_cancel() (which
+returns -1 because the callback is currently executing), replenishes a
+new period, and calls start_dl_timer() -> hrtimer_start(), setting
+timer->is_queued = 1.
 
-Sorry for being slow to respond.
+Upon returning to dl_server_timer(), dl_defer_armed is still set and the
+newly replenished deadline satisfies the forward threshold, causing
+hrtimer_forward_now() to be called on an already-queued timer and
+triggering WARN_ON(timer->is_queued) in hrtimer_forward():
 
-Yes skipping "requesting the panel/backlight GPIOs when the VBT
-sequences drive them" sounds like the correct fix to me.
+  timer->is_queued
+  WARNING: kernel/time/hrtimer.c:1099 at hrtimer_forward+0x1e6/0x270
+  Call Trace:
+   <IRQ>
+   dl_task_timer+0xdbd/0x2b50
+   __hrtimer_run_queues+0x4b7/0xa00
+   hrtimer_interrupt+0x43c/0xa40
 
-Let me also answer a question from further down the thread:
+Similarly, if the server transitioned from zero-laxity wait into
+idle-wait (dl_defer_idle = 1) and re-armed its timer during
+update_curr(), falling through would prematurely call dl_server_stop()
+while hrtimer_try_to_cancel() cannot cancel the running callback. In
+addition, the timer can be re-armed by another CPU holding rq->lock
+before dl_server_timer() acquires rq_lock.
 
->>> Hans, do you still have these funky VLV DSI machines around, and if so
->>> can you check whether they would need this kind of hybrid approach?
+Check hrtimer_is_queued(timer) after acquiring rq_lock and again after
+update_curr(rq), returning HRTIMER_NORESTART when the timer has already
+been re-armed.
 
-Yes I still have quite a few of these tablets. But I don't have a VBT
-database of them. And powering them all up one by one is quite a bit
-of work...
+Fixes: e636ffb9e31b ("sched/deadline: Fix dl_server time accounting")
+Fixes: f5a538c07df2 ("sched/deadline: Fix dl_server stop condition")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
+---
+Observed during customized syzkaller testing on mainline 72b3a0e6557f
+(x86_64, CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y). An LLM assistant was
+used to help craft the standalone stress test and draft the changelog;
+all changes were manually reviewed and verified across fair_server
+runtime/period reconfiguration and SCHED_FIFO / SCHED_OTHER handoffs
+under QEMU/KVM with panic_on_warn=1.
 
-For v2 I would prefer for the patch to only skip the GPIOs which are
-actually used in the VBT sequences and keep the manual control of
-the other GPIOs to keep the change of regressions as small as possible.
+ kernel/sched/deadline.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Regards,
-
-Hans
-
-
-
-> On Mon, Oct 19, 2026 at 7:21 PM Michael Anderson <mwwa919@gmail.com> wrote:
->>
->> On Mon, Oct 19, 2026 at 03:39:48PM +0300, Ville Syrjälä wrote:
->>> Please file a bug
->>> https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items and
->>> attach a copy of /sys/kernel/debug/dri/0/i915_vbt there so that
->>> we can all see what it looks like.
->>
->> Done: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17402
->> with the VBT dump (raw and decoded), i915_display_info and a full
->> drm.debug=0xe dmesg from the unpatched driver.
->>
->>> I think what we should do is stop using .gpio_panel and/or
->>> .gpio_backlight when the VBT expects to control them via the
->>> sequences.
->>
->> One wrinkle with keying it on which sequences exist: on this tablet the
->> reset sequences drive pin 10, the one i915 owns as "backlight", and the
->> VBT has no BACKLIGHT_ON/OFF sequences at all:
->>
->>   DISPLAY_OFF:     GPIO 10 -> 0
->>   ASSERT_RESET:    GPIO 10 -> 0
->>   DEASSERT_RESET:  GPIO 10 -> 1, 0, 1
->>   (GPIO 11 is never used)
->>
->> So with your sketch want_panel_gpio would go false (freeing pin 11,
->> which the VBT doesn't touch) but want_backlight_gpio would stay true and
->> pin 10 would still be busy. Would it make sense to scan the sequences for
->> the GPIO numbers they actually use, and skip requesting pin 10 and/or 11
->> when a sequence references it?
->>
->>> The big question here is whether we need to keep some kind of
->>> hybrid approach where one pin is controlled by the sequence and
->>> the other explicitly by the driver.
->>
->> This machine looks like that case: pin 10 is driven by the VBT, pin 11
->> only by the driver. I don't know whether the panel actually needs pin 11
->> driven; the GOP leaves it high. I can test a build that leaves pin 11
->> alone if that helps.
->>
->> Bart pointed out that a timed pulse like DEASSERT_RESET is beyond what
->> reset-gpio or gpio-shared-proxy can do, so not requesting the pins the
->> VBT drives looks like the simpler fix to me. If you agree I'll do a v2
->> along those lines and test it here.
->>
->> Thanks,
->> Mike
->>
->> On Mon, Oct 19, 2026 at 8:39 AM Ville Syrjälä
->> <ville.syrjala@linux.intel.com> wrote:
->>>
->>> On Sun, Oct 18, 2026 at 04:12:40PM -0400, Mike Anderson via B4 Relay wrote:
->>>> From: Mike Anderson <mwwa919@gmail.com>
->>>>
->>>> On VLV with PPS_BLC_SOC, intel_dsi_vbt_gpio_init() requests the
->>>> backlight and panel enable GPIOs (INT33FC:01 pins 10 and 11) for i915
->>>> itself. Since commit 8241b55f1ded ("drm/i915/dsi: Replace poking of VLV
->>>> GPIOs behind the driver's back") the GPIO elements of the VBT MIPI
->>>> sequences also request their pin through gpiolib, so when a sequence
->>>> toggles one of these two pins the request fails and the toggle is
->>>> dropped:
->>>>
->>>>   i915 0000:00:02.0: [drm] *ERROR* GPIO index 10 request failed (-EBUSY)
->>>>
->>>> Before that commit the pad registers were written directly, so the
->>>> sequences could still drive the pins i915 owned.
->>>>
->>>> The Toshiba Encore 2 WT8-B (Bay Trail, DSI panel) uses pin 10 as the
->>>> panel reset line: MIPI_SEQ_ASSERT_RESET drives it low and
->>>> MIPI_SEQ_DEASSERT_RESET pulses it high-low-high. With every toggle
->>>> failing, the panel is never reset after i915 sends MIPI_SEQ_DISPLAY_OFF
->>>> during takeover and stays black, even though the backlight PWM and both
->>>> enable GPIOs read back as on. The tablet only has a usable display
->>>> with nomodeset.
->>>>
->>>> When a VLV MIPI sequence targets pin 10 or 11 and i915 holds the
->>>> corresponding descriptor, set it through that descriptor instead of
->>>> requesting the pin a second time.
->>>>
->>>> Fixes: 8241b55f1ded ("drm/i915/dsi: Replace poking of VLV GPIOs behind the driver's back")
->>>> Cc: stable@vger.kernel.org
->>>> Assisted-by: LLM sparse
->>>> Signed-off-by: Mike Anderson <mwwa919@gmail.com>
->>>> ---
->>>> This patch was developed with an AI coding assistant (Claude Code,
->>>> Claude Opus 5.5): it ran the debugging session on the tablet (drm.debug
->>>> log, gpio/pwm debugfs), traced the -EBUSY to 8241b55f1ded, and wrote the
->>>> change and the changelog; I reviewed it and tested it on the hardware.
->>>>
->>>> Testing, Toshiba Encore 2 WT8-B (Atom Z3735F, BIOS 2.10, VBT MIPI
->>>> sequence block v2, PPS_BLC_SOC):
->>>> - Arch Linux v7.2.11-arch1 with this patch backported (applies as is):
->>>>   the panel lights up at i915 takeover and the Xorg login screen shows;
->>>>   no "GPIO index ... request failed" errors; gpio-10/11 stay owned as
->>>>   "backlight"/"panel". Unpatched v7.2.11 and v6.18.57 give a black
->>>>   panel with five -EBUSY errors during boot.
->>>> - drm-intel-next: built intel_dsi_vbt.o for i915 (=m and =y) and for
->>>>   xe (=m) with W=1 and sparse (C=2, sparse v0.6.5-rc1): no new
->>>>   warnings.
->>>>
->>>> Not tested: other VLV machines with PPS_BLC_SOC. Their behaviour only
->>>> changes when their VBT sequences touch pin 10 or 11, which currently
->>>> fails with -EBUSY anyway.
->>>> ---
->>>>  drivers/gpu/drm/i915/display/intel_dsi_vbt.c | 32 +++++++++++++++++++++++-----
->>>>  1 file changed, 27 insertions(+), 5 deletions(-)
->>>>
->>>> diff --git a/drivers/gpu/drm/i915/display/intel_dsi_vbt.c b/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
->>>> index fe12041e9..85d1cdc6e 100644
->>>> --- a/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
->>>> +++ b/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
->>>> @@ -54,6 +54,10 @@
->>>>  #define MIPI_VIRTUAL_CHANNEL_SHIFT   1
->>>>  #define MIPI_PORT_SHIFT                      3
->>>>
->>>> +/* VLV NC pins of the backlight and panel enable GPIOs, see soc_panel_gpio_table */
->>>> +#define VLV_GPIO_NC_BACKLIGHT                10
->>>> +#define VLV_GPIO_NC_PANEL            11
->>>> +
->>>>  struct i2c_adapter_lookup {
->>>>       u16 target_addr;
->>>>       struct intel_dsi *intel_dsi;
->>>> @@ -247,10 +251,12 @@ static void soc_opaque_gpio_set_value(struct intel_connector *connector,
->>>>       kfree(lookup);
->>>>  }
->>>>
->>>> -static void vlv_gpio_set_value(struct intel_connector *connector,
->>>> +static void vlv_gpio_set_value(struct intel_dsi *intel_dsi,
->>>>                              u8 gpio_source, u8 gpio_index, bool value)
->>>>  {
->>>> -     struct intel_display *display = to_intel_display(connector);
->>>> +     struct intel_display *display = to_intel_display(&intel_dsi->base);
->>>> +     struct intel_connector *connector = intel_dsi->attached_connector;
->>>> +     struct gpio_desc *gpio_desc = NULL;
->>>>
->>>>       /* XXX: this assumes vlv_gpio_table only has NC GPIOs. */
->>>>       if (connector->panel.vbt.dsi.seq_version < 3) {
->>>> @@ -265,6 +271,22 @@ static void vlv_gpio_set_value(struct intel_connector *connector,
->>>>               }
->>>>       }
->>>>
->>>> +     /*
->>>> +      * With PPS_BLC_SOC, intel_dsi_vbt_gpio_init() already owns these pins,
->>>> +      * so requesting them again fails with -EBUSY. Some VBTs still toggle
->>>> +      * them in their MIPI sequences, e.g. as the panel reset line, so drive
->>>> +      * them through the descriptors we hold.
->>>> +      */
->>>> +     if (gpio_index == VLV_GPIO_NC_BACKLIGHT)
->>>> +             gpio_desc = intel_dsi->gpio_backlight;
->>>> +     else if (gpio_index == VLV_GPIO_NC_PANEL)
->>>> +             gpio_desc = intel_dsi->gpio_panel;
->>>
->>> Please file a bug
->>> https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items and
->>> attach a copy of /sys/kernel/debug/dri/0/i915_vbt there so that
->>> we can all see what it looks like.
->>>
->>> I think what we should do is stop using .gpio_panel and/or
->>> .gpio_backlight when the VBT expects to control them via the
->>> sequences.
->>>
->>> The big question here is whether we need to keep some kind of
->>> hybrid approach where one pin is controlled by the sequence and
->>> the other explicitly by the driver.
->>>
->>> For example https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/14605
->>> has a VBT where the reset pin is controlled by the VBT but there is no
->>> backlight stuff whatsoever in there. Well, unless some of those DCS
->>> commands has something to do with the backlight, but IIRC DCS has no
->>> standard stuff for backlight so it would all be panel specific. So
->>> it's not clear if a backlight GPIO pin is needed at all there, of if
->>> the DCS and/or the PWM alone is sufficient.
->>>
->>> Hans, do you still have these funky VLV DSI machines around, and if so
->>> can you check whether they would need this kind of hybrid approach?
->>> Sadly all I have is old stuff that doesn't use the VBT sequences at
->>> all.
->>>
->>> If we do need the hybrid approach then it could perhaps look something like this:
->>> --- a/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
->>> +++ b/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
->>> @@ -917,8 +917,14 @@ void intel_dsi_vbt_gpio_init(struct intel_dsi *intel_dsi, bool panel_is_on)
->>>
->>>         if (display->platform.valleyview && mipi_config->pwm_blc == PPS_BLC_SOC) {
->>>                 gpiod_lookup_table = &soc_panel_gpio_table;
->>> -               want_panel_gpio = true;
->>> -               want_backlight_gpio = true;
->>> +
->>> +               if (!connector->panel.vbt.dsi.sequence[MIPI_SEQ_ASSERT_RESET] &&
->>> +                   !connector->panel.vbt.dsi.sequence[MIPI_SEQ_DEASSERT_RESET])
->>> +                       want_panel_gpio = true;
->>> +
->>> +               if (!connector->panel.vbt.dsi.sequence[MIPI_SEQ_BACKLIGHT_OFF] &&
->>> +                   !connector->panel.vbt.dsi.sequence[MIPI_SEQ_BACKLIGHT_ON])
->>> +                       want_backlight_gpio = true;
->>>
->>>                 /* Ensure PWM0 pin is muxed as PWM instead of GPIO */
->>>                 ret = pinctrl_register_mappings(soc_pwm_pinctrl_map,
->>>
->>>> +
->>>> +     if (gpio_desc && connector->panel.vbt.dsi.config->pwm_blc == PPS_BLC_SOC) {
->>>> +             gpiod_set_value_cansleep(gpio_desc, value);
->>>> +             return;
->>>> +     }
->>>> +
->>>>       soc_opaque_gpio_set_value(connector, gpio_index,
->>>>                                 "INT33FC:01", "Panel N", gpio_index, value);
->>>>  }
->>>> @@ -430,7 +452,7 @@ static const u8 *mipi_exec_gpio(struct intel_dsi *intel_dsi, const u8 *data)
->>>>       else if (DISPLAY_VER(display) >= 9)
->>>>               bxt_gpio_set_value(connector, gpio_index, value);
->>>>       else if (display->platform.valleyview)
->>>> -             vlv_gpio_set_value(connector, gpio_source, gpio_number, value);
->>>> +             vlv_gpio_set_value(intel_dsi, gpio_source, gpio_number, value);
->>>>       else if (display->platform.cherryview)
->>>>               chv_gpio_set_value(connector, gpio_source, gpio_number, value);
->>>>
->>>> @@ -886,8 +908,8 @@ static struct gpiod_lookup_table pmic_panel_gpio_table = {
->>>>  static struct gpiod_lookup_table soc_panel_gpio_table = {
->>>>       .dev_id = "0000:00:02.0",
->>>>       .table = {
->>>> -             GPIO_LOOKUP("INT33FC:01", 10, "backlight", GPIO_ACTIVE_HIGH),
->>>> -             GPIO_LOOKUP("INT33FC:01", 11, "panel", GPIO_ACTIVE_HIGH),
->>>> +             GPIO_LOOKUP("INT33FC:01", VLV_GPIO_NC_BACKLIGHT, "backlight", GPIO_ACTIVE_HIGH),
->>>> +             GPIO_LOOKUP("INT33FC:01", VLV_GPIO_NC_PANEL, "panel", GPIO_ACTIVE_HIGH),
->>>>               { }
->>>>       },
->>>>  };
->>>>
->>>> ---
->>>> base-commit: 0507cc5a476af0b6d037b19248bdd20dbe27487d
->>>> change-id: 20261018-vlv-dsi-owned-gpios-cd127ba137e7
->>>>
->>>> Best regards,
->>>> --
->>>> Mike Anderson <mwwa919@gmail.com>
->>>>
->>>
->>> --
->>> Ville Syrjälä
->>> Intel
->>
->>
->>
->> --
->> Michael Anderson
-> 
-> 
-> 
-> --
-> Michael Anderson
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 33fea0ce25dc..6af464061828 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -1269,6 +1269,9 @@ static enum hrtimer_restart dl_server_timer(struct hrtimer *timer, struct sched_
+ 	scoped_guard (rq_lock, rq) {
+ 		struct rq_flags *rf = &scope.rf;
+ 
++		if (hrtimer_is_queued(timer))
++			return HRTIMER_NORESTART;
++
+ 		if (!dl_se->dl_throttled || !dl_se->dl_runtime)
+ 			return HRTIMER_NORESTART;
+ 
+@@ -1282,6 +1285,14 @@ static enum hrtimer_restart dl_server_timer(struct hrtimer *timer, struct sched_
+ 		 */
+ 		rq->donor->sched_class->update_curr(rq);
+ 
++		/*
++		 * If update_curr() depleted the server's runtime in background,
++		 * update_curr_dl_se() already replenished a new period and
++		 * re-armed @timer via start_dl_timer().
++		 */
++		if (hrtimer_is_queued(timer))
++			return HRTIMER_NORESTART;
++
+ 		if (dl_se->dl_defer_idle) {
+ 			dl_server_stop(dl_se);
+ 			return HRTIMER_NORESTART;
+-- 
+2.34.1
 
