@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762974;
-	b=qll9JnWjnTQKM9KFEksTnxXv4GwIrAIYFYfevem6nNhOiVoiwwJUa4cuKZqOp//kJSS4
-	 uIxtlZ2VLsgWmmLw04tqjag7fWvPVkCAiiH2vX3SJojrZuOkg1iVurcIe7eqXUwdh8q9e
-	 SRt8qUE7kq08al5Oc1zTVbW004wrpGZO4ULTa1jAKnz4AwZq1nSn/TOrt4XP/LPwNfPvo
-	 OzIRVxt9x91mb5fsV/leu3vcCZDRR6QilnAxcWJxMv2M2mt1KPWtKLuynsDzbxaCg7Anm
-	 xl9hee7nUlO5rR6K2lH89uXUiGTtHBXvjuWAThA/Hf9h2WhtNa4O11tPkCDogfFoo7g==
+	t=1798762992;
+	b=bHKID6FfuiMu6weKOexlG9sASZcQnnbuVX3JMHnmCFtOvjeApGRjZQBXipg2AK7Jnpeh
+	 M/KieK9a3FRtxxMuDyj+VOlMTyOw3Y5wAHcQ9fio/+hQuA5tsMu+mMpnxXWgiPUJK3AgT
+	 kelq9Sw2UZ99xO/0BnjA5/4762buNdiH3Wz+fgaY8Hvv4rdlkDDRn15agWrpJUk0uEQPP
+	 TM2tSSpPk/UU23OHRp/s9dxgAkl/OyBopp3mn75y9IggCHD4G/4S0EHqzkkPtQlx44kiU
+	 R5YghFGyPfwohtJWIzDXKltsaxIo+TXFjFPXocuS4BqjQ4O5+UwaT1vgdFqAWaRO94Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762992;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=FiiAJi7QHOGTgVSgN6GZP6peNpvbSiF5ElQyB3tQUSc=;
-	b=31l9wke09TjSlgY+DGyU8Sc+QEX8kyUDtPFWLHFLi0gnV+Xno+92KywJdXfZ8mPEvrJV
-	 6UFBGxpd3XKkZVahJLELDQbo25gJPNzv9cbTNjVxZFOrojaIZwSta1rETJaRCPNRoHXso
-	 dwpCR51HOJnzkm1EFww2QmjDhI36XlhKxcUZ6RXlICrao/xpNdVEmwvM2ncBsfN39gDTN
-	 PvcUwdGbppzwxyhpH4bkFOXwMNIhE3qOldhQltGr8kg9Tj7GKn64LkD0rEmnmvlYkXVDr
-	 pVq7gUZ3kFZY2ltt34nL0oZWq5NnegGgnLGUdyNqIEfMWKOt0gksW0JQU3xJBpJJ49w==
+	bh=tBlhoVyvsOjenrpbNV0L1Ckr4POeah/jL0UvegdhCmc=;
+	b=KilKrmyH8G04570wzdOgSqcw0RHeSITp2mEgOir7CHmMVG/U6m0nGOK4RiXI3Q7i6/Gv
+	 QJ3OqFmGk8YyeQs21uIFv8kbsVi6jm09yQlxyRJnOXsaxjmnvXz8qESfVpDv00CbNUOBB
+	 KbBXEAmriiExE4Qq0mDgJLMuTqz1Sttu5xZ2S6RD9t9W+n9lrMyiL8ICTz1gJIB60v7FR
+	 jL5sjLbGmROKGZAdmmUyH6dj4ZkUyE5bXlY2aKASuJnYkNnX7ihMy43a08Yu1I+kk9D3t
+	 /rPeAbZL4x4kKg2e7KlQV7E7/HpF2NFIN/Li2hzGxvuU+20fFNcj6AiIJxQe2rrgnuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSy0IKZd;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AFfij3zC;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A144606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:22:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A144606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B988606A684
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:23:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B988606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSy0IKZd
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso80388815e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:22:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AFfij3zC
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f1507310a7so3790916f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:23:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762972; x=1799367772; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798762990; x=1799367790; darn=vger.kernel.org;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=FiiAJi7QHOGTgVSgN6GZP6peNpvbSiF5ElQyB3tQUSc=;
-        b=BSy0IKZd8Yu/UGZbO8tKxGAxqYwdpkKuvGPQ808LxqSXsyC0hPQhZVPhKyvOClMIbC
-         m5Vosz01gs90ALLkCw4fwISy5urZ5uIq+rK2VOcg73B74cp0cMU9rHZq1ZWkqNnxYAZx
-         nB1ApdzqmgPrXz9ZuLgfckQD+x47RR9Q8bBkwfHd8MChCfD6jwTvtVvLMhj3HAVSshu1
-         ckiUHJHpzsTu5DBS5YSCqmoTclA85vL6s8ghsZ5ngqdA+9zCdRtl93/OhNZ9nJX5oXuJ
-         Q9XgyubyY6vnOaH3Us1lz7KDiZMyyMpd8CAJO16ZrSMPoqLX+WI3OR6we6uj/yWRhU5R
-         TNuQ==
+        bh=tBlhoVyvsOjenrpbNV0L1Ckr4POeah/jL0UvegdhCmc=;
+        b=AFfij3zCzYDKcjxbFySmUnSIYCcUScuKiObhcx96nMyjLY8XUNz0BLAVGgsCK/R5qV
+         Q7fWHQLzlsRqYhG2Y9LWbJuOedBc9FVuwgWyQsTC351ddxObyEvafA83RVOoUE63Swb8
+         0Qtea50TN/lpX97wseq/Dib2QKD1yjzn+wZwlKrV0U+IwElsIO7Q+ohFvd+hbrGiscig
+         aNulqjUz8vRbA95K+vOB0IlTEEvb1c2/ooDl84R6gYBKARBrkwoIRtGdLzjVevM5kuRK
+         wleSwyQw4cKTY5ufVmU98aGH6MRkOKDI8QtNOUNtnIgbc821/mZNzhSshhmAPXdbJ4en
+         Lqpg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762972; x=1799367772;
+        d=1e100.net; s=20260707; t=1798762990; x=1799367790;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=FiiAJi7QHOGTgVSgN6GZP6peNpvbSiF5ElQyB3tQUSc=;
-        b=MCvL9n2kf80l46r/ABE+8fevmlSGqdH+vUs9YZn18ha4Jq1vHlKGGlRvk+KYDSP/Vk
-         gjjU8nfFvZpvo608Q65QriJdIk0/IzFqypl8tMPilMUOg377hoG592rbvxnhNdeHu0bZ
-         cpXGFcadBkjR1ZIrA8X/gldq5fASr16owCUWz/vk2S1DOlIqPVOaano+ui9PgGxNiLaj
-         +ltTdbY0yyDJA/e57xg5laxNUx0ZL4l8b6DJ8ymq8fvq/C8R/i4X3iQ3tlIfnL7suiyo
-         Av5ObuqZSE6EjyoYGew09xZjVdo8X0mV1cuZFnMBnsjdn5oZL86PVJmtyjRdiPMZ8fT3
-         Qbyg==
-X-Forwarded-Encrypted: i=1; AL+hErG4DLXGeoRjMmlgYk+Bfw5Lo8YEh5l6hGGQivJrB1Dwz6RXNi1EODzch8trTAIrojeArUImLAWzwUVJFEk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1iQ7DMXLJM7oRODijmsptRii8AfnhG4NoP+sKVpxAFQy0GZdz
-	g7v5krFHvsxRhi8dlk8iQjGABDKIy8wneI/RjGwTYmzdsSlHD7Np4QD2
-X-Gm-Gg: AZFdTZdqyxoQrgjesO/Qcmdr2zN2p3zKL05fjkAzKHvGKSMQiq5el8DJOtL0gzO9eHS
-	fd/jTmdl+jF9mElvEFHeeH3m1jhyguLiO82EegAFPvTq6UvekSB8tOXETzuVTBnyOSngGO8p6Y0
-	va8ilnrpXFShqa7iJ+zXzsigweRiA8KnaDhP/2y9yoQlzOcPXU55Iv3AdeJY9nREx1q82ASol4r
-	wJ0sGuJYOJCplEZO0WxwuA7ERpfnpcb+iJVSZVjryHXshFgfilu+tbwxzzbWozZ98MBV6keHUJj
-	VD3l4ysrDnff6m3ZEkH2jKxUM7zfs2FHU9Vm6UQ3nhfHtCtTIaH1C/2TAdkQlD4XGUli9vvLP3E
-	fr3Q5uhYv/UCE3v80P90Pimglvy2U0HYb66MwWYHu/IrbqcFC6gLUeMD6sbAy7t4+5qa3vqiFhV
-	Gp74Ko7rRuniecASlSbZeqzXBRJpwBOT/zZYf53z3sDpQhxE1HcgkPSWdP3F13FkqZIbAZS0PAe
-	Z2IzF2nbP4jwA7EBhrl3TL9KHixicV0cJKpK4L/slIZsNZXmn1QC+MRsbayB8JpcslVqqXco+nD
-	EenOuFYdES2oXdjVRDCZyhAZm3577eti2GkdmkHbgDOzwv+5iwZyrc0m8Q==
-X-Received: by 2002:a05:600c:870e:b0:4bd:8248:bb01 with SMTP id 5b1f17b1804b1-4bdcf8ce606mr453850155e9.20.1798762972400;
-        Thu, 31 Dec 2026 16:22:52 -0800 (PST)
+        bh=tBlhoVyvsOjenrpbNV0L1Ckr4POeah/jL0UvegdhCmc=;
+        b=VhMe+iOOQ00Ulux4fmnXAkHhq2uMVSpLqN1IQtLaPgxPiVjRgs4AHNz5DxlL1AbldP
+         vRXpIvlihrNYH0mM5b99m87NDnpHCFMJxKu9XLvrEqQW1FurKLUp7XgbBWe6WpfKyP82
+         FerW1iLmkU/5ztGtsoUopb32BfRhFIMmv38A2qApjAcfF/4ufU+2PuQOJ1EnXDpaZbZu
+         wcfbhET019ELLjVQyfsARV+g2PHkUCNRPAm4eLRnMgNCvITqtiEkYro22Lbaj/DDQcpV
+         rORjZzkrFhwT/02hiS4f0Z3K5lNIftSewdPCoyQNBkIOZwGzhhpFaQbQMVyU3x73Z8hY
+         Sm0g==
+X-Forwarded-Encrypted: i=1; AL+hErHxZWfopN9abiBo6Gs+98BXkuR3v0xgkmMto6dKt28brBcxcE7ngYISUcNP+V+LcZ1dCiw9AxkBlhNYaWk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUWSbAOdL5H4hY9brzRLd+kUkJwTsni/n83fdCQBKQV4RwK/Ol
+	18Nr13SOZXWMoEIqE2iHZUhXDX20WQV51AyISk2453UorSHf/tKlUOWX
+X-Gm-Gg: AZFdTZcjSfYMgWMP61rV1Athk0gO2HZyzVXfaj+SQouqxBaKrylZUcZTxg4AdNWQ2bp
+	OTO1g9pYigSJhKJNLal8fNEJMrJasEatXD6+kGBXhANJigMaKCLbecfKjIuzrBiYDWvFzxq4SDH
+	3HR1Clxp/PnvPBVpC0cLvdDOLH82cU1xEM2AQnDg4yijoI9QgtkoEkJ/SPAT5iMTjM9pZ6DCDc3
+	5Jziwj5haBcU7wpug0dGWVQpTYidVr16Xq0BCZybQgiUqDZSwggK9AyiT3Vsi6OJvfOF+rBaqeV
+	M0PogLxjFhttntdQp1247oIM8I4ydpi+70ppVzpULXqz6nfYP/TxOloyhltAjyNSOiiWGTnOEx+
+	bkJPo9rLnX+YgvGzyzf2Usxj9fsQNCLR7oRvfv+gqEGY/7KNYCHfhOHN0td/jPqM7F+lpWCJQDw
+	HYupXVPkXhN6TgzrpTZ34g8CApHK+7O9nB08QBlx2h1oF2u+ncHAmxns/SX5PfF1zTgD+TdZzAL
+	9wpPUZQ5n62lE1PT5hv9Pwu/zzq+7185sQt3QPn2610aC3NQx2R+bHxs0pGSvePBuL/6hB3KL/f
+	0Cn9c1aBaJ7XOUSXzzSO28yRV5l4TxLZe5fboXecYN8apODSJmbt61j4+g==
+X-Received: by 2002:a05:6000:471b:b0:48c:585b:8825 with SMTP id ffacd0b85a97d-4f00dc0af06mr54282326f8f.18.1798762990483;
+        Thu, 31 Dec 2026 16:23:10 -0800 (PST)
 Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm978755785e9.12.2026.12.31.16.22.51
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f135d086desm58007021f8f.32.2026.12.31.16.23.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:22:52 -0800 (PST)
+        Thu, 31 Dec 2026 16:23:10 -0800 (PST)
 From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:22:46 +0300
-Subject: [PATCH] HID: asus: Don't take a runtime PM reference in the
- reset_resume handshake
+Date: Fri, 01 Jan 2027 03:23:03 +0300
+Subject: [PATCH] smb: client: use the PDU length for READs in encrypted
+ compounds
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,152 +94,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-hid-asus-reset-resume-v1-1-6f38fd933980@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMBCE4Vche3YTuiJGX8V4KO0AayKaLjUmh
- Hen6GWS7zD/QoakMLpWCyV81PQ1FbhDRWH00wDWWExSS+vk6HjUyN6ycYJh3jc/wYJT9M350gU
- JVL7vhF6/v+7t/rfl7oEw7zFa1w2xZAZheQAAAA==
-X-Change-ID: 20261231-hid-asus-reset-resume-2e5da479bc2c
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: Hans van Essen <hans@kilurion.com>, linux-input@vger.kernel.org, 
+Message-Id: <20270101-smb-encrypted-compound-read-v1-1-f72997454d5c@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAwA0F8ZORtoi3Xgr4iHrck0wtqSbKKM/
+ btVj+/yNjBWYYNzt4HyU0xKbvCHDtJ9yDdGoWYILvTOO482j8g56bsuTJjKXMuaCZUHwlMMFI/
+ cuxgmaENVnuT12y/Xv20dH5yWbwn7/gFjuj04fwAAAA==
+X-Change-ID: 20270101-smb-encrypted-compound-read-652d54e7052f
+To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
+ Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
+ Bharath SM <bharathsm@microsoft.com>, Frank Sorenson <sorenson@redhat.com>, 
+ David Howells <dhowells@redhat.com>, linux-cifs@vger.kernel.org, 
  linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762971; l=5249;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762988; l=3453;
  i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=oY/H5KfrpLDTBtND+fwlk8jab8qNYPkkm72or/6B4tg=;
- b=YI5c5YHLbXJJ39/kbpXEz0fG/TLjYjxftzkbH9GWHGOVdn79mhX1yHMttCkgxCEshAmyrZZf1
- 5vqcrUWWa6YAp/zBNTZ2wKlG11vPawLjqEzztjxsiDkDqruEk7lbc8T
+ bh=XHMgYLx154zbIkGWP3Xjc6z3YN5LBgnM/i3pmpJL/84=;
+ b=2woJ1Syip0dd/w3Gn5e26tU+ECg7Pj0KJ0WGzZy3DIue6DVFAIW/kwGmYT+67ehh2HTahls4Q
+ BDOMTRnQh5YBGg9RnHk/kfJ0zGr4lT4/glWBcV1M5IoHDbbD3xxBb8K
 X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
  pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-Since commit 7c2f5e907f23 ("HID: asus: Resume the device before sending
-feature reports"), asus_kbd_set_report() calls hid_hw_power(), which for
-usbhid is usb_autopm_get_interface(). asus_reset_resume() sends the
-handshake through asus_initialize_reports() -> asus_kbd_init() ->
-asus_kbd_set_report().
+receive_encrypted_standard() walks the PDUs of a decrypted compound
+frame.  For every PDU after the first, it copies the rest of the frame
+into a new buffer from cifs_buf_get() or cifs_small_buf_get(), which
+only clear the header or nothing at all, and sets server->total_read to
+the length of the current PDU.  server->pdu_size is left at the length
+of the whole transform frame.
 
-When a runtime resume of the USB device ends in a reset-resume (the
-RESET_RESUME quirk, the port no longer being enabled, or the device not
-answering GET_STATUS after resume), ->reset_resume() runs from
-usb_runtime_resume() while the USB device is RPM_RESUMING. The interface
-has no runtime PM callbacks and is still suspended, so rpm_resume() on
-it resumes the parent, and rpm_resume() on the parent waits for the
-RPM_RESUMING transition to finish. That transition is the one that
-called ->reset_resume(), so the task hangs. This is the same problem
-commit 2dc4e4317684 ("HID: apple-touchbar: avoid nested runtime PM in
-PM callbacks") fixed for the Touch Bar.
+smb3_handle_read_data() still passes server->pdu_size to
+handle_read_data() as the buffer length.  handle_read_data() only checks
+that DataOffset + DataLength fits in that length and then copies the
+data to the read iterator, so a READ response later in a compound can
+point past its own PDU, into the part of the buffer that was never
+written.  That memory holds whatever an earlier response on any cifs
+connection left there, and it ends up in the page cache or in the user
+buffer of the read.  A malicious server with an encrypted session can
+do this by answering two outstanding async reads in one compound.  The
+signature check does not apply, as the message was decrypted.
 
-Split the request into asus_kbd_set_report_active(), which expects the
-device to be awake, and use it for the handshake. Take the reference
-around asus_initialize_reports() in probe instead, where the device can
-be autosuspended if hid-asus binds after usbhid, and leave
-->reset_resume() without one. asus_kbd_set_report() keeps the reference
-for the deferred backlight writes the commit above was about.
+Commit f73726b83e47 ("smb: client: fix server->total_read for compound
+encrypted PDUs") made total_read the length of the current PDU for
+smb2_check_message().  Use it for the READ handler as well.
 
-Fixes: 7c2f5e907f23 ("HID: asus: Resume the device before sending feature reports")
+Fixes: b24df3e30cbf ("cifs: update receive_encrypted_standard to handle compounded responses")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
-The hang needs autosuspend enabled for the keyboard (power/control set
-to auto, as TLP and powertop do) and a runtime resume that ends in a
-reset-resume. A USB device that claims an ASUS ID can force the latter
-by not answering GET_STATUS after resume. Resumes that don't reset are
-not affected, because asus_resume() only queues the backlight write.
+Found by reading the code; I have not reproduced it. The leak is of
+stale cifs_req mempool contents into file data on the client. I did not
+check whether the data can get back to the server through writeback.
 
-I only followed the runtime resume path. I haven't checked whether a
-system resume of a keyboard that was already runtime suspended can end
-up in the same wait.
+With the shorter length, a READ PDU whose data does not fit now takes
+the existing "payload in pages" or WARN_ONCE branches of
+handle_read_data(). Both were already reachable with a malformed
+response. They fail the read with -EIO, or copy nothing if DataLength
+is 0.
 
-7c2f5e907f23 was also queued by AUTOSEL for 7.3, hence the stable tag.
+mid->resp_buf_size is still the frame length for compound PDUs (it is
+set from pdu_size in cifs_demultiplex_thread()). This patch doesn't
+change that, and I haven't traced whether any caller relies on iov_len
+past the PDU.
+
+Stable trees need f73726b83e47 for this to have any effect, as before
+it total_read was the length of the whole frame.
 
 Based on current mainline (f69035c81d). Build-tested with LLVM=1 W=1 on
-x86_64. Not tested with real hardware.
+x86_64 only.
 ---
- drivers/hid/hid-asus.c | 38 ++++++++++++++++++++++++++++----------
- 1 file changed, 28 insertions(+), 10 deletions(-)
+ fs/smb/client/smb2ops.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index e41874df54..5d1fc9b0b6 100644
---- a/drivers/hid/hid-asus.c
-+++ b/drivers/hid/hid-asus.c
-@@ -629,9 +629,10 @@ static int asus_raw_event(struct hid_device *hdev,
- 	return 0;
- }
- 
--static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
-+/* The device must not be runtime suspended */
-+static int asus_kbd_set_report_active(struct hid_device *hdev, const u8 *buf,
-+				      size_t buf_size)
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 54f6d54336..7ac8516b41 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -5693,7 +5693,12 @@ smb3_handle_read_data(struct TCP_Server_Info *server, struct mid_q_entry *mid)
  {
--	int ret;
- 	struct hid_report *report;
+ 	char *buf = server->large_buf ? server->bigbuf : server->smallbuf;
  
- 	/*
-@@ -649,17 +650,24 @@ static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t bu
- 	if (!dmabuf)
- 		return -ENOMEM;
- 
+-	return handle_read_data(server, mid, buf, server->pdu_size,
 +	/*
-+	 * The report ID should be set from the incoming buffer due to LED and key
-+	 * interfaces having different pages
++	 * Only called from receive_encrypted_standard(), where total_read is
++	 * the length of the current PDU.  pdu_size covers the whole transform
++	 * frame, and in a compound the buffer only holds this PDU onwards.
 +	 */
-+	return hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_REPORT,
-+				  HID_REQ_SET_REPORT);
-+}
-+
-+static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
-+{
-+	int ret;
-+
- 	/* The device may be runtime suspended, e.g. for a deferred backlight change */
- 	ret = hid_hw_power(hdev, PM_HINT_FULLON);
- 	if (ret < 0)
- 		return ret;
- 
--	/*
--	 * The report ID should be set from the incoming buffer due to LED and key
--	 * interfaces having different pages
--	 */
--	ret = hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_REPORT,
--				 HID_REQ_SET_REPORT);
-+	ret = asus_kbd_set_report_active(hdev, buf, buf_size);
- 	hid_hw_power(hdev, PM_HINT_NORMAL);
- 	return ret;
++	return handle_read_data(server, mid, buf, server->total_read,
+ 				NULL, 0, false);
  }
-@@ -674,7 +682,11 @@ static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
- 		     0x65, 0x63, 0x68, 0x2e, 0x49, 0x6e, 0x63, 0x2e, 0x00 };
- 	int ret;
  
--	ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
-+	/*
-+	 * Runtime PM is up to the caller: ->reset_resume() can't take a
-+	 * reference, as that would wait for the resume that called it.
-+	 */
-+	ret = asus_kbd_set_report_active(hdev, buf, sizeof(buf));
- 	if (ret < 0) {
- 		hid_err(hdev, "Asus handshake %02x failed to send: %d\n",
- 			report_id, ret);
-@@ -1702,8 +1714,14 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 		return ret;
- 	}
- 
--	if (!drvdata->tp)
-+	if (!drvdata->tp) {
-+		/* The device may be autosuspended if hid-asus was bound late */
-+		int pm = hid_hw_power(hdev, PM_HINT_FULLON);
-+
- 		asus_initialize_reports(hdev);
-+		if (pm >= 0)
-+			hid_hw_power(hdev, PM_HINT_NORMAL);
-+	}
- 
- 	if (asus_has_report_id(hdev, FEATURE_KBD_REPORT_ID) &&
- 	    ((hdev->product == USB_DEVICE_ID_ASUSTEK_XGM_2022) ||
 
 ---
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261231-hid-asus-reset-resume-2e5da479bc2c
+change-id: 20270101-smb-encrypted-compound-read-652d54e7052f
 
 Best regards,
 --  
