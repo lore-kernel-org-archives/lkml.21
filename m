@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762742;
-	b=juf6wahbHwqrDeKe5FasefKP7PwqMQdY5WckKQWVaHT42aElh9PSf4Vo9Ag2Ro++w3lj
-	 EeMrh8pNeD3whmCSpM8Jk1e1wE1bSiOoi8hkA1unRCIBL2Hqy14aG8z+Uw+3wtYbLMpLr
-	 sKmF9r+2592bvUdo9MgBuYmwY2M57EGCdB/EYzstKlRYYO89dtIUYA9i3TrJEM4me+MDk
-	 9/b993m6K/VEkfcZPxhWirfCxZLPFRPlhPAdVVRrpqFa5JVs2uwi1UvtMu46l7McMCr3V
-	 sul0CXLGPhBqa5+OXuLloNmqrXj53GYftP4ZJQW4fNUclIGYPt2TMBGvkPA6yHIlciQ==
+	t=1798762739;
+	b=kA87vccjC1D9N7g0MHt2bvLVtPVm/X0PzmsTswlFnWVrC36oxRcv9U75y252+x0Ejd2w
+	 hMkxEFExFZtg99m3zKtlUfpc+wMEiPwTM1JUgAY0KodDN1iYjer7eMEfH6mTPJtmhOHle
+	 eAD1zm2/Xmjt9mFU+bUETxTbSSR2ZenHjf3l00S64Ph7XZfsbaPaEgRMA/FfO2yPtKA0M
+	 6Z3e6AzBSyCx6QvlVcKyVEG/qY+HaHxXzJeabfMNjMDtS1zCOh5TzXLbYNPAvhBvYKH8n
+	 Z8xHGmtsPSATYCBLK1FJ8bXolgXGbdA6R7v7w514U1Ecap2GlUNmayq6gWa0y52gwYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762739;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=Ft1aT41OQVMgG37Q0ddd/nr0wUtwUMSD4yHNev/WTw4=;
-	b=4GPrI17c4qnB96wZMo4Igj8hAMWNIBivLDa0sP0yEsD9z0nZAs44kdRHBWx86v7Wody9
-	 OqPVT6zFyABPrDsIEbe0AAQiXMIV3r2CBrwNCL7NMuR47QmyQHx3MauNmOw1b95YG7v2l
-	 Auceyc9DYW+TK2/jeatU33osGYhVcQKKD0JKXqlQqGMho/BaFDYGtd5M75Eysz2cHsaM1
-	 fSeKeja0ndU5+zROcG5BrHTRbNvVF6MEWudpq7MspEXCkDrz4XEjc5poXp53UJ4hpTPDn
-	 kYOORd4Y9uZsMKgPVfvK2d2tIX8YThay4FuEGRpnjfOKeOUQrUCOBUgT8qLcsnUcrrA==
+	bh=tJfBPk2whqn3/uxskMFx6iDfbc902f+koJzoKQ2hLhw=;
+	b=rurLDR1SLXGJIFE6cW9oA8X1UkTMz166+7VRwAq7zNNa4tf7kj1RHxF3tEMNqDZ4aLQo
+	 GHKgY0XBKUubd9Qk1q5YWCTkE4n+pQQgbOwFx6JQPZ5YxuUssEa3rHzMnzB5PvY9+IQxQ
+	 4uL0hS8g1K6P0trV7xAkyhrzLBdj/IKDrPbJQ5qWsZJh3xYhuoAqJ4onBEHI9kNjf9FWR
+	 UrP9gkPxncYkMRajpHrhG7bmm1KLk5pGmK3/lCpJhaNZiuhSKBtLBEqeT3q+vAQLCnH/J
+	 rH0K6tZhzOccWPF/6CHVCF4QybWUf6CbCbO2OP//Eot7bN1KBdd6h4VSfkYQXPeTZaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dYgF/ZhQ";
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EOj6e5gZ;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B8F1606A68C
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:19:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B8F1606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C2B606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55C2B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dYgF/ZhQ
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso51594125e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:19:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EOj6e5gZ
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so55799875e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:18:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762740; x=1799367540; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ft1aT41OQVMgG37Q0ddd/nr0wUtwUMSD4yHNev/WTw4=;
-        b=dYgF/ZhQ3TMfdEUw6NUjcJ1S6VRRCUlPN8pIf4bEfLIHFzsv5gNGVQlyM0Ti7cgHfr
-         c4tEwvcDEJGzEUkc3KjwJKCPrSlghhE6ddxg/3dfLMYYR+tiNm//y4kQkGL3Rkxizi76
-         iWz6tNcig6VN8kgwl6DZuRKIdgJmgK0rsh55hE52C8rS6gOeT9PUzPdO8D2RsB3GQ7c6
-         MOyIZzWVLabwqpw2aX6YLEuUQXy3cVRyp3XsbexKSuKKSibh381+p8aEgsh4JHbjeJNy
-         mGnXi6XxHfY8GxQ09OUiXgHFII2dfqhLvsO1fWbFj1A2bUMYgOYsWpo+j8GvfppliPsp
-         7bCA==
+        d=gmail.com; s=20260707; t=1798762738; x=1799367538; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tJfBPk2whqn3/uxskMFx6iDfbc902f+koJzoKQ2hLhw=;
+        b=EOj6e5gZIrr3BkHRjTQTBMgSu0V0GGeU1oqU8UpsQsj0SZzye+7HMz5VZnHC0kpiHQ
+         4Deti5oQwSD1duMmxhc04DwgjEYj28lHqa7ixohKJnfyJZQdztVwimgZAyt0rCATlmFY
+         TzvE3+Tsct6qKQDVHXOKaKlVmH1+mX690xYdG0jF6dBjhmbCF+36z9ZxZIPHkzdKHiCa
+         GOzlVu1S8wigcnD2eKL2Ii9pe3pLHkPNhBaCt23IR84QzRgXkIDLzkriLSvC24amnBU8
+         Sl2HnJ8YZImxsvmhVHCM91ZOUD8enkZZ4WdBjwwuZwMI6hJYd0SF3HLmf5f1ED6DTDA/
+         JAhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762740; x=1799367540;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ft1aT41OQVMgG37Q0ddd/nr0wUtwUMSD4yHNev/WTw4=;
-        b=ssp4Tsm5VA9Kq1bTdhXhb/rmou7LmIp/2UoYXZFzjy+eLcq1GzMNPLqR6B3MZfupWa
-         lHWjVN92tqQn32NRmOzFmL+yNxP4pkLW37NTQYgMsVsc+IVbi0GbjAZy1+s3NI+Uc+sU
-         LcgY/3TVhix3PwTrSbum/eoFVZE2nnyR83iZpJVg6AIBTcsxF4Yqry4COUiqH3Dx0Wnz
-         9Taayu56wSJUlsXuxvx4UlC/74fb/IkUpliGEtvnNIJsC1DWqZkfE+hQG4B6nBpX+WDG
-         v9cTiJesHUSGnGt4fgSRgjgmyTdwvB/juBKJdYySk2Sh44/ANz+xFJttTIrfX8AnWUJZ
-         M0Tg==
-X-Forwarded-Encrypted: i=1; AL+hErG+7M40dh7uu9jN2tB9kmYmsaXsjj1eB+5txiCJyI/ZoiVrtY+LOe5eZzQhe3gvJDum4vO4e3oAZZU9ybI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqugUg13hNoFyaPDlqqYSUqKiJjPcHOpuPyUi1r46EWnn0Vsr2
-	LH4/aK1VPKZZn1tSjovE1RQjTWyAdkuha1h1Nbp9ZMGgVRU+iWtxBH50
-X-Gm-Gg: AZFdTZdpRga9/Gejd2kFNiBzwHBH4fIEohEb/YHW0iynM9yRbEfptMfwXJlyApcJpP2
-	YfzvSyUfj22zfDGn+4uIwvmbm1Ry61cIumTIv98oAwF5FQ7jG36WQUtZEG9XdDq6qC1VTvIS+mQ
-	k8SIAfFk4HtvFLHq8nl6tBKoDS4PT8MfJ3L2OnBV27BJNKqnGivfO0gx2ycLBIBzQHMGBudTWFm
-	xyvDYKN5MjAduumS2W0B7OHQbqOxsPErxRb2GJqzsGQ4E5FLunmdqlCnTdwrZRHaVCFc23Z86LB
-	1/R8BXPb43T1lUdKWuLAUyPKfiSwZx0B63Ap0sMc7xtUJzBOlGGfnDrKToJUYoVtRQ+aLzDyuez
-	GihBi69wCW5qOLDxlqy4afkmz8zXMiPydte73Wxl51w0KAGxpdQNC5MI37T+5CH/96v/Itx2fAj
-	0ITIzFWsZCpE3I0VT6oGqK7hjLqEXe0gnuHdfjdXZvBVWcncg2aA+PTMHbnuLU/9BLTcJ1LEKZW
-	//1v3LBLx6pJd5YtK49Gz05hTw38o6WgszN/KGrW8QOdY0m+IpOVN+R+sXHFuwq4HEWybHVbYH0
-	reRQqZuKmlJVj0SdOLsmoXREk15IbwbLyEmM84j45qQ+8VudguoN8fE2Ij9Nl2AvLXTZ+41XRWB
-	s6NY=
-X-Received: by 2002:a05:600d:18:b0:4bd:d53c:a399 with SMTP id 5b1f17b1804b1-4bdd53ca3b2mr386017285e9.27.1798762740494;
-        Thu, 31 Dec 2026 16:19:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798762738; x=1799367538;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tJfBPk2whqn3/uxskMFx6iDfbc902f+koJzoKQ2hLhw=;
+        b=tS164FetgJWJgtpHR9vfptIEnsTn1ETPetnEq5TbaAeCNS61vjjw2x4/f1WIVcdMdv
+         MrKnzWzjwOH0qyQgMpJsseiaNNQGAFATYyZh7+M1EFPuyiRvPGfdBnjFWOr6Tumqi2fG
+         lw/cIEH/mmL2iRlXrMrlvzBkrYWDMBIRjo6OZJOJvkU1vx4ZlwPsByq1jLFxdD7DbEyQ
+         Di/LtjdY8cbnaPgWCepmgyqVz55W18RubuW5fWyYj3IXOV23caoKy/Fum/r6BUARL1jB
+         VoCE222/HXphMzXqHiC4v1v6e3uf8/Dy0AhAbLjmB051wXfsgaxbHSvchVGvjzJNfARW
+         GVqw==
+X-Forwarded-Encrypted: i=1; AL+hErFYremhSCkNY/9ItpUmOnm7BgDAz16w9y3wBfQulHGzHwPrWeuXKqWYjFXm7w1z7BV4lHoA7VHwwZg1irU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8Hj/KjlyZhFm9PheRKHb4wFc71ewKkSQbZyHQwmyDOmCCKDv/
+	N+7kC39wfxyksDlhPBS2vrHVVA0+ZKQl6XMe7EVEKHinVatIDH9sW1uxfXlrM/I2
+X-Gm-Gg: AZFdTZejSrNCpVtC2xbs1TXqgbxLrnr2GI2KY6XOnTCc8U4Re99lC3D4JMyqVXA8+oK
+	8D4mtUv7Xl2Y40CLB874l/oE3M1aPtzjc1DMpyq+51UmDz0MuksX7Sbyk6f+sdqPWXStjSNHq+B
+	HKkwTyIwdZ6SBko9c/QUaXRZLBOJ1q6rzTGznKP0tdssCnzgdx5RJUCWsXShmcUIE+2sRCH6Cym
+	5otUBjEl/aX2sBrysRfE4CvXZSMZFQesQlfp4whRXZbmEnPkSWNghIz2jhR7Yfl5z2HhMsWPudV
+	fFFzdykLOtm3a61+hev+/1tILPdnwIAssL6ke2AimCY65AOFYiEjo9LSOAWvEyuc7OGIh1Fq0F9
+	OPdjqPOfkgKvwJS4Kct2fMN0Yqe4MAbmZ1CrRUmwus2Ci9qZ5raPyH+qmpO23d4ud7SyhS02f+6
+	ouriJSQfO+walZFqEt7EJzPptwCQVM+Lft3zDXf4U7kSQ0IdXZwK9XI0cAuqGgMKdty5Aom9LWI
+	WkP/7N4rnY0vDPNQ+V3PQXOVqkhsLdHighxawvSwMvcZHnMkbjAoqHZR8DlZyFyecCECSXifW6j
+	lAcBm2dz9pykrElKsu+4yQAnHHlAsHax6cl9K6L1D26rqyvmSzhuM/WXhA==
+X-Received: by 2002:a05:600c:4690:b0:4bd:bae4:b9cc with SMTP id 5b1f17b1804b1-4bdcf8ab6c0mr511737065e9.13.1798762737743;
+        Thu, 31 Dec 2026 16:18:57 -0800 (PST)
 Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm975646145e9.5.2026.12.31.16.18.59
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm975646145e9.5.2026.12.31.16.18.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:19:00 -0800 (PST)
+        Thu, 31 Dec 2026 16:18:57 -0800 (PST)
 From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:18:52 +0300
-Subject: [PATCH 2/2] drm/v3d: Don't map a BO twice in two-BO CPU jobs
+Subject: [PATCH 0/2] drm/v3d: fix vmap of imported and duplicated BOs in
+ CPU jobs
+Date: Fri, 01 Jan 2027 03:18:50 +0300
+Message-Id: <20270101-v3d-cpu-job-vmap-v1-0-e7332258d572@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,9 +95,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-v3d-cpu-job-vmap-v1-2-e7332258d572@gmail.com>
-References: <20270101-v3d-cpu-job-vmap-v1-0-e7332258d572@gmail.com>
-In-Reply-To: <20270101-v3d-cpu-job-vmap-v1-0-e7332258d572@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrE1SbYK4ilhoDUaCptVGIu6uW
+ L7F/xd4ckwemuwCR5E971tCkWdg5n6bCHlIBilkWUglMKoBjQ247Brj2lssRW1qQaOqSEPKrKO
+ Rz2/Zdr990AuZ4/3AfT/RA2mMdAAAAA==
+X-Change-ID: 20261230-v3d-cpu-job-vmap-608c80ef37eb
 To: Melissa Wen <mwen@igalia.com>, 
  =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
 Cc: Michael Bommarito <michael.bommarito@gmail.com>, 
@@ -108,86 +109,53 @@ Cc: Michael Bommarito <michael.bommarito@gmail.com>,
  stable@vger.kernel.org, 
  =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762736; l=2525;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762736; l=1647;
  i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=kxbW8yFQg3Dwj25Mb75qXp6rvLkgBmsy5MCen8LYnUM=;
- b=kNa+3yTrj1tK01ybJ6TYDOS4fsqI5PRx5bww1Ow/F2/HNk3cIbyVJ4KQ2TUi1375L7RGd1tGH
- JW/E0M8dZaSBrk4PslxG+7faTMbs7KYhCzlIB1qllwocsY2PnoqpeZN
+ bh=Z/nO4VK+Kl9cs7+6ZhbXT7wRYeDJOM2vQSXb3j3QLAo=;
+ b=d87CheodcekIljDx0Mwbee4Zsdm2aJbZG5CFoTa3EOQksXEQ/J0UfcPWqt3EYmFxEZm/q/QYI
+ z2cFQdhY1NEBoM1vPDbv+eZYvEEV2cppc2jJN40gThxkE4jnHqa6fqC
 X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
  pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-v3d_rewrite_csd_job_wg_counts_from_indirect() maps job->base.bo[0] and
-the indirect CSD BO, and v3d_copy_query_results() maps bo[0] and bo[1].
-Nothing stops userspace from passing the same GEM handle for both.
+The CPU job executors map their BOs with v3d_get_bo_vaddr(), a plain
+vmap() of the shmem pages array. Two inputs from the CPU job ioctl break
+that:
 
-In that case both v3d_get_bo_vaddr() calls store into the same
-bo->vaddr. The second vmap() overwrites the first address, and the
-first mapping is never unmapped. The first v3d_put_bo_vaddr() then
-unmaps the second mapping and clears bo->vaddr, so the second put is a
-vunmap(NULL) no-op.
+1. A BO imported from another device has no pages array, so vmap()
+   dereferences NULL and the kernel oopses when the job runs. Patch 1
+   rejects imported BOs at submit time.
 
-Each such job leaks a vmalloc area and its vm_struct. A render node
-client can repeat the submission and use up the vmalloc space, which is
-small on 32-bit Raspberry Pi kernels.
+2. Passing the same handle twice to an indirect CSD or copy timestamp
+   query job maps the BO twice into the same bo->vaddr and leaks the
+   first mapping on every submission. Patch 2 maps it only once.
 
-Map and unmap the second BO only when it differs from the first one.
+For imported BOs, mapping through drm_gem_vmap() would also work, but it
+takes the reservation lock from run_job(), so I chose to reject them.
 
-Fixes: 18b8413b25b7 ("drm/v3d: Create a CPU job extension for a indirect CSD job")
-Fixes: 6745f3e44a20 ("drm/v3d: Create a CPU job extension to copy timestamp query to a buffer")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
+Michael Bommarito's 671b7825dbfe ("drm/v3d: bound CPU-job query writes to
+their destination BO") already bounds the offsets; this is the remaining
+part of the same mapping path.
+
+The executors also don't check vmap() for failure before writing through
+bo->vaddr. I left that alone here.
+
+Based on current mainline (f69035c81d). No reproducer was run and I have
+no Raspberry Pi 4/5 to test on. Build-tested with LLVM=1 W=1 on arm64
+defconfig (DRM_V3D=m).
+
 ---
- drivers/gpu/drm/v3d/v3d_sched.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+Orkun Emin Sarı (2):
+      drm/v3d: Reject imported BOs in CPU jobs
+      drm/v3d: Don't map a BO twice in two-BO CPU jobs
 
-diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
-index ced02a7401..fcdde4501e 100644
---- a/drivers/gpu/drm/v3d/v3d_sched.c
-+++ b/drivers/gpu/drm/v3d/v3d_sched.c
-@@ -424,7 +424,9 @@ v3d_rewrite_csd_job_wg_counts_from_indirect(struct v3d_cpu_job *job)
- 	u32 num_batches, *wg_counts;
- 
- 	v3d_get_bo_vaddr(bo);
--	v3d_get_bo_vaddr(indirect);
-+	/* Userspace may pass the same BO twice. Map it only once. */
-+	if (indirect != bo)
-+		v3d_get_bo_vaddr(indirect);
- 
- 	wg_counts = (uint32_t *)(bo->vaddr + indirect_csd->offset);
- 
-@@ -455,7 +457,8 @@ v3d_rewrite_csd_job_wg_counts_from_indirect(struct v3d_cpu_job *job)
- 	}
- 
- unmap_bo:
--	v3d_put_bo_vaddr(indirect);
-+	if (indirect != bo)
-+		v3d_put_bo_vaddr(indirect);
- 	v3d_put_bo_vaddr(bo);
- }
- 
-@@ -533,7 +536,9 @@ v3d_copy_query_results(struct v3d_cpu_job *job)
- 	int i;
- 
- 	v3d_get_bo_vaddr(bo);
--	v3d_get_bo_vaddr(timestamp);
-+	/* Userspace may pass the same BO twice. Map it only once. */
-+	if (timestamp != bo)
-+		v3d_get_bo_vaddr(timestamp);
- 
- 	data = ((u8 *)bo->vaddr) + copy->offset;
- 
-@@ -555,7 +560,8 @@ v3d_copy_query_results(struct v3d_cpu_job *job)
- 		dma_fence_put(fence);
- 	}
- 
--	v3d_put_bo_vaddr(timestamp);
-+	if (timestamp != bo)
-+		v3d_put_bo_vaddr(timestamp);
- 	v3d_put_bo_vaddr(bo);
- }
- 
+ drivers/gpu/drm/v3d/v3d_sched.c  | 14 ++++++++++----
+ drivers/gpu/drm/v3d/v3d_submit.c | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+), 4 deletions(-)
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261230-v3d-cpu-job-vmap-608c80ef37eb
 
--- 
-2.98.0
+Best regards,
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
 
