@@ -1,59 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798809643;
-	b=DgEYDUTgHm+FD31y08k4GrR0sNqkL8dqX+4b5PQQT2fNwIL8rOlE4fGw3yLAhv2SVITS
-	 45oSrcc2hGMUBodao3J90NLGg6dNafzwbPFYZiD1q8pQcmnieuPaVK0s8pry7j9+2V+Oq
-	 G9wa3QMILkiejMILAHey8DPe0l16jJXaxLrjbkY/W6QxTmyHlOPTaXVdGBDhp98k67Xpo
-	 fkJr1LzMEWxfXk+hvjt7IwLoqRu11DcpCsNJhWP3rx+wNLWtEniLD+LtT+a2066x7s7Ox
-	 WpkDtigLR+M8DoJmlgQ3Hgl0QoaBtA621WRfoR0oQJH8LNZ71bnAvR45yX9Q+nUBVPw==
+	t=1798809679;
+	b=LTyirKlxHVPSKhlVD/8LXOjhtjLMIwfRnSJEc4mtYakkMmoM4apdhYc4ng0NQddBGebo
+	 k0b1t8iznaWCi2xBBuVbjjletLT5JXVc5PlsbPoxUky8isneawTdNrW/eVxOkqhEQgL6V
+	 rSmndx2IsaY2Aa++h6j0UW+xzeiT1AE8RXMHI+wGjxqVB/bStz+JdDcQEz5BW1e+R/VcX
+	 4/s05+6LOLggqeQcdIuRIpVaQevFbvdSGS3heXTFLbldElUGacxmHjKq9fTpWXgdw2h3Q
+	 oNDjGcFXnHPa9dNNzSoFXhw+xRerV2EQa8M8QRD/E6G9kBjOO2kbc2NiSZLRQRrmktg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798809643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798809679;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=g00/h3Ysok0riA25aB/R98G69wl4xPM6gIz6cey2bVA=;
-	b=hc58QixI2gDBb8nYiff+xTCZJKio/hsGk6XPpBv+2YKv5v2oF4LS3HMcuIEBlP+L9TxJ
-	 wzmPKxecVczNvXC/qxiDeqt9+crxuLSFqnEU92ZtZnasEnXXbhzh3jRr9fQVa8RjkF7jg
-	 XJWAMYxLAmVbZ1OaxjFW7tDsu5cIUaTh/eHgdAjkKv7AMajuT1KtfA1eyHcJb40s7KTGU
-	 x+qoroC0xrROBtmkRXG/MHC2Yapq4corgaV5QuPcE20STt7jqrxP+aRMlCXtszgV4EE2E
-	 zrccxJdQNfxHHhIeloPZsKBgRpAyf/ip4as9mXSSYT1v8nFxrTkUFVOxcMZP2SKy6qQ==
+	bh=jmNRv+4JJekAYI2ra29OshTnXSmHtfB+BqQVE05QpjI=;
+	b=Okk3KscLxTV/t2XqpzTtGtK+mF56gUxqxTvrwWsuOJnFoTW5YxAuaJiH/sSoRBk/FAMf
+	 KmuWx9bZFflGwTGJnGvbRtt8VpvyNqicnTbpHNE4xN6zqytR89aeT7AwB+gTOcGq94tn6
+	 X0RrKrkCvjC5VQz3LCdUpcF7MFsYYkYdxijOTy9ZFV3FpGQQQ9GZZGOM2c4rooYgfBx5C
+	 o2svIzWYYpiB0+dfAlOpcKFNyJy3vsR99M84Uo9qPKQlUPIKzh9varrToXJaelYVufrRa
+	 0ygbDOV1lSzTAGqQ0BttaC4ZdUYznjYmFvHBxhZf4rKB8X8DTM6uyYE0L9+KlrF5GBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VnwnxB+q;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YCpkh4FF;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAF8606A31F;
-	Fri,  1 Jan 2027 13:20:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAAF8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43591606A31F;
+	Fri,  1 Jan 2027 13:21:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43591606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VnwnxB+q
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YCpkh4FF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=g0
-	0/h3Ysok0riA25aB/R98G69wl4xPM6gIz6cey2bVA=; b=VnwnxB+qFaBc+Ul4zk
-	IPXzSfNW9auei+qOpXYH5XcZz5C5ALL/6HRVXKHFTUpm711FRaRVLZul7oH7kVsD
-	H7gp3d7fsxHZAiFCkptr9NQvzm0+DqXYDbb4csZixxs3Z4TtNm1NnZsOHCCV0HzY
-	7jrn1kRTDXZNeilXAbFEUN2rI=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=jm
+	NRv+4JJekAYI2ra29OshTnXSmHtfB+BqQVE05QpjI=; b=YCpkh4FFj34YPnR4Iv
+	jYe2U0KrUyR7RwJe9zcm5s4Hth5jWONjdiHV9XG3Rje2TwF9FzSwGbG6TeoAkMPF
+	On7S8uUgIdLIqTXR3sGuXhxBace4Z9AmEoVKQ2V7fdP7Ufe1CpxRoQwuPULwcPQ8
+	kkI3cZFqlGNSLZSy15tiNsLgM=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3vyYHqDdrf_fwSg--.23458S2;
-	Fri, 01 Jan 2027 21:20:07 +0800 (CST)
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnrxUaqDdrJe5BUA--.3396S2;
+	Fri, 01 Jan 2027 21:20:27 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: davem@davemloft.net,
+To: haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com
-Cc: horms@kernel.org,
-	kuniyu@google.com,
+Cc: stephen@networkplumber.org,
+	shacharr@microsoft.com,
+	linux-hyperv@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net] neighbour: initialize pneigh_entry fields before RCU publish
-Date: Fri,  1 Jan 2027 21:20:06 +0800
-Message-ID: <20270101132006.3169464-1-zihengw03@163.com>
+Subject: [PATCH net] net: mana: initialize EQ fields before registering IRQ
+Date: Fri,  1 Jan 2027 21:20:25 +0800
+Message-ID: <20270101132025.3169483-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -65,54 +70,68 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3vyYHqDdrf_fwSg--.23458S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw17Kw18Jw1fGFy5ur1rWFg_yoW8Aw1xpF
-	sxtFWUtr47Jr1kuayvq3Z8ZF48ur1Du3W5Wry8Cr4jyayqk34FvF9agrW5Krn3Cr4vyr1F
-	9FWagw1DJr1Dta7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Ul4EiUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QfTJGs3qAe54wAA30
+X-CM-TRANSID:_____wDnrxUaqDdrJe5BUA--.3396S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1rZryrCryUZw15ZrykGrg_yoW5Gr43pr
+	4Fg34jkr48tF42v34jqws5XF15Ca9Y9F4q9Fn7GF43ur47GFn7XryDGryYvrs7Zwn3W3WF
+	yF13Za9xJF1DAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UfwIgUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RvYKWs3qBu7pAAA33
 
-In pneigh_create(), a newly allocated struct pneigh_entry is inserted
-into tbl->phash_buckets[hash_val] via rcu_assign_pointer() before its
-flags, permanent, and protocol fields are assigned.  Because
-tbl->phash_buckets is traversed locklessly under RCU, concurrent
-readers such as pneigh_fill_info() and pndisc_is_router() can observe
-the newly published entry with zeroed flags and protocol values instead
-of the requested ones, causing netlink dumps to omit
-NDA_PROTOCOL/NDA_FLAGS_EXT and IPv6 proxy checks to temporarily miss
-NTF_ROUTER.  (n->permanent is read under tbl->phash_lock in
-pneigh_ifdown().)
+mana_gd_create_eq() calls mana_gd_register_irq() before setting
+queue->eq.callback, queue->eq.context, queue->head's initial owner
+bit, and queue->eq.log2_throttle_limit.  mana_gd_register_irq()
+publishes the queue to gic->eq_list via list_add_rcu(), making it
+immediately visible to mana_gd_intr() on that MSI-X vector.
 
-Assign n->flags, n->permanent, and n->protocol on the new entry
-before calling rcu_assign_pointer(), while keeping the existing
-in-place update path (including the protocol != 0 check) for entries
-already present in the table.
+If an interrupt arrives before queue->head is initialized with
+INITIALIZED_OWNER_BIT(log2_num_entries), mana_gd_process_eq_events()
+computes a non-zero old_bits against a zeroed EQE ring, fails to
+stop at the empty-ring check, consumes up to 5 zeroed entries,
+permanently misaligns queue->head by advancing it before the owner
+bit is ORed in, and rings the hardware doorbell with
+INVALID_QUEUE_ID.  callback, context, and log2_throttle_limit are
+likewise uninitialized when the queue enters gic->eq_list.
+
+Initialize callback, context, head, and log2_throttle_limit before
+calling mana_gd_register_irq().
 
 Found by LLM-assisted static analysis.
 Compile-tested only on x86_64; not tested on real hardware.
 
-Fixes: dc2a27e524ac ("neighbour: Update pneigh_entry in pneigh_create().")
+Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- net/core/neighbour.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/ethernet/microsoft/mana/gdma_main.c |   11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/net/core/neighbour.c b/net/core/neighbour.c
-index d6e9c7c59a89..dbf8b28a6ae9 100644
---- a/net/core/neighbour.c
-+++ b/net/core/neighbour.c
-@@ -816,7 +816,11 @@ int pneigh_create(struct neigh_table *tbl,
+diff --git a/drivers/net/ethernet/microsoft/mana/gdma_main.c b/drivers/net/ethernet/microsoft/mana/gdma_main.c
+index ab942d5bfe05..5dc5ab0a4939 100644
+--- a/drivers/net/ethernet/microsoft/mana/gdma_main.c
++++ b/drivers/net/ethernet/microsoft/mana/gdma_main.c
+@@ -1071,17 +1071,18 @@ static int mana_gd_create_eq(struct gdma_dev *gd,
+ 		return -EINVAL;
+ 	}
  
- 	hash_val = pneigh_hash(pkey, key_len);
- 	n->next = tbl->phash_buckets[hash_val];
-+	n->flags = flags;
-+	n->permanent = permanent;
-+	n->protocol = protocol;
- 	rcu_assign_pointer(tbl->phash_buckets[hash_val], n);
-+	goto out;
- update:
- 	WRITE_ONCE(n->flags, flags);
- 	n->permanent = permanent;
++	queue->eq.callback = spec->eq.callback;
++	queue->eq.context = spec->eq.context;
++	queue->head |= INITIALIZED_OWNER_BIT(log2_num_entries);
++	queue->eq.log2_throttle_limit = spec->eq.log2_throttle_limit ?: 1;
++
++	/* Initialize EQ fields before publishing queue to gic->eq_list. */
+ 	err = mana_gd_register_irq(queue, spec);
+ 	if (err) {
+ 		dev_err(dev, "Failed to register irq: %d\n", err);
+ 		return err;
+ 	}
+ 
+-	queue->eq.callback = spec->eq.callback;
+-	queue->eq.context = spec->eq.context;
+-	queue->head |= INITIALIZED_OWNER_BIT(log2_num_entries);
+-	queue->eq.log2_throttle_limit = spec->eq.log2_throttle_limit ?: 1;
+-
+ 	if (create_hwq) {
+ 		err = mana_gd_create_hw_eq(gc, queue);
+ 		if (err)
 --
 2.43.0
 
