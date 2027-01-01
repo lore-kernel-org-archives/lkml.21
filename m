@@ -1,101 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.117
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798795878;
-	b=EcGty8L/lrRpHXbfUzNuAxq8YY8qfkfKd8GjyNE/X4QDWbegQ6D9Gl4F6f9Yz4dMXCJw
-	 AvGo/ddjEZRVYhSQNRwBNC5cn+MPKnW7NNsQq0QqM/pzM5CY78EVN6//zxz8x++str0Cn
-	 oP8FzzVA2AWNL/hB6b+TY5SnOa+ybOgoYYQsMdOfJeT/4xVJI+AhfVPKZpf0WxdQbIx++
-	 U7qQBt8tomQ1Lu+gmptUonv8wNtDJ5lIxcEYhOx/kZumiHKg3ZTazWpEX0RGmnS7XnXyT
-	 txK+J6IKf2ouYwf1v5pQxXzo9CgTCL4OjB6xSpAkJbGyUSwPGWBsdB3SoOwGLJ1mYmg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798795878;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=f0mH01Nj6jPnKb7t/6AEQC8sD9B+F3um7b6XZedMsk4=;
-	b=S2Wescj+bgvreM65QAWJ0HiZ1PkTEZLqc7Zq/FJrqOs1JjBqhkFOTmw+0IX9XZ2jFDtO
-	 kMLf9go/CWaB4GDuyke5GCq+8UgARr9/TTwYxkbhdxa/Q1ZQMvjn8x7qpdjeKEB6aPYEV
-	 i8PSLAXhQEx+ROzs5I36h/9/3KnXhPlw6kKPUVFlcsXppe7asnVReOi2xYopYR9y2ANoT
-	 w9y6zW+IPUoRySOeXAkmNt716UyiWt4Ivt+dU1DKU6iDqt9W0L2iQCK8M9XGEFk7vtt9J
-	 qrmnsfLXwrrTTrqoTKrneCWlK025L68M18ilRxbqWI2st0+TklWcu3miggoADvziFUQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=macqel.be;
-	spf=pass smtp.mailfrom=macqel.be;
-	dkim=pass header.d=macq.onmicrosoft.com header.i=@macq.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-macq-onmicrosoft-com header.b=FjeMtkpx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.117
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11021117.outbound.protection.outlook.com [52.101.65.117])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798796071;
+	b=GledyA2at7e7Q4Wfi+pMinnUAAojuQPXvCP/JXOevIE1RkPRFNp/0BLb+ksINsGMEp31
+	 zRzsdqROUnVfGclYzbqxnnh6xZs9R1VnI4dSmo9891DOWxg6qg80avAZffIu7S3uiBttZ
+	 v4k2e+R+n0C58yybfKTqIR1OS6WHbXcYnJ96HW6l8ZYm9zsK8oMwpt5+F852PNRrB4fUR
+	 rH9luyeOWXCmSduB3/gBeN009mZiNNdQ7B8QAIfAyjbaLvc1nELLB0+PAL5fDKGQiM4Jn
+	 63AxoLlLvHhTtzFt9dQO9olhpG0nscBN8vyJyvnmBBqt2ISlNmdoMyZBs8rnjyXQOfQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798796071;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wGUz5PrB9VYZFZBczjRKugXwZLvSgxBQeNWc0rIG67w=;
+	b=hpCl3h5fDCj45JRI42RNS7xFPPF1CAxPUrojewwEDZJqMJkOqkVUqwekwqMjkYxAKGp4
+	 6CCYZ92CZQzCDZHvroAj9O6+aJyu2qLTTJ/3KM444p5tihgcltqgDnVh6Tu/wDvtFygCv
+	 KjQqVGndXXQQpll+lD6aAZY/VNr06zU6c9DLc5GgQ9kcOigDlo0jK2JuLZL7RZKDlVf54
+	 vywpb/b6IuZ9tZfHc1GcevNRvuUQGZsJu5FHzjijCmb8KACDJAO86G1ENZG0RUK9C3tZk
+	 z239/kkR0L0/Q7/23PIxb6FShJ+m57EZZEAa8yIl99UnX/7ByMB0FciQsqnSlS6877w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lpKINTNG;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FDBD606A31F;
-	Fri,  1 Jan 2027 09:31:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FDBD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=macqel.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=macqel.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3194606A684
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 09:34:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3194606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=macq.onmicrosoft.com header.i=@macq.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-macq-onmicrosoft-com header.b=FjeMtkpx
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jKy1MeUai4qhJ8wkwPytZwBN5ZLfIGomaOFL4YQkMAGHi85JNGH5aTNpH/oUyji8dEDvwfHpCsdFk5jrdoHpV/p4epFEOCJMk8A7COToh9in2P5Cm8wVe96yGTOJ6gR2zhsQUR7iUhmDl3Au//yWzY8WiPF9ayqZlm2tAmXIm3qPRzm88JHI8jS53q/OkgcpuXL/wZ/lLLckKhsNARyQNTF/l7yRu7ssgkYR8llRQw7Tv13m0m0TBgizd9OmEEZzwA2zYebVsdm8nCQipjqbCqGEbDfNJNcOSRnpx8FwAHmV2/clAxI6Bf+M5G6OHUin99Yll/6wW+DIvJ3wH56aZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=f0mH01Nj6jPnKb7t/6AEQC8sD9B+F3um7b6XZedMsk4=;
- b=T1njOfqiy31iSxlRmTkHDfSrVKGtnw2MJmX7Eo9/9MJeOUm+2HPZSrEMcAzu53tiydL7LVP+8hEcU3TSTxTly053JpNd4n4/IKiYqOF5VTO9/g6IMOFyJ7R7EyaL2uqGOnIt4w1wYXtZrrZGWUhw7FxYO5S1/PxcvKEve3mWUrVV6hVv8mLeaTHU73aNvhy0fJWn+ZIUF4JhPX0DKmDnjk9ot1UX7e3F+tJfHZ4IVT9jNDFWY6w1YJCvWgSiiEN+lkMGklNFA23H7VgGTwbqRPYm9oA2+DN5YfU0jYrDUl/YufaBn7GZNs9j3tlOFm7QGPFRjmqT/yhvr0oeo/TXXQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 91.183.173.212) smtp.rcpttodomain=canonical.com smtp.mailfrom=macqel.be;
- dmarc=none action=none header.from=macqel.be; dkim=none (message not signed);
- arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=macq.onmicrosoft.com;
- s=selector2-macq-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=f0mH01Nj6jPnKb7t/6AEQC8sD9B+F3um7b6XZedMsk4=;
- b=FjeMtkpxAomKHKR4FW4O4hVSFAAekLzi+dXpbl7yc04AB2dnGUMe87H/3Mi1vauIjeAVbHA0qGTbLn99mSUeQXeTi7rlqdXhESlE5zuT4cxvRr6O3BX9M6cRjBpUsMlwCBL8jXtHaoSU74mrBhq4dtWhmRzWOg9YFv5xY3+o+Jw=
-Received: from AS4P189CA0007.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:5d7::18)
- by GV1PR05MB11245.eurprd05.prod.outlook.com (2603:10a6:150:166::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Fri, 1 Jan 2027
- 09:31:11 +0000
-Received: from AMS1EPF00000092.eurprd05.prod.outlook.com
- (2603:10a6:20b:5d7:cafe::2a) by AS4P189CA0007.outlook.office365.com
- (2603:10a6:20b:5d7::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.10 via Frontend Transport; Fri, 1
- Jan 2027 09:31:11 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 91.183.173.212) smtp.mailfrom=macqel.be; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=macqel.be;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- macqel.be discourages use of 91.183.173.212 as permitted sender)
-Received: from frolo.macqel.be (91.183.173.212) by
- AMS1EPF00000092.mail.protection.outlook.com (10.167.242.89) with Microsoft
- SMTP Server id 15.21.804.2 via Frontend Transport; Fri, 1 Jan 2027 09:31:10
- +0000
-Received: by frolo.macqel.be (Postfix, from userid 1000)
-	id BB96CDF00C6; Fri,  1 Jan 2027 10:31:10 +0100 (CET)
-Date: Fri, 1 Jan 2027 10:31:10 +0100
-From: "phdm@macqel.be" <phdm@macqel.be>
-To: NiBi <nibi8z@proton.me>
-Cc: "axboe@kernel.dk" <axboe@kernel.dk>,
-	"mfo@canonical.com" <mfo@canonical.com>,
-	"objecting@objecting.org" <objecting@objecting.org>,
-	"linux-block@vger.kernel.org" <linux-block@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] block/aix: bound %s reads of on-disk lvname.name fields
-Message-ID: <20270101093110.GA569@frolo.corp.macq.eu>
-References: <cY_d09jiAMqYdV_coGDeeOQLepKwzaSiVmNCLwQqVimpCq9Eqys6X7rLBgS4asNzEFlT_USPwrZvFf75g7ysTSmVYLuNYolnDlm7IvpwtyQ=@proton.me>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lpKINTNG
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386bd881d39so14616514eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 01:34:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798796070; x=1799400870; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wGUz5PrB9VYZFZBczjRKugXwZLvSgxBQeNWc0rIG67w=;
+        b=lpKINTNGY2eemAf7Sg0bN58VE5wUSLFwpd+sQUrAs1+DT/f//X7D4EoQlq76Od2Yuw
+         ptiu12mClciIQFQ2Qf53CZKhheO14Gtl3uJJxNWiehbl2uOOsqtgKL0FAVDbkOs9KkhT
+         5YAlRJLjxBBf1QVh7J1kWDNTcnXGhfjeYweUe9Vx0b9gl2Po+HLFSWw1XwoLtJn1gDzR
+         37Pwk61ML09wDKiBkRrndngKCIoa38kDuBWjaoyc7XM2wZXrW5GnZCWb5bwyQWrHgpFK
+         UAuxVsKC5ZLf3/T8IuSJ5tsMrWFyKHEX25dPL7cyasU74Wq6xsqPz/U3dWtfLmSEh6cI
+         sLvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798796070; x=1799400870;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wGUz5PrB9VYZFZBczjRKugXwZLvSgxBQeNWc0rIG67w=;
+        b=vCxEGezN60ArlC4KfGbgFef1EbVjGhUjzT80INvOu9foVvtmIy5NoF0HqBIJcnPvK5
+         bbJ1vROIKOXTB5vF+bcYoxeuQg4F9F2zC8m4tOah59kd/LZKjZ+DrWN3+Wk37mrCYaUW
+         7+rqxDkt4LX6D68qfnejPZx4mxtdwHhnOl5cTPfHhJnvLUuQ9SYBuFqGjL2fuIdR7nl7
+         ZbRQ+5oBQrr0ZHN5OcFlUZeVeSEixpCVx4De8JmZNXUIzGVXyLqOIiWAzuvCWTmld7Ao
+         Z0gB3cM2rnnDGBFzHKFud7cxPk+tSqg6SQ95uYYwMelmpgjO1ETLcpcK4Bcx1COtVPI7
+         VhOg==
+X-Forwarded-Encrypted: i=1; AL+hErEgTiqMbC69//FRgGvvngeQ1DM80XV6v5qMzSc23yzEsuQY/RCi/NudxfFtvXNgbuwu6zUg25MLUlIWecM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3kGrLMlrzbie8/hb9Q2WmBPOHblfwbvoCE5gCM9KkdW9fSP0H
+	FMEyy5TFTlW/NPYL6YO++sM3RRa+kmEOGwAU5XFLoGR8HYvHtqQ/UAui
+X-Gm-Gg: AZFdTZcjKEewAKljFLhPjJ7J213mb59NxBAA4lsWTSaL/+yShoWUcfEa9OOjKzUU1wj
+	OZyMGb+f558YzPyMylFfaX/wXp5FHfzIOu02z9+Z+aXtSH91zLg547a/8vCne3nWd/Qy2j3ilCl
+	eHEAEIxGFOIb/6c/VvPuspQ/j3IicTNHp3Cm9x/UA1S5g0cZKiz3IoZShe61WWMMUXo1HheO/lx
+	qFPN7yNNwI09jFld3YcURbIPgzRsAGEX5o0bvWy6rRKeNPgRBKlALBE+YbeANUXnEIF2XzhtvZQ
+	8XMz4fcwTFXKVbqtndNioWveOMbXtz43ShJuKvQyvt4mQ5OEOLKgPkCPE8n3dEW3GjTgUT/xi+4
+	U9/Sa12yKGpRs/JH5AUAHBawfWFsL6ijv/mPh0g06bJXjhT0wdgZQaB/YnuvCdHWKkTSSL86rc3
+	uqG4B8KmCtRbgBX9Um84bu5h3Pt9gU72W567PGQHT6w4t6du+ObCrBB+NQxQ3qb9ii2EfjBNMt3
+	0i0FxqAyc8/zsTBU6Yj1a6sINhx5xrrYXdunslkhNBojKwTFabeduyxkZKKt18pPihSiy2Pd0ut
+	gNT0czzkV+GwLIX9g1CzwmbQWbJoWho+sYg8QjkWyrzAiin9CvmnDFNG4DFpLfziCF4=
+X-Received: by 2002:a05:7300:5b83:b0:38a:55e5:5aa2 with SMTP id 5a478bee46e88-38b27893c5amr47221387eec.13.1798796069576;
+        Fri, 01 Jan 2027 01:34:29 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm81897232eec.8.2027.01.01.01.34.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 01:34:29 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Masami Hiramatsu <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: Seokwoo Chung <seokwoo.chung130@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 0/5] tracing/fprobe: Support comma-separated symbol lists and :entry/:exit
+Date: Fri,  1 Jan 2027 16:34:17 +0700
+Message-Id: <20270101093422.1854878-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,117 +101,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cY_d09jiAMqYdV_coGDeeOQLepKwzaSiVmNCLwQqVimpCq9Eqys6X7rLBgS4asNzEFlT_USPwrZvFf75g7ysTSmVYLuNYolnDlm7IvpwtyQ=@proton.me>
-User-Agent: Mutt/1.5.16 (2007-06-09)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS1EPF00000092:EE_|GV1PR05MB11245:EE_
-X-MS-Office365-Filtering-Correlation-Id: 526b02fa-803d-47a6-b86f-08df67e9f8d5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|261223233116899003|82310400026|376014|18002099003|22082099003|10067099003|261028144727099003|261009223027099003|261009221227099003|261102123227099003|261021123027099003|261022075727099003|261022115727099003|261022105027099003|261021121427099003|261026121527099003|261026140227099003|261021135927099003|6133799003|11063799006|56012099006|14776008|75936004;
-X-Microsoft-Antispam-Message-Info:
-	1CLd2YNwdsVYKfH2UBu8gvMNFLQHg7UUDbIqWC0H4xP+VNsT4qtsi9M8DIzlo4RK6u96y8rpdEfXwd+V4Gegfg4iOLaAgt6eAqpAxF2Ite0b1ZUWkGxIXi4J9Jdsbicv8eBNq1s/kAwEiIxV6nvXQ0VXnekLvB0gX8CYHsqTUkvloemLShjsN76tTf6chm36tILYJLBR6NP+Af1yV0HH2L9ZsiSWpHyaGT4+eG61GVlZjXq2R8puBuS1jRQYSSCm8zlNVbRyduGGiDqe+NyefQPPjKJM0V67yE91AB0QepqiYsFcq05ORouvUKQHCZscYXO/tzNz3TYY2iJItuyBDYDeM9Dx1xUb6IJ3jzhhDsiifcrdt3OMtlKE+hz+3Gtfrj5FOUmukYNLnMbHL/iH4OgXoru/EicLMZgzCpqWocfexK8Z4l/eVqPgF/YfiNvGG395xISYYHEx5Ip284TbmlGvE7Ce66xdcTOWhkXBVwgyrcD3udG8YsYqaSErvoz3kqGrlPGV8XpeflWndqN3eS4XjvMGsrzee0UEPb+3Mphp8bmrUiBi2FrEeYbbwRvA3JUN5Rc3ryTm4KwSHPs8MqO3p35hEuKRKPciSOqRpdLQhG9V8qFF4XHLA6UbelmCYUvsRKMh3X1WZXDd3uEUl4lMEVG3e+C3t2614jktNAgowymXm6oOKeAmfpZmwwb6mZa/B75m+qavLy1jqtkzjGLjZZ/XqeDga53O2vp01vE=
-X-Forefront-Antispam-Report:
-	CIP:91.183.173.212;CTRY:BE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:frolo.macqel.be;PTR:212.173-183-91.adsl-static.isp.belgacom.be;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(261223233116899003)(82310400026)(376014)(18002099003)(22082099003)(10067099003)(261028144727099003)(261009223027099003)(261009221227099003)(261102123227099003)(261021123027099003)(261022075727099003)(261022115727099003)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261021135927099003)(6133799003)(11063799006)(56012099006)(14776008)(75936004);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	MC3uw5dSNNbvf7pfu0Se8ScMkPFLudpVgN7lulZ+Gj2Yp4CE83A4oUw+2uySgOWNhZSXG69pe4WYtuQDvtHipav4KQ80vDqpfCPy8QCR0QEqjQW4jBZ/jfE1tJF1k4uVN31tgeEtp+fM5ec0EIz4C55TO8RhtQbKRs2WFtJWBKQa3SwTZEVeJTsE9gjTzvIcmWGNruosVmNZIjnKV/ol62QFg6dV7LE+nmCowKeIgCIbRD4MsdO9fZLDPikQn9ZN3CWaC3NQatQ7FAGf0BQi86ze2CcSwCzfF+76lJqWH0bX32qPpJtV6Duo/O34PJCWsoRcD6rhsEwzA2u62tltPmPEyIxNgA+Kb7Di+SW6NBimKMc7LJV70syr+V7HjOaLr9EEm+6ZBVVcmF7lbMiunRxxwdZYNR3htf9O8WySqP+BrmrfuJpmoxOLMgNazb4+
-X-OriginatorOrg: macqel.be
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Jan 2027 09:31:10.9061
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 526b02fa-803d-47a6-b86f-08df67e9f8d5
-X-MS-Exchange-CrossTenant-Id: 5541087b-384c-4066-992a-42aa5fe171eb
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=5541087b-384c-4066-992a-42aa5fe171eb;Ip=[91.183.173.212];Helo=[frolo.macqel.be]
-X-MS-Exchange-CrossTenant-AuthSource:
-	AMS1EPF00000092.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR05MB11245
+Content-Transfer-Encoding: 8bit
 
-Hello Nicolas,
+Take over Seokwoo Chung's fprobe list-syntax series [1] per Masami's
+suggestion, rebased onto probes/for-next and updated to address all v6
+review comments.
 
-thanks for your patch.
+Extend the fprobe event interface to accept comma-separated symbol lists
+and wildcard patterns with ! exclusion prefix, and :entry/:exit suffixes
+as an alternative to %return. Single-symbol probes retain full backward
+compatibility with %return.
 
-Actually, there is already a more complete patch waiting for inclusion at
-https://lore.kernel.org/linux-block/20260712221946.GA28524@frolo.corp.macq.eu/
+Example usage:
+  f:mygroup/myevent vfs_read,!vfs_write,vfs_open:entry
+  f:mygroup/myexit  vfs_read,vfs_open:exit
+  f:mygroup/mywild  vfs_read*,!vfs_read
 
-Best regards
+Changes since v6:
+  - Reorder "fprobe: Support comma-separated filters in register_fprobe()"
+    to [1/5] and drop the forward-reference paragraph from its commit log.
+  - Add [2/5] loosening the README requires string in existing fprobe
+    selftests before the README update so bisect stays clean.
+  - In [3/5] (trace_fprobe.c):
+    * Place filter right before nofilter and keep struct trace_probe tp
+      as the last field of struct trace_fprobe.
+    * Remove list_mode (use filter || nofilter instead).
+    * Rename parsed_filter/parsed_nofilter to filter/nofilter.
+    * Move the $retval check back inside parse_fprobe_spec().
+    * Report NO_EVENT_NAME (instead of NO_GROUP_NAME) when event name is
+      omitted for a list or wildcard.
+    * Pass filter/nofilter ownership into alloc_trace_fprobe() without
+      extra kstrdup().
+    * Preserve full symbol string in parse_fprobe_list() (parse on a copy
+      so dynamic_events shows the full list), reject exclusion-only lists
+      and empty tokens after !, fix error offset on trailing commas, and
+      preserve BAD_ADDR_SUFFIX error reporting for invalid %/: suffixes.
+    * Remove stray trailing whitespace.
+  - In [4/5] (fprobetrace.rst):
+    * Document (SYM|PATTERN)[%return] for single target, require EVENT1
+      for multiple-function syntax, clarify EVENT1/SYM, and add PATTERN.
+  - In [5/5] (fprobe_list.tc):
+    * Add wildcard pattern with exclusion test (Test 4) and drop the
+      obsolete UNSUPPORTED note now that [2/5] fixes existing tests.
 
-Philippe
+Testing:
+  - Compiled kernel/trace/{fprobe,trace_fprobe,trace}.o with W=1
+    (0 warnings).
+  - Booted an x86_64 kernel with CONFIG_FPROBE_EVENTS=y and CONFIG_KASAN=y
+    in QEMU and verified all 25 test assertions (list entry/exit,
+    explicit :entry/:exit, wildcard with exclusion, legacy %return,
+    dynamic_events output, and all negative/error_log cases) pass with
+    0 KASAN splats.
 
-On Tue, Dec 29, 2026 at 11:49:43PM +0000, NiBi wrote:
-> The AIX LVM partition parser reads an array of 256 logical-volume
-> name records (struct lvname, 64 bytes each) directly from disk via
-> alloc_lvn(), with no guarantee that any entry is NUL-terminated --
-> the on-disk format reserves no terminator byte for this field.
-> 
-> Two call sites format an individual entry with a bare "%s" (no
-> precision):
-> 
->   - seq_buf_printf(&state->pp_buf, " <%s>\n", n[lv_ix].name);
->   - snprintf(tmp, sizeof(tmp), "%s", n[i].name);
-> 
-> In lib/vsprintf.c, string_nocheck() scans the source for a NUL byte
-> regardless of the destination buffer's remaining space -- only the
-> *write* is bounded by the destination, not the *read*. If the last
-> lvname slot (index 255, which sits flush against the end of the
-> 16384-byte kmalloc allocation) contains no NUL within its 64 bytes,
-> both call sites walk past the end of the allocation looking for one.
-> 
-> Note that commit d43fdae7bac2 ("partitions/aix: append null character
-> to print data from disk") already attempted to fix this exact problem
-> for the snprintf() site, but copying through an intermediate
-> NUL-sized buffer does not help: the unbounded read still happens
-> during the copy itself, before truncation. The seq_buf_printf() site
-> lost its own (equally ineffective, but present) protection entirely
-> when converted from the original snprintf()+strlcat() pattern.
-> 
-> Fix both sites by giving the %s conversion an explicit precision of
-> sizeof(name), which actually bounds the number of bytes
-> string_nocheck() will read from the source, instead of relying on
-> the destination size.
-> 
-> Fixes: d43fdae7bac2 ("partitions/aix: append null character to print data from disk")
-> Fixes: c2d466b9fe19 ("block: partitions: Replace pp_buf with struct seq_buf")
-> Signed-off-by: Nicolas BINAND <nibi8z@proton.me>
-> ---
-> Reproduced under CONFIG_KASAN=y: a crafted AIX-labelled image with a
-> non-NUL-terminated name at logical-volume slot 255, attached via
-> losetup/LOOP_CONFIGURE, makes the kernel read past the kmalloc-16384
-> allocation into an adjacent freed page, reported by KASAN as a
-> use-after-free in string(). The same crafted image no longer
-> triggers any KASAN report after applying this fix.
-> 
->  block/partitions/aix.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/block/partitions/aix.c b/block/partitions/aix.c
-> index b01b2c62162d..159f98129e79 100644
-> --- a/block/partitions/aix.c
-> +++ b/block/partitions/aix.c
-> @@ -272,7 +272,8 @@ int aix_partition(struct parsed_partitions *state)
->  				put_partition(state, lv_ix + 1,
->  				  (i + 1 - lp_ix) * pp_blocks_size + psn_part1,
->  				  lvip[lv_ix].pps_per_lv * pp_blocks_size);
-> -				seq_buf_printf(&state->pp_buf, " <%s>\n",
-> +				seq_buf_printf(&state->pp_buf, " <%.*s>\n",
-> +					       (int)sizeof(n[lv_ix].name),
->  					       n[lv_ix].name);
->  				lvip[lv_ix].lv_is_contiguous = 1;
->  				ret = 1;
-> @@ -284,7 +285,8 @@ int aix_partition(struct parsed_partitions *state)
->  			if (lvip[i].pps_found && !lvip[i].lv_is_contiguous) {
->  				char tmp[sizeof(n[i].name) + 1]; // null char
->  
-> -				snprintf(tmp, sizeof(tmp), "%s", n[i].name);
-> +				snprintf(tmp, sizeof(tmp), "%.*s",
-> +					 (int)sizeof(n[i].name), n[i].name);
->  				pr_warn("partition %s (%u pp's found) is "
->  					"not contiguous\n",
->  					tmp, lvip[i].pps_found);
-> -- 
-> 2.56.1
+[1] https://lore.kernel.org/all/20260205135842.20517-1-seokwoo.chung130@gmail.com/
+
+Cong Nguyen (1):
+  selftests/ftrace: Loosen fprobe README requires checks
+
+Seokwoo Chung (Ryan) (4):
+  fprobe: Support comma-separated filters in register_fprobe()
+  tracing/fprobe: Support comma-separated symbols and :entry/:exit
+  docs: tracing/fprobe: Document list filters and :entry/:exit
+  selftests/ftrace: Add accept cases for fprobe list syntax
+
+ Documentation/trace/fprobetrace.rst           |  17 +-
+ kernel/trace/fprobe.c                         |  30 ++-
+ kernel/trace/trace.c                          |   3 +-
+ kernel/trace/trace_fprobe.c                   | 209 ++++++++++++++----
+ .../test.d/dynevent/add_remove_btfarg.tc      |   2 +-
+ .../test.d/dynevent/add_remove_fprobe.tc      |   2 +-
+ .../dynevent/add_remove_fprobe_module.tc      |   2 +-
+ .../dynevent/add_remove_fprobe_repeat.tc      |   2 +-
+ .../dynevent/add_remove_multiple_fprobe.tc    |   2 +-
+ .../test.d/dynevent/btf_typecast_accepted.tc  |   2 +-
+ .../test.d/dynevent/dynevent_limitations.tc   |   2 +-
+ .../ftrace/test.d/dynevent/fprobe_args_vfs.tc |   2 +-
+ .../ftrace/test.d/dynevent/fprobe_list.tc     | 116 ++++++++++
+ .../test.d/dynevent/fprobe_syntax_errors.tc   |   2 +-
+ 14 files changed, 332 insertions(+), 61 deletions(-)
+ create mode 100644 tools/testing/selftests/ftrace/test.d/dynevent/fprobe_list.tc
+
+-- 
+2.25.1
+
