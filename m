@@ -1,83 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798786424;
-	b=sm2FwqTlBeFIytm4TYmy6AW4vLaQoxk9qQucIRCS1QlpaDSzv1U4sq/RoJNXaCaXVDSu
-	 +NdNoLLFl9PKzlgV+kC3C5bXYnwd6sgjPW3Z2vD059TVugngH3orfDHfsnhX5OuGOpQBs
-	 2uVnhHNgvyC8V8VsH2EtiT5NReroELatQ26XNum1tP9bouTKdq8dg9QJwINL9vutD2cRF
-	 xfN1o4lvqEtp7rg3zOxvSYnnSuEZSZYlynBGPpMhyqO/Zc38PQ0dMvR2rNpV8Vdbp2fLO
-	 txDDizRaILMxUSjHTn5Pap7dE/jo7jH86k9Kg9yCuqsslmgoQjZrlMGFTILKm1o3pIw==
+	t=1798786597;
+	b=YSPiHJBXNUbFF5p72u8BLRUmXGMR0aWpGfCiq0eJ/z/VMbYNcs0p374U3YuZL7XQabMJ
+	 dZE7Mdp9UTTJVS35XCgxGrKziFqZDHptOBRRw2lI4enuFGDTPsylsr9FL3u9RnzO7/2Nh
+	 ausMa/Xxy7lbY5C1sS9Pvdb5E72VQhWCDy9iG4KTiVyyvs64TMginOavsKwXNxEp8jT7g
+	 BXWbCE651Dy/wje4kAyK6sHuFkhspnfvO8QtSMY7nB4gHC8oN7omruYSkf7OciFiqIp9y
+	 xxzueSHNaiOxf93MSjuXqaSQPXW3Ws90Zl20zdPbJ8FyL3JNqaBGoN0VTSkCA3KEPTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798786424;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
-	 X-Spam-Flag;
-	bh=Zp6FQ1d5tS1kls6+yGj2pTOxQqxlOOtCbxDgSx/ZVL0=;
-	b=YdBwJiuChBrRyioeXgkONAAg/8D7NvTTUJMmm9J/5/dWVXTyjH/wDkROEVJ1clEpLgtv
-	 41mxnx8C8/66oVeESyb5hxRHq6M0fSsRSVazHu3EYwRTWpNoLWTGKYGzVezqjNO8rg61Q
-	 Az+ncCaVEkq6zt2vdBvr7wOFGi89uZhQIBRfGSIjBBvGuRCTrvTEQZ/HBMlDEk9m+4TiB
-	 XQ8Lp7vWrBr8CTf+VKps1yeK6BtM+/qJwW10Htnc7dwcUqgv344XVD8gPUgQWjXTQrGDn
-	 WAAuQPC8aHy+nSmtM5bIUzwq2WtUA9dWOautv3vH3JoENgmh5tNXTtdZBUrsva6BnQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798786597;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1yQwNpCBd7PXrjK29Bx47srgl+JbdyPQ5yvDOoWjlxk=;
+	b=nFhEssVkMkQA16WDUvSsaob7r7lOMFEGHjUJb9Gz9nTTeyvdlMEodaPpM7V1Oe87XxUj
+	 71YoCCBu+mApU1RIEzgVMDWGT4o+fF+bFGiiqyYb6v9UJs930NJY6O+H26Ts5/3kq9ylw
+	 mcakPxyqpGThfJJIYlIjF5FGMk1QxdNnrjWFltj8jSrm6TLI0s11loLapKR4HTLN45Izn
+	 Vb0Z1N0EIufdCBDkywtR7yJxeEomxzr6nAbuOXbwkdCb9gBgLtD2UwcRCWqomFAzYRt32
+	 DByxZHk/0dWoeTerI6NY5zBh/QyqGkq1TTjJhgI/LY6mmeQ1P4VD/4PVP8nbo5oIZQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=ZjYUgkQb;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=ZjYUgkQb;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L0E2JsPO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0041A606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 06:53:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0041A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7E9606A31F;
+	Fri,  1 Jan 2027 06:56:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=ZjYUgkQb;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=ZjYUgkQb
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id AACA621C4B;
-	Fri,  1 Jan 2027 06:53:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1798786421; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=Zp6FQ1d5tS1kls6+yGj2pTOxQqxlOOtCbxDgSx/ZVL0=;
-	b=ZjYUgkQbgTKOenQkzlnY6RcQCvA66fm70K6OmfHbj/eLFSChyS2AdJxhPJPk8LTHkreOMu
-	t8H40KSZpcO6QXVAYWRymM1wjImqJKU588B1Fu8qoCEHrevHLVMz9crA5rM+9cYe+bG/wF
-	z2mCbGmm/YRwgYxUBGsPG01USGv5Bl8=
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=ZjYUgkQb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1798786421; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=Zp6FQ1d5tS1kls6+yGj2pTOxQqxlOOtCbxDgSx/ZVL0=;
-	b=ZjYUgkQbgTKOenQkzlnY6RcQCvA66fm70K6OmfHbj/eLFSChyS2AdJxhPJPk8LTHkreOMu
-	t8H40KSZpcO6QXVAYWRymM1wjImqJKU588B1Fu8qoCEHrevHLVMz9crA5rM+9cYe+bG/wF
-	z2mCbGmm/YRwgYxUBGsPG01USGv5Bl8=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 46BE513419;
-	Fri,  1 Jan 2027 06:53:41 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id QxZtCnVNN2uOTgAAD6G6ig
-	(envelope-from <jgross@suse.com>); Fri, 01 Jan 2027 06:53:41 +0000
-From: Juergen Gross <jgross@suse.com>
-To: torvalds@linux-foundation.org
-Cc: linux-kernel@vger.kernel.org,
-	xen-devel@lists.xenproject.org,
-	sstabellini@kernel.org
-Subject: [GIT PULL] xen: branch for v7.5-rc1 2nd batch
-Date: Fri,  1 Jan 2027 07:53:40 +0100
-Message-ID: <20270101065340.361769-1-jgross@suse.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L0E2JsPO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5E021F000C4;
+	Fri,  1 Jan 2027 06:56:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798786597;
+	bh=1yQwNpCBd7PXrjK29Bx47srgl+JbdyPQ5yvDOoWjlxk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=L0E2JsPOVhaJUz82lx/yG4dksY1sw7uPeXyuYylnEXKNbnvXA3wR3DwaWMYc0GrUD
+	 CEYdMGqM7CtmWDu/YM75O3km9vl5W19p2HtjFRvGMOpeg3FiD6zI57wuOjBR8MMKZt
+	 KH90K9mae94WCsLtsWcfVTo6VynaoYYPaaxEGRYw=
+Date: Fri, 1 Jan 2027 07:51:38 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Subject: Re: [PATCH] tty: n_gsm: shut down timers before releasing DLCIs
+Message-ID: <2027010101-defrost-uncle-6972@gregkh>
+References: <20261231202956.3226757-1-0xbeac@gmail.com>
+ <20261231214632.3341743-1-0xbeac@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,74 +54,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:dkim];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	RCPT_COUNT_THREE(0.00)[4];
-	DKIM_TRACE(0.00)[suse.com:+]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -12.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: AACA621C4B
-X-Spam-Flag: NO
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231214632.3341743-1-0xbeac@gmail.com>
 
-Linus,
+On Fri, Jan 01, 2027 at 05:46:32AM +0800, Yuansheng Yang wrote:
+> Hi,
+> 
+> Please drop this patch. As pointed out in review, shutting down t2_timer
+> early and reordering timer_setup()/tx_work cleanup introduces locking
+> and UAF regressions and requires a broader rework.
 
-Please git pull the following tag:
+Please don't use a LLM to send emails like this, there is no context at
+all.
 
- git://git.kernel.org/pub/scm/linux/kernel/git/xen/tip.git for-linus-7.5a-rc1a-tag
+Also please point your "tool" at the mailing list archives for why you
+should not even be looking at this file :)
 
-xen: branch for v7.5-rc1 2nd batch
+thanks,
 
-It contains another batch of mostly minor fixes for Xen related drivers.
-
-
-Thanks.
-
-Juergen
-
- drivers/pci/xen-pcifront.c          |  4 ++--
- drivers/tty/hvc/hvc_xen.c           |  2 +-
- drivers/xen/gntdev-dmabuf.c         | 34 +++++++++++++++++++++++++++++++---
- drivers/xen/gntdev.c                | 12 +++++++++---
- drivers/xen/pvcalls-front.c         | 12 ++++++++----
- drivers/xen/xen-front-pgdir-shbuf.c |  9 +++++++--
- net/9p/trans_xen.c                  | 18 ++++++++++++------
- 7 files changed, 70 insertions(+), 21 deletions(-)
-
-Andrey Misiurov (1):
-      xen/gntdev: don't unlink another thread's map on -EFAULT
-
-Edwin Thankachan (1):
-      xen/gntdev: split dma-buf segments at bus frame breaks
-
-Mohammed Alquraini (2):
-      9p/xen: don't read the ring order back from the shared page
-      9p/xen: don't read the grant references back from the shared page
-
-Yuho Choi (4):
-      xen/front-pgdir-shbuf: allocate the page directory with alloc_pages_exact()
-      xen/pcifront: Cancel the AER work after unbinding the event channel
-      hvc/xen: End foreign access to the ring page on disconnect
-      xen/pvcalls: don't trust data grant refs and ring order from the backend
+greg k-h
