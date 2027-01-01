@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798825660;
-	b=wXsWtmZFJAPkxbi6q2OdPFSRXkQdqdoEsiEfKYJQ8vqsXxWnZbSoMjDYlog2R7Mk7c7J
-	 m9Q+pBYI8U2y421Y8KMIag5JXvkt9ke9lvBnUhQoJowMSu/XvqiQXlxhEBiWAqfOQcWLc
-	 FCtezxD/uuAkyOZRXaV6iEnnVe8O9VSPhX1epan4LIBh4NFBrekoxIf1wDH48QTicHPB6
-	 gQvaAPGV+Wqq6C3Wv9xF1ifrnt3go2I+r8q2DPXOqkiRXGBYWlMJq17nBukECEY2uizqI
-	 e6BAisnQFaUlnAZD3A2VfwXk3UKXyeTAsFdDkPCFwX21wdb1hFKSdZafSlAYa3W1E2A==
+	t=1798825671;
+	b=YClZdbkosCKG/b1no8+5yIoNfv/AicSLw9LbrDho8yw2rl8vHFqBB4Lvmo9uwYeFfNc6
+	 GB2fBf6CoxKtbvgZ3if3pJaIclz3QRfOcOCI2iz3EVCLusCVJW8zXgV9i64jOLw9zLkBu
+	 TW/V4nFO755riQ76QW10sJyBswvP+fabEziC2I3HW86KZ1oVl3XolzLPCEjiwMWuDcu/u
+	 X++V+pNatrN0Q6ifyXUzlgY6bQaY58EDgROmGL3EfpDvGTd3BsTsRWqtSiC6NH+7Am2qu
+	 JeHqcCs1CZKmlvlOMT7y1KtJqXrPJWgp0ioRGW/xIqrt7M9In3QhA+jhn9/gTY/AZzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798825660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798825671;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AXvbIRl61GhHqBCMN0C1QuBhuhxo1GTroMIhCzn6iJY=;
-	b=dJYHvZ6ulm4WjgHFQb3U7pKIB56tE9S1AQue4g0Ji26mM4mT4rIGbeaURMh0+wGHsuHt
-	 rzXX0z1sQR9IswbyNfLa9ElBJBY0lkUttGxRSWJPf7Xi+Qgv/L6L0emiyqFwoXsFgOKhy
-	 mowWJproAcB720GkmZDumVrtX8hGgOk9Y8NfbJVHNk0pFn3ICGiFrIEHh3RnN0cgNviA2
-	 64Ssi6u05uBXldeeTCnAAaU93/8zoJ6IDE16O6rKm9KZyfwWKVjWwwXL2Yx3eUhCilKyf
-	 zg+Efm3Ns9hjw0RQxRAaRr0EVznE/rPl3shlpjXdQC9QWK29u0XJtOjuR37gNwrm4lg==
+	bh=3WuLDDwlYvMHJQMJKhbutYGo6ackS+XF963a5FPvnuA=;
+	b=dCwaPFbC/qZXF92Dt9IjcJOdyg5hUeS8iswXQc84no0FEqFaWX+6Xk/IJMBwhk+sy3HR
+	 LFejJOjgoLdFUOy2gnILD4S4y4irxVkWu8+h4TgbjyF+A3WPS1+H/gHiIKCdmf5a4Qbmk
+	 +mdCf2uUJZQmadufsz7yXKm+ipXVt3hMM8xhcotXt/NlTn6w8OyO+LrJmnb1PEQxt7gkV
+	 YZmWz0RlJFcw0bKTbmV2QLJCx3Bsrg1fBEQJu97ADawkYhYteqaSLw4q4oclXtSL21LQL
+	 906Jbo1SjmTEwt1I93qhZAXlAxN1iYYoC0VN0nvmgR++DIiIA74I68eiWyFqJkeaviw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HZdlVJOE;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G5ZMHO3F;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A26606A68F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 17:47:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2A26606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE5D606A699
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 17:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BE5D606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HZdlVJOE
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so63728765e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 09:47:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G5ZMHO3F
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so45411845e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 09:47:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798825658; x=1799430458; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798825670; x=1799430470; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=AXvbIRl61GhHqBCMN0C1QuBhuhxo1GTroMIhCzn6iJY=;
-        b=HZdlVJOE16t2E0OtiEzSdyVguYb6BFVmHfTg8j5wWldwnTJAObxpk33YQfuYO+oQTU
-         ummeC3mRQyjCks3WEZL6HW5+I80PDcHS2QJHfy3yERs9LFIjNjldTSwJjT0JbyLNW4ep
-         Ifiw5hBQBTU+rs8PMadmm58+DAwF6OE60iMkuFLsaVivPud1QjA0KoGvowC0rGuo5EvB
-         +MCuI0znMZTQ1AEND6aVC6Mrbit5gPmXFVy02aTTbhD7rMgYbT/K73m9oFu2gol+Lf+l
-         ja6YV9cqcULRG4mYpHeC45S7w8qi16+8EOiVxpxyKmFx0r372nhdhAIPNLQLlitF0iNw
-         bVCQ==
+        bh=3WuLDDwlYvMHJQMJKhbutYGo6ackS+XF963a5FPvnuA=;
+        b=G5ZMHO3FdfCNMOtQ8PMaEJDmGwr8j1//AAYFK8h+EHDDPL9cCPz3K1PoDrx8HDwj1Y
+         oeI96EHvqI58GpJZRYAnttor4fxf0rskyBCPYZBuAPRGjLSW0/yqs/9HWw8eMGodhkVi
+         Ac5CUBa/s416OliFQOECNlB9wzA1rQTJozzByejOW+8f0ZC/c3vsN2aBLzdMhLASGXVP
+         IK22eJf5f/uCSYUeE8ui527sMMz/kkG+Z52lHsolHfPTx9FPaiHNp7S/yYzbZQYmMfuR
+         w+q7cQ4ljk3kcAlbceFKQq/kd0dIwDErym3mPm1FpNNAyiBQKQHIkxSHSLv0tCeiGrrv
+         XIwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798825658; x=1799430458;
+        d=1e100.net; s=20260707; t=1798825670; x=1799430470;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AXvbIRl61GhHqBCMN0C1QuBhuhxo1GTroMIhCzn6iJY=;
-        b=bGIIo+/y1K3oh5J6i/tTbKZECTjOeEIsdkYT0/Rdpt6bUqz0hkTOtpGEN8YGdMk37n
-         5pME4M44TBoRFl2rk0Wd6gzoOLlAqXYmo23GFKVzroCPgCxsZf/9SzU84gnoIsyjrJXL
-         T+QMGxG6/IpA1OvZA0etnpMuglx+V2c144nN2E5WOofTgvyqm933B/3Ww7Cg/RdhoFH7
-         n4fU730gN1clUEGKDF63L2bfxzQ65Ifs+N+Fq2CayQZsr6/1rOdCoM/1qWlWrl4sFotf
-         DsCg1Q1vgOqp/fJOxaidK+Vlfi1GrFMsRRnFyXL8IAJaXwZqdNOvj0j07/RaM/D72j6E
-         WNBQ==
-X-Forwarded-Encrypted: i=1; AL+hErEF44G+fNVzRHNFot0GQZMpEbyD6rzBxUlm0IypuFReMIoXBcA91kbiYin+reUHBjSU3zfbvfb7o0k6t8o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWrszRij0asTG1R0o2ClGuyPGmO74G37CtZGcdovUA56DAhqQi
-	hHAQX2ohNxNiKOhQ4F+8ffh2/dxZX9vgyMyhuhkA2QQXDI9ir8vtXkei2tpHkMtKRdM=
-X-Gm-Gg: AZFdTZfiWmlTEQY+vnw0rUiP4R/7EYVSwm3AWpFdj7q2o0J0wwGZ4uti2wsmwrEJdXn
-	jQa8pwVrrQ4ePfj97KKGjVu7jsv73Jx7rVKJGxL2k7KdCjm0h+Ib5nMNAdG+oTUkPWMd1lNwxbW
-	cuctm85nuc1ayyF5xT8qJ6jLWcL66kN6ch+hDkclFAITqGGGtutiXi2YPY51b/fmmpF0HEK7mOx
-	tIz1wDw/EFBvjyX8Jjc3DvggrAelq9DE0jWRea1G3m2YT3Pyxndu0FlWkOfSTKdmLd2nw/mRgRI
-	rkOnnB4R3uS1p8nIOzm/3E7zOXKX/QlcEhw5SMXZSJI8Xa9nj4t/5ZFdvaLOpHdFIDNFFuZWSgz
-	qr2HY9hvMZx2j/e6Rb0B/I4zuWtdL713bmFIMkAIE9oACALxNmpemDJNIWRbt12t0E/eZ682/E8
-	TaunxOMUUaMYNFJ3xRXt1ADYQsn7m77ZRjpcMZJUzMui+k9rDoZQYa8umxuZt8HeOvjvgcnlhjn
-	R6SZcpMaU35044Vn00pEJiLpL/+1SYVH0XMzs1nvPTHZj/1NYEGqXZV87xksyqqnKfNYPQVkWkK
-	JbQ8erTL36ouRxP+Mn4vlDe5T++3fOBwEwbGdC5pFZ8RuDEBxvRS+r7Sg5sh8GgLtT7SbTMwgmu
-	qusB7a8O2cUivfhbN+LI=
-X-Received: by 2002:a05:600c:4e41:b0:4bd:8bd5:f38a with SMTP id 5b1f17b1804b1-4bdcf892644mr474552715e9.10.1798825658055;
-        Fri, 01 Jan 2027 09:47:38 -0800 (PST)
+        bh=3WuLDDwlYvMHJQMJKhbutYGo6ackS+XF963a5FPvnuA=;
+        b=pBBQK6ioOzlS5Y+iqtmUWIE/m4b1x85/DoNQovQbEPwr5vUi6JI9Cpa9+uE+HN3Qmg
+         /7rlAALNinxWIo8vB3fbHQ+aNbp4OhvGLF1OsgMM44YrVUcbEYkZcaBxxKY2LqsBDgs6
+         8d7zN007XCIvSZHYskmJJBV49xobta+PxKvjjlQB11yfv8WKvxXiDZeHebQqURDsTApZ
+         4Ktpv77ZRq+MW9h0XGAX/2rd+khoeW+JwYoKYAu4Va+GF3f7DC//mpkfgnOfcDQliEWj
+         +hDH+pyx1AtZ/n6nyIfXk+nT7KxWFggc0kF0NRndmIZCHDbGyYgYvOMUmk3Ro0Y+6rfO
+         9Y1A==
+X-Forwarded-Encrypted: i=1; AL+hErFFv70FwhGxiB4PneZ+CUES10nPXfl52udpj7IDixosIjK6nDJd1zfb1lIZ0XDVXy8PZuxW5ZCUsgQqehM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH91imo0hK7MZr6ElrgzlWcY+8sxFRLVkbEwcCYx3/d+WSVAw04
+	G1+dVYCn+bdqvof3WFzmLOdry9UkIN9vAsznJxz+d2NyL1r3c9SYEOPD
+X-Gm-Gg: AZFdTZfaueogqtrDXmHLP1Kr1O03WOv3P2FIqcik05nir55AzcXtC4rPzEQc9XgMUlB
+	aHxHaRJopgQMhn0Pbc0zNP92nnx+0po3j+RmZNvNz0VKLCsGdtijOZYPvVF1SM4sZAYAQHbH47j
+	7ZkVJuByqckzWg4so3Z9sE0lZxlVs7+chAEjDZ4NutakiEnbeMZezy0l+wFioHDUVMQhE4NdTAN
+	qeQReTWdI4bOxzzySLOmTy3YD5+YPXZWbc9DuY7hzzmnkEoxDwR5QGkYaOA08BwyWvVqF9S6utY
+	0VJ8RTP/4hqqGIUaTjS7fexnFXKK5ksPglXEfSZUu4NuTzbOARtd6MdrDhI7D1adW9J99ePas+e
+	EWIEuofv083JWd0Ad+IxLgryJmOUdMRRx9jrAb84+e+7aMVvoFe8QWPU7Efg3UOllX0v4NlhPyJ
+	zd3BK1OgSVbXyh4NNhexx3hNVrKpFd/rmu4U1qvciMzT2MJmyoLQVNmVqocvgQVXgtgL8EBfH3e
+	c1bW4UB+mvWlyTsPDVnQQyYcKg5mMC2wgbQOIvn6iLQrOjhMHFspATwvL0KQQ9J3rFRuBNDYHIg
+	1YWrVQykxP/M1El0AnBxHgXiSPtWP3Tq644hmsnhIOadUwElAtqRrjL9Ifk2Z14VWdcoL7qun7K
+	WVXHNUmiLK6uozilyJSASTuYZzGXYVU0x5FDrJlBk
+X-Received: by 2002:a05:600c:a00e:b0:4bd:98d7:bc3e with SMTP id 5b1f17b1804b1-4bdcf8b222bmr542137275e9.24.1798825669581;
+        Fri, 01 Jan 2027 09:47:49 -0800 (PST)
 Received: from DESKTOP-OSK5VOE ([2a01:e0a:d10:7e20:e1a8:a691:7fba:7056])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm945066925e9.1.2027.01.01.09.47.36
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm945066925e9.1.2027.01.01.09.47.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 09:47:37 -0800 (PST)
+        Fri, 01 Jan 2027 09:47:49 -0800 (PST)
 From: =?UTF-8?q?St=C3=A9phane=20ANCELOT?= <sancelot88@gmail.com>
 To: linux-media@vger.kernel.org
 Cc: neil.armstrong@linaro.org,
@@ -97,9 +97,9 @@ Cc: neil.armstrong@linaro.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	sancelot88@gmail.com
-Subject: [PATCH 04/10] media: meson: vdec: vp9: give back every unused hidden frame
-Date: Fri,  1 Jan 2027 18:46:53 +0100
-Message-ID: <20270101174659.883-5-sancelot88@gmail.com>
+Subject: [PATCH 10/10] media: meson: vdec: vp9: show existing frames without the firmware
+Date: Fri,  1 Jan 2027 18:46:59 +0100
+Message-ID: <20270101174659.883-11-sancelot88@gmail.com>
 X-Mailer: git-send-email 2.53.0.windows.1
 In-Reply-To: <20270101174659.883-1-sancelot88@gmail.com>
 References: <20270101174659.883-1-sancelot88@gmail.com>
@@ -115,12 +115,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-codec_vp9_rm_noshow_frame() returns after it freed one hidden frame. Now
-that it skips the frames in use, it sometimes frees none and never catches
-up: the CAPTURE buffers run out and the decoder stops. This happens in
-less than 2 s in Kodi, with a clip that has many hidden frames.
+A packet with show_existing_frame has a single byte, and nothing to
+decode. The firmware often misses the header of the frame that follows:
+that frame is lost, and the next ones are wrong up to the next key frame.
+In 46 recorded runs of a clip with 279 such packets, 26 frames were lost,
+21 of them right after such a packet. Why the firmware does this is not
+known.
 
-Free all the unused ones.
+Do not send these packets to the firmware. Keep the reference to show with
+the timestamp, which is in output order, and output the frame once all
+that comes before it is complete. Do the same in a flush, where no header
+follows, and forget the current and previous frames there: they are freed.
+
+A show_existing_frame inside a larger packet still goes to the firmware.
 
 The analysis, the patch and this text were written with an AI assistant
 (Claude Code).
@@ -128,33 +135,284 @@ The analysis, the patch and this text were written with an AI assistant
 Fixes: 00c43088aa68 ("media: meson: vdec: add VP9 decoder support")
 Signed-off-by: Stéphane ANCELOT <sancelot88@gmail.com>
 ---
- drivers/staging/media/meson/vdec/codec_vp9.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/staging/media/meson/vdec/codec_vp9.c  | 60 ++++++++++++-------
+ drivers/staging/media/meson/vdec/esparser.c   | 31 +++++++++-
+ drivers/staging/media/meson/vdec/vdec.h       |  2 +
+ .../staging/media/meson/vdec/vdec_helpers.c   | 21 ++++++-
+ .../staging/media/meson/vdec/vdec_helpers.h   | 12 +++-
+ 5 files changed, 100 insertions(+), 26 deletions(-)
 
 diff --git a/drivers/staging/media/meson/vdec/codec_vp9.c b/drivers/staging/media/meson/vdec/codec_vp9.c
-index de7ccfb27..067c06fac 100644
+index 908de0e04..fb49c16b8 100644
 --- a/drivers/staging/media/meson/vdec/codec_vp9.c
 +++ b/drivers/staging/media/meson/vdec/codec_vp9.c
-@@ -1255,9 +1255,9 @@ static bool codec_vp9_is_ref(struct codec_vp9 *vp9, struct vp9_frame *frame);
- static void codec_vp9_rm_noshow_frame(struct amvdec_session *sess)
- {
- 	struct codec_vp9 *vp9 = sess->priv;
--	struct vp9_frame *tmp;
-+	struct vp9_frame *tmp, *n;
- 
--	list_for_each_entry(tmp, &vp9->ref_frames_list, list) {
-+	list_for_each_entry_safe(tmp, n, &vp9->ref_frames_list, list) {
- 		if (tmp->show)
- 			continue;
- 
-@@ -1278,7 +1278,6 @@ static void codec_vp9_rm_noshow_frame(struct amvdec_session *sess)
- 		list_del(&tmp->list);
- 		kfree(tmp);
- 		vp9->frames_num--;
--		return;
+@@ -672,26 +672,30 @@ vp9_loop_filter_frame_init(struct amvdec_core *core, struct segmentation *seg,
  	}
  }
  
++static void codec_vp9_update_ref(struct codec_vp9 *vp9);
++static void codec_vp9_show_refs(struct amvdec_session *sess);
++
+ static void codec_vp9_flush_output(struct amvdec_session *sess)
+ {
+ 	struct codec_vp9 *vp9 = sess->priv;
+ 	struct vp9_frame *tmp, *n;
+ 
+ 	mutex_lock(&vp9->lock);
++	/* No header follows the last frame: it may still have to be shown */
++	codec_vp9_update_ref(vp9);
++	codec_vp9_show_refs(sess);
++
+ 	list_for_each_entry_safe(tmp, n, &vp9->ref_frames_list, list) {
+ 		if (!tmp->done) {
+-			if (tmp->show)
+-				amvdec_dst_buf_done(sess, tmp->vbuf,
+-						    V4L2_FIELD_NONE);
+-			else
+-				v4l2_m2m_buf_queue(sess->m2m_ctx, tmp->vbuf);
+-
++			v4l2_m2m_buf_queue(sess->m2m_ctx, tmp->vbuf);
+ 			vp9->frames_num--;
+ 		}
+ 
+ 		list_del(&tmp->list);
+ 		kfree(tmp);
+ 	}
++	vp9->cur_frame = NULL;
++	vp9->prev_frame = NULL;
+ 
+ 	/* The references are gone: do not start the picture that waits */
+ 	vp9->wait_buf = false;
+@@ -1496,23 +1500,13 @@ static void codec_vp9_show_frame(struct amvdec_session *sess)
+ 	}
+ }
+ 
+-/*
+- * Nothing to decode: output a frame that was hidden so far. The references and
+- * the previous frame stay the same for the next frame.
+- */
+-static void codec_vp9_show_existing_frame(struct amvdec_session *sess)
++/* Output a frame that was hidden so far */
++static void codec_vp9_show_ref(struct amvdec_session *sess, int ref)
+ {
+ 	struct codec_vp9 *vp9 = sess->priv;
+-	union rpm_param *param = &vp9->rpm_param;
+-	int idx = vp9->ref_frame_map[param->p.frame_to_show_idx & 0x7];
+-	struct vp9_frame *tmp, *frame;
+-
+-	/* The last decoded frame is complete, and comes first */
+-	list_for_each_entry(tmp, &vp9->ref_frames_list, list)
+-		if (tmp->show)
+-			codec_vp9_frame_done(sess, tmp);
++	int idx = vp9->ref_frame_map[ref & 0x7];
++	struct vp9_frame *frame = codec_vp9_get_frame_by_idx(vp9, idx);
+ 
+-	frame = codec_vp9_get_frame_by_idx(vp9, idx);
+ 	if (frame && !frame->done) {
+ 		codec_vp9_frame_done(sess, frame);
+ 	} else {
+@@ -1520,9 +1514,25 @@ static void codec_vp9_show_existing_frame(struct amvdec_session *sess)
+ 		dev_dbg(sess->core->dev, "Can't show frame %d\n", idx);
+ 		amvdec_drop_ts(sess);
+ 	}
++}
++
++/*
++ * The last decoded frame is complete. Output it, then the references that the
++ * packets right after it ask to show: these never went to the firmware. The
++ * references and the previous frame stay the same for the next frame.
++ */
++static void codec_vp9_show_refs(struct amvdec_session *sess)
++{
++	struct codec_vp9 *vp9 = sess->priv;
++	struct vp9_frame *tmp;
++	int ref;
++
++	list_for_each_entry(tmp, &vp9->ref_frames_list, list)
++		if (tmp->show)
++			codec_vp9_frame_done(sess, tmp);
+ 
+-	/* Go to the next frame */
+-	amvdec_write_dos(sess->core, VP9_DEC_STATUS_REG, VP9_10B_DECODE_SLICE);
++	while ((ref = amvdec_next_show_ref(sess)) >= 0)
++		codec_vp9_show_ref(sess, ref);
+ }
+ 
+ static void vp9_tree_merge_probs(unsigned int *prev_prob,
+@@ -2234,6 +2244,7 @@ static irqreturn_t codec_vp9_threaded_isr(struct amvdec_session *sess)
+ 
+ 	vp9->prev_frame = vp9->cur_frame;
+ 	codec_vp9_update_ref(vp9);
++	codec_vp9_show_refs(sess);
+ 
+ 	codec_vp9_fetch_rpm(sess);
+ 	if (!vp9->has_keyframe && !codec_vp9_is_keyframe(vp9)) {
+@@ -2243,7 +2254,10 @@ static irqreturn_t codec_vp9_threaded_isr(struct amvdec_session *sess)
+ 	vp9->has_keyframe = true;
+ 
+ 	if (vp9->rpm_param.p.show_existing_frame) {
+-		codec_vp9_show_existing_frame(sess);
++		/* Not a packet of its own. Show it, and go to the next frame */
++		codec_vp9_show_ref(sess, vp9->rpm_param.p.frame_to_show_idx);
++		amvdec_write_dos(core, VP9_DEC_STATUS_REG,
++				 VP9_10B_DECODE_SLICE);
+ 		goto unlock;
+ 	}
+ 
+diff --git a/drivers/staging/media/meson/vdec/esparser.c b/drivers/staging/media/meson/vdec/esparser.c
+index 4a3a892ec..7d320d99e 100644
+--- a/drivers/staging/media/meson/vdec/esparser.c
++++ b/drivers/staging/media/meson/vdec/esparser.c
+@@ -287,6 +287,27 @@ static u32 esparser_get_offset(struct amvdec_session *sess)
+ 	return offset;
+ }
+ 
++/*
++ * A VP9 packet of a single byte has show_existing_frame set: there is nothing
++ * to decode. The firmware often misses the header that follows such a packet,
++ * so the driver shows the frame itself. Returns the reference, or -1.
++ */
++static int esparser_vp9_show_ref(struct amvdec_session *sess,
++				 struct vb2_buffer *vb, u32 payload_size)
++{
++	const u8 *vaddr;
++
++	if (sess->fmt_out->pixfmt != V4L2_PIX_FMT_VP9 || payload_size != 1)
++		return -1;
++
++	/* frame_marker = 2, profile 0 to 2, show_existing_frame = 1 */
++	vaddr = vb2_plane_vaddr(vb, 0);
++	if (!vaddr || (*vaddr & 0xc8) != 0x88 || (*vaddr & 0x30) == 0x30)
++		return -1;
++
++	return *vaddr & 0x7;
++}
++
+ static int
+ esparser_queue(struct amvdec_session *sess, struct vb2_v4l2_buffer *vbuf)
+ {
+@@ -297,6 +318,7 @@ esparser_queue(struct amvdec_session *sess, struct vb2_v4l2_buffer *vbuf)
+ 	u32 payload_size = vb2_get_plane_payload(vb, 0);
+ 	dma_addr_t phy = vb2_dma_contig_plane_dma_addr(vb, 0);
+ 	u32 num_dst_bufs = 0;
++	int show_ref = esparser_vp9_show_ref(sess, vb, payload_size);
+ 	u32 offset;
+ 	u32 pad_size;
+ 
+@@ -322,7 +344,8 @@ esparser_queue(struct amvdec_session *sess, struct vb2_v4l2_buffer *vbuf)
+ 
+ 	offset = esparser_get_offset(sess);
+ 
+-	ret = amvdec_add_ts(sess, vb->timestamp, vbuf->timecode, offset, vbuf->flags);
++	ret = amvdec_add_ts(sess, vb->timestamp, vbuf->timecode, offset,
++			    vbuf->flags, show_ref);
+ 	if (ret) {
+ 		v4l2_m2m_buf_done(vbuf, VB2_BUF_STATE_ERROR);
+ 		return ret;
+@@ -335,6 +358,12 @@ esparser_queue(struct amvdec_session *sess, struct vb2_v4l2_buffer *vbuf)
+ 	vbuf->field = V4L2_FIELD_NONE;
+ 	vbuf->sequence = sess->sequence_out++;
+ 
++	if (show_ref >= 0) {
++		atomic_inc(&sess->esparser_queued_bufs);
++		v4l2_m2m_buf_done(vbuf, VB2_BUF_STATE_DONE);
++		return 0;
++	}
++
+ 	if (sess->fmt_out->pixfmt == V4L2_PIX_FMT_VP9) {
+ 		payload_size = vp9_update_header(core, vb);
+ 
+diff --git a/drivers/staging/media/meson/vdec/vdec.h b/drivers/staging/media/meson/vdec/vdec.h
+index d692da9ec..61bd6c77c 100644
+--- a/drivers/staging/media/meson/vdec/vdec.h
++++ b/drivers/staging/media/meson/vdec/vdec.h
+@@ -34,6 +34,7 @@ struct amvdec_buffer {
+  * @offset: offset in the VIFIFO where the associated packet was written
+  * @flags: flags from the v4l2 buffer
+  * @used_count: times this timestamp was checked for a match with a dst buffer
++ * @show_ref: VP9 reference to show again, or -1 for a packet to decode
+  */
+ struct amvdec_timestamp {
+ 	struct list_head list;
+@@ -42,6 +43,7 @@ struct amvdec_timestamp {
+ 	u32 offset;
+ 	u32 flags;
+ 	u32 used_count;
++	int show_ref;
+ };
+ 
+ struct amvdec_session;
+diff --git a/drivers/staging/media/meson/vdec/vdec_helpers.c b/drivers/staging/media/meson/vdec/vdec_helpers.c
+index 633d04f62..824134b87 100644
+--- a/drivers/staging/media/meson/vdec/vdec_helpers.c
++++ b/drivers/staging/media/meson/vdec/vdec_helpers.c
+@@ -228,7 +228,8 @@ int amvdec_set_canvases(struct amvdec_session *sess,
+ EXPORT_SYMBOL_GPL(amvdec_set_canvases);
+ 
+ int amvdec_add_ts(struct amvdec_session *sess, u64 ts,
+-		  struct v4l2_timecode tc, u32 offset, u32 vbuf_flags)
++		  struct v4l2_timecode tc, u32 offset, u32 vbuf_flags,
++		  int show_ref)
+ {
+ 	struct amvdec_timestamp *new_ts;
+ 	unsigned long flags;
+@@ -241,6 +242,7 @@ int amvdec_add_ts(struct amvdec_session *sess, u64 ts,
+ 	new_ts->tc = tc;
+ 	new_ts->offset = offset;
+ 	new_ts->flags = vbuf_flags;
++	new_ts->show_ref = show_ref;
+ 
+ 	spin_lock_irqsave(&sess->ts_spinlock, flags);
+ 	list_add_tail(&new_ts->list, &sess->timestamps);
+@@ -249,6 +251,23 @@ int amvdec_add_ts(struct amvdec_session *sess, u64 ts,
+ }
+ EXPORT_SYMBOL_GPL(amvdec_add_ts);
+ 
++int amvdec_next_show_ref(struct amvdec_session *sess)
++{
++	struct amvdec_timestamp *tmp;
++	unsigned long flags;
++	int ret = -1;
++
++	spin_lock_irqsave(&sess->ts_spinlock, flags);
++	tmp = list_first_entry_or_null(&sess->timestamps,
++				       struct amvdec_timestamp, list);
++	if (tmp)
++		ret = tmp->show_ref;
++	spin_unlock_irqrestore(&sess->ts_spinlock, flags);
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(amvdec_next_show_ref);
++
+ void amvdec_remove_ts(struct amvdec_session *sess, u64 ts)
+ {
+ 	struct amvdec_timestamp *tmp;
+diff --git a/drivers/staging/media/meson/vdec/vdec_helpers.h b/drivers/staging/media/meson/vdec/vdec_helpers.h
+index 8f53c11dc..761513ceb 100644
+--- a/drivers/staging/media/meson/vdec/vdec_helpers.h
++++ b/drivers/staging/media/meson/vdec/vdec_helpers.h
+@@ -55,9 +55,19 @@ void amvdec_dst_buf_done_offset(struct amvdec_session *sess,
+  * @tc: timecode to add
+  * @offset: offset in the VIFIFO where the associated packet was written
+  * @flags: the vb2_v4l2_buffer flags
++ * @show_ref: VP9 reference to show again, or -1 for a packet to decode
+  */
+ int amvdec_add_ts(struct amvdec_session *sess, u64 ts,
+-		  struct v4l2_timecode tc, u32 offset, u32 flags);
++		  struct v4l2_timecode tc, u32 offset, u32 flags, int show_ref);
++
++/**
++ * amvdec_next_show_ref() - Reference that the next output has to show again
++ *
++ * @sess: current session
++ *
++ * Returns -1 if the next output comes from a decoded packet.
++ */
++int amvdec_next_show_ref(struct amvdec_session *sess);
+ void amvdec_remove_ts(struct amvdec_session *sess, u64 ts);
+ 
+ /**
 -- 
 2.43.0
 
