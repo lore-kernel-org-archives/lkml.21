@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798843224;
-	b=vuOJqniU1Eu2asg1Sjn1Na0dO82zJVtMoyKvRkEc7XFvByU4yd33YID7g2QXtNoXWvFl
-	 rtZNr9LlLIVIHkMPod5FIHRWFlj72WpFx9gTnNFTONSQbh19QutXb0UvbMfOoR2/eD3Z4
-	 Sm4sruYQ6ceu4x8yIiMmXmLdAuFqdmFOpi4Y/Jvbkr7BLyrInJCIgdf7Q3iO/08Sh8R/N
-	 +VZ4XbGLpkeQ56pk56R2mGEOAC39aGKQ+uuUyeBivJawbV4fwtzQYhFLXG6eBlH2nYQK4
-	 2Ll3pG6+F3oKd2tLTIxSadTflbB4uKbbM229Xu+7zu21lU14eGCyRMLJoXcZLqEoI2w==
+	t=1798843714;
+	b=seZ+Mlvm7ssjvSV/aJl1DiVJ2DG/sL31Qw05dlkE1HAD7QaMTbrJ0ZNjQ8wmp2dfYk6z
+	 Dp53GmgrDjOtRm6rCiaxTmCn1xzczmm185uGnQ12vT6uhu/Zpw48tHofwKcLzJg8gx81Z
+	 oputCqm9lRq7dvrdkCf5YO9O9PX/mf+H8v8CePJqgSHuLj6aNRDnSP5JaqAf0IeEUlr75
+	 IOL+38qQzKUrhJHT8Z3bdf0a6s4gCcb8zonusdmiouw/9UWAyVYm0yYe+0GDZBjWHHt2n
+	 kjE/w3duaZTUuAPYCD0othQH5f7KP0fHx1bTQ1FRo1F8trDXsb1E4JAjqei6Vujdubw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798843224;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wX7hfD3SqR/p6DmfdDrd5gpM7jkGiZoSwxrknQPT8G4=;
-	b=V0/JdHSX4u37YallpXHrwxpUu5A71yzlshrWVmwusRDoNjcNEWDnYOZEjI0CorYFDdtE
-	 FPapsZiFV+c2RhOC2EIBAwU+/+BLwfgPqqBmSGg8fCUEdOGmYil95nv/nBfQ1t6ce46CG
-	 zFz6tPnOZlkpiMzLEPAVg4xXfVd0VDGUe9ivqydHm9kwRXxBNUfJRVqVBzM3uGiGgfJ0C
-	 Pu//LpDsNKyFjXLxTlGqLEIs+qLplChWeAYwIzb50zpthELY5RdTRK9hqVGKqFiQ0BLDZ
-	 BqB270lrqoLREGDkSwSDybJCNJFIYwHt0xNdR4NFALPfjJrbabZ8O+Qd4CxCsOaj+Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798843714;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=sNaqmwnYLrlyVRbforkafhNXd563waG1S2t7Ek1E2Ss=;
+	b=miPTG20PCUkjn5jWyr63aDy0o7fLVL7xrPp5QiUKbSbfXfbcEYHQQuQltR5OgPKhgqSY
+	 vwVnDU+NiGEjQfzJAjMbZD2zo9hE9BbMmstPWitpnrGmrykekQyB1i9EDbnZIj5l1q9RQ
+	 MlnyOYu9pjtPDuyT8UgGEa2rdcbEAOSV0uKMNK7ELgcRkKzD1MhwZuMKjPTzfB++T+mLg
+	 eLohtjHNoiBY0GH1ARrWoc5JeSd1ZymdkJcfLuQOmnb13Usrg0nfqyN0AlW+4eJu7aYdf
+	 D/Ll0KaebK9oHJQolzwBUQPwMOIuLfcSsboxj+cpuPg4GPR5lM91jtX+ggdmJ2r+c6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bg4Smffc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ci3dT/31";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA02606A31F;
-	Fri,  1 Jan 2027 22:40:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38AD1606A31F;
+	Fri,  1 Jan 2027 22:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bg4Smffc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53FE41F000C4;
-	Fri,  1 Jan 2027 22:40:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ci3dT/31
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9721F000C4;
+	Fri,  1 Jan 2027 22:48:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798843224;
-	bh=wX7hfD3SqR/p6DmfdDrd5gpM7jkGiZoSwxrknQPT8G4=;
-	h=From:To:Cc:Subject:Date;
-	b=bg4SmffcgomhwOz6YyFzQX7PeiTVSiRVHMv+XkVVYcUnQAyAbuXVzo1DsFo5NLnt1
-	 S88kNMe4xMsKIdxjln1W+FnOJ8TW/lZhsKp3XBaM6wPqZ7TknxJo3KtrGeBxKc/YCB
-	 SmqhZ26CL5/PymXa/4LVn8Gx8K4VR/mlaWue6oPyTX3psMz+apcc95tnczIv9tNLng
-	 lbbUQfk1KD3ccit1/nGP8YmUzaAisfV3Os9TiVuUgqJzOHfcyyQvsJ/1Ba6EgyFRLs
-	 WbXRjdyZDTFlJOg0Fvk9+gvnsnEjmGQmWvtFJINkh2zBOxwRl3df5BeVNYNlXFQyQI
-	 6yzZI9M+vFyBg==
-From: Sasha Levin <sashal@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	linux-kbuild@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/3] kbuild: Regenerate module BTF when the link command changes
-Date: Fri,  1 Jan 2027 17:40:20 -0500
-Message-ID: <20270101224022.804008-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1798843713;
+	bh=sNaqmwnYLrlyVRbforkafhNXd563waG1S2t7Ek1E2Ss=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ci3dT/31gBldEztLR9+JmuLxNgG7rAx/9aGtJiPtQa0sQpz6Odk1v4OXvZrkkKnf+
+	 msLiSEcTBdLuarNpLsKDNM9BOgPyeL63PCRY0DRlRy8IdmPEyNyBhZPcUviPcCAktV
+	 yucK43JQWH7ji+RD6NzurmdCOjDZ1dzTg7xyTMDIC5u2KBxSk8itrZgj6NgmzKfZpL
+	 uJ4AJaflzytRGeYj9rYkVYYnEAy4cCOMEZCiVg5tfOQkQ4+xa6qmj8zgtb8MP/TY0d
+	 jPKvOakTeYam8IDqyNecseiwc3RGv4H+KJUmGe7NjD/Cm7CXE/HIcdR88Rr33fYVpN
+	 yoOwnfw1HtoXQ==
+Message-ID: <sashiko-outbox-295071@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3] net: apply the xmit recursion limit to devices
+ with a qdisc
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Minjun Choi" <sbfmt06@gmail.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261231224818.317-1-sbfmt06@gmail.com>
+References: <20261231224818.317-1-sbfmt06@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,82 +60,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 01 Jan 2027 22:48:33 +0000
 
-A module is relinked when one of its prerequisites is newer or when the
-link command has changed. BTF generation follows the link, but it only
-looks for newer prerequisites. A relink that happens just because the
-command changed leaves the module without its .BTF section:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: pptp_xmit() lacks dev_xmit_nest accounting around
+  ip_local_out()
+--
 
-  $ make V=2 modules
-  $ make V=2 modules LDFLAGS_MODULE=--no-warn-rwx-segments
-    LD [M]  lib/tests/lineinfo_kunit_test.ko - due to command line change
+commit 17f9e493cca06d6ca5ec3a1221eecaaca9e491b7
+Author: Minjun Choi <sbfmt06@gmail.com>
 
-An external module loses .BTF and .BTF.base in the same way, also when
-a configuration option changes nothing but the link command. The build
-does not report this, and the module then loads without its BTF.
+net: apply the xmit recursion limit to devices with a qdisc
 
-Run both steps from one rule with if_changed_rule, so that the BTF is
-generated whenever the module is linked. An unchanged rebuild still runs
-neither step, and a newer vmlinux still regenerates the BTF of in-tree
-modules.
+This commit adds a second per-CPU nesting counter for qdisc-backed lltx
+drivers, redirects, IPsec, socket-based tunnels, and ingress bridges, and
+enforces the combined recursion limit before qdisc enqueue as well.
 
-Fixes: 5f9ae91f7c0d ("kbuild: Build kernel module BTFs if BTF is enabled and pahole supports it")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-v3: Run the link and the BTF step from rule_ld_ko_o through if_changed_rule
-    instead of calling if-changed-cond in the recipe, as the Sashiko review
-    of v1 and v2 suggested.
-v2: no change
-    https://lore.kernel.org/all/20261231143605.2207987-1-sashal@kernel.org/
-v1: https://lore.kernel.org/all/20261227010906.3143020-1-sashal@kernel.org/
+> diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
+> index aec84c8893b6b..a321c87a8af09 100644
+> --- a/net/l2tp/l2tp_core.c
+> +++ b/net/l2tp/l2tp_core.c
+> @@ -1328,7 +1328,9 @@ static int l2tp_xmit_core(struct l2tp_session *sess=
+ion, struct sk_buff *skb, uns
+>  		break;
+>  	}
+> =20
+> +	dev_xmit_nest_inc();
+>  	ret =3D l2tp_xmit_queue(tunnel, skb, &inet->cork.fl);
+> +	dev_xmit_nest_dec();
+> =20
+>  out_unlock:
+>  	spin_unlock(&sk->sk_lock.slock);
 
- scripts/Makefile.modfinal | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+[Severity: Medium]
+Should pptp_xmit() in drivers/net/ppp/pptp.c also wrap ip_local_out() with
+dev_xmit_nest_inc() and dev_xmit_nest_dec()?
 
-diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
-index 458b56620ce70..1cea573700b31 100644
---- a/scripts/Makefile.modfinal
-+++ b/scripts/Makefile.modfinal
-@@ -66,6 +66,7 @@ quiet_cmd_ld_ko_o = LD [M]  $@
- 		$(KBUILD_LDFLAGS_MODULE) $(LDFLAGS_MODULE)		\
- 		-T $(objtree)/scripts/module.lds -o $@ $(filter %.o, $^)
- 
-+ifdef CONFIG_DEBUG_INFO_BTF_MODULES
- quiet_cmd_btf_ko = BTF [M] $@
-       cmd_btf_ko = 							\
- 	if [ ! -f $(objtree)/vmlinux ]; then				\
-@@ -73,6 +74,7 @@ quiet_cmd_btf_ko = BTF [M] $@
- 	else	\
- 		$(CONFIG_SHELL) $(srctree)/scripts/gen-btf.sh --btf_base $(objtree)/vmlinux $@; \
- 	fi;
-+endif
- 
- # Fold the table generation into the link command rather than running it as a
- # separate $(newer-prereqs) step: if_changed also relinks when only the command
-@@ -116,12 +118,15 @@ lineinfo_ldflags_last = $(filter --be8 --build-id --build-id=%,		\
- 	rm -f $@.lineinfo_pre $@.lineinfo.o
- endif
- 
-+# A module that is linked again has lost its BTF
-+define rule_ld_ko_o
-+	$(call cmd_and_savecmd,ld_ko_o)
-+	$(call cmd,btf_ko)
-+endef
-+
- # Re-generate module BTFs if either module's .ko or vmlinux changed
- %.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
--	+$(call if_changed,ld_ko_o)
--ifdef CONFIG_DEBUG_INFO_BTF_MODULES
--	+$(if $(newer-prereqs),$(call cmd,btf_ko))
--endif
-+	+$(call if_changed_rule,ld_ko_o)
- 	+$(call cmd,check_tracepoint)
- 
- ifdef modfinal-first
+The commit message lists PPTP among tunnels without a recursion limit and
+assumes tunnels other than L2TP and OpenVPN over TCP already count their IP
+output through iptunnel_xmit() or ip6tunnel_xmit().  However, pptp_xmit()
+builds the GRE and IPv4 headers inline and calls ip_local_out() directly.
 
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
--- 
-2.53.0
+Because ppp_setup() sets dev->lltx =3D true with a default qdisc, each
+ppp+PPTP hop only adds 2 half-levels in sch_direct_xmit() instead of 4,
+allowing up to 9 nested PPTP IP outputs on a single kernel stack rather than
+capping at 5 like L2TP and OpenVPN over TCP.
 
+When PPP channels are bridged (ppp_channel_bridge_input() ->
+ppp_bridge_xmit() -> pptp_xmit()), no ppp net_device or sch_direct_xmit()
+runs at all, so pptp_xmit() adds nothing to softnet_data.xmit.nest.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231224818.317-=
+1-sbfmt06@gmail.com?part=3D1
