@@ -1,86 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798781330;
-	b=EI2CyuJPYLXKkqwOIxZfPYTiHoheHMXpKNYn4QLfmE7npEpsbijez1o7YB6qoBtWztgc
-	 ZS+WbtnCK/FTmB9RcKSwW498gPD0V3dI0Xmgp4YZNa+LlcXbQQTZtqyY3UxftzPJk03C2
-	 futEIA0nsM76IaazDW/BSQ9fq7FqlwU5P9INgQn/IH5D5op865ugt7zIm7nP66fdPmCKl
-	 k46FjU/mPJkxrVVDCEYEtopQyEfHkfVRTPhlRK3NtPo1M/b/ni2YNQLKDi6gBVGnxp3cz
-	 olQlnwgtVZZqayErwNoth5HVWe4cnBlw+CKTuGUejTWPzgEl7Ka3bjYnMgb/Cj2b3Ng==
+	t=1798781557;
+	b=WhtCumvWxMgOT37PUCFS6J4NeQ1YrEsqu6WcLVpqR0IILJ0jh6mKqmWqR0nLMquHJwUO
+	 rrFjWXQnUF4480WZPU8snYaDWBwju0DboPP/ZWyTab2ASPtDwNuGKKlGZayN1nnE8Hg1w
+	 uN2n5FIistErOpxVEwcB7pMMzyBgCZkojsjWZ6Q7VqTFrCJgusvGtMgo4rkNL3oIt9QWO
+	 DyOELIlN4f5mU0NgdJ7nwuPeg6REaxJHszQ3haVeem8VfDnM9UvzHbRfTRdT8kvlahYjg
+	 +6pMdpFWD70VM2NDvJCwrQmxW5yAXQkVD2ff/1VxkUHFgo9O+5V69qLJEUnlTjWA8kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798781330;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Content-Type:MIME-Version:From:To:Subject:Date:In-Reply-To:
-	 References;
-	bh=OvRPv3rV0AJDXUQC6PmuEswTAP62qx+FigxCso6k0HU=;
-	b=maX1Mu22bwC3nbL1Iw4Cbb3s5NG5ENVXN8XdT+K3AO46LFIjllaxqerao3uw+KmmksQZ
-	 JmetVq72t7im2OE+TgXqnH4Nco1E6zA71DbPys4AHb5DvObbqzVZmDEPyUosFv1dTPD44
-	 gSWb5VWQcw+vYwsfoCjvsNLPSpXmCREaZSokudIL+as6BMLtPhf4e+zuxcMEzA4vzKTYb
-	 Mom0KP0poqMgFAXP81yWMmJPc954qx8Gg6hvS3YO6FgemPqsnCSahvLenDcy40ZSyQ09K
-	 CmYH2KJNbVPLiKblCJfaGX6/7eRNsWCkbd4V5eYUCOEg/zZdqN+F/tCC+uI2A01Q8+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798781557;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=Rmb2SVtkCe5nLgAnw14yUQkYtx9Z0l/6EPbM1ojL654=;
+	b=cAqxIRhK31Uwt1CJqOC8azUkoy1czez8h+i9bue8rniYVgZFbLov0ju3VALoHMcUXb2+
+	 rpv+tP3q7OqfFbusFi3pGkL7AsOtqxBEhwzJohG/VaLsFeIxYemg80XXRDETRr+2D5o7D
+	 j9iRnK2KrxKPHvXH89i0uFbIqNwAq+n+Dz90Dviw+YvtoHDT/ShZDqmdx9VTRUFHjds7G
+	 Tx4VdPWSaJay8uBZUIlR0m03YPqRqt+9LCT2hk96mWQPVnZtILXRKgl9kFfbnHT7SNPPD
+	 520T64XcNUBAB0LNDYroAJIdsRYHD1NMnCPXTV7tfekuh5pw1gUCNlRRPP49VlgXiGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fFAO461z;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="KRcQv/Nz";
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12AFE606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 05:28:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12AFE606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CCE606A684
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 05:32:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73CCE606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fFAO461z
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so7161728a12.3
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 21:28:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KRcQv/Nz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798781328; x=1799386128; darn=vger.kernel.org;
-        h=references:in-reply-to:date:subject:to:from:mime-version
-         :content-type:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OvRPv3rV0AJDXUQC6PmuEswTAP62qx+FigxCso6k0HU=;
-        b=fFAO461zN6igq9/Rslr5aXFJbaVHn8tZkflu6aFRjWdVixxZWBxm8jlemYvxmhgMaI
-         RMEHUuMO79CQxbqg2fCrr637pTsMD8vyuBW21g9w0DilURqtLPq5pIXUgOkfJ0UcF8ED
-         uRwLO6vP+K2IO07GFh0oD9aPjPs/1k+22L2ufj8alGJiQfoD73B9gahmkbEwHS1Gro65
-         Xr0ubvDBxhnH/BMAbEY0QJgZuLmSyArVaAnw76D+fKZfU0xU7GZfyCK4VvBjpRUzqGz2
-         bYw9oX7gm8KHjKMcmda7aq9E+ykXtshal5/LNngjd/5rRU+U36rO/EQXd+CYNck09S06
-         Yb4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798781328; x=1799386128;
-        h=references:in-reply-to:date:subject:to:from:mime-version
-         :content-type:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OvRPv3rV0AJDXUQC6PmuEswTAP62qx+FigxCso6k0HU=;
-        b=WX8u5uG3H9nImZxwI7Li+YICFc1jTvFRNpDq4x58p8sZp+UFa96k2VW0xxj9AzVQAp
-         aB5f8FZ9/ZMgLCXuJGL9Lc9blM81gbHzkRPW0LPIa5M4Af0JGUHKGxypom8QIfLDhuah
-         FAqCG5f1KP7LE/VZMfZRiNNdTIymn79HZIchEVJj+wxq/vvnanLtz0I6ksy7ZoYydRA9
-         hpuCriHW+qE8s5LvbQAFZvhrvPR8s4FsKmVbVElZ5gnRLG2m//gfi0Yp2ClYPTzrfmi6
-         EEu/hlAh39zKysibNia6dFTKcV34lBVHPd1jYLF/CFmDWqR5DivqUj1r1l6C5NmmyPx+
-         L/mQ==
-X-Forwarded-Encrypted: i=1; AL+hErE9tdih+F1N9RreSENwoyN74PHqSlvMfFxB0OeTlWL0qmxJZsQ5ms9byq8Dlh3lTX9+uEwuFwIyX5CTvxA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaP5ny2lGqCzvCq+U0XEcyaJ+YG055cjX+yU1iIhrWyhb52i5y
-	ocD+1lnYTQkozpD9ceuo/nRDHT400VxmSMkicOp0fgzPK9YZ3feLRSye
-X-Gm-Gg: AZFdTZdWZAL4lgPAI650QEF8wdcvmkVZ7WwSzERnrdgS7phhWhPEjQFtthHn0J7acmN
-	Ze5WCJHGibV2RKQ8bYvNDR4ZtjNU9AZw1OBiUXV/qG7uY5iKxIxAtmYgXfcyZek1AsdpDGtiN1S
-	c4kmskvggM+dFsQEXVMYnY8cJmK4gkZB9xdQ2UKAhP2t0kSYUI3AxOWzo4cqbGwjbio2VSo3N5V
-	EaDSN4CuMEFRLuoKZ8aGzqK3rZZRKkxgxCklH3sfY/7Q2P5q9xulEB9q5CpYmXaZGXO65XSNwNJ
-	sWIb41F3L8+hGNoYLtfcWD1gguendYaKxVJUeDFPUa0ECrPfsSd0iHcH6w6ccJnr5IiF/hh3gwy
-	hTd8LUwLJ6zTU0+EPxmrPU+U87zieEHDDBIq4x6WdKCpOWEsGcG5qNwwrQVvDsWH82y4aGvJcKn
-	lBmw3EXg1OGwQ2PX6f0JuuMPU1zcyc6ZqhPy6iedhQYRrJi1PLYXY09T6AYH0pnIcypIvuS4sva
-	8/ih7RpbW5PKZc0wzhe9ZMOVtVXnVVbUcazGBfnJ+l5TWMARp84xfJHbHaisdetvSa0+SdZxIVC
-	oYcymp2+HMN1cDP/AwWeraMo3DGGji/J8SoXvYtPkFHcXzHUjpymYslW0VQCC3RcYInGJAfSmKF
-	oSvVOQg==
-X-Received: by 2002:a17:90b:570e:b0:3bb:9909:b837 with SMTP id 98e67ed59e1d1-3bbbb7c6c97mr23767563a91.40.1798781328104;
-        Thu, 31 Dec 2026 21:28:48 -0800 (PST)
-Received: from [127.0.1.1] ([2409:8a00:2450:73b0:a6ba:70ff:fec4:ab5d])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm44185108a91.2.2026.12.31.21.28.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 21:28:47 -0800 (PST)
-Message-ID: <6b37398f.2d239900.2fb1b2.70a0@mx.google.com>
-Content-Type: multipart/mixed; boundary="===============0088240200640885209=="
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798781557; x=1830317557;
+  h=date:from:to:cc:subject:message-id;
+  bh=Rmb2SVtkCe5nLgAnw14yUQkYtx9Z0l/6EPbM1ojL654=;
+  b=KRcQv/NzlW/+MP8Efc1t+Haoi7hD5yjWLzX2Kuf7sU0GhgdEc013QS1s
+   v4jePfRNq38ty7GJWtuvt1C91/hJ7UttrAbuiyhZb7BQXbZtlGSruOgny
+   FnxK6bTwcsnrrqAa1r6BDviOg8k2Qxn0wwtimWNjVBfjfySu3YNWg1OFK
+   9mU1VKzcjBg5uTYkJFNkTVyp9qMmKz6CYFZ8QI/adwb0/D5f3W6AWRcBN
+   RGK9hblwIj0uEprKFj8y1gpqBTr9/D9fdcqWMCN4Z7FLkq04PLwq1rkh1
+   /5qm3Z+dKNAhI+yYS2AH8HQ/1yuHP/AvoezjAhCbJ4y3XSCUZ7xS76vrs
+   Q==;
+X-CSE-ConnectionGUID: RLl7rRuUTa2ESMIDrEu5Hg==
+X-CSE-MsgGUID: 7vIXrwPNQzS1FV1KySk6AA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7666384"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7666384"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 21:32:37 -0800
+X-CSE-ConnectionGUID: BnEOh8uZSs2wx8lxVYhbLg==
+X-CSE-MsgGUID: 3XOOGxX3QT2fpmS7GRGu+g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="21714739"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa010.fm.intel.com with ESMTP; 31 Dec 2026 21:32:35 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjVFh-000000000oq-0jTF;
+	Fri, 01 Jan 2027 05:32:33 +0000
+Date: Fri, 01 Jan 2027 06:31:40 +0100
+From: kernel test robot <lkp@intel.com>
+To: Maoyi Xie <maoyi.xie@ntu.edu.sg>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Jakub Kicinski <kuba@kernel.org>, Willem de Bruijn <willemb@google.com>
+Subject: net/ipv6/ip6_flowlabel.c:213:1-20: fl_intern() asserts
+ &ip6_fl_lock is held but lacks __must_hold(&ip6_fl_lock) or
+ __must_hold_shared(&ip6_fl_lock)
+Message-ID: <20270101062443.jPAyjTZL-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,119 +81,69 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-From: dontbalabala@gmail.com
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
- ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ntfs: refuse to change REPARSE_POINT via
- system.ntfs_attrib
-Date: Fri, 01 Jan 2027 13:28:44 +0800
-In-Reply-To: <6b366992.afee3263.5784d.7508@mx.google.com>
-References: <6b366992.afee3263.5784d.7508@mx.google.com>
 
---===============0088240200640885209==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 7ce5556f255a680d80daa31b1cedecf7f89e2c22 ipv6: flowlabel: take ip6_fl_lock across mem_check and fl_intern
+date:   8 months ago
+config: hexagon-randconfig-r2105-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101062443.jPAyjTZL-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
 
-bnRmc19zZXR4YXR0cigpIGNvcGllcyBldmVyeSBiaXQgb2YgdGhlIDQtYnl0ZSBzeXN0ZW0ubnRm
-c19hdHRyaWIgdmFsdWUKaW50byBuaS0+ZmxhZ3MuICBUaGUgb25seSBndWFyZCwgbnRmc192YWxp
-ZGF0ZV9mYXR0cigpLCBwcm90ZWN0cyB0aGUKU1BBUlNFX0ZJTEUgYW5kIFJFUEFSU0VfUE9JTlQg
-Yml0cyBvZiBXT0YtY29tcHJlc3NlZCBmaWxlczsgZm9yIGV2ZXJ5Cm90aGVyIGlub2RlIGFueSB2
-YWx1ZSBpcyBhY2NlcHRlZCwgd2hldGhlciBvciBub3QgdGhlIGRyaXZlciBjYW4gaG9ub3VyCml0
-LgoKRklMRV9BVFRSSUJVVEVfUkVQQVJTRV9QT0lOVCBpcyB0aGUgb25lIGJpdCB0aGF0IG1ha2Vz
-IHRoZSBpbm9kZQp1bnVzYWJsZSBpbiBib3RoIGRpcmVjdGlvbnMuICBUaGUgeGF0dHIgY2Fubm90
-IGNyZWF0ZSBhICRSRVBBUlNFX1BPSU5UCmF0dHJpYnV0ZSwgc28gb25jZSB0aGUgYml0IGlzIHNl
-dCB3aXRob3V0IG9uZSwgbnRmc19yZWFkX2xvY2tlZF9pbm9kZSgpCmNhbGxzIG50ZnNfcGFyc2Vf
-cmVwYXJzZSgpLCB3aGljaCBmYWlscyB3aXRoIC1FTk9FTlQsIGFuZCB0aGUgaW5vZGUgaXMKbWFy
-a2VkIGJhZCBvbiBldmVyeSBsYXRlciBtb3VudCAoZG1lc2csIHByZWZpeGVzIGRyb3BwZWQpOgoK
-ICAgIG50ZnNfcGFyc2VfcmVwYXJzZSgpOiBGYWlsZWQgdG8gcmVhZCByZXBhcnNlIHBvaW50OiAt
-Mi4KICAgIG50ZnNfcmVhZF9sb2NrZWRfaW5vZGUoKTogRmFpbGVkIHdpdGggZXJyb3IgY29kZSAt
-Mi4gIE1hcmtpbmcgY29ycnVwdCBpbm9kZSAweDI0IGFzIGJhZC4gIFJ1biBjaGtkc2suCiAgICBu
-dGZzX2xvb2t1cCgpOiBudGZzX2lnZXQoMHgyNCkgZmFpbGVkIHdpdGggZXJyb3IgY29kZSAtMi4K
-ClRoZSBpbm9kZSBpcyB0aGVuIGdvbmUgZnJvbSB0aGUgbmFtZXNwYWNlIGZvciBldmVyeWJvZHks
-IGluY2x1ZGluZyBpdHMKb3duZXIsIHdobyB3b3VsZCBuZWVkIGEgcGF0aCBsb29rdXAgdG8gY2xl
-YXIgdGhlIGZsYWcgYWdhaW4uICBOb3RoaW5nCmVsc2UgaXMgd3Jvbmcgd2l0aCB0aGUgaW1hZ2Us
-IGFuZCB0aGUgdm9sdW1lIGlzIGxlZnQgbWFya2VkIGRpcnR5CmJlY2F1c2UgdGhlIGZhaWxlZCBs
-b29rdXBzIHN0aWxsIHdyaXRlIHRvIGl0LiAgQXBwbGllZCB0byBhIGRpcmVjdG9yeSwKdGhlIHdo
-b2xlIHN1YnRyZWUgZGlzYXBwZWFycy4KCkNsZWFyaW5nIHRoZSBiaXQgb24gYW4gaW5vZGUgdGhh
-dCByZWFsbHkgaXMgYSByZXBhcnNlIHBvaW50IGlzIGp1c3QgYXMKYmFkIGluIHRoZSBvdGhlciBk
-aXJlY3Rpb246IHRoZSAkUkVQQVJTRV9QT0lOVCBhdHRyaWJ1dGUgYW5kIGl0cwokRXh0ZW5kLyRS
-ZXBhcnNlIGluZGV4IGVudHJ5IHN0YXkgYmVoaW5kIC0tIG50ZnNfZGVsZXRlX3JlcGFyc2VfaW5k
-ZXgoKQpyZXR1cm5zIGVhcmx5IG9uY2UgdGhlIGZsYWcgaXMgZ29uZSAtLSBhbmQgbnRmc19yZWFk
-X2xvY2tlZF9pbm9kZSgpCnRoZW4gY2xhc3NpZmllcyB0aGUgaW5vZGUgYXMgYSBwbGFpbiBmaWxl
-IG9yIGRpcmVjdG9yeSB3aXRoIGlfbW9kZQp0YWtlbiBmcm9tIHRob3NlIGxlZnRvdmVyczsgYSBX
-U0wgRklGTywgZm9yIGV4YW1wbGUsIHJlYXBwZWFycyBhZnRlcgpyZW1vdW50IGFzIG1vZGUgMDEx
-MDY0NC4KClNldHRpbmcgdGhlIGZsYWcgbmVlZHMgbm8gcHJpdmlsZWdlIGJleW9uZCBiZWluZyBh
-bGxvd2VkIHRvIHNldCBhbiB4YXR0cgpvbiB0aGUgaW5vZGU6IHRoZSB3cml0ZSByZXR1cm5zIHN1
-Y2Nlc3MgYW5kIGhhcyBubyB2aXNpYmxlIGVmZmVjdCB1bnRpbAp0aGUgbmV4dCBtb3VudCwgc28g
-dGhlIG93bmVyIG9mIGEgZmlsZSBvciBkaXJlY3RvcnkgY2FuIGRvIHRoaXMgYnkKYWNjaWRlbnQg
-YXMgd2VsbCBhcyBvbiBwdXJwb3NlLiAgU2luY2UgY29tbWl0IDNkZjZhY2UwYmZlMCAoIm50ZnM6
-CnJlcXVpcmUgb3duZXJzaGlwIGZvciBzeXN0ZW0geGF0dHIgY2hhbmdlcyIpIG9ubHkgdGhlIG93
-bmVyIGNhbiByZWFjaAp0aGUgaGFuZGxlcjsgYmVmb3JlIHRoYXQgY29tbWl0IGFueSB1c2VyIGNv
-dWxkIGRvIHRoaXMgdG8gYW55IGlub2RlIG9mCnRoZSB2b2x1bWUuCgpSZWZ1c2UgYm90aCBkaXJl
-Y3Rpb25zIGluc3RlYWQ6IGFueSBjaGFuZ2Ugb2YgRklMRV9BVFRSSUJVVEVfUkVQQVJTRV9QT0lO
-VAp2aWEgc3lzdGVtLm50ZnNfYXR0cmliIGZhaWxzIHdpdGggLUVJTlZBTCB1bmxlc3MgdGhlIGJp
-dCBhbHJlYWR5IG1hdGNoZXMuCgpSZXByb2R1Y2VyICh2Ny40LXJjNywgdW5wcml2aWxlZ2VkIHVz
-ZXIgMTAwMCBvbiBpdHMgb3duIGZpbGVzOwpudGZzX3NldHhhdHRyKCkncyBoYW5kbGluZyBvZiBz
-eXN0ZW0ubnRmc19hdHRyaWIgaXMgdW5jaGFuZ2VkIG9uIHRvZGF5J3MKbWFpbmxpbmUgYW5kIG50
-ZnMtbmV4dCBhcGFydCBmcm9tIHRoZSBvd25lcnNoaXAgY2hlY2spOgoKICAjIG1rZGlyIEQ7IGNo
-b3duIDEwMDAgRCAgICAodGhlbiBhcyB1c2VyIDEwMDApCiAgbWtkaXIgRC9zdWI7IGVjaG8gaGVs
-bG8gPiBEL2cKICAjIGxpdHRsZS1lbmRpYW4gdmFsdWVzOiAweDEwIERJUkVDVE9SWSwgMHgyMCBB
-UkNISVZFLCAweDQwMCBSRVBBUlNFX1BPSU5UCiAgc2V0ZmF0dHIgLW4gc3lzdGVtLm50ZnNfYXR0
-cmliIC12IDB4MTAwNDAwMDAgRC9zdWIKICBzZXRmYXR0ciAtbiBzeXN0ZW0ubnRmc19hdHRyaWIg
-LXYgMHgyMDA0MDAwMCBEL2cKICBscyBEL3N1YiBEL2cgICAgICAgICAgICAgICAgIyBzdGlsbCB0
-aGVyZQogICMgdW1vdW50IGFuZCBtb3VudCBhZ2FpbjogYm90aCBnb25lLCBkbWVzZyBhcyBxdW90
-ZWQgYWJvdmUKCkFJIGFzc2lzdGFuY2U6IHRoaXMgYnVnIHdhcyBmb3VuZCBieSBhbiBBSSBjb2Rp
-bmcgYXNzaXN0YW50IChHTE0gNS40IG1vZGVsKQphdWRpdGluZyBmcy9udGZzL2VhLmM7IHYyIHdh
-cyBidWlsdCBhbmQgdGVzdGVkIGJ5IHRoZSBzYW1lIHRvb2xzLgoKVGVzdGluZyAodjcuNC1yYzcs
-IGdjYyAxMi4yLjAsIENPTkZJR19OVEZTX0ZTPXksIEtBU0FOIG91dGxpbmUsClBST1ZFX0xPQ0tJ
-TkcvTE9DS0RFUC9ERUJVR19MSVNUL1NMVUJfREVCVUcsIG5vIHdhcm5pbmdzOyBmcy9udGZzIGFs
-c28KYnVpbGRzIGNsZWFubHkgb24gbWFpbmxpbmUgYTc5NTQzYzEwYjIsIG5vdCBib290ZWQgdGhl
-cmUpOgoKLSBUaGUgbWFpbGVkIHBhdGNoIGFwcGxpZWQgdG8gdjcuNC1yYzcgZnMvbnRmcy9lYS5j
-IGJ5dGUtZm9yLWJ5dGUuICBBcwogIHVpZCAxMDAwLCBzZXR0aW5nIEZJTEVfQVRUUklCVVRFX1JF
-UEFSU0VfUE9JTlQgdmlhIHN5c3RlbS5udGZzX2F0dHJpYgogICh2YWx1ZXMgMHgxMDA0MDAwMCBh
-bmQgMHgyMDA0MDAwMCkgb24gb3duIGZpbGVzIGFuZCBkaXJlY3RvcmllcyBub3cKICBmYWlscyB3
-aXRoIC1FSU5WQUw7IG9uIHRoZSB1bnBhdGNoZWQga2VybmVsIHRoZSBzYW1lIHdyaXRlcyBzdWNj
-ZWVkCiAgYW5kIHRoZSBpbm9kZXMgYXJlIG1hcmtlZCBjb3JydXB0IG9uIHJlbW91bnQgKCJudGZz
-X3BhcnNlX3JlcGFyc2UoKToKICBGYWlsZWQgdG8gcmVhZCByZXBhcnNlIHBvaW50OiAtMiIsIGxv
-b2t1cHMgZmFpbCB3aXRoIC1FTk9FTlQpLgotIENsZWFyIGRpcmVjdGlvbjogb24gYSByZWFsIHN5
-bWxpbmsgcmVwYXJzZSBwb2ludCBpbiB0aGUgdGVzdCBpbWFnZQogICgkUkVQQVJTRV9QT0lOVCBh
-dHRyaWJ1dGUsIHRhZyBJT19SRVBBUlNFX1RBR19TWU1MSU5LKSwgY2xlYXJpbmcgdGhlCiAgYml0
-IHdpdGggbHNldHhhdHRyICh2YWx1ZXMgMHgyMCBhbmQgMHgwKSBub3cgZmFpbHMgd2l0aCAtRUlO
-VkFMIGFuZAogIHRoZSBzeW1saW5rIHN1cnZpdmVzIHJlbW91bnQ7IG9uIHRoZSB1bnBhdGNoZWQg
-a2VybmVsIHRoZSBjbGVhcgogIHN1Y2NlZWRzIGFuZCB0aGUgaW5vZGUgY29tZXMgYmFjayBhcyBh
-IHplcm8tc2l6ZSByZWd1bGFyIGZpbGUgKG1vZGUKICAxMDA1NTUpIHdpdGggdGhlIGF0dHJpYnV0
-ZSBzdGlsbCBvbiBkaXNrLiAgbHNldHhhdHRyIHdhcyB1c2VkIGJlY2F1c2UKICBzZXRmYXR0ciBm
-b2xsb3dzIHN5bWxpbmtzIG9udG8gdGhlaXIgdGFyZ2V0cy4KLSBObyByZWdyZXNzaW9uOiB3cml0
-aW5nIG90aGVyIGF0dHJpYnV0ZSBiaXRzIG9uIGEgcGxhaW4gZmlsZSBzdWNjZWVkcywKICBhbmQg
-d3JpdGluZyBhIHJlcGFyc2UgcG9pbnQgd2l0aCB0aGUgUkVQQVJTRSBiaXQgdW5jaGFuZ2VkIHN1
-Y2NlZWRzLgotIFdPRi1jb21wcmVzc2VkIGZpbGVzIHdlcmUgbm90IHRlc3RlZCAoYnVpbGQgdmFs
-aWRhdGlvbiBvbmx5KS4KClRoZSBjb2RlIHBhdGhzIGFyZSB1bmNoYW5nZWQgb24gY3VycmVudCBt
-YWlubGluZSBhbmQgbnRmcy1uZXh0IGFwYXJ0CmZyb20gdGhlIG93bmVyc2hpcCBjaGVjay4KCkZp
-eGVzOiBmYzA1M2YwNWNhMjggKCJudGZzOiBhZGQgcmVwYXJzZSBhbmQgZWEgb3BlcmF0aW9ucyIp
-ClNpZ25lZC1vZmYtYnk6IE1pbmdodWkuUWkgPGRvbnRiYWxhYmFsYUBnbWFpbC5jb20+Ci0tLQpD
-aGFuZ2VzIGluIHYyOgotIEFsc28gcmVmdXNlIGNsZWFyaW5nIEZJTEVfQVRUUklCVVRFX1JFUEFS
-U0VfUE9JTlQgb24gYW4gaW5vZGUgdGhhdAogIHJlYWxseSBpcyBhIHJlcGFyc2UgcG9pbnQsIGFz
-IHN1Z2dlc3RlZCBpbiByZXZpZXc7IHYxIG9ubHkgcmVmdXNlZAogIHNldHRpbmcgdGhlIGJpdC4K
-CiBmcy9udGZzL2VhLmMgfCAxMyArKysrKysrKysrKysrCiAxIGZpbGUgY2hhbmdlZCwgMTMgaW5z
-ZXJ0aW9ucygrKQoKZGlmZiAtLWdpdCBhL2ZzL250ZnMvZWEuYyBiL2ZzL250ZnMvZWEuYwppbmRl
-eCBjMzA2Njk0Li4wN2EwNjk0IDEwMDY0NAotLS0gYS9mcy9udGZzL2VhLmMKKysrIGIvZnMvbnRm
-cy9lYS5jCkBAIC05MDAsNiArOTAwLDE5IEBAIHN0YXRpYyBpbnQgbnRmc192YWxpZGF0ZV9mYXR0
-cihzdHJ1Y3QgbnRmc19pbm9kZSAqbmksIF9fbGUzMiBmYXR0cikKIAlpZiAoTklub1dvZkNvbXBy
-ZXNzZWQobmkpICYmICgobmktPmZsYWdzIF4gZmF0dHIpICYgd29mX2ZsYWdzKSkKIAkJcmV0dXJu
-IC1FUEVSTTsKIAorCS8qCisJICogVGhlIGRyaXZlciBjYW5ub3QgY3JlYXRlIG9yIGRlc3Ryb3kg
-YSAkUkVQQVJTRV9QT0lOVCBhdHRyaWJ1dGUsCisJICogc28gdGhlIGZsYWcgbWF5IG9ubHkgYmUg
-c2V0IG9uIGFuIGlub2RlIHRoYXQgYWxyZWFkeSBpcyBhCisJICogcmVwYXJzZSBwb2ludCBhbmQg
-bWF5IG5vdCBiZSBjbGVhcmVkIG9uIG9uZSB0aGF0IGlzLiAgU2V0dGluZyBpdAorCSAqIHdpdGhv
-dXQgdGhlIGF0dHJpYnV0ZSBtYWtlcyBudGZzX3JlYWRfbG9ja2VkX2lub2RlKCkgdHJlYXQgdGhl
-CisJICogaW5vZGUgYXMgY29ycnVwdCBmcm9tIHRoZSBuZXh0IG1vdW50IG9uOyBjbGVhcmluZyBp
-dCBvbiBhIHJlYWwKKwkgKiByZXBhcnNlIHBvaW50IGxlYXZlcyB0aGUgYXR0cmlidXRlIGFuZCBp
-dHMgaW5kZXggZW50cnkgYmVoaW5kLAorCSAqIGFuZCB0aGUgaW5vZGUgaXMgdGhlbiBjbGFzc2lm
-aWVkIGFzIGEgcGxhaW4gZmlsZSBvciBkaXJlY3RvcnkKKwkgKiB3aXRoIGlfbW9kZSB0YWtlbiBm
-cm9tIHRob3NlIGxlZnRvdmVycy4KKwkgKi8KKwlpZiAoKG5pLT5mbGFncyBeIGZhdHRyKSAmIEZJ
-TEVfQVRUUl9SRVBBUlNFX1BPSU5UKQorCQlyZXR1cm4gLUVJTlZBTDsKKwogCXJldHVybiAwOwog
-fQogCi0tIApNaW5naHVpLlFpCgo=
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 7ce5556f255a ("ipv6: flowlabel: take ip6_fl_lock across mem_check and fl_intern")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101062443.jPAyjTZL-lkp@intel.com/
 
---===============0088240200640885209==--
+cocci warnings: (new ones prefixed by >>)
+>> net/ipv6/ip6_flowlabel.c:213:1-20: fl_intern() asserts &ip6_fl_lock is held but lacks __must_hold(&ip6_fl_lock) or __must_hold_shared(&ip6_fl_lock)
+>> net/ipv6/ip6_flowlabel.c:467:1-20: mem_check() asserts &ip6_fl_lock is held but lacks __must_hold(&ip6_fl_lock) or __must_hold_shared(&ip6_fl_lock)
+
+vim +213 net/ipv6/ip6_flowlabel.c
+
+   207	
+   208	static struct ip6_flowlabel *fl_intern(struct net *net,
+   209					       struct ip6_flowlabel *fl, __be32 label)
+   210	{
+   211		struct ip6_flowlabel *lfl;
+   212	
+ > 213		lockdep_assert_held(&ip6_fl_lock);
+   214	
+   215		fl->label = label & IPV6_FLOWLABEL_MASK;
+   216	
+   217		if (label == 0) {
+   218			for (;;) {
+   219				fl->label = htonl(get_random_u32())&IPV6_FLOWLABEL_MASK;
+   220				if (fl->label) {
+   221					lfl = __fl_lookup(net, fl->label);
+   222					if (!lfl)
+   223						break;
+   224				}
+   225			}
+   226		} else {
+   227			/*
+   228			 * we dropper the ip6_fl_lock, so this entry could reappear
+   229			 * and we need to recheck with it.
+   230			 *
+   231			 * OTOH no need to search the active socket first, like it is
+   232			 * done in ipv6_flowlabel_opt - sock is locked, so new entry
+   233			 * with the same label can only appear on another sock
+   234			 */
+   235			lfl = __fl_lookup(net, fl->label);
+   236			if (lfl) {
+   237				atomic_inc(&lfl->users);
+   238				return lfl;
+   239			}
+   240		}
+   241	
+   242		fl->lastuse = jiffies;
+   243		fl->next = fl_ht[FL_HASH(fl->label)];
+   244		rcu_assign_pointer(fl_ht[FL_HASH(fl->label)], fl);
+   245		fl_size++;
+   246		return NULL;
+   247	}
+   248	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
