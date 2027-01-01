@@ -1,60 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.91
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798800279;
-	b=l2M1eNe32Sdlp16cOaQAfuYcyMXDhVii3y8XTzIdMusUtAOI8AfVzA0zz2SgAuxHPt2L
-	 CRlP/qTSw1+zVcsErp9z+0iO2jzGNkF4iHql0AehkqXyJOMfVfoPs3iW53SFw/q93T7YZ
-	 5EPJjQk0Kjy/kEaflHj9mvQVK2Y6MJIcDwR9W06u9viwMP9jDA13JbdZCMEmgDxPHhUvW
-	 jXKMUOxaBWUwrd0WeRV8x4nJAaJ/l6I91bzkfE1W5cHGdbDombhLFyMyrvofwbdvN1YRv
-	 sGOO5e0GZazUIU1mb2BwAyAUC/YUbv8WIZ2QsDvZ/C874EojSuBSgADS/57d9BgECUg==
+	t=1798800298;
+	b=jT/wV17f616nSI3TyNRXMMNMXqysVt6MP9gjTUM6YTS1oxYgcqo9PkjRP81vS5n91o+c
+	 klzP/vCh3H/mrRc4KMU45p9i9JNQG3znaxyAJToAUN1Pb9pw0/PO0rY18cdejoC8hBHeu
+	 Qw3idpZCwfk2RrSSelLGNg9GK0rDcr/Qu8HSrt+1gk2neZ6rqm78FvbJu+jFu5CfhzFr5
+	 DCgJquK9vCPzGZ3fdQz3MISbrphf3OeTF+5pFG+tUKqnTczUz2HyM3ltCbnUtw8J3mTUn
+	 NyZKGSo0q8SwTBAICr8cbY10D6E+NNaD9pWQ5tYRc+XtA4y8oN/a1ju0p+ldpz9nVRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798800279;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pN3ZltXyabOfjA9lUCzDMQxEqHh9trhVTVBLci0Yam4=;
-	b=3pMtEks669Re2pzyG9U0+EGaT4G+pOkUbb9TGeeYhs8XC8T+Edro+nqs2kf8itKIJGpZ
-	 sKkTd34nn9sKTJeKaxbfoBGNM9LEC8ZYUKXvIkZH/IppjM8Fk8e9fVh8X4B0vljuIkwgL
-	 iQ8heRsYfcDbq6bE7GjzEevqA0tA0GwyTxmiDDGjzb8hq4YJuLdi9MML4r9auF17q79Ao
-	 TycyxAvqxzfkniSFRV4BwJd6t3c9HFqw61Gz/Y35JXJfS5acGm7Aobn0fagjwY8dgXAe9
-	 gx/6PoSitva7jM6d70QKGZut2+dWxeCH6Us/QiJwDDA5ZxLsRd2AfP2v0KrRDMamICw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798800298;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=4jnI4+bMCbqxAYLrKI7mwDJbyVkQ1LGrxbHYSzaM7BI=;
+	b=ENeLVQ8CnJKWXnQvrz/3EfRemAbCXdegaNd5WHrRgpNvAnByjfwF9RSce/zcuR9Erd+b
+	 wI6Kz6hrKTAEjTUNZuuTbCxXQ9Lxt1Hz7kToHLuIc1W9yKX8P+Hj1QQhrLV7moEudfzBC
+	 RT8pvdOcquLoxa12L4d3D68xVOuQi9pQ3GDuUNSOHMl9t9A4G5AH4h5DK2LwiRwVFce5X
+	 owgjtI2duBiDUHWP/dMLVHdcAPL/5onXaUGZoN35Yr8zc9Fz80lvd+oJ5rTklf9YpAmPc
+	 GFJ+NRkSZmSZ3WmiXEJnUAVknNuWLbZvEV3SVJO9/HpRGUSS9TClp1ctkQ85ZzhLLOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="cAc/Jjwc";
-	arc=none smtp.remote-ip=79.135.106.118
-Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PPP+0zWl;
+	arc=none smtp.remote-ip=91.218.175.91
+Received: from out-91.mta0.migadu.com (out-91.mta0.migadu.com [91.218.175.91])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F09606A31F;
-	Fri,  1 Jan 2027 10:44:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F09606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28EAC606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 10:44:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28EAC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cAc/Jjwc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798800277; x=1799059477;
-	bh=pN3ZltXyabOfjA9lUCzDMQxEqHh9trhVTVBLci0Yam4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=cAc/JjwcAa4iJsLw+jmmUvE3ox0C0DI5oVTjKF5BNn1qjrE2CfaGW4yt5wmLozZh/
-	 4RHBNJo+ZTBhtQMLQuYmQuPzM4ePTfmZfhF8yalSjhJQcTtXT57tvcrlti5dWZvaC4
-	 Y2jJ9uvoYu2j2RXg6KHzcXFoSBKHcHbVZICdZPvhqBQsuTiUf5cosGy0JSDihW5qHs
-	 rN1fxnZ6CIC56JP6pGPY7o2ZL3UWTBufz+Hh3vOPivLTiQg3JbFNGk/os/DzXvIFfX
-	 Hrs70EDIFCLhXz/6EPZU1jotOsvxG6Z9gj9NdOL2pB+K98SwBxlL4wv3U5ewvV6SXc
-	 HX09h0D70o1Bg==
-Date: Fri, 01 Jan 2027 10:44:28 +0000
-To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Guenter Roeck <linux@roeck-us.net>, Jiri Slaby <jirislaby@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, Sean Wang <sean.wang@mediatek.com>, Thomas Gleixner <tglx@kernel.org>, Wim Van Sebroeck <wim@linux-watchdog.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 00/10] arm64: mediatek: Initial MT6763 and Volla Phone support
-Message-ID: <6hP7cxdaGqn4ueQr8los38kypwxBIhDS77Mc9NCaHtRRIf45QUQM5ddq3EMe5IVWo9aYgmnNQlY1Mtjfa-GxAbjoTDArFDxT6yTV1doDwZo=@protonmail.com>
-In-Reply-To: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
-References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: ec6f3d1e585e1cc942fa494dd2c94bbd2707fe29
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PPP+0zWl
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=CzkvL+6AzB5SWmYWp/Xt2kQFNgzJ5HKQejp02RTrZdI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798800295; v=1; x=1799405095;
+ b=PPP+0zWlp+zGd1Jlyn/HoeqCPEZJJlI5RixTOLLB5uyVCKtzuaK8U7E5swNnG2+Qesz6sLeu
+ kzcJpOgxvJOWhbJRoDZGjr1VZAoRSbIenXI850xv4eVFUgjzNxhDPlBaZcqbjQbmcM74WQF3/Ub
+ xWTJJ6FjRiE2rH+wD9kHxlpY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7224c1fc2c86a701;
+	Fri, 01 Jan 2027 10:44:55 +0000
+X-Mizu-Trace-ID: 7224c1fc2c86a701
+X-Migadu-Flow: FLOW_OUT
+From: Sreeraj S Kurup <sreeraj.kurup@linux.dev>
+To: hare@suse.de,
+	hch@lst.de,
+	kbusch@kernel.org,
+	kch@nvidia.com,
+	sagi@grimberg.me
+Cc: sreeraj.kurup@linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-nvme@lists.infradead.org
+Subject: [PATCH v2] nvmet-auth: fix authentication failure handling
+Date: Fri,  1 Jan 2027 10:43:14 +0000
+Message-ID: <20270101104314.3157-1-sreeraj.kurup@linux.dev>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,63 +68,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Friday, January 1st, 2027 at 1:46 AM, Erik Inkinen <erik.inkinen@erikink=
-inen.fi> wrote:
+When Success1 fails, the code sends a Failure1 response
+but does not update the authentication state.
 
-> Dear Maintainers,
->=20
-> Please consider this series for initial support for the MediaTek MT6763,
-> the Volla Phone (Yggdrasil) and the Volla Phone X (Yggdrasil X). The two
-> phones use the MT6763V. Each board reserves 256 KiB for Arm Trusted
-> Firmware.
->=20
-> Both boards require a bootloader that passes the RAM size and fixed
-> firmware reservations to Linux. The U-Boot revision in [1] imports
-> these from the stock bootloader (LK) and preserves no-map. Older
-> builds that supply only the RAM size can leave firmware memory
-> available for allocation.
+Because of this, the cleanup code is not executed, and
+some authentication data may remain allocated.
 
-What kind of older builds?
+Set the authentication state to Failure1 when Success1
+fails so that the existing cleanup code can handle the
+failure correctly.
 
-> The SoC description includes both Cortex-A53 clusters. On the original
-> Volla Phone, the first four CPUs came online with PSCI, but CPU_ON
-> stalled when starting the second cluster. The stock firmware needs an
-> additional cluster power-up operation. The Volla Phone X uses a different
-> firmware call for this operation. Both board descriptions initially
-> expose only the first cluster. Feedback on this restriction would be
-> particularly welcome.
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
+Signed-off-by: Sreeraj S Kurup <sreeraj.kurup@linux.dev>
+---
+v2:
+ - Add Fixes trailer.
 
-Consider using custom TF-A firmware to have proper PSCI.
+ drivers/nvme/target/fabrics-cmd-auth.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-> Roman Vivchar reported related PSCI limitations on MT6768 [2]. SMP
-> startup worked there, but entering CPU idle caused RCU stalls and taking
-> a CPU offline required an additional SiP call to power down the core.
->=20
-> The first two patches register the Volla and Gigaset vendor prefixes
-> used by several boards. The watchdog binding can go through the
-> watchdog tree. The MT6768 fallback lets the existing driver handle
-> all twelve subsystem resets on MT6763.
->=20
-> I tested both device trees on hardware using an earlier build of my
-> staging tree [3]. Both phones boot from eMMC with working displays,
-> touchscreens and USB networking. The staging kernel uses additional
-> firmware calls to bring all eight CPUs online. With the new CPU
-> description on the original phone, Linux reported a separate 512 KiB
-> L2 cache for each cluster. I also verified PMU overflow interrupts on
-> all eight CPUs.
->=20
-> On the original Volla Phone, I also tested dual-SIM operation, LTE data,
-> Wi-Fi, Bluetooth audio and both front and rear cameras. Incoming GSM
-> and VoLTE calls woke the phone from deep suspend, with two-way audio
-> after resume. The additional firmware calls and peripheral drivers are
-> outside the scope of this initial series.
+diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
+index c95f99a7dc0a..558a5a4df78e 100644
+--- a/drivers/nvme/target/fabrics-cmd-auth.c
++++ b/drivers/nvme/target/fabrics-cmd-auth.c
+@@ -609,6 +609,7 @@ void nvmet_execute_auth_receive(struct nvmet_req *req)
+ 		status = nvmet_auth_success1(req, d, al);
+ 		if (status) {
+ 			req->sq->dhchap_status = status;
++			req->sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_FAILURE1;
+ 			req->sq->authenticated = false;
+ 			nvmet_auth_failure1(req, d, al);
+ 			pr_warn("ctrl %d qid %d: success1 status (%x)\n",
+-- 
+2.55.0
 
-It would be great if you could mention the difference between Volla
-Phone and Volla Phone X. As far as I understand, the only difference
-is memory type?
-
-Best regards,
-Roman
