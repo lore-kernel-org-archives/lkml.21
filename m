@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.6.4.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818552;
-	b=0h35gXfGtl4XVYZaehvIUgH2ZJsRtBkBUBCf+Mxv/uE9X9VIPAft9npr9+YtCSjv154g
-	 VyjrLKty9+tAoyjCJeZ4QjRGcU7riWVvSx3Qoi54NTnjcdRD0P7JM51RhIdEoTdYJnqn1
-	 Per1cuOmyJbWLnZSraSe3X+GR7oAjCK/lWss+1PxkX72zXuW0aS7LEGFmhfSPsvzR6tow
-	 vqGY6sxFZK+P3usjM2sEk39bGF6RoMAT9lT2rG2AfsoF2TVh53ZXKomX6DfdKy+bo4tAt
-	 HJsQXdx2bXVWKrys19MpWaL0Wy32rCrc9Uq4cM0wqAuJwF24tJ2c42hyni1sw6UVTPA==
+	t=1798818600;
+	b=Rlh3TjeFWGJmiDLKoc6mbbO8LyGFV8jxMy7HfoTyeDcizfMQ9gknEblCAxOB63LuPipU
+	 SxVqdAl8V0QH0DXEvyKZJODt/7DHm0ZV9uXPHWdx4v90/AbUR0n6EUWcdQN4ndOYlRXBu
+	 FYUz2g3iqBuddSpSoDgqx6ave39o7e7PB1sY9gpKNq89cjH8vtD+W6B/l/KuVz5uxJZbD
+	 KHccTW/iTfgEUqN2iqiCRYmB+pipVa85vxkU/FQiVaXpIUULPVqCRdWaEjqvP1IET8wVp
+	 yGEbPl8WODeljn6QJK6uy2Ox90sls7bkXq9zCsg/MxZ9q5gRHCi0U1FGGVEVDK3YmHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818552;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=6kuYMIxyVG4cBAaH+rD08Eh7IVDKD2jXLSfifJwlMX0=;
-	b=kPt8IF6dBprqpWOD9+eLxSvuhwT1b0dnGolhUXQ3VoBIgplV/1K1DfjBVibJwVlTI633
-	 7drrImkzYHwalvVH8YbTGeYxUeKw/jH48KauBeHiB9dVS7tt842FwJQln1/UsPYpz1HTw
-	 +Q5QsR/IH9sVs1iTrhxS6n0ExC29XxgjvG0M5t5NcIdYCYTAB2+T+DnPviG+42Bi1cziD
-	 uBvlh3GgQuLcwify5f3zibjyVBb8Y7VHfMVRQatmxMyLnmZpyILJXkHjNpLqecinOXaDv
-	 OmJXzorQAZzstI/M3NybkF1pTvPz7PytyfSKqnwwn55y853dpEYGhtnPN1XNPtZjfrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818600;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=1c7AYTLop4HequyKP4lADGHWfN9CuD/Wg/YvLv5ANxM=;
+	b=s24xfCxslLDsBc7WnqFf62c/5/+vXYUyXCfoPCAjXB7oV6IyFpYsHSZKTXsMxNEPxn5o
+	 yZEAXzWrIk6PZYTvHFTK4pD1iYoSkDLV5Ie81tcUYN6sSsLR7aqQ6ls0QoJ+gu0KFz3Fl
+	 c/JuU4+d96i0fzja+p1hn8G4iIEy8K0zmvkUnK3glyWwxurxKj6G1ODHc5xpAY6fj0Ryj
+	 1pzSyoevy7Map/EYR7YjK2mWi0l2Xhp/8l1Sh6FmaWizFUQaoOxUeFNhQLde4BwHO41xl
+	 9b9K0hOBxUc4fdqyqha7mlCYG8Qfbd3h6aHOfe6bTbienHa5u27qiGR+jChnPqC0MOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=i5S0lcGU;
-	arc=none smtp.remote-ip=101.6.4.70
-Received: from tsinghua.edu.cn (smtp46.tsinghua.edu.cn [101.6.4.70])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0EDB2606A698;
-	Fri,  1 Jan 2027 15:49:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EDB2606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=cuc.edu.cn;
+	spf=pass smtp.mailfrom=cuc.edu.cn;
+	dkim=pass header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=Q3Whyy1A;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F38606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 15:49:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F38606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cuc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cuc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=i5S0lcGU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=6kuYMIxyVG4cBAaH+rD08Eh7IVDKD2jXLS
-	fifJwlMX0=; b=i5S0lcGUNO8TJb++f2jmLq0PpHcNa8p/vwl0IM39YiKb6oroTo
-	zTRuxWa8WVgQWiR1ggDP7Un3IASW1q/L3qzqzanTcAVFjm8MKP1hBAAo/GlfSc2Q
-	jRLrCvRMqLmeylDawXWSfgl615heLQaH6hpjlBsuNkFmAWdlNjMMwPk5M=
-Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web1 (Coremail) with UTF8SMTPA id yAQGZQAHjbjiyjdrvW1kAA--.62709S2;
-	Fri, 01 Jan 2027 23:48:50 +0800 (CST)
-From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Frank Li <Frank.Li@oss.nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
-	Amit Kucheria <amitk@kernel.org>,
-	Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] thermal/drivers/imx: tz->lock deadlock when disabling alarm IRQ in imx_change_mode()
-Date: Fri,  1 Jan 2027 23:48:49 +0800
-Message-ID: <20270101154849.6278-1-wang-p23@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (1024-bit key) header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=Q3Whyy1A
+Received: from zyh-syzfuzzing.b903.lab (unknown [36.112.162.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72f56db45;
+	Fri, 1 Jan 2027 23:49:53 +0800 (GMT+08:00)
+From: Yihuai Zhang <ptilopsis@cuc.edu.cn>
+To: Baolin Liu <liubaolin12138@163.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yihuai Zhang <ptilopsis@cuc.edu.cn>
+Subject: Re: [PATCH] ntfs: fix recursive locking and self-deadlock in named stream paths
+Date: Fri,  1 Jan 2027 15:49:53 +0000
+Message-Id: <20270101154953.1074010-1-ptilopsis@cuc.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <f9410958-427f-4ca9-af61-90d31bc17f45@163.com>
+References: <20270101123927.901984-1-ptilopsis@cuc.edu.cn> <f9410958-427f-4ca9-af61-90d31bc17f45@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,76 +58,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQAHjbjiyjdrvW1kAA--.62709S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw4fCFW3Wr1fuF1rtF1DKFg_yoW8tw1Dp3
-	y3W3sayrWkXFsru3W8Cr48GFWqqr4jkay8Xr18Gw1fWw4Yk34fXFyFyF48tFy0kry3Ja12
-	yFy5tr9YyF1DAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBEb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
-	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXw
-	Av7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
-	M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW5Ww
-	CF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j
-	6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64
-	vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr1j
-	6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIx
-	AIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07b7sjbUUUUU
-	=
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQETCWs204CAZQACsz
+X-HM-Tid: 0aa2d1f17b6803a2kunm36a6642eb4f1a
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSB8ZVkwZHkxKQkMeTUMfGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlITVVKSklVSk1JVUlJTllXWRYaDxIVHRRZQVlPS0hVSktISk
+	5MSVVKS0tVSkJLS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=Q3Whyy1AhJV7BeoAT8lZOgpKNnNSdBjCX/SLRPs++p1fwgf866i6Mz+SuMLbs6OGzpzuZ4XtNgRQ1JPvru+h1mm3/11k+3tlGCS4KwZbqki+4LQREGrKv3lknStV6y3kOsO/90DHaoG785c0Mnt/3NfW1GWv4LFHOZzW8b8MbkI=; s=default; c=relaxed/relaxed; d=cuc.edu.cn; v=1;
+	bh=1c7AYTLop4HequyKP4lADGHWfN9CuD/Wg/YvLv5ANxM=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi maintainers,
+On Fri, Jan 01, 2027 at 10:56:59PM +0800, Baolin Liu wrote:
+> Hi Yihuai,
+>     Both problems are already fixed on ntfs-next, by Namjae's "ntfs:
+> lock named streams and base inodes in rename order" (8f2594c03330,
+> merged today).  It takes the base's mrec_lock here instead of the
+> inode lock, which removes the lockdep warning, and open("d/.:s",
+> O_CREAT), open("d/..:s") and open(".:s") return -ENOENT at once on
+> 8f2594c03330, so the self-deadlock is gone as well; I checked both,
+> with no lockdep warning.  The patch therefore no longer applies on
+> ntfs-next.
+>     The -EINVAL for "." and ".." is still worth having:
+> Windows refuses those two as stream bases as well, and today they fail
+> with -ENOENT from the lookup, which reads as a missing file.  The
+> check on the MFT reference is not needed,
+> ntfs_stream_lookup_inode_by_name() already returns an error when the
+> entry resolves to the directory itself.
+>     Could you send the check in ntfs_stream_path_parse() on its own, as
+> a separate patch?
 
-A static concurrency/deadlock analysis tool flagged a potential deadlock
-in drivers/thermal/imx_thermal.c (inspected on mainline commit
-ec4bfec84a86), which we confirmed by manual inspection and reproduced in
-QEMU. Because coordinating alarm IRQ synchronization touches hardirq,
-threaded IRQ, mode changes, runtime PM, system suspend, and driver
-removal without physical i.MX hardware available for testing, we are
-reporting the issue first for your guidance.
+Hi Baolin,
 
-Root Cause & Locking Cycle
---------------------------
-Since commit 7f4957be0d5b ("thermal: Use mode helpers in drivers"),
-thermal_zone_device_set_mode() holds tz->lock across the driver's
-.change_mode callback (reachable via sysfs mode_store() and
-imx_thermal_suspend() -> thermal_zone_device_disable()).
+Thanks for testing against ntfs-next and pointing out commit
+8f2594c03330 ("ntfs: lock named streams and base inodes in rename
+order"). Glad to hear both the lockdep warning and the self-deadlock are
+already resolved there.
 
-When switching to THERMAL_DEVICE_DISABLED, imx_change_mode() calls
-disable_irq(data->irq), which waits in synchronize_irq(data->irq) for
-any active threaded handler to complete. Concurrently,
-imx_thermal_alarm_irq_thread() calls thermal_zone_device_update(),
-which acquires tz->lock:
+Agreed on rejecting "." and ".." directly in ntfs_stream_path_parse()
+with -EINVAL rather than failing later with -ENOENT. I will send that
+check out separately based on ntfs-next.
 
-  thermal_zone_device_set_mode() [holds tz->lock]
-    -> imx_change_mode(THERMAL_DEVICE_DISABLED)
-      -> disable_irq(data->irq)
-        -> synchronize_irq(data->irq) [waits for IRQ thread]
-
-  imx_thermal_alarm_irq_thread() [threaded IRQ]
-    -> thermal_zone_device_update(data->tz, ...)
-      -> guard(thermal_zone)(tz) [blocks on tz->lock]
-
-Controlled QEMU Observation
----------------------------
-In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
-an out-of-tree module raced thermal_zone_device_disable() against
-imx_thermal_alarm_irq_thread(). Both tasks blocked in mutual wait across
-our 4.5s watchdog window and produced blocked-task stack traces. No
-physical NXP i.MX hardware was tested.
-
-Design Question
----------------
-Would the maintainers prefer switching imx_change_mode() to
-disable_irq_nosync() with a lock serializing data->irq_enabled against
-the primary hardirq handler imx_thermal_alarm_irq() (plus explicit
-synchronize_irq() / disable_irq() outside tz->lock in suspend and
-remove), or a different IRQ/PM lifecycle split?
-
-Best regards,
-Pei Wang
-
+Thanks,
+Yihuai
