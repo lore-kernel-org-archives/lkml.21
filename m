@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798841207;
-	b=sKM0tkQ5xINrUUhu7diFBTQdh9AbcDWCEi99utuAO9O7mongg9cZR9I0ho2TY9l3CmGp
-	 1wAoKP+Dtx9IYkQ5Mn1V7VJz67XsNETKwiCrdszxNl1NrrKGctfRnet6vKNKDTs2lW7Cn
-	 8WY20iCK8q32Mmz9l9U9gaqBPEtXqh4YOJVNXyT5huDz2IQN+aOXCcAUcbjE53Wr6kk0Q
-	 vhCSASKbGyhEJCf0tUmzjuIcrv2oujuF1gfUoRv/xwGwSRRa4xlPkDbBGuCJdSnMkE9bY
-	 ZDKoK1CRhlZgiUmdl4Q1/2VjYj6RZI5lq2u5YgQ64AJq4X4kXM0+qbQrnwKId+M6s5Q==
+	t=1798841242;
+	b=pgSOhx/eUEDHiDCSrQ4paCc5un4oKd5d2mBgKVN8rZvILZDt2BoyGUluJ0xo+cfsqZaj
+	 R2jACMq6L01djpjer8avraca4ylZCorwhCyMFY1ZGDNV4guYquB3LPl8OB+ZfNcSyRHFp
+	 EqLe7Vvp9ft47XGEfRpXGn3LbOvJTYOdR658ZkkhepxxUWiUNRL03x3gxo3cCzl41uyv1
+	 3EJ09y3PpyxfyokEdE9F/4iMruZpqNX694v65SM04RLKjMJkWQE9oskYBtzaxVHixt2Dt
+	 CHi+p2i2aczBp5mvijARivz8AWyGOr+nksp57me/1jvX5+QI2wIXUE3bJj+0ZuoNC9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798841207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798841242;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
 	bh=TYBhMz3J8GON6b+dto2+vgPdyKk4//U2HAP5x7A2giA=;
-	b=MoBi0iQSmtThkAhUxDOnu5/qdx5hHShQ+Te5tl6sz6B/7MTzWBZUQI+/mNt1od3zayU4
-	 vnY3HnkH6sjrmYjamEVtXKYwIBQL5maBkolvN33kZHD+rknhKSbvINFF9XmgJqYEUooFI
-	 PKnN1/CPYOStFeEw044lRLXF9xfgrNzb1dm/8VbIffGxKKYkxIAK+ShpHHTsE2xx9Gqs7
-	 E+fRAapVJwmvh+KxYGI9bPo/k3N6tXCJMp+RQmn5HuwHlh4j0iMKY0pKC4k0sfe5JWI2r
-	 +xW6JugBJb8S3f5fCmGRsJwMcc62X9UeHRkCqOPvgVV40EASkXeJmKmle8gMvzcBRgA==
+	b=l8dnfBF8x+RB2Oe7fVY0Ii5UfcGc0IJXFhAdKiW+h+WBci39Jf9oGQFd77QWFit5kOpZ
+	 uGoXjqyH0h7Ax/239vbc6m/ulIoegOnH/0McB/QIWXHVO795AMv7V1JUuzCfc7Co1+ls7
+	 cWyQCUq7qK6aDkSmmC22+pCzWO0lZ2qGI6J7N4Wljc+XrtEZUW+ArobLns2vCU/99f0E9
+	 4zEnCGkJUNWeDm/4o2/XJ04BX93PWoBvJnGY1f1cxQOGhmIKnzisl+qnstqmsRbCq4kw7
+	 Fq1kKdMIqrbvVqLGyULDmKUD1zv9i8zM6Dxq8c/DuEB/YJnzmD/wyFw/oaJ9Vb3udjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=molgen.mpg.de;
 	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=PBz6HhZp;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=dJL5usC5;
 	arc=none smtp.remote-ip=141.14.17.11
 Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C36606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 22:06:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C36606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6CF4606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 22:07:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6CF4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=PBz6HhZp
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=dJL5usC5
 Received: from abreu.speedport.ip (p57bd9057.dip0.t-ipconnect.de [87.189.144.87])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id CD0364C442F80E;
-	Fri, 01 Jan 2027 23:05:58 +0100 (CET)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id B18234C442F933;
+	Fri, 01 Jan 2027 23:06:15 +0100 (CET)
 From: Paul Menzel <pmenzel@molgen.mpg.de>
 To: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Philipp Zabel <p.zabel@pengutronix.de>,
@@ -46,8 +46,8 @@ To: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Simona Vetter <simona@ffwll.ch>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Dafna Hirschfeld <dafna.hirschfeld@collabora.com>
+	Dafna Hirschfeld <dafna.hirschfeld@collabora.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
 	Chen-Yu Tsai <wenst@chromium.org>,
 	Ryan Brue <ryanbrue.dev@gmail.com>,
@@ -56,8 +56,8 @@ Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
 Subject: [PATCH 1/2] drm/mediatek: mtk_hdmi: Fix NULL pointer race when reading the ELD
-Date: Fri,  1 Jan 2027 23:05:49 +0100
-Message-ID: <20270101220552.159228-1-pmenzel@molgen.mpg.de>
+Date: Fri,  1 Jan 2027 23:05:59 +0100
+Message-ID: <20270101220602.159297-1-pmenzel@molgen.mpg.de>
 X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -70,14 +70,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798841160; 
+	t=1798841176; 
 	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
 	bh=TYBhMz3J8GON6b+dto2+vgPdyKk4//U2HAP5x7A2giA=; 
-	b=PBz6HhZp2p6LNJWNxB65DCAj//nz7olzthp7XixkzIBIdcpv+NBKyX7A6yMUXevVppzm0JVaQfbr
-	GHdf7uUARzc1m1WnkTp5i06YOmMw8kRuSskITgLzxEw2nFrEGKNnUfFYic85mdMJNjK5lOmu8VurlM
-	S4JoQ4VDUJCUIqwCoA2zx4v40ovp45LgcygkGptKfO8MRDOpdZFF2SOkkgs3lzdU7bJbPHLy4oDuas
-	tkUPaMz7ByQnMGePAWG6rdl4nWn40n8AhK0mTM7Ht1UkUsXIRydHhUnIoDkPnLGWCD+K3O48/n93Bp
-	xhkJ49GJnjRjUiDQaJDyfzYMlFNgnaTA==
+	b=dJL5usC5ZNR/dVu3Vuc9bD+W9E+LW6fIdn/PtCwgxpVoDSNkMqbsjJtiLXXYgdDijTFhsv0Js0PI
+	wn6YnNIm6y2UezIhEkYAe0r0sf+/HrUu/Jn9dW6ZW9QkLE/OCW31DDF75/z7JfJBC8Vm0mjH+PI44L
+	R+5dYb0n6AoqpRY8G1+NSWwsJdgPyal2egFBv2r9RQ9gTLuV8Cu9/pIqwCjeeGbh/gu76qip7rGaJJ
+	6FEgWC1vxAh5X5Z9f86VN4XBu9HQ9YlNxjnK6CIS5izbf7MJZyfd/L99XPrKrvJKlxBB2J+x/PCQUa
+	ZehSvTC8Mu7BQsurh1IZWaaNikJh0y4w==
 
 mtk_hdmi_bridge_atomic_disable() clears `curr_conn` before `enabled`, while
 mtk_hdmi_audio_get_eld() dereferences `curr_conn` if `enabled` is set. The
