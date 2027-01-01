@@ -1,60 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798798683;
-	b=4rxfdLkBCLKeJ9fD+pLJkx+9HlA/iKnGfkVieoM58I7fabNsOrJOwGIK9xMXaRSHN2uZ
-	 LVFdhtFO6rWpGGMbxRVtZarB6iiJgoSIiDp5QBuDvBUT0C9Jr9ecZwvA3fEiCy1IrTVC/
-	 WoFUctLx9YqodNWwp4aymvRzjMTyeVmZButePOknNG8xNVXQtMqeyv7sPaulD9Uddtv/o
-	 pYL7A8iW7s9UgGnnUCLz31YxEzGMzKFoF6PRL76gz2FVBeI6vYT/FMI2nQYqDNLe7Mu3n
-	 reF5vXLKN4sfIniuyFKgoHQOUQdyLKgLyKwLnMNEBM4r7p9tOK/3IeGgdEREZTngcUQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798683;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=lDSnSmGGKOPha8JtdQ3BX0QBFx4xzWPIc9E3+G1l1yI=;
-	b=ApQTSGcvMGz35YDhxlL44ZXjA2amJvJRfmw3JERZGkYEA19GniCf5T7w49cglOETzPl1
-	 aflOn1AqRrJKfYgh1x2lbPqcCLwM2/bZCES/TAm5TuCxdsQOGUggZsa9ctepPRltrxUMD
-	 2OOi+3Jpl2Qc3Zl60ORjjuEK2nAo+z4hUeohmCbmx+c6ACStIg7emFM8jP+d4O5DXuu96
-	 tkJdXmPkQLACOIIc++MGuafi54Ncz0XBNerl7EvdycrdkJDuZTxunzm1vSHCQdH1Ve2RE
-	 eASf64xO6QxxqfBxsPjaWiEpsy5j06GNqY/JgwFa8kMKGzVwkwUq0r0UM/1HIgRhmKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="Lb/6mYOJ";
-	arc=none smtp.remote-ip=109.224.244.116
-Received: from mail-244116.protonmail.ch (mail-244116.protonmail.ch [109.224.244.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=202.18.120.236
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798798814;
+	b=lWhPqs9wFEWhcE4k5ptUCjr6E70DiecVQg/A3lmynsSLeQnteoqjkX9n4YsrWiPT6Hkx
+	 iN1JNXUl9xn1Zl6XnfI2jPpAqLHGb0qzTfrwQuzJ8waNKnSofdrgdJJaZSo73zb7V5LPN
+	 i3EXNy0MEZ2kfLLgVrGoiuNUw46y0x7dH7IaH8tWh8vw2tf1KK2LCJvXbLBfRbCoTGHn6
+	 nyRpLd2xBSiAiac+PRkrNOsZ8MTWMAJPEdba9abhW4u1zRyEDkRO08SsUaaatQNgkvHSd
+	 GUQVoepdNGnitGq1ZRY8aIzmo7pv9foQO1ysnfSzBRvTtOdTme5RUDMVhoyYw9jCOPw==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798814;
+	h=DMARC-Filter:DKIM-Signature:CBR:Received:Received:DKIM-Signature:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
+	b=nArws7GBzwEN0zw6gBHT5QNlOAnKV5fgcxtQ5NZJf8DMISId+k9R7ezsvCgf8/0myN8V
+	 B+3zJb/TunLFYiayswkZsCh5K2+fgfPBJ1EVOSFUMswIkW+7+je3PA6SR/u4pkJKQiS4/
+	 ictPlh9Qk/5c0GhVfFTcwjpGQyguCaUpBg/ZX+lkset+800Kq7HBnc8px942c3gf3V2Ik
+	 NGMOAS2/DHQ5HBNHkkOiUb1ljRg3lLZGTAAOpdcbuGCTin+pnr0S/n2LO3XOnLm+biAGA
+	 lKSZzMJV2l5Pge31SpSJxARmczKx2M4xcC7Jv09d+Ehy7RerTSTr5pv9JUk6t/Cjkqg==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=shibaura-it.ac.jp;
+	spf=pass smtp.mailfrom=shibaura-it.ac.jp;
+	dkim=pass header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=shibaura-it.ac.jp header.b=VQIPI0wl;
+	dkim=pass header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=google header.b=P2Hb4EsW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=202.18.120.236
+Received: from maildeliv2a.shibaura-it.ac.jp (maildeliv2a.shibaura-it.ac.jp [202.18.120.236])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD5FE606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 10:18:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD5FE606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C27C606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 10:20:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C27C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=shibaura-it.ac.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shibaura-it.ac.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Lb/6mYOJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798798680; x=1799057880;
-	bh=lDSnSmGGKOPha8JtdQ3BX0QBFx4xzWPIc9E3+G1l1yI=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Lb/6mYOJ9nebvsHG2Jj23UtbtY5j1x1hVAZdlPdnfRhcYk+n2f5lJcZmiHgBuY6rD
-	 HpXynFpGWnZEh/1xm39JIawwqzWVBNxiqyjBj8wgBZG1g4UAZKYigPwYvJ1PQld7yC
-	 mAy4yT9+iOXBEVILJxNrAgZo157cG26+G/1GhH+r3xl9y2z1WDza7C1D08DRghGn6g
-	 NKpIeK9/tb0yOYBHy+KtYkXz6oUnHTfQ1ZZaQXLXVE61M8KhyuABaRm9r3RO/TP31e
-	 FPzARS2fZGAZNoaO1sd0Wd7CxbJIZ6/xPXSlWgm7SwV1XuDyOifM4JLWK42eZHcLNe
-	 WcoM4vq2dpYbw==
-Date: Fri, 01 Jan 2027 10:17:54 +0000
-To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 2/2] arm64: dts: mediatek: Add Volla Phone 22
-Message-ID: <70v3F-BLpDWzhqkzbR4MsD_73M4t6tH15bQ0-3KNvZDOxR4Ea-07k8BAp8sWfnp1tHTyOvXYxVePNRAeCt-ho9nUWPQHhbbgJqtYndHhFTw=@protonmail.com>
-In-Reply-To: <20261231-mt6768-initial-v1-2-fa7d7b7e6a12@erikinkinen.fi>
-References: <20261231-mt6768-initial-v1-0-fa7d7b7e6a12@erikinkinen.fi> <20261231-mt6768-initial-v1-2-fa7d7b7e6a12@erikinkinen.fi>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 8ad94473f8fd462ea8699efb46f352e6481615e4
+	dkim=pass (1024-bit key) header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=shibaura-it.ac.jp header.b=VQIPI0wl;
+	dkim=pass (1024-bit key) header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=google header.b=P2Hb4EsW
+Authentication-Results: maildeliv2a.shibaura-it.ac.jp; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.198
+ARC-Seal: i=2; d=shibaura-it.ac.jp; s=shibaura-it.ac.jp; a=rsa-sha256;
+	cv=pass; t=1798798812;
+	b=DgyiLoFHO/SmoZF01+pvLovqxikzpTt0VQIJmptmvjhydQRl2fReilD1L0wdXPjZL4X7
+	 RTV39kKfUv3CvE0ZIaYcZm9IVw9SaU5pBqif3QWKvIAL7lM1W8Ns2qiFZ/4b4AR0bGnQA
+	 h7hkaudHZzA2wNKfhtJl46opkbJ4DuZK0g=
+ARC-Message-Signature: i=2; d=shibaura-it.ac.jp; s=shibaura-it.ac.jp;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798812;
+	h=DKIM-Signature:DKIM-Signature:MIME-Version:From:Date:Message-ID:
+	 Subject:To;
+	bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
+	b=hgSYsYaTSSMzA6CbIp5mJ0K6WC+HdItIfucP1ekNNTjNyEJbuL97ceRTHs+93DKMt35b
+	 CxZ3k4tzeSYrxl+CTpW6UoHyW1vLgC77WfQuXiCKlZUeu4ywzBnk6ZF1S6FIJ+3ck/2BS
+	 06EmQSooBgSWUi2Xs6lcMzbLFZJGkwbXf0=
+ARC-Authentication-Results: i=2; maildeliv2a.shibaura-it.ac.jp; 
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.198
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=shibaura-it.ac.jp;
+	s=shibaura-it.ac.jp; t=1798798812;
+	bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
+	h=From:Date:Subject:To:Cc:From;
+	b=VQIPI0wlM/bnBmfcB+8sTZRM+KavAGyi3k0qzJhKg8wFFcnwU2xywiKGWr0ikuHOq
+	 WKnPPo1/Ij5W51RoqAf5v/6so8VfFX8XUGhrzCt9ENajvyhxk3C7D4x6mWMPr6JIJY
+	 Oy8SNjSpEwr8carxbMwyV5PKHZpQqJ/TTfTQ55H0=
+CBR: GWALL_O365
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	by maildeliv2a.shibaura-it.ac.jp (Postfix) with ESMTP id 4165B5A03F9
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 19:20:12 +0900 (JST)
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-58b2e1bb8a3so7084626b6e.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 02:20:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798798811; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JZyEuO0NOd/3KhA67A9FWHvI1CSdk84KgmzsvK7bacuWL4PBoLZsh2FOeKQlF/Wg4Z
+         XFDt5ERKCpuVWmE0qZzRUHdV/GplYBu7r578ABWaMhPrfUzdhY7MTotriyZ17WFjHcWP
+         F7ebqiRNgcFc8rdnlD6pbiPf1yI7nVpEWOlh1FcnPTE0yX+EV4S63erop8MLfaicZYBI
+         mUrc+bFMillZzcUKJGJ7ai0W5N0QbtpFypdDZ8i/XrcNgpB5V46paeD+uVp8uyvW4Pxi
+         EdyEMDJdvJ6vOeDZVOlAHQ7CrmjxrJ10nBpGTwTo4ieDnyr98vIJQWjO9IhydwgmGTQl
+         tFKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
+        fh=HSf9Qb3aI3tOeYC37lobTURv5dIfDOUPmLHBKRbHVnY=;
+        b=fziKWczmFk7DHm3atqa+X0sCw0wx+SeoxotcI6pfBz6wV5uKeApBYlRpIjhzyoKe0Z
+         km2dkFthUwZ8wfPEgXe+hY92akr3Y/UeRA8JZHQ6OMNMtOZCB5ZxLIwpbU8GCF/LW4yo
+         axYd/ERueG3YLX5aqzAsGaoq/oQX5mLHHsSCcSu2JviS9+tZfN0brqY4DSN6s3WYBDY7
+         RjbXwPTDU8aoZXlYnHXKIGXHuUI/uXQYHbZODPAgoRkn5Bgg+6q9mOmcZco5SibrkVno
+         LP8zMukDKsql2VILDsqWnfL4pw8N6o6erLT/mRRkfX7VDfLbn5OqY8iqehy8x4puw/ep
+         m9Qg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=shibaura-it.ac.jp; s=google; t=1798798811; x=1799403611; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
+        b=P2Hb4EsWadUv1W2RbNB94UosQ0pftkk+BCaXoErUSEv6V/CDSHyJ6h2o7/536Lt6h6
+         CeGsJZdrrNVYdvpc45x0U8bTiJJdh/aXrFcdxNPXnUqljpnh5LzHjko4oUQyqLUvmlNt
+         odXgwBd0U/Qkd/UJOuTdGGWlQBqZC27tIt6Zk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798798811; x=1799403611;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
+        b=bMO+MB9vLondcvxquSn0OSZ5/j6dlC3s+WNdgSdUSWXJ/yrqHuTZyhxvumjHaD5hLO
+         kRQWkiAvYRwJpOmdviEs78rUkAAeQimQNSDAy0jpJN0kx2pUfFvKjIaSSYVrYgPHFetD
+         Xx8o7HVP32nV2kTXFZCrQNFWBbSsUPK1iU0NCVU/eylzJObj2DYj2rKbVXZ2s3ye1zxC
+         inFXrUDIVBaXgY9gnXyVUBEJUAZ6hg3pXX7m0FTHBkmdfZF4lE4ixGH+EtCzRGRM1K4P
+         oUC9xiFNQdx0jdAepzjfIMW+Jgy3oTKCkExczn7O6eN9m4kFAQmQCckMpSFaIqjrr+3W
+         wblA==
+X-Forwarded-Encrypted: i=1; AL+hErHen5LclHPP0TVSbsRZPPlcx5RxGk/+QC/vOIEex3ebkSl4HVeAawyVMHE6oYf3cQD9wxAnzTsiBLssaKE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtvHDTrwmRlQpnQfRn4Jh9KhCSGD/YuNeVxN8ow8cO9WQ4u3W4
+	9bVzdwfG+lOQP4/8jRe/FUaGFrZqedMjpP7GMb1AFtNcKI8kXEGr2QrJnXBLIRXb3QKUXBgXPVX
+	uo9BW3h2JFbtT3jgSrnpKWrXcdZtfbElkVR/WGtF6O31FVnuxjhK7lizX4D1xRhjzF/fDAuBMxq
+	6nRsMyffFxQSXEUr6papFhcfW2ogqUsMQuljoi6MLNqedcklW+7v+DSI2iaUHTTTU=
+X-Gm-Gg: AZFdTZfnVxiglnzcShit124yccJTrvikenP8pXqYSqY1mAKNOUpWm4F8G8of8NtFTus
+	SWeNm0L9WgLaKTjybpzokeiWO2IL2ojngSGTU23gUsfsxTEHEgGAz2yzQj/XDxQnztmVHD8BVtE
+	oNY3ws9tkEQPZE9MfFR+AhOpHfJbQpnPv98hQtCnY9iOE2b7wnwPtdAES0TnzKidEp6ZOnQntcX
+	4rzDcVZcPjIbPT9n6wlmn1XDVk=
+X-Received: by 2002:a05:6808:6616:b0:521:561a:8e90 with SMTP id 5614622812f47-58929937682mr23292469b6e.3.1798798811274;
+        Fri, 01 Jan 2027 02:20:11 -0800 (PST)
+X-Received: by 2002:a05:6808:6616:b0:521:561a:8e90 with SMTP id
+ 5614622812f47-58929937682mr23292458b6e.3.1798798810842; Fri, 01 Jan 2027
+ 02:20:10 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,94 +128,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+From: "Tasuku, ARAI" <mf20005@shibaura-it.ac.jp>
+Date: Fri, 1 Jan 2027 19:20:00 +0900
+X-Gm-Features: Aa3M54o4vRWs6HVQi0-uA0v7hIa5nCgZH7YvTnNTb628dDbCvGB5w8_VpV29teg
+Message-ID: <CAO+_YLVa4CEa28ZYPji0Y+BY39Gt_uSM+kh-duZCnKrZf9dUHQ@mail.gmail.com>
+Subject: [PATCH] gen_compile_commands: Drop *.o from the help text
+To: Nathan Chancellor <nathan@kernel.org>, nsc@kernel.org
+Cc: linux-kbuild@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+Commit 321648455061 ("kbuild: use obj-y instead extra-y for objects
+placed at the head") removed support for passing individual object
+files, but the help text still lists *.o. Such paths are rejected
+with "unknown file type".
 
-On Friday, January 1st, 2027 at 2:51 AM, Erik Inkinen <erik.inkinen@erikink=
-inen.fi> wrote:
+Update the help text to match the accepted inputs without changing
+input processing or compilation database generation.
 
-> Use the MT6768 description for the MT6769Z-based Volla Phone 22. Enable
-> UART0 for the serial console.
->=20
-> Reserve 384 KiB for Arm Trusted Firmware. The bootloader supplies
-> the RAM banks and the remaining reservations, which depend on the
-> firmware version.
->=20
-> The stock firmware stalls when Linux enters the shared PSCI CPU sleep
-> state. Disable that state on this board and retain architectural idle.
->=20
-> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-> ---
->  arch/arm64/boot/dts/mediatek/Makefile         |  1 +
->  .../dts/mediatek/mt6769-volla-mimameid.dts    | 43 +++++++++++++++++++
->  2 files changed, 44 insertions(+)
->  create mode 100644 arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dt=
-s
->=20
-> diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/=
-mediatek/Makefile
-> index 4fe50c95321f..713b403d55a4 100644
-> --- a/arch/arm64/boot/dts/mediatek/Makefile
-> +++ b/arch/arm64/boot/dts/mediatek/Makefile
-> @@ -2,6 +2,7 @@
->  dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt2712-evb.dtb
->  dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt6755-evb.dtb
->  dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt6768-xiaomi-merlin.dtb
-> +dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt6769-volla-mimameid.dtb
->  dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt6779-evb.dtb
->  dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt6795-evb.dtb
->  dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt6795-sony-xperia-m5.dtb
-> diff --git a/arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts b/arc=
-h/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts
-> new file mode 100644
-> index 000000000000..a44f74752045
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts
-> @@ -0,0 +1,43 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/* Copyright (c) 2026 Erik Inkinen <erik.inkinen@erikinkinen.fi> */
-> +
-> +/dts-v1/;
-> +
-> +#include "mt6768.dtsi"
-> +
-> +/ {
-> +=09model =3D "Volla Phone 22";
-> +=09compatible =3D "volla,mimameid", "gigaset,gs5",
-> +=09=09     "mediatek,mt6769", "mediatek,mt6768";
-> +=09chassis-type =3D "handset";
-> +
-> +=09aliases {
-> +=09=09serial0 =3D &uart0;
-> +=09};
-> +
-> +=09memory@40000000 {
-> +=09=09device_type =3D "memory";
-> +=09=09reg =3D <0 0x40000000 0 0>;
-> +=09};
-> +
-> +=09reserved-memory {
-> +=09=09ranges;
-> +=09=09#address-cells =3D <2>;
-> +=09=09#size-cells =3D <2>;
-> +
-> +=09=09/* 384 KiB for Arm Trusted Firmware. */
-> +=09=09secmon@4ce00000 {
-> +=09=09=09reg =3D <0 0x4ce00000 0 0x60000>;
-> +=09=09=09no-map;
-> +=09=09};
-> +=09};
-> +};
-> +
-> +&cpu_sleep {
-> +=09/* The firmware stalls when entering this state through PSCI alone. *=
-/
+ChatGPT assisted with the source and history review, reproduction
+tests, and preparation of this change. Claude assisted in reviewing
+the proposed fix.
 
-Why not use firmware from the mt6768 series cover letter? There's no
-benefit keeping stock, since you can't even power down the device
-without cooking it.
-
-Best regards,
-Roman
+Fixes: 321648455061 ("kbuild: use obj-y instead extra-y for objects
+placed at the head")
+Reported-by: Omer Zalman <omerzalman42@gmail.com>
+Closes: https://lore.kernel.org/all/CAGLNFZfd65P3C7wd=ShsG3BwVqx56-3FTXRARvFXVoXEJmj6Lg@mail.gmail.com/
+Signed-off-by: Tasuku Arai mf20005@shibaura-it.ac.jp
+---
+Omer proposed restoring *.o support in the original report. This
+patch instead corrects the help text, since support was removed
+intentionally in the 2022 change.
