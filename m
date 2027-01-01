@@ -1,68 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798794825;
-	b=dX67GCDPyD9tHSeG59NRiCU2qb8Miq6Urd35jbf4JbdCq0ApIDkjxmWNbrvVdqzx0hyp
-	 QNFpL5PaN/sxZq3C9fOkOehWaKP6HZeLeqaI29lflqhOWE1N6frr56jf4sMae9m6swHUf
-	 Qo9W8F4z2RXc6CVMcWjatLZy31socKzKBUyLPcb4QfQKFv3OdAgJCm+OaZVJAot3N768w
-	 1YWtAg9BrlyrvvgDUT9fkXJlpkg/bsfeILXsZOxepDuND73z3S+MW1Xm9S2IHZjkJqIdJ
-	 tZG88g8goNx6oKsc4koJUWj+imsoZWCSyrpH9oPB2DlJw/LA5uM/tQ2lsseuS+VhlVg==
+	t=1798795635;
+	b=W89sF0jl9gVyHgzJbQhA5X8oTAj4KPTEhuMhkbratokDC/1lKxFkcT2OOjvk2a72dm7W
+	 VPAvfeGkJpe5d3N7LlmPzF/Q1KkdtxGm0guxlsqETYyqNCpaetaQ4gNepn9FoEYlF7x9I
+	 NRaU1ETn77h8JXJxdbdx1GvsG3Jxw7g+9Sl7z5d3t76MXL4jGshLTeTOXKKPjp+BXlF6L
+	 luPU6nm5rC7UYquM9sbLeerib++GvZ+822+5VSqcihouLn5S3Oguh+XSAjtJPHA1EE/8z
+	 EooSIiYsMq/o3NMjk5sINiaGxSnNEO2pJpMa/L0x0SEBuZ/WEqyCZrZ+bJX5AMJMRLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798794825;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=4n5n+TNf9r2AkYTecnMt4s781xQbkUzPkRNpjI8VHg8=;
-	b=5U7guj5kIWauGRrdX5K635BVmYXCTJRabgrlrDfiVCG4O69ZxGC1+CtnaVTMLomEtwum
-	 dgpMtyhr9ADuVjsaG0WRiHEMnG/mqy8YsRrmXvZQo0AhhqaQzStlqUO1CaP1/2f4Oq4Yb
-	 d1IwmoYKRU4ZtMdcaLhqtt03y2njIwRP7OIRMHhu738qTES2c3Tp6RowwoJ5yYgjOUvHc
-	 5rlVsPaWVV98hUquuUvhkhrAdQozFqkgjfKXUd+0VfTYde5+HNectL6DKDvmaEDmXUrR9
-	 imvbXUizNwGgT+W3FfvfdtVBJjblMhR6YHWZ/qO3rwSrMdGuRaxHQkYKQB3lzO75t4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798795635;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=S9281MOUFl7Kh+Q3EAXMjUil09KMQ+3oAcuBbnU2hHo=;
+	b=clGCgems7nok55kBHDugBoCfihGWTTIHCNXtwJqObZnq6ImJMW2Pgz2HJdb+y4x1M1PA
+	 6s09QOn57RKHAMnUWs2yNGvXgD2dIpKAdi7+Advj0Pmjgja1pykeaqEqLxJH0s26O3PjH
+	 Php1PXVHiOrZ6jPIrmKpLoyNY+tmnxs2WAQ5pBJyVwtnyvfRfxFVj+XGnMoT3TBOXBPU3
+	 bSRdHHKr4TkKh963CA2v2LS3pGyPqN0Wav5BHJ9EIM+rXhYoSDSyVUAA/3yMBptXnlunQ
+	 AA+sK6kwvGZ7VgGd2ZXsX5DnfSGZNooZACOVHVJY8yhSwfuLqJWyl3CM2o9z6VkCQdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=DE6MvtQ9;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3DC9606A31F;
-	Fri,  1 Jan 2027 09:13:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3DC9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="k/SQdEby";
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D38606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 09:27:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5D38606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=DE6MvtQ9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=4n5n+TNf9r2AkYTecnMt4
-	s781xQbkUzPkRNpjI8VHg8=; b=DE6MvtQ9XyFYdKO4G2byibf20cDkxOJHzOShG
-	EZ76U8LLmpAQNEUH3NLffHMFGrUtr+LP86TztLJkF7zwB4EtWUBHnNZCYMoaZ752
-	akAUeOShVueVxXgfipcIeePPvPCdJOXTmEl/QsOQ/FJvsMxgz4VsfE9Vvmbc9Ae8
-	S08Ijw=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgAXxx5Bbjdra4rLAA--.4363S2;
-	Fri, 01 Jan 2027 17:13:37 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.96.199])
-	by mtasvr (Coremail) with SMTP id _____wCXn18lbjdrkH8uAQ--.9702S5;
-	Fri, 01 Jan 2027 17:13:36 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Jeremy Kerr <jk@codeconstruct.com.au>,
- Matt Johnston <matt@codeconstruct.com.au>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] net: mctp: i3c: separate per-bus device list lock
- from busdevs_lock
-Date: Fri, 01 Jan 2027 17:13:04 +0800
-Message-ID: <179879478468.8468.3331336987722271757@whu.edu.cn>
-In-Reply-To: <20261230103437.7e8fec36@kernel.org>
-References: <179787429364.243262.16531032434996920426@whu.edu.cn>
- <9bd2071733d61474a029ac6ce471d6c3aa1a06e6.camel@codeconstruct.com.au>
- <179792231619.288180.4602136242679614453@whu.edu.cn>
- <20261230103437.7e8fec36@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=k/SQdEby
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 70170HiG1913071;
+	Fri, 1 Jan 2027 09:26:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=S9281M
+	OUFl7Kh+Q3EAXMjUil09KMQ+3oAcuBbnU2hHo=; b=k/SQdEbyB+v5MlXmNIKyDH
+	BdIw1R6u3tNsKmMp/ZQKzqQbWZgkUd6DJO7EmmM6KfDI5vafUpuwsTF9oxsbvMh4
+	ouphoAg/vfuh2a8+5z6lypEbPT9epcWoXH6iln6ICat2sZWT4ALiI2ndS4g4iX1i
+	QD0rAm5BqiP5PikWLoiiF58r6SmibRxHd5fZpYg10h8QAPl8GGZ/bqalY1p4w8Yg
+	UK6gHfVIN11pLnYhM6hPeZ3oRx1eYT8ayBc2CirJF33Z4WiB47ubYBvhOEnm3MGO
+	4bLs5J+pw59rKhgBSkp+wmwYyVAd1I1rS6K2FrSsDduSc4IOzW1l3Gu54RYUXc2g
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt40ecg6y-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 09:26:38 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 7016nNQ2295849;
+	Fri, 1 Jan 2027 09:26:37 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jx4yr8q0b-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 09:26:37 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 7019QXD948365928
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 1 Jan 2027 09:26:33 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2E84B20043;
+	Fri,  1 Jan 2027 09:26:33 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id BCF8920040;
+	Fri,  1 Jan 2027 09:26:17 +0000 (GMT)
+Received: from [9.39.27.106] (unknown [9.39.27.106])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  1 Jan 2027 09:26:17 +0000 (GMT)
+Message-ID: <2320221a-6a45-406f-a932-9553ec573fb7@linux.ibm.com>
+Date: Fri, 1 Jan 2027 14:56:16 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,33 +85,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgAXxx5Bbjdra4rLAA--.4363S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYR7k0a2IF6F4UM7kC6x804xWl1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2
-	x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVWx
-	JVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
-	CE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
-	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vI
-	r41l42xK82IY6x8ErcxFaVAv8VW8CwCF54CYxVAaw2AFwI0_JF0_Jw1l4c8EcI0Ec7CjxV
-	Aaw2AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1l
-	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
-	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Xr0_Ar1lIxAIcVC0I7IY
-	x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
-	Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIF
-	yTuYvj4RR_MaDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcTCGs2dWcTSAAAsJ
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
+ cacheinfo
+To: samir <samir@linux.ibm.com>
+Cc: christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, srikar@linux.ibm.com,
+        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
+        jhladky@redhat.com, blum@kernel.org, mattst88@gmail.com,
+        venkat88@linux.ibm.com, maddy@linux.ibm.com,
+        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+        gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+        johan@kernel.org, driver-core@lists.linux.dev, mingo@kernel.org,
+        peterz@infradead.org, tglx@kernel.org, sudeep.holla@kernel.org
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+ <50f00140-7dfe-4b85-864b-b834c103b2dd@linux.ibm.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <50f00140-7dfe-4b85-864b-b834c103b2dd@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAzNSBTYWx0ZWRfX1mKbBIYh7JrR
+ /S+z3nRANFSCjYzoNnnMEbUAtREltIzMm0vDAd7g3KmyhSD0NrWhvBbDYx6PFSXwNNFsy8WLGEi
+ EVuXcXAz2i8WxZgnGlK1ZU9TGhGX8d4=
+X-Proofpoint-ORIG-GUID: UfgvsVkRnauTVVYjSE4VldiqSLqQrsUX
+X-Proofpoint-GUID: VYTs0ErOY02Y_3GcoNeokaoPjoLdlBUg
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAzNSBTYWx0ZWRfXzamhFtOazE5B
+ qG1VcZlEQgAV2xCLs0AIsvim5JxTh3Yd58GYL8DOfpTxTqo7tOJi+yi/CoowsKFOH/zC39qEB0M
+ m7gesVnhfwUtLD3E2pqt8YpzbJI5QkyPFd+Qj2osaHHFmEgeFiDMgHQ97NvlGG6ByBM9uzPtlNw
+ UVz5l3Y4u/Ikvr0k3hozrtbakvOb5q+zXa1TtL3t0uH8UoIeowtttK9m6558PwbjampeAGFhmGH
+ S6F6QWUi0+fyJ9PI5JnjJLJcZTkrB3HoRHGit2MblMMd2AxyBeNWdOJrmA+FyIed/hwrskOsg8E
+ zsRdQAFNMlvD9TvyqD5IDwSDV2fmZVKGPppwN0/R35vdr8PiUp4zVwMpQGiNM2GMkID3GbDRp0j
+ SxDmz7qjar1eqB6Onh5H0chypZxcro+50Rha9TIYrPM6Fz0rDRckMToSU0CaOAYMk0z63hqBPaN
+ lPShq6TJ2YT6//xleFA==
+X-Authority-Analysis: v=2.4 cv=bufZl0ai c=1 sm=1 tr=0 ts=6b37714e cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=tqzrcHbF_LedwTUyNW0A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-01_02,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 adultscore=0
+ bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010035
 
-Hi Jakub,
+Hi Samir,
 
-Indeed -- I checked netdev/net.git and Felix's commits (including
-9e50f59f80d8 and 3282dbe6cac4) already fixed both the busdevs_lock
-deadlock and the mctp_i3c_remove() drvdata race.  Please drop this
-patch; no respin is needed.
+> I have tested this patch on a Power11 PowerVM system in both dedicated and shared processor modes. All the tests passed, and no issues were observed.
+> 
+> Below are the system configurations and test results.
+> 
+> System Configuration
+> ====================
+> Dedicated LPAR:
+> 
+>   * Processor mode: Dedicated
+>   * Number of cores: 20
+>   * Kernel version: Latest upstream kernel (7.4.0+)
+> 
+> Shared LPAR:
+> 
+>   * Processor mode: Shared
+>   * Entitled capacity (EC): 10
+>   * Virtual processors (VP): 20
+>   * Kernel version: Latest upstream kernel (7.4.0+)
+> 
+> 
+> Testing
+> =======
+> The following tests were performed on the Power11 LPARs in both dedicated and shared processor modes:
+> 
+>   * Normal boot on dedicated LPAR - PASS
+>   * Normal boot on shared LPAR - PASS
+>   * Shrikanth’s validation script - PASS
+>   * Cache ID and shared CPU list consistency validation - PASS
+>   * Cache sysfs values against device tree validation - PASS
+>   * CPU hotplug (offline/online of all hotpluggable CPUs) - PASS
+>   * Boot with maxcpus=N, followed by onlining the remaining CPUs - PASS
+>   * SMT mode transitions (1/2/4/8 and back) - PASS
+>   * DLPAR CPU remove and add operations - PASS
+>   * DLPAR addition of CPUs not present at boot - PASS
+>   * DLPAR reuse of CPU IDs from another NUMA node - PASS
+>   * Stress testing with concurrent cache sysfs readers and CPU hotplug
+>     operations (10 runs) - PASS
+> 
+> Validation script reference:
+> https://lore.kernel.org/all/d76a72b5-e489-47fe-81bd-a3bf5935c209@linux.ibm.com/
+> 
+> 
 
-Best regards,
-Keqin Zhang
+Thanks a lot for testing.
 
+> All the above test scenarios completed successfully in both dedicated and shared processor modes. No issues were observed during the validation.
+> 
+
+One observation: You didn't provide your "Tested-by" tag. I see similarly
+in few more threads. (You have done the testing, but no tag)
+
+If you want maintainers/authors pick it, you need to explicitly provide it.
