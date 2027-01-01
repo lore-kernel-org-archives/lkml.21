@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798795793;
-	b=1FLyNJAWvmdXEXHgJxqzpweOdWB1qWZzfkydNEzrlVbzMAdhnr5rySiVnKz8YM7nEKu3
-	 k3D3RkHELbdeq8pV2VYPOJyrI2bXl+Bh7p7LAEk73DkkgyXBAgWBS3StJUQhMNddeKaFj
-	 Dt8eIsWWvfrhn4SJoMM/PMSglEZDkvwi2+wwvlFjuBlOf5/VNljZJuWoxhUqtq+h+jzzo
-	 1ucRj/5Ptx/d7fa0ri3RkLf+iQNxp9AS4Iq3dYhs+WWQXIxQFnRSDIbfUZ218Gj4w/5CZ
-	 VRTvXfgZBC1+GuXgcVTa0enOito2q1XiH6gu9cRlJ0RDbRAIOIZk6CIrUqCwVzqPWFw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798795793;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=42YCv0Qf3i4HX8vL1s1aFUXvGVSIDsRGviGbVoI+y80=;
-	b=FCfrk4TuKDoq+AqnEb7PDwKobuNWAI2AT8A/H4fxaBE1ChM9ClKO/Wo5YO9qK1xTLlUn
-	 PljXkD1maVpl5BR37R2FJ6Z491fGxVbrWMJuxlRyTWfBfZ7C+wPJiq4OulD+8ksrlS2HV
-	 4MuZI2JU5RFS5DCGgm/eAJ89a0Wi/uos3UQBPFQ17KOgCPEm/NRDGBnf476IKJtrvIgVX
-	 yr0c+VVZ7M2AzV9ShCSGhFELKFklxo2bAjXWgMO97S+3J8tjFc3nzyXW5NG2XqQe2kZ9S
-	 TKiWKkoDt/mk3s9BAGd5/pjMZj/boxxNAGx5nfbNWROrnU+rns8m10LKI7GoCVlmLew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YJPrLuSi;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.117
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798795878;
+	b=EcGty8L/lrRpHXbfUzNuAxq8YY8qfkfKd8GjyNE/X4QDWbegQ6D9Gl4F6f9Yz4dMXCJw
+	 AvGo/ddjEZRVYhSQNRwBNC5cn+MPKnW7NNsQq0QqM/pzM5CY78EVN6//zxz8x++str0Cn
+	 oP8FzzVA2AWNL/hB6b+TY5SnOa+ybOgoYYQsMdOfJeT/4xVJI+AhfVPKZpf0WxdQbIx++
+	 U7qQBt8tomQ1Lu+gmptUonv8wNtDJ5lIxcEYhOx/kZumiHKg3ZTazWpEX0RGmnS7XnXyT
+	 txK+J6IKf2ouYwf1v5pQxXzo9CgTCL4OjB6xSpAkJbGyUSwPGWBsdB3SoOwGLJ1mYmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798795878;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=f0mH01Nj6jPnKb7t/6AEQC8sD9B+F3um7b6XZedMsk4=;
+	b=S2Wescj+bgvreM65QAWJ0HiZ1PkTEZLqc7Zq/FJrqOs1JjBqhkFOTmw+0IX9XZ2jFDtO
+	 kMLf9go/CWaB4GDuyke5GCq+8UgARr9/TTwYxkbhdxa/Q1ZQMvjn8x7qpdjeKEB6aPYEV
+	 i8PSLAXhQEx+ROzs5I36h/9/3KnXhPlw6kKPUVFlcsXppe7asnVReOi2xYopYR9y2ANoT
+	 w9y6zW+IPUoRySOeXAkmNt716UyiWt4Ivt+dU1DKU6iDqt9W0L2iQCK8M9XGEFk7vtt9J
+	 qrmnsfLXwrrTTrqoTKrneCWlK025L68M18ilRxbqWI2st0+TklWcu3miggoADvziFUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=macqel.be;
+	spf=pass smtp.mailfrom=macqel.be;
+	dkim=pass header.d=macq.onmicrosoft.com header.i=@macq.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-macq-onmicrosoft-com header.b=FjeMtkpx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.117
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11021117.outbound.protection.outlook.com [52.101.65.117])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE64E606A68B
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 09:29:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE64E606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FDBD606A31F;
+	Fri,  1 Jan 2027 09:31:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FDBD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=macqel.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=macqel.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YJPrLuSi
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f776e574d7so85335235ad.2
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 01:29:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798795792; x=1799400592; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=42YCv0Qf3i4HX8vL1s1aFUXvGVSIDsRGviGbVoI+y80=;
-        b=YJPrLuSisioT+C/yDdXuemm6p2X1BlDCMeLxDdPDVboirnzzFBoNxbNlJk8nkJ7aGr
-         x2QlFXSUDIOhD7OOkqBiNcWkdEf5Q0GLk6Hj7zcHmJSyqSs4B7Un0YEKxMy2wFFudW4i
-         uo7CoSAnsK95++JqI5SFLOqSN4mbw1Is1nmJs+3Fs+hgFk1bByzqyeo5BSoUyMSons/5
-         aZxAFS+tbQ8jKPPZHd+8Kak8Boc65aEvWaMrDXg0Jeh/PiAu7y3qewWLPSmWdlEk3Z6M
-         ZcDFBheR+ELJMi5LrH1/8Wl1yVh5d70QRJRDpOCpRC7jNIxlsWSIO9KZC8XRacmTgB8L
-         af2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798795792; x=1799400592;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=42YCv0Qf3i4HX8vL1s1aFUXvGVSIDsRGviGbVoI+y80=;
-        b=1KWdNvyYcsZrY2cCeCTebks0kLBek0jlVTCsA5ai582bz2NsAj5cMFYer2a/yIrFLq
-         zCG9/3XHJiG1tcRbwHCBJgqJb5x9e3l68/7S57yQThSRHmIxFEUYnAuXRBeZXdPwiSDS
-         CLRclFSxCUrZFqQGPSE0KkNCI3tYdzAvqtLPf2PdZrmphcSDXwi485vGTXzegT0sKK9f
-         I6fJEbOCBx0QC1+y/YcvejDKYGRn89HOQcHqHHxY6VesOzj12VSE9Zwjfr9ezDbplD3D
-         mENsIgc331z7VwSs1hQvzU4e41oK6AtOWmIIYY2f9MvA4Ya2CRSzdtj0VJA1Vw9wQ+U+
-         sDPg==
-X-Forwarded-Encrypted: i=1; AL+hErEBdLtYSJjfp3HSbCWQFqP7AAXtfxhhBZCwmpZ0PzUkF2n1S5x0GfLdgWVghhaYffaiW/cw7JIofSl5HmM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJmPityfuVthTk8FbyrpmVnxjbWaPFeaGmeFPkx76iGUWZIv8J
-	1vs0nazLhTNPv98KuIIe7JWQdE0OlHNjXch2d3Lpwd9MClaJewv63mPb9pt1Fdd3
-X-Gm-Gg: AZFdTZdXkEkXLICiGm+5RaNQvcC9SI/c7Xl3Ndgmda3Vvo/fThq5Br7xB7QHTDbtn5b
-	n6Wnt+6bn0mZr+v7gOWtjdydiWNcB5QtNRjjqHPwBIBzszMGgpxtqkWRmAgeqXua/4W3VrrqikR
-	AzDudYOkwHdDcpX0w8+o4bK7fru1+uqPrqmJCC/Ss3nWDmpFTR1VSS06Na3bQIR+A2Z3ueeTI6I
-	OgExOxVMczelT9i4OSUnh/ggzmkECrv/IEWM0V9lzD3rrbNYFsaIvSr6Dar+Ub+yfZjn6OTJqbj
-	ox9zVQ1BsM3rE+YwK6gR8/EJueY1dgw/ms1d576VIJnSCN8LESpL4/B0OwMK7z2EkKWhBOKF8Cx
-	BmeLx6CZl+yxQaJzVNU5IT6Iu6OXvFh4GGAfALviP5KjB2sxh02vfcXPS/Zzj0sLNXcnagrdVKR
-	SPeC6QVXCHAdhYDrN9PrZgmUj0ykKdNj2/8qiP+nHqGFSFLdTin3iSEFmfVWoudvxemq7Ye7M9n
-	uy+LFvGmc2gBUuun0bfOAZHPjG2HSXLD79sVIFmU9Q0wDd7tGUH0bBI21U7NOwauCkuZQ+jmvKO
-	/AWdFtondKnHeb6AAn+XMc1mJQqxpjYEuK9sKsBQWHJEJ3vL1UwQu6m9kkESGRc90Ozvc/OcQzU
-	atxB7l3Cv9uDqleadgKSc
-X-Received: by 2002:a17:902:e944:b0:2f0:3b8b:9145 with SMTP id d9443c01a7336-2f7721618e0mr263702945ad.55.1798795792188;
-        Fri, 01 Jan 2027 01:29:52 -0800 (PST)
-Received: from localhost (60-248-16-127.hinet-ip.hinet.net. [60.248.16.127])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75509fb9bsm232793025ad.34.2027.01.01.01.29.50
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 01:29:51 -0800 (PST)
-From: Chiachih Wu <wuchiachih@gmail.com>
-To: Viacheslav Dubeyko <slava@dubeyko.com>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] hfsplus: do not lose the target if rename fails with -ENOSPC
-Date: Fri,  1 Jan 2027 17:29:40 +0800
-Message-Id: <20270101092940.89283-3-wuchiachih@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20270101092940.89283-1-wuchiachih@gmail.com>
-References: <20270101092940.89283-1-wuchiachih@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=macq.onmicrosoft.com header.i=@macq.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-macq-onmicrosoft-com header.b=FjeMtkpx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jKy1MeUai4qhJ8wkwPytZwBN5ZLfIGomaOFL4YQkMAGHi85JNGH5aTNpH/oUyji8dEDvwfHpCsdFk5jrdoHpV/p4epFEOCJMk8A7COToh9in2P5Cm8wVe96yGTOJ6gR2zhsQUR7iUhmDl3Au//yWzY8WiPF9ayqZlm2tAmXIm3qPRzm88JHI8jS53q/OkgcpuXL/wZ/lLLckKhsNARyQNTF/l7yRu7ssgkYR8llRQw7Tv13m0m0TBgizd9OmEEZzwA2zYebVsdm8nCQipjqbCqGEbDfNJNcOSRnpx8FwAHmV2/clAxI6Bf+M5G6OHUin99Yll/6wW+DIvJ3wH56aZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=f0mH01Nj6jPnKb7t/6AEQC8sD9B+F3um7b6XZedMsk4=;
+ b=T1njOfqiy31iSxlRmTkHDfSrVKGtnw2MJmX7Eo9/9MJeOUm+2HPZSrEMcAzu53tiydL7LVP+8hEcU3TSTxTly053JpNd4n4/IKiYqOF5VTO9/g6IMOFyJ7R7EyaL2uqGOnIt4w1wYXtZrrZGWUhw7FxYO5S1/PxcvKEve3mWUrVV6hVv8mLeaTHU73aNvhy0fJWn+ZIUF4JhPX0DKmDnjk9ot1UX7e3F+tJfHZ4IVT9jNDFWY6w1YJCvWgSiiEN+lkMGklNFA23H7VgGTwbqRPYm9oA2+DN5YfU0jYrDUl/YufaBn7GZNs9j3tlOFm7QGPFRjmqT/yhvr0oeo/TXXQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 91.183.173.212) smtp.rcpttodomain=canonical.com smtp.mailfrom=macqel.be;
+ dmarc=none action=none header.from=macqel.be; dkim=none (message not signed);
+ arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=macq.onmicrosoft.com;
+ s=selector2-macq-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=f0mH01Nj6jPnKb7t/6AEQC8sD9B+F3um7b6XZedMsk4=;
+ b=FjeMtkpxAomKHKR4FW4O4hVSFAAekLzi+dXpbl7yc04AB2dnGUMe87H/3Mi1vauIjeAVbHA0qGTbLn99mSUeQXeTi7rlqdXhESlE5zuT4cxvRr6O3BX9M6cRjBpUsMlwCBL8jXtHaoSU74mrBhq4dtWhmRzWOg9YFv5xY3+o+Jw=
+Received: from AS4P189CA0007.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:5d7::18)
+ by GV1PR05MB11245.eurprd05.prod.outlook.com (2603:10a6:150:166::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Fri, 1 Jan 2027
+ 09:31:11 +0000
+Received: from AMS1EPF00000092.eurprd05.prod.outlook.com
+ (2603:10a6:20b:5d7:cafe::2a) by AS4P189CA0007.outlook.office365.com
+ (2603:10a6:20b:5d7::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.10 via Frontend Transport; Fri, 1
+ Jan 2027 09:31:11 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 91.183.173.212) smtp.mailfrom=macqel.be; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=macqel.be;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ macqel.be discourages use of 91.183.173.212 as permitted sender)
+Received: from frolo.macqel.be (91.183.173.212) by
+ AMS1EPF00000092.mail.protection.outlook.com (10.167.242.89) with Microsoft
+ SMTP Server id 15.21.804.2 via Frontend Transport; Fri, 1 Jan 2027 09:31:10
+ +0000
+Received: by frolo.macqel.be (Postfix, from userid 1000)
+	id BB96CDF00C6; Fri,  1 Jan 2027 10:31:10 +0100 (CET)
+Date: Fri, 1 Jan 2027 10:31:10 +0100
+From: "phdm@macqel.be" <phdm@macqel.be>
+To: NiBi <nibi8z@proton.me>
+Cc: "axboe@kernel.dk" <axboe@kernel.dk>,
+	"mfo@canonical.com" <mfo@canonical.com>,
+	"objecting@objecting.org" <objecting@objecting.org>,
+	"linux-block@vger.kernel.org" <linux-block@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] block/aix: bound %s reads of on-disk lvname.name fields
+Message-ID: <20270101093110.GA569@frolo.corp.macq.eu>
+References: <cY_d09jiAMqYdV_coGDeeOQLepKwzaSiVmNCLwQqVimpCq9Eqys6X7rLBgS4asNzEFlT_USPwrZvFf75g7ysTSmVYLuNYolnDlm7IvpwtyQ=@proton.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,185 +105,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cY_d09jiAMqYdV_coGDeeOQLepKwzaSiVmNCLwQqVimpCq9Eqys6X7rLBgS4asNzEFlT_USPwrZvFf75g7ysTSmVYLuNYolnDlm7IvpwtyQ=@proton.me>
+User-Agent: Mutt/1.5.16 (2007-06-09)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMS1EPF00000092:EE_|GV1PR05MB11245:EE_
+X-MS-Office365-Filtering-Correlation-Id: 526b02fa-803d-47a6-b86f-08df67e9f8d5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|261223233116899003|82310400026|376014|18002099003|22082099003|10067099003|261028144727099003|261009223027099003|261009221227099003|261102123227099003|261021123027099003|261022075727099003|261022115727099003|261022105027099003|261021121427099003|261026121527099003|261026140227099003|261021135927099003|6133799003|11063799006|56012099006|14776008|75936004;
+X-Microsoft-Antispam-Message-Info:
+	1CLd2YNwdsVYKfH2UBu8gvMNFLQHg7UUDbIqWC0H4xP+VNsT4qtsi9M8DIzlo4RK6u96y8rpdEfXwd+V4Gegfg4iOLaAgt6eAqpAxF2Ite0b1ZUWkGxIXi4J9Jdsbicv8eBNq1s/kAwEiIxV6nvXQ0VXnekLvB0gX8CYHsqTUkvloemLShjsN76tTf6chm36tILYJLBR6NP+Af1yV0HH2L9ZsiSWpHyaGT4+eG61GVlZjXq2R8puBuS1jRQYSSCm8zlNVbRyduGGiDqe+NyefQPPjKJM0V67yE91AB0QepqiYsFcq05ORouvUKQHCZscYXO/tzNz3TYY2iJItuyBDYDeM9Dx1xUb6IJ3jzhhDsiifcrdt3OMtlKE+hz+3Gtfrj5FOUmukYNLnMbHL/iH4OgXoru/EicLMZgzCpqWocfexK8Z4l/eVqPgF/YfiNvGG395xISYYHEx5Ip284TbmlGvE7Ce66xdcTOWhkXBVwgyrcD3udG8YsYqaSErvoz3kqGrlPGV8XpeflWndqN3eS4XjvMGsrzee0UEPb+3Mphp8bmrUiBi2FrEeYbbwRvA3JUN5Rc3ryTm4KwSHPs8MqO3p35hEuKRKPciSOqRpdLQhG9V8qFF4XHLA6UbelmCYUvsRKMh3X1WZXDd3uEUl4lMEVG3e+C3t2614jktNAgowymXm6oOKeAmfpZmwwb6mZa/B75m+qavLy1jqtkzjGLjZZ/XqeDga53O2vp01vE=
+X-Forefront-Antispam-Report:
+	CIP:91.183.173.212;CTRY:BE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:frolo.macqel.be;PTR:212.173-183-91.adsl-static.isp.belgacom.be;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(261223233116899003)(82310400026)(376014)(18002099003)(22082099003)(10067099003)(261028144727099003)(261009223027099003)(261009221227099003)(261102123227099003)(261021123027099003)(261022075727099003)(261022115727099003)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261021135927099003)(6133799003)(11063799006)(56012099006)(14776008)(75936004);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	MC3uw5dSNNbvf7pfu0Se8ScMkPFLudpVgN7lulZ+Gj2Yp4CE83A4oUw+2uySgOWNhZSXG69pe4WYtuQDvtHipav4KQ80vDqpfCPy8QCR0QEqjQW4jBZ/jfE1tJF1k4uVN31tgeEtp+fM5ec0EIz4C55TO8RhtQbKRs2WFtJWBKQa3SwTZEVeJTsE9gjTzvIcmWGNruosVmNZIjnKV/ol62QFg6dV7LE+nmCowKeIgCIbRD4MsdO9fZLDPikQn9ZN3CWaC3NQatQ7FAGf0BQi86ze2CcSwCzfF+76lJqWH0bX32qPpJtV6Duo/O34PJCWsoRcD6rhsEwzA2u62tltPmPEyIxNgA+Kb7Di+SW6NBimKMc7LJV70syr+V7HjOaLr9EEm+6ZBVVcmF7lbMiunRxxwdZYNR3htf9O8WySqP+BrmrfuJpmoxOLMgNazb4+
+X-OriginatorOrg: macqel.be
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Jan 2027 09:31:10.9061
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 526b02fa-803d-47a6-b86f-08df67e9f8d5
+X-MS-Exchange-CrossTenant-Id: 5541087b-384c-4066-992a-42aa5fe171eb
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=5541087b-384c-4066-992a-42aa5fe171eb;Ip=[91.183.173.212];Helo=[frolo.macqel.be]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AMS1EPF00000092.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR05MB11245
 
-hfsplus_rename() removes an existing target first and moves the source
-after that. If the volume is full, hfsplus_rename_cat() can fail with
--ENOSPC, because the catalog tree can not be extended. rename() returns
-an error then, but the target is already gone.
+Hello Nicolas,
 
-Reserve the catalog nodes for both steps before the target is removed,
-and hold vh_mutex across the whole operation, so that no other catalog
-change can use them up in between. For this, split hfsplus_unlink() and
-hfsplus_rmdir() into a locked part and a wrapper.
+thanks for your patch.
 
-Replacing a target now needs 8 * depth + 6 free catalog nodes instead of
-4 * depth - 1. So on a nearly full volume rename() can return -ENOSPC
-where it worked before, and the catalog file can be extended earlier.
+Actually, there is already a more complete patch waiting for inclusion at
+https://lore.kernel.org/linux-block/20260712221946.GA28524@frolo.corp.macq.eu/
 
-If hfsplus_rename_cat() fails for another reason, for example because of
-a corrupted catalog, the target is still lost.
+Best regards
 
-The bug was found by fuzzing with Papora. Claude Opus 5.6, an AI
-assistant, was used to analyze it and to write this fix and changelog.
+Philippe
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chiachih Wu <wuchiachih@gmail.com>
----
- fs/hfsplus/dir.c | 72 +++++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 59 insertions(+), 13 deletions(-)
-
-diff --git a/fs/hfsplus/dir.c b/fs/hfsplus/dir.c
-index 4244493e0..3ca845fcb 100644
---- a/fs/hfsplus/dir.c
-+++ b/fs/hfsplus/dir.c
-@@ -405,7 +405,8 @@ static int hfsplus_link(struct dentry *src_dentry, struct inode *dst_dir,
- 	return res;
- }
- 
--static int hfsplus_unlink(struct inode *dir, struct dentry *dentry)
-+/* Caller must hold vh_mutex */
-+static int hfsplus_unlink_locked(struct inode *dir, struct dentry *dentry)
- {
- 	struct hfsplus_sb_info *sbi = HFSPLUS_SB(dir->i_sb);
- 	struct inode *inode = d_inode(dentry);
-@@ -420,7 +421,6 @@ static int hfsplus_unlink(struct inode *dir, struct dentry *dentry)
- 	hfs_dbg("dir->i_ino %llu, inode->i_ino %llu\n",
- 		dir->i_ino, inode->i_ino);
- 
--	mutex_lock(&sbi->vh_mutex);
- 	cnid = (u32)(unsigned long)dentry->d_fsdata;
- 	if (inode->i_ino == cnid &&
- 	    atomic_read(&HFSPLUS_I(inode)->opencnt)) {
-@@ -470,30 +470,47 @@ static int hfsplus_unlink(struct inode *dir, struct dentry *dentry)
- 		}
- 	}
- 
--	mutex_unlock(&sbi->vh_mutex);
- 	return res;
- }
- 
--static int hfsplus_rmdir(struct inode *dir, struct dentry *dentry)
-+static int hfsplus_unlink(struct inode *dir, struct dentry *dentry)
- {
- 	struct hfsplus_sb_info *sbi = HFSPLUS_SB(dir->i_sb);
-+	int res;
-+
-+	mutex_lock(&sbi->vh_mutex);
-+	res = hfsplus_unlink_locked(dir, dentry);
-+	mutex_unlock(&sbi->vh_mutex);
-+	return res;
-+}
-+
-+/* Caller must hold vh_mutex */
-+static int hfsplus_rmdir_locked(struct inode *dir, struct dentry *dentry)
-+{
- 	struct inode *inode = d_inode(dentry);
- 	int res;
- 
- 	if (inode->i_size != 2)
- 		return -ENOTEMPTY;
- 
--	mutex_lock(&sbi->vh_mutex);
- 	res = hfsplus_delete_cat(inode->i_ino, dir, &dentry->d_name);
- 	if (res)
--		goto out;
-+		return res;
- 	clear_nlink(inode);
- 	inode_set_ctime_current(inode);
- 	hfsplus_delete_inode(inode);
- 	mark_inode_dirty(inode);
- 
--	res = hfsplus_cat_write_inode(dir);
--out:
-+	return hfsplus_cat_write_inode(dir);
-+}
-+
-+static int hfsplus_rmdir(struct inode *dir, struct dentry *dentry)
-+{
-+	struct hfsplus_sb_info *sbi = HFSPLUS_SB(dir->i_sb);
-+	int res;
-+
-+	mutex_lock(&sbi->vh_mutex);
-+	res = hfsplus_rmdir_locked(dir, dentry);
- 	mutex_unlock(&sbi->vh_mutex);
- 	return res;
- }
-@@ -611,24 +628,51 @@ static struct dentry *hfsplus_mkdir(const struct mnt_idmap *idmap, struct inode
- 	return ERR_PTR(hfsplus_mknod(&nop_mnt_idmap, dir, dentry, mode, 0));
- }
- 
-+/*
-+ * Make sure that replacing an existing target cannot run out of catalog nodes
-+ * once the target is gone. Moving an open target to the hidden directory and
-+ * moving the source each need what hfsplus_rename_cat() reserves, and the first
-+ * move can make the tree up to two levels deeper. Caller must hold vh_mutex, so
-+ * that nobody else uses up the nodes.
-+ */
-+static int hfsplus_reserve_replace(struct super_block *sb)
-+{
-+	struct hfs_find_data fd;
-+	int depth, res;
-+
-+	res = hfs_find_init(HFSPLUS_SB(sb)->cat_tree, &fd);
-+	if (res)
-+		return res;
-+	depth = fd.tree->depth;
-+	res = hfs_bmap_reserve(fd.tree, (4 * depth - 1) + (4 * (depth + 2) - 1));
-+	hfs_find_exit(&fd);
-+	return res;
-+}
-+
- static int hfsplus_rename(const struct mnt_idmap *idmap,
- 			  struct inode *old_dir, struct dentry *old_dentry,
- 			  struct inode *new_dir, struct dentry *new_dentry,
- 			  unsigned int flags)
- {
-+	struct hfsplus_sb_info *sbi = HFSPLUS_SB(old_dir->i_sb);
- 	int res;
- 
- 	if (flags & ~RENAME_NOREPLACE)
- 		return -EINVAL;
- 
-+	mutex_lock(&sbi->vh_mutex);
-+
- 	/* Unlink destination if it already exists */
- 	if (d_really_is_positive(new_dentry)) {
-+		res = hfsplus_reserve_replace(old_dir->i_sb);
-+		if (res)
-+			goto out;
- 		if (d_is_dir(new_dentry))
--			res = hfsplus_rmdir(new_dir, new_dentry);
-+			res = hfsplus_rmdir_locked(new_dir, new_dentry);
- 		else
--			res = hfsplus_unlink(new_dir, new_dentry);
-+			res = hfsplus_unlink_locked(new_dir, new_dentry);
- 		if (res)
--			return res;
-+			goto out;
- 	}
- 
- 	res = hfsplus_rename_cat((u32)(unsigned long)old_dentry->d_fsdata,
-@@ -644,14 +688,16 @@ static int hfsplus_rename(const struct mnt_idmap *idmap,
- 
- 		res = hfsplus_cat_write_inode(old_dir);
- 		if (res)
--			return res;
-+			goto out;
- 
- 		res = hfsplus_cat_write_inode(new_dir);
- 		if (res)
--			return res;
-+			goto out;
- 
- 		res = hfsplus_cat_write_inode(inode);
- 	}
-+out:
-+	mutex_unlock(&sbi->vh_mutex);
- 	return res;
- }
- 
--- 
-2.43.0
-
+On Tue, Dec 29, 2026 at 11:49:43PM +0000, NiBi wrote:
+> The AIX LVM partition parser reads an array of 256 logical-volume
+> name records (struct lvname, 64 bytes each) directly from disk via
+> alloc_lvn(), with no guarantee that any entry is NUL-terminated --
+> the on-disk format reserves no terminator byte for this field.
+> 
+> Two call sites format an individual entry with a bare "%s" (no
+> precision):
+> 
+>   - seq_buf_printf(&state->pp_buf, " <%s>\n", n[lv_ix].name);
+>   - snprintf(tmp, sizeof(tmp), "%s", n[i].name);
+> 
+> In lib/vsprintf.c, string_nocheck() scans the source for a NUL byte
+> regardless of the destination buffer's remaining space -- only the
+> *write* is bounded by the destination, not the *read*. If the last
+> lvname slot (index 255, which sits flush against the end of the
+> 16384-byte kmalloc allocation) contains no NUL within its 64 bytes,
+> both call sites walk past the end of the allocation looking for one.
+> 
+> Note that commit d43fdae7bac2 ("partitions/aix: append null character
+> to print data from disk") already attempted to fix this exact problem
+> for the snprintf() site, but copying through an intermediate
+> NUL-sized buffer does not help: the unbounded read still happens
+> during the copy itself, before truncation. The seq_buf_printf() site
+> lost its own (equally ineffective, but present) protection entirely
+> when converted from the original snprintf()+strlcat() pattern.
+> 
+> Fix both sites by giving the %s conversion an explicit precision of
+> sizeof(name), which actually bounds the number of bytes
+> string_nocheck() will read from the source, instead of relying on
+> the destination size.
+> 
+> Fixes: d43fdae7bac2 ("partitions/aix: append null character to print data from disk")
+> Fixes: c2d466b9fe19 ("block: partitions: Replace pp_buf with struct seq_buf")
+> Signed-off-by: Nicolas BINAND <nibi8z@proton.me>
+> ---
+> Reproduced under CONFIG_KASAN=y: a crafted AIX-labelled image with a
+> non-NUL-terminated name at logical-volume slot 255, attached via
+> losetup/LOOP_CONFIGURE, makes the kernel read past the kmalloc-16384
+> allocation into an adjacent freed page, reported by KASAN as a
+> use-after-free in string(). The same crafted image no longer
+> triggers any KASAN report after applying this fix.
+> 
+>  block/partitions/aix.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+> 
+> diff --git a/block/partitions/aix.c b/block/partitions/aix.c
+> index b01b2c62162d..159f98129e79 100644
+> --- a/block/partitions/aix.c
+> +++ b/block/partitions/aix.c
+> @@ -272,7 +272,8 @@ int aix_partition(struct parsed_partitions *state)
+>  				put_partition(state, lv_ix + 1,
+>  				  (i + 1 - lp_ix) * pp_blocks_size + psn_part1,
+>  				  lvip[lv_ix].pps_per_lv * pp_blocks_size);
+> -				seq_buf_printf(&state->pp_buf, " <%s>\n",
+> +				seq_buf_printf(&state->pp_buf, " <%.*s>\n",
+> +					       (int)sizeof(n[lv_ix].name),
+>  					       n[lv_ix].name);
+>  				lvip[lv_ix].lv_is_contiguous = 1;
+>  				ret = 1;
+> @@ -284,7 +285,8 @@ int aix_partition(struct parsed_partitions *state)
+>  			if (lvip[i].pps_found && !lvip[i].lv_is_contiguous) {
+>  				char tmp[sizeof(n[i].name) + 1]; // null char
+>  
+> -				snprintf(tmp, sizeof(tmp), "%s", n[i].name);
+> +				snprintf(tmp, sizeof(tmp), "%.*s",
+> +					 (int)sizeof(n[i].name), n[i].name);
+>  				pr_warn("partition %s (%u pp's found) is "
+>  					"not contiguous\n",
+>  					tmp, lvip[i].pps_found);
+> -- 
+> 2.56.1
