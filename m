@@ -1,77 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798823814;
-	b=sjQyYmd2OC/0Hn/5Po/n05bHjG/Kar8FRv5fyMfv/7nVHxNSjqZpSD8RlIkJ6g2YyIWs
-	 riH9R+uFArjbIyZkQlgeFMRWeKZDSZ38AmzDWsE3u+UCVlvLnox8hOksJ9/KqolIY70wD
-	 Cwd1U+EI/axzVD/zqYPgUqHtW3LvKwJa50jeAHpaDsCged9bFYKMP6Cyn1zetd1Zn2Ig+
-	 IZ1uy466cklheiv0Oykh4J66B8IcUGmzLBE6jGA/Y0yJ1NSGxMDUPrCdpNlCyxRj+rBgE
-	 HHx8d1vPZZLk6yKmjKbh34OWylrqtjMsER0mpOWdjX03rOY897OlBS14CNeBXay+G2g==
+	t=1798823899;
+	b=ErV4VQtTCwYwbTcAcixtwVRHu7e+DJcU65wuENrgrqPPBO3qhygcaps7gQyggFcgSZf7
+	 M88y57GajCMQGDkgH7uPz3EFXysmEsvBqw+kzPQo/Lkl4cleqb7ets3y8+Fs7+nFpo6aN
+	 aQyoDxo6fEvG8z7FICDvlYclllJYxRaj317SsNJIpcIFKT1Zr+SPPl5pJflpKxj00i4kG
+	 sO8sKnfwCcBhO85JCtDsk/G0z6OMY2Xs/kkc1urrRwxYas9fuq5VKo8LTZegtj0T+KqwM
+	 LjiTgPFTtjT++ggqBSYN+UwBlEZHGB4y4Cywhfdp4AFr+RiSSA4Qrrp3lV9+CHznBcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798823814;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=Mf80ITXYZOgKBUQwj2dPS2iSw3Dmzer2Dx0Xm2rRcKs=;
-	b=YWQAER2twG5dPhKczSKdbGt44kyQ5AEhu119/a9nolEGp0Dk/spO1/Dx75J4T8Kz8Epj
-	 a58nNOHK7C/H1RqZ3HyfxLdSk2YxqMX12mQodkOT4y8Ewu9ISLw1H+t60dWSudVPl9pAS
-	 uXwO8RQ4xFM2OE6a4OJGlkOLK04r4bC58CmZ/2OInoC+z0tnjck63j5T/6rg1XYSAKyYv
-	 ratmIRA7I4tsqrtDD11gCS1qCmOYL0cSfbwL22Rl0yFbOzYi8UaxoWWkMvmfQRnGYM713
-	 Tfmy1CGOEFIZZTx5R9XGgwDKI+5n+oemAm81uEG7IjMfmLQcOsqey7dr/qbLlv9MdKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798823899;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=n6N6/hiyfLeQXfH3Zog9nbmUwNkpTe2Z8Cy4bnFkvZ8=;
+	b=EBA8GGAS7knGSJcd9rQYJOJQmWv8V81ZP0p9KD4QB3DGii375xRHbPyZoRIlpnZPTSdD
+	 KhHOwGJJlBhIq7BVofKgAzCbMcRvESwFBEqy/rDylmrZUJ5cwG8gm9V7BvcksNFu5N6iq
+	 PbyYCe8K6/3aSL1hvLPWSOEP90JwP86WNyGeiArxwWm3KBR2bPuLsKz5/XgpxN98uhlw/
+	 X7NFD9+uHQuitGvLu8bQuMoOda+fj030t4MyOpQBoujmMZX1VdkVSo0qkPQO2a2qEy+N9
+	 OGzpglzuTNP2BCBx3qEosiFXcnR6u1vkiQik9ZxiLDnfWDgWicX5OGWn1vxmdbpJv0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BeLAimnl;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9378E606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 17:16:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9378E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=jRn2ljqm;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5E9C606A31F;
+	Fri,  1 Jan 2027 17:18:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5E9C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BeLAimnl
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=jRn2ljqm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798823814; x=1830359814;
-  h=date:from:to:cc:subject:message-id;
-  bh=Mf80ITXYZOgKBUQwj2dPS2iSw3Dmzer2Dx0Xm2rRcKs=;
-  b=BeLAimnl0JnNtEt07P/RbtDkiAQJy494nE+QcQXpSCr7v2cKKCjx2iCz
-   6+COwssxbzYAPfGOEJEya5r7iJs5Ra23btvfeczs0pBhltB/3zBs62pb8
-   3+ZH1AYdn78qJfOfDcAVknqDXqJc68uOTVUSZD4/IgWabYCildje8uDaS
-   6nn56HIZ6Ec2OiHAfVZSCTVLSqis+0VWyvY8YJ7dLsJ59eVN4IKoz4juw
-   mOBSSxu/TA7ErSVQLpeqgGZt9fNu0B6ASh71yLg0TnlZvQh3j0r7aKTrl
-   wdVLf9N/3CAJjPSiK/DPi17FCpkizms9lIj/M4ELIv9Z9RaxTGy0u5RVF
-   w==;
-X-CSE-ConnectionGUID: X///RkOXRNu5HITinZNFNg==
-X-CSE-MsgGUID: K56pTUVqRluDYWngutCUUg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7571675"
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="7571675"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 09:16:53 -0800
-X-CSE-ConnectionGUID: yNbyvdo6Ti+NmimRTjGZ9Q==
-X-CSE-MsgGUID: v1Ul6AMhRemmuvW4ldYtEQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="21143227"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 01 Jan 2027 09:16:51 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjgFE-000000000zH-3eqV;
-	Fri, 01 Jan 2027 17:16:48 +0000
-Date: Fri, 01 Jan 2027 18:16:02 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jiri Pirko <jiri@nvidia.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Leon Romanovsky <leon@kernel.org>
-Subject: drivers/infiniband/core/device.c:449:1-26: __alloc_name_id()
- asserts &devices_rwsem is held but lacks __must_hold(&devices_rwsem)
-Message-ID: <20270101181344.fMV7vyPk-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=n6N6/hiyfLeQXfH3Zog9nbmUwNkpTe2Z8C
+	y4bnFkvZ8=; b=jRn2ljqmF6PM/BOOPatuyBioRjNVz5DcEIXDlyzUDOL5T0bLTA
+	wDZ90um3/so0i4O7FrhfrHCmB/1X3BKONJoM9APNQGJdFGZPZtlxfoqVbanrRPf4
+	3fTBvHwTfW9Imn3aJZdDww/+yT6nZvDE0OyZW+wYPTdZsr3rB4JH+P5qM=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web4 (Coremail) with UTF8SMTPA id ywQGZQCHXEC63zdrYNlTAA--.4648S2;
+	Sat, 02 Jan 2027 01:17:47 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Wojciech Drewek <wojciech.drewek@intel.com>,
+	Mateusz Polchlopek <mateusz.polchlopek@intel.com>,
+	Ben Shelton <benjamin.h.shelton@intel.com>,
+	Nicholas Nunley <nicholas.d.nunley@intel.com>,
+	Konrad Knitter <konrad.knitter@intel.com>,
+	Brett Creeley <brett.creeley@amd.com>,
+	Marcin Szycik <marcin.szycik@linux.intel.com>,
+	=?UTF-8?q?Vincent=20Choini=C3=A8re?= <choiniere.vincent@hydroquebec.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] ice: devl_lock deadlock between devlink reload and pf->serv_task health reports
+Date: Sat,  2 Jan 2027 01:17:39 +0800
+Message-ID: <20270101171739.14374-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,74 +78,101 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ywQGZQCHXEC63zdrYNlTAA--.4648S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxXryUWrykXFW3trWxXFy8AFb_yoW5KrWUpF
+	ZxGFy3Gr97tryIg3Z2qF1UZry5W3s5Jw45Xr13trn3Ca1UAF1Ivry0gFySqFW5C3s3KFy0
+	qFy0qr1av3yDAa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBGb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
+	rwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4vE14v_Gw
+	CF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j
+	6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkGc2Ij64
+	vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_
+	Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0x
+	vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07bfg4hUUUUU=
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgQTCWs21LCW7AAAsf
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: fa8f67f797d53dbb2ad921049b9d8efcc894c340 RDMA/core: Handle device name conflicts when changing net namespace
-date:   5 months ago
-config: hexagon-randconfig-r2105-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101181344.fMV7vyPk-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
+Hi maintainers,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: fa8f67f797d5 ("RDMA/core: Handle device name conflicts when changing net namespace")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101181344.fMV7vyPk-lkp@intel.com/
+A static concurrency/deadlock analysis tool flagged an AB-BA deadlock in
+drivers/net/ethernet/intel/ice/ between devlink reload and devlink
+health reporting from pf->serv_task (inspected on mainline commit
+ec4bfec84a86). We checked the lock ordering by hand and reproduced
+the wait on the Tx hang path in a controlled QEMU test.
 
-cocci warnings: (new ones prefixed by >>)
-   drivers/infiniband/core/device.c:1918:1-20: assign_client_id() asserts &clients_rwsem is held but lacks __must_hold(&clients_rwsem) or __must_hold_shared(&clients_rwsem)
->> drivers/infiniband/core/device.c:449:1-26: __alloc_name_id() asserts &devices_rwsem is held but lacks __must_hold(&devices_rwsem)
-   drivers/infiniband/core/device.c:1050:1-20: add_compat_devs() asserts &devices_rwsem is held but lacks __must_hold(&devices_rwsem) or __must_hold_shared(&devices_rwsem)
->> drivers/infiniband/core/device.c:1706:1-26: rdma_dev_name_in_netns() asserts &devices_rwsem is held but lacks __must_hold(&devices_rwsem)
->> drivers/infiniband/core/device.c:1729:1-26: rdma_dev_pick_netns_name() asserts &devices_rwsem is held but lacks __must_hold(&devices_rwsem)
-   drivers/infiniband/core/device.c:953:1-20: add_one_compat_dev() asserts &rdma_nets_rwsem is held but lacks __must_hold(&rdma_nets_rwsem) or __must_hold_shared(&rdma_nets_rwsem)
+Note on Prior Discussion
+------------------------
+Automated reviews of Vincent Choinière's Tx hang dump patch flagged
+this pre-existing lock inversion. Vincent acknowledged it on v2 and
+offered to help test a fix.
+  https://lore.kernel.org/r/YT4PR01MB64729023ADDEA05B9BDF7F064BE3752@YT4PR01MB647290.CANPRD01.PROD.OUTLOOK.COM/
+On v3 he welcomed a separate fix for the inversion.
+  https://lore.kernel.org/r/179414851949.994134.15149868204650152541@kernel.org
+  https://lore.kernel.org/r/YT4PR01MB647290B9E40B791D7EC2A7501EE37F2@YT4PR01MB647290.CANPRD01.PROD.OUTLOOK.COM/
 
-vim +449 drivers/infiniband/core/device.c
+Commit bfa7e6ad25ac fixed the stale skb in the Tx hang dump. We found
+no follow-up fix for the lock inversion in the public archives we
+checked. We are reporting our runtime observations separately to ask
+how best to address the shared locking issue.
 
-f8fc8cd9c612c3 Yamin Friedman  2019-07-08  438  
-8d010293845e21 Jiri Pirko      2026-07-16  439  /* Pick a free index for the '%d' style @name pattern. */
-fa8f67f797d53d Jiri Pirko      2026-07-16  440  static int __alloc_name_id(struct net *net, const char *name,
-fa8f67f797d53d Jiri Pirko      2026-07-16  441  			   const struct ib_device *skip)
-^1da177e4c3f41 Linus Torvalds  2005-04-16  442  {
-^1da177e4c3f41 Linus Torvalds  2005-04-16  443  	struct ib_device *device;
-0df91bb67334ee Jason Gunthorpe 2019-02-06  444  	unsigned long index;
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  445  	struct ida inuse;
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  446  	int rc;
-^1da177e4c3f41 Linus Torvalds  2005-04-16  447  	int i;
-^1da177e4c3f41 Linus Torvalds  2005-04-16  448  
-9ffbe8ac05dbb4 Nikolay Borisov 2019-05-31 @449  	lockdep_assert_held_write(&devices_rwsem);
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  450  	ida_init(&inuse);
-0df91bb67334ee Jason Gunthorpe 2019-02-06  451  	xa_for_each (&devices, index, device) {
-e349f858d29f30 Jason Gunthorpe 2018-09-25  452  		char buf[IB_DEVICE_NAME_MAX];
-e349f858d29f30 Jason Gunthorpe 2018-09-25  453  
-fa8f67f797d53d Jiri Pirko      2026-07-16  454  		if (device == skip)
-fa8f67f797d53d Jiri Pirko      2026-07-16  455  			continue;
-896de0090a85f4 Jason Gunthorpe 2018-09-20  456  		if (sscanf(dev_name(&device->dev), name, &i) != 1)
-^1da177e4c3f41 Linus Torvalds  2005-04-16  457  			continue;
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  458  		if (i < 0 || i >= INT_MAX)
-^1da177e4c3f41 Linus Torvalds  2005-04-16  459  			continue;
-^1da177e4c3f41 Linus Torvalds  2005-04-16  460  		snprintf(buf, sizeof buf, name, i);
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  461  		if (strcmp(buf, dev_name(&device->dev)) != 0)
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  462  			continue;
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  463  
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  464  		rc = ida_alloc_range(&inuse, i, i, GFP_KERNEL);
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  465  		if (rc < 0)
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  466  			goto out;
-^1da177e4c3f41 Linus Torvalds  2005-04-16  467  	}
-^1da177e4c3f41 Linus Torvalds  2005-04-16  468  
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  469  	rc = ida_alloc(&inuse, GFP_KERNEL);
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  470  out:
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  471  	ida_destroy(&inuse);
-3b88afd38e88d1 Jason Gunthorpe 2019-02-06  472  	return rc;
-^1da177e4c3f41 Linus Torvalds  2005-04-16  473  }
-^1da177e4c3f41 Linus Torvalds  2005-04-16  474  
+Root Cause & Locking Cycle
+--------------------------
+devlink_nl_reload_doit() holds devl_lock(devlink) across
+ice_devlink_reload_down() -> ice_devlink_reinit_down() ->
+ice_deinit_dev() (as well as the ice_devlink_reinit_up() rollback path).
+ice_deinit_dev() calls ice_service_task_stop(), which waits in
+cancel_work_sync(&pf->serv_task).
 
-:::::: The code at line 449 was first introduced by commit
-:::::: 9ffbe8ac05dbb4ab4a4836a55a47fc6be945a38f locking/lockdep: Rename lockdep_assert_held_exclusive() -> lockdep_assert_held_write()
+Concurrently, pf->serv_task (ice_service_task() and
+ice_service_task_recovery_mode()) reports Tx hang (2a82874a3b7b), MDD
+(bc1027473986), firmware, and port (85d6164ec56d) health events via
+devlink_health_report(). Because all four ice health reporters define a
+.dump callback, auto_dump is enabled by default and
+devlink_health_report() blocks on devl_lock(devlink):
 
-:::::: TO: Nikolay Borisov <nborisov@suse.com>
-:::::: CC: Ingo Molnar <mingo@kernel.org>
+  devlink_nl_reload_doit() [holds devl_lock(devlink)]
+    -> ice_devlink_reload_down() -> ice_deinit_dev()
+      -> ice_service_task_stop()
+        -> cancel_work_sync(&pf->serv_task) [waits for serv_task]
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+  ice_service_task() / ice_service_task_recovery_mode()
+    -> ice_report_{tx_hang,mdd_event}() /
+       ice_process_health_status_event()
+      -> devlink_health_report()
+        -> devl_lock(devlink) [blocks]
+
+Blocking pf->serv_task on devl_lock() can also stall
+ice_clean_adminq_subtask(), which devlink flash updates wait on via
+ice_aq_wait_for_event().
+
+Controlled QEMU Observation
+---------------------------
+In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
+an out-of-tree module registered ice_tx_hang_reporter_ops on a devlink
+instance, held devl_lock(), queued ice_service_task() with a prepared Tx
+hang buffer, waited 60 ms, and called ice_deinit_dev(). Lockdep reported
+the circular locking dependency and both tasks blocked across our 4.5s
+watchdog window.
+
+We exercised only the Tx hang reporter in QEMU. Our observations
+about MDD, firmware and port reporting come from code inspection.
+We did not run kernel selftests or test on physical Intel E800 hardware.
+
+Design Question
+---------------
+How would the maintainers prefer to decouple health reporting from
+pf->serv_task while preserving Tx hang dump snapshots, fw/port status
+visibility for .diagnose/.dump, and ordering with ice_health_clear()
+across resets?
+
+Best regards,
+Pei Wang
+
