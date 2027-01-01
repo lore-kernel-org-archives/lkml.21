@@ -1,154 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798767428;
-	b=OP6yhLAxoxTjzbRIMtRdhROtwiPLjJH0WNFfLGCV504ptJ40r0IIvS8bC9RL6bg30g1a
-	 kJdN/MIGRwRha/s1YHCpwWG7uTJ9sOADYSTS2TXc/rC+JzSdKN6HLtOkwufvcLAy52mMQ
-	 HnYtmlAwwznYmY86iFQbIv/OzNkVI972hPN/wWZplmuL0E3BfyZxfEUaQkFw2+TQB3S88
-	 gkdvZ0ONXvUpMOOe/aE5NhnGk6EX2ifAygy1zLERbyhXoocK3IA/yEDbvlpTDlhK9IgZm
-	 JuwXmTKoRTss7vC3yPwNPpqn2oImpcLwJ507148uhGe5SFfSS+TRfB4ALfWazmKRHGw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798767428;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mLwthl6KQR5irvFzMYK64eMk2Q8HzETdWEtoBBIM7j0=;
-	b=M6c/Qgf8nuvZnR4KJF/mrk68q2mh7GX0CwxCXEMJxwLReqLPzBxOX9lRoOmbnCrwvFnt
-	 j95r3OOMzDvHDRqMYN1Gz2sLuOCmaq5JDGudr0Z+zbJcOkubw1yGYS4Jw4TyWtSsPCEOz
-	 zpVaNBiK7qcdwOR5F/Ywf33NLVm9pdNLYk21PcsgT+ySw+Ta0ub7PiwXavi4RqLLcGi1R
-	 J5nkM16weQJiW90T4SGKFpRSKT5f6V6VvG6wfosCPjdJlsQ3oTD5jz5gKz5E12Ah2dxlh
-	 HvZ2zpTsSeJ8S12wSENRPHnhsvBRp956oE7HrZmvB1uJKH77cfL7pk+AL0/t5wJD5FA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=cBWy3OMj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.24
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011024.outbound.protection.outlook.com [40.107.74.24])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798767505;
+	b=TRN8WymHaqCalwlr60QO5/qOtRujQ/xwECd5aRb8D1HETvSD0cDxChxFk0a8TqSVe8nt
+	 DR+upcZ5EaHFeQqlQY2AhWbVhQmDOu3KI4DiLjlZxH3eelDhNqvImD/MzBu5JytXEg6Ue
+	 iwaqo81TDNy5D/EjjfISMlCyUiLLi4rPZw9TZ0D7GMQqYX0W8by/0ipwW4O01hwvLOxvg
+	 IzNSC9b99fo7xcEGdpTQEM2uvCQE5TL/Eaya4RPrTMOLh5jqFF4f388ydyhI0mPmIIThS
+	 dFrKJgISDUNOMgKfUv0WC2hI+Ah16DewYsCcU1qM6nevba6jNptIvtVNxzfD/dyO+5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798767505;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zAFoyBE3sB790VXco3Ksk4GJ66T4UzbvrQW/2TUNXws=;
+	b=3kU35WRCVGVgU6cCURXiBHOcFr9i8NmUE7AdK/zpG52svMso9cq54S1hp66GVb7q7jrA
+	 LVs0F+Yg1u1dJ+csoyy3Xfmnm5WQbC/zYNmPPg90Fb2sSelACufaLMx+F/4mSNiJ61cWP
+	 ijBLALD4zE2+LArw5D/3tPWb5wXQuaow/B6zCARETzEWj9JWuycmMXu6K4MxCxi9ZZT6l
+	 hOAgf9yPrvgckMAhMqhANlStUmqx3pqe6Ezfp51KsDSWdKlWbqYGpw6O7qP+PGO8cfmo0
+	 jxe6eSvNpPpR4u7le7rUgQ+E0DZwdeJWCTdHNGn9fvaBgPHrt2L8miJZ/HvmSap/AsQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+Gyae3K;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3902606A31F;
-	Fri,  1 Jan 2027 01:37:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3902606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BFCD606A31F;
+	Fri,  1 Jan 2027 01:38:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=cBWy3OMj
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WKA2d/FbQpoy1dNuTzHwTzUAAwm3ryMyc8ZGe78XjYm+S1MIf2CKwYTmWbfxrx4eTwh5HOfvF9dfb0jsuLIMIsXR8yFJ+vu9X7E/ce/jw3DoHp0crLpdtTjqgyKyVbVQPx0Mdac6Od97OTfgZAg0SBvOsbe6VEW0n5rEDok+EsT5Q21gR0a+vyVVKAdX0EaX5EobhcvYCzQ9srT+Z//9QFopgGm03/FRDTsj2GyWirSNb4Z0IId7h+F1tnz6df5JOEpJ0Tz+wbreHdZuFP5cETbX9ocF3KD5rGV5qKktrGU/kYKz6KnjqzCiThGQAd/BCoR0uTL56MSeY6cbcClE1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mLwthl6KQR5irvFzMYK64eMk2Q8HzETdWEtoBBIM7j0=;
- b=a3JGoQOaCjyEZcw12Di0Q8yG8Oa+wvjkhPTBVJvpX4E1BXJlrrqlXe38prQtZZf2BxTbzL0u2tbNCjEFe45IVfRwCBZUNsjMAB8+fGakQjp8tfMJQXC+IANGpFyGiibEeABOnjgmSh5Exx+fOXAEE1oKpjhzFV4FYmGDxctoqQBIPfJ9whFM96sbcdkiangb9ZkYAMwCtzRcIcUM+zX6U0W8JQTUUyTbbsfQ7aXc7KDR+bBWHITyPVbL4VaDaX3dA7uJy8+QJk5LHP/azjyYGlifAuQlLrHrqmP8RB3fDSkNM9HxQL6p2LCjGJdw1y3MAV3MLwTRXqwyjgwyDNuKFg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mLwthl6KQR5irvFzMYK64eMk2Q8HzETdWEtoBBIM7j0=;
- b=cBWy3OMjfSEatknDzRfcbS/EvZ7INYIsQxhst4jSxs/gDPuo1qtAsneWByz5OVrQlqVIjSH1bOCM+TjCslIWvRa8TfcaCZ6jsARdcPnNTv2Z0aGYmc11Sc/tAMyjGhzxCfKkTgUx/CxnkVOVkIfwK2IZ1uEW7pZ+Om11v1mXTjs=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by OS9PR01MB15802.jpnprd01.prod.outlook.com (2603:1096:604:3d5::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.10; Fri, 1 Jan
- 2027 01:37:02 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0779.010; Fri, 1 Jan 2027
- 01:36:52 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: =?utf-8?B?T3JrdW4gRW1pbiBTYXLEsQ==?= <sariorkunemin@gmail.com>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>
-CC: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, Kuninori Morimoto
-	<kuninori.morimoto.gx@renesas.com>, "linux-usb@vger.kernel.org"
-	<linux-usb@vger.kernel.org>, "linux-renesas-soc@vger.kernel.org"
-	<linux-renesas-soc@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: RE: [PATCH] usb: renesas_usbhs: check the endpoint number from wIndex
-Thread-Topic: [PATCH] usb: renesas_usbhs: check the endpoint number from
- wIndex
-Thread-Index: AQHdmYVtk+knnZI7QUKeCprOf7czXrd37UZg
-Date: Fri, 1 Jan 2027 01:36:52 +0000
-Message-ID:
- <TYYPR01MB66037DDB537146292887ACC8862EA@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <20270101-usbhs-recip-windex-v1-1-e217977a1fbe@gmail.com>
-In-Reply-To: <20270101-usbhs-recip-windex-v1-1-e217977a1fbe@gmail.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OS9PR01MB15802:EE_
-x-ms-office365-filtering-correlation-id: bb11a17a-806a-4a65-a1cf-08df67a7b67f
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|261223233116899003|23010399003|366016|376014|1800799024|11063799006|56012099006|261009223027099003|6133799003|38070700021|22082099003|18002099003|261022075727099003|261022105027099003|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261026121527099003|10067099003;
-x-microsoft-antispam-message-info:
- SswIbKjmI6S1ZZbUbH2MFn2IyQXpfWEXoiI+V+sWQ/xmISpM5eHU6qFGDsaRceOihTYwHjnBgv9h/LuhwYKanT+jMft1OCYwBYx0vTH9FvDI6WtmlLEtonjbSN7NRaFOqE9nwleZzpcAmr//9oRasmRgorh6sbO4VRvcqrEnyE5to7Pj+7WZGpCqCFTDEeH8cCQzgUsjxJ6YMikeMnYE9Dc0qSnA55mXTiVDqLkIwgAd8BFwGcQcCjNihhNuz+viNnOT0rbI4c6KsZcAC3Q6uSenWmhrpRoqeIkqCdRf2UR7neqMjnDvFvyOd470NHc71X/qAnEailb6nwAEYP5DPMpOiwRK4GpFKO+++zChsdsfTl02QLIc4zK6nGhMWMpTBV1pkfEzC5swjnzdBhJPMtc+6AT4/lP8XvReN2uHf5ix5Tby3IKTFZDfnecQIbi9gxEddzRdqLDI6Fb9J+DkjRoE/iJieEvPjzGj0uUXuUyk37DICr5sTNvAn7L+J8eb+7gp9vm7K/XmznwIOMeV/DvJ7OhXucDSbLdPA3rf/JTCQ0lrdGdExEy1N18tNmNMduqXiOTqUytNC/3cOjZt6n6YlG3AURbqGQm0GWjv2UsBZsF42YfqHK8TQ4upslMnRHOPfc8dExJ8TvNbr5xBtWHXI8iWY0a3R9e4Lk4261WN819vQ2m4v8SvrK5XPoluAuBjBfPH6lWL7aeDHuXfFbnx7h6X1nvSbpARIzn3uZI=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(366016)(376014)(1800799024)(11063799006)(56012099006)(261009223027099003)(6133799003)(38070700021)(22082099003)(18002099003)(261022075727099003)(261022105027099003)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?RmFacTYwNHhKYVk2S0dMUWcvT2R0aXFmU2w1SFRQakpRUThCSXU0NFdKUy9S?=
- =?utf-8?B?bmlaTklMWjNSVTdQaVA5OENTb0tEQWtNeWx4TWNuRjJlTDVQTzdiUzEzZ2tJ?=
- =?utf-8?B?RlEzdzZnMTY0amozaU1HZGJPZm52dGw0ZHZOemlFaTRveWR0N3RTMmpaNEVG?=
- =?utf-8?B?M0lpTk5nZGJ1a3NjUnp4U3ZNSmkzOTB4Skw5by8wZksxOGRDcWtLMGRJVHor?=
- =?utf-8?B?ZXo1Q1lldmk2ZCttK2hzWjZ0d3R0VDdjSVF0UXJTZEZxSTRPZTk1WHFqRnI1?=
- =?utf-8?B?RytWSFJJcFY4S0xDWWRFS2Q1bUJra09pTDRqVDFkNE1XMnhYekdvMnM5U0dR?=
- =?utf-8?B?Rnd3aVRPdFovdElORVlHVGtibWtXVXh6a1JKRUdMMm9TTThNY2ZLM2RsWitX?=
- =?utf-8?B?eHVEK0JuZk1iMXJobVJGYlcrRTJhdUEvZmNSejFxemE5NTBkcE1mY2FGK3pu?=
- =?utf-8?B?cGxMWVRJeHFIZlJQcWc4SVVyTUxWeXRNMDR6RWVlbmhVZlRwbGJMWE1LM3NK?=
- =?utf-8?B?dFNldmF0OTdwbTJaYzY3dHpISXlwcHNFRWQvcC9NTDhTdWxLUC8wTHBCOEVW?=
- =?utf-8?B?TXFXL084MXBtS2txME5SaW45UGNKbURFS0cvSFpxUFEwOUorMEoybUppS0dJ?=
- =?utf-8?B?STVBOHdGdUdlOE01UWNtdHErcnAyMFB5bGV0V3E2RnZFSnN3aTRzN0FJS3k5?=
- =?utf-8?B?WWJxdjY5K2JNS3RGSTBPU0ZKUHZzWld2SzV4YmtyRFZERXRVSlZ5RjhNWm8x?=
- =?utf-8?B?c2JZUWZzRmIzdTFtRnRFaVNQWWRmUEZCbXdFa3ZMMXBtODB6SjBWemRwSzY2?=
- =?utf-8?B?ZTFyWWlTNnRrYTdjclRNaUFickRPeHVDV3lFbXlQK3BqY0swQ09pYmlQU2F2?=
- =?utf-8?B?Z05tYUt2Z0dhZzNxK056d2tFRTNZaHZDWjVYZWZrT0p5ejR2c3ZaZTExejhH?=
- =?utf-8?B?QktqQVR0WWl0MjI3WWJuUmYxajlVRCtMUFdZNTVqQTNwT1JoWkhTZld2c21F?=
- =?utf-8?B?NnFSTURDN0ZFY1FtRVJWdFhOOWQ3RndWNUdkMEhTT3M1Y0dTK3c2STN6TkdX?=
- =?utf-8?B?a09KTjg0VStKYjltS1FIdHU2bFZOaC9IeVNDR05jZXM4RCtZTkJYWng1SVdD?=
- =?utf-8?B?MTc0blRrMU90NmkwZktGNXZMZ3ZsRGFtdlIyMFVvcUo1RWVjNzBGaDYwRllT?=
- =?utf-8?B?dHpqQitXRENGZ2RRR3Q5U00ybSs3dWtBazlqT0Fvb0dmUWZCMlpEMVpBWk1R?=
- =?utf-8?B?Nldza0FzZmd0L3BmWUlsUkhqSTVDUkF5UHBUTFhJcGJJQlpIcmhjV2Q5N0h1?=
- =?utf-8?B?WVhIdnZtTGVjNmRxUU55bUF5elhuV1hsb00yY3BPeXVNNzBCQThPVllOU2tz?=
- =?utf-8?B?d1RYeVpkSys3MmhpMDlNdXVqazdsSkpJb1VBQTdjZ2NPYlpGZVV6N3ZoVHh3?=
- =?utf-8?B?SUxESWIzL0hYcVU2YmVNVExKRDdObVJWOHc5aG5CTXcwZGNaVDFoa2pTT1No?=
- =?utf-8?B?cHRzc1lDWnYyTmk1RGw3M1BYZXlTRVU5bnRYUW5VTVFINlEwZTUvNU13dkU2?=
- =?utf-8?B?cml3TjFUY21QeVY5MDdpaDh6NlNhR1o4dlo3eXZzOVB3U0JCdGRDK2FUUEhE?=
- =?utf-8?B?M05wSU9vTWljbWFuS2ZreUhJRTlVMXhtZzI0ZXF5K2xUZEh6QndTZVN1TVFx?=
- =?utf-8?B?R2IyOVY4WjlYQzlTcytCTkNGQWw4TE41MXhrS2dXSVpkeCtpWnF4bTBleWd5?=
- =?utf-8?B?TzR3OHowbzAyR3RGZVVPYW5rZnhqRFdIb3JiNDdyTUZYQ0JGK3lCVll4N2dS?=
- =?utf-8?B?ckp2ZXNvam44bUxhVkEzaEhBQWwzaHFBSU1CTDVLai8zTXBCS0ZCQ3MrTkc1?=
- =?utf-8?B?cnlsVlRaSXIyMlFibnlFK2VNQkMxZ2ZoOG0yYTNWWS96ZGZlNHgxYUUvWld3?=
- =?utf-8?B?K0lqckdxS05LRkZDK1hQQVJINytKQVEzUEpraU9PYWZPZ2hZZTBranVRcWNy?=
- =?utf-8?B?RUpkTjZDTHZEWG10R3FEM1JtVzZDK3Vta0s0SDhMdm52eVZKZlNTT3kxOTJ2?=
- =?utf-8?B?UUIzMk5TV2dZem1UTU1IYkRnTnlyYXlvb1QwajRqTUxhR3NDeWh4M2dKS09v?=
- =?utf-8?B?SmNmY3FVazZJNlpGQ3RpQk9yZ3JkZWtwc2ZoOURYVnk4U2MveFZDS2hUQWQr?=
- =?utf-8?B?YXFkMGg4Wi80L1BjWVFwY0ZlUmR2VnlTbkN4NGFBRUM3MzkyckU2bWFIUWov?=
- =?utf-8?B?N3pycUVrQ2Q1eld3VCtYb0VvajU0eWJDMGV6ZFl1RG53UUllMVEyM1BuMzFq?=
- =?utf-8?B?Um5HUkp5dWR3Njl1dlZmL2NBVjJENGtla2x2NUZTSFF4bVZMUXNyZz09?=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+Gyae3K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433871F000C4;
+	Fri,  1 Jan 2027 01:38:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798767505;
+	bh=zAFoyBE3sB790VXco3Ksk4GJ66T4UzbvrQW/2TUNXws=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=h+Gyae3KnO6GLDn43OhIA5ZR6cJxIfvGthhNAi9otTFcxNltHRSWX4M0gz2eY6j8u
+	 vEaeplJ9Z8oSY+nF+qwj93r5s2AZUPlxLxto7ovYVX9Kvn6jXj6dzcp+ORWIRm3okc
+	 G2UbVGfSi7K7E2ZTggH/SqvFRDXzT3g0yqT4NsCF0zTXrTX3aZPuFR2XAOBdnmTFNO
+	 NY8foY3krU8ALite9X1vSYVWKu8MwLQC6FBPsoKjA35NU7XqOZIZYc5vUYe/hK1yME
+	 X9tz/wD2XMaDcliwZwbGHu/PcHNwB/7NsiUQ4pYAe2oRjyO7YwL22ILPrSo3i5bz0O
+	 bWhR2elni5aIw==
+Subject: Re: [PATCH net] octeontx2-af: Fix NPC MCAM resource double-free and
+ reinit rollback
+From: netdev-bot+sashiko@kernel.org
+To: junlin_0118@163.com
+Cc: sgoutham@marvell.com, rkannoth@marvell.com, gakula@marvell.com,
+ sbhatta@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, sumang@marvell.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Fri, 01 Jan 2027 01:38:23 +0000
+Message-ID: <179876750376.2435140.14737138344706340533@kernel.org>
+In-Reply-To: <20261230133601.2637549-1-junlin_0118@163.com>
+References: <20261230133601.2637549-1-junlin_0118@163.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -158,61 +64,504 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bb11a17a-806a-4a65-a1cf-08df67a7b67f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Jan 2027 01:36:52.8338
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 42Z/asMOwdD27UG70jfSQM5VZYr8rt/+T3DCdClZHQCHysEVkQfHsFaHgx9XV2XE+8YjPdnuWCKTFeiGl3gDbDZf0u9qgqkNzjk5Rripv7s=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB15802
 
-SGksDQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogT3JrdW4gRW1pbiBT
-YXLEsSA8c2FyaW9ya3VuZW1pbkBnbWFpbC5jb20+DQo+IFNlbnQ6IDAxIEphbnVhcnkgMjAyNyAw
-MDoxNw0KPiBTdWJqZWN0OiBbUEFUQ0hdIHVzYjogcmVuZXNhc191c2JoczogY2hlY2sgdGhlIGVu
-ZHBvaW50IG51bWJlciBmcm9tIHdJbmRleA0KPiANCj4gW1lvdSBkb24ndCBvZnRlbiBnZXQgZW1h
-aWwgZnJvbSBzYXJpb3JrdW5lbWluQGdtYWlsLmNvbS4gTGVhcm4gd2h5IHRoaXMgaXMgaW1wb3J0
-YW50IGF0DQo+IGh0dHBzOi8vYWthLm1zL0xlYXJuQWJvdXRTZW5kZXJJZGVudGlmaWNhdGlvbiBd
-DQo+IA0KPiB1c2Joc2dfcmVjaXBfcnVuX2hhbmRsZSgpIHRha2VzIHRoZSBlbmRwb2ludCBudW1i
-ZXIgb2YgYSBzdGFuZGFyZCBHRVRfU1RBVFVTLCBTRVRfRkVBVFVSRSBvcg0KPiBDTEVBUl9GRUFU
-VVJFIHJlcXVlc3QgZnJvbSB3SW5kZXgsIHdoaWNoIGNhbiBiZSAwIHRvIDE1LCBhbmQgdXNlcyBp
-dCB0byBpbmRleCBncHJpdi0+dWVwW10uIFRoYXQNCj4gYXJyYXkgaGFzIG9uZSBlbnRyeSBwZXIg
-cGlwZSwgYW5kIHRoZSBkZWZhdWx0IHBpcGUgY29uZmlndXJhdGlvbiB1c2VkIGJ5IFJaL0cyTCBh
-bmQgb2xkZXIgU0gtDQo+IE1vYmlsZSBwYXJ0cyBoYXMgb25seSAxMCBwaXBlcy4gQSBVU0IgaG9z
-dCBjYW4gdGhlcmVmb3JlIG1ha2UgdGhlIGdhZGdldCByZWFkIHBhc3QgdGhlIGFycmF5IGFuZA0K
-PiB1c2UgdGhlIHBpcGUgcG9pbnRlciBpdCBmaW5kcyB0aGVyZS4NCg0KDQpDYW4ndCB5b3UgZml4
-IHRoaXMgYXQgY29yZSBsZXZlbCByYXRoZXIgdGhhbiBmaXhpbmcgYXQgZWFjaCBpbmRpdmlkdWFs
-IGRyaXZlcj8gRnJvbSBjb25zdW1lcg0KQ29yZSBzaG91bGQgZ2V0IHRoaXMgaW5mbyhGb3IgZWc6
-IFJaL0cyTCBjYXNlIGl0IGlzIDEwLCBpbnN0ZWFkIG9mIG1heDE2KSBhbmQgY29yZSBzaG91bGQg
-bm90DQpjYWxsIGJleW9uZCB0aGlzIHNpemU/IA0KDQpDaGVlcnMsDQpCaWp1DQoNCj4gDQo+IFJl
-amVjdCBlbmRwb2ludCBudW1iZXJzIGJleW9uZCB1ZXBfc2l6ZSwgYXMgaXMgYWxyZWFkeSBkb25l
-IGZvciByZXF1ZXN0cyB3aXRob3V0IGEgcGlwZS4NCj4gDQo+IEZpeGVzOiAyZjk4MzgyZGNkZmUg
-KCJ1c2I6IHJlbmVzYXNfdXNiaHM6IEFkZCBSZW5lc2FzIFVTQkhTIEdhZGdldCIpDQo+IENjOiBz
-dGFibGVAdmdlci5rZXJuZWwub3JnDQo+IEFzc2lzdGVkLWJ5OiBDbGF1ZGU6Y2xhdWRlLW9wdXMt
-NS01DQo+IFNpZ25lZC1vZmYtYnk6IE9ya3VuIEVtaW4gU2FyxLEgPHNhcmlvcmt1bmVtaW5AZ21h
-aWwuY29tPg0KPiAtLS0NCj4gU2FtZSBjbGFzcyBhcyB0aGUgZHdjMiBlcF9mcm9tX3dpbmRleCBm
-aXguIE9ubHkgY29uZmlndXJhdGlvbnMgd2l0aCBmZXdlciB0aGFuIDE2IHBpcGVzIGFyZQ0KPiBh
-ZmZlY3RlZCAodGhlIGRlZmF1bHQgcGlwZSB0YWJsZSwgdXNlZCBieSBSWi9HMkwpLiBCYXNlZCBv
-biBjdXJyZW50IG1haW5saW5lIChmNjkwMzVjODFkKS4gTm8NCj4gcmVwcm9kdWNlciB3YXMgcnVu
-IGFuZCBJIGhhdmUgbm8gc3VjaCBoYXJkd2FyZS4gQnVpbGQtdGVzdGVkIHdpdGggTExWTT0xIFc9
-MSBhbmQNCj4gVVNCX1JFTkVTQVNfVVNCSFNfVURDPW0gKENPTVBJTEVfVEVTVCkuDQo+IC0tLQ0K
-PiAgZHJpdmVycy91c2IvcmVuZXNhc191c2Jocy9tb2RfZ2FkZ2V0LmMgfCA1ICsrKysrDQo+ICAx
-IGZpbGUgY2hhbmdlZCwgNSBpbnNlcnRpb25zKCspDQo+IA0KPiBkaWZmIC0tZ2l0IGEvZHJpdmVy
-cy91c2IvcmVuZXNhc191c2Jocy9tb2RfZ2FkZ2V0LmMgYi9kcml2ZXJzL3VzYi9yZW5lc2FzX3Vz
-YmhzL21vZF9nYWRnZXQuYw0KPiBpbmRleCA5MmY0ZjM1ZjhiLi5lZmVhMGQxMzg5IDEwMDY0NA0K
-PiAtLS0gYS9kcml2ZXJzL3VzYi9yZW5lc2FzX3VzYmhzL21vZF9nYWRnZXQuYw0KPiArKysgYi9k
-cml2ZXJzL3VzYi9yZW5lc2FzX3VzYmhzL21vZF9nYWRnZXQuYw0KPiBAQCAtNDEzLDYgKzQxMywx
-MSBAQCBzdGF0aWMgaW50IHVzYmhzZ19yZWNpcF9ydW5faGFuZGxlKHN0cnVjdCB1c2Joc19wcml2
-ICpwcml2LA0KPiAgICAgICAgICAgICAgICAgICAgIHN0cnVjdCB1c2JfY3RybHJlcXVlc3QgKmN0
-cmwpOw0KPiAgICAgICAgIGNoYXIgKm1zZzsNCj4gDQo+ICsgICAgICAgaWYgKG50aCA+PSBncHJp
-di0+dWVwX3NpemUpIHsNCj4gKyAgICAgICAgICAgICAgIGRldl9lcnIoZGV2LCAid3JvbmcgcmVj
-aXAgcmVxdWVzdFxuIik7DQo+ICsgICAgICAgICAgICAgICByZXR1cm4gLUVJTlZBTDsNCj4gKyAg
-ICAgICB9DQo+ICsNCj4gICAgICAgICB1ZXAgPSB1c2Joc2dfZ3ByaXZfdG9fbnRoX3VlcChncHJp
-diwgbnRoKTsNCj4gICAgICAgICBwaXBlID0gdXNiaHNnX3VlcF90b19waXBlKHVlcCk7DQo+ICAg
-ICAgICAgaWYgKCFwaXBlKSB7DQo+IA0KPiAtLS0NCj4gYmFzZS1jb21taXQ6IGY2OTAzNWM4MWQ3
-NDM1NzQwMTUyMmI3ZTQyNzVmYTZkN2Y0ODJhODUNCj4gY2hhbmdlLWlkOiAyMDI2MTIzMC11c2Jo
-cy1yZWNpcC13aW5kZXgtZjg3YTNiY2NjNjFhDQo+IA0KPiBCZXN0IHJlZ2FyZHMsDQo+IC0tDQo+
-IE9ya3VuIEVtaW4gU2FyxLEgPHNhcmlvcmt1bmVtaW5AZ21haWwuY29tPg0KPiANCg0K
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
+
+Critical: 0 · High: 2 (2) · Medium: 1 (5) · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The patch adds a new rsrc_lock -> mcam->lock nesting in
+  rvu_af_dl_nix_maxlf_set() -> npc_mcam_rsrcs_init(), and the commit…
+- [High] The patch swaps and frees the MCAM tables under mcam->lock, but
+  rvu_mbox_handler_npc_delete_flow() writes…
+- [Medium] The patch puts the block->lf.max writes in
+  rvu_af_dl_nix_maxlf_set() under rvu->rsrc_lock, but rvu_probe() still…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  rvu_af_dl_nix_maxlf_set() still treats "no NIX LFs assigned" as proof…
+- [High] This problem wasn't introduced by this patch, but
+  rvu_mbox_handler_npc_mcam_alloc_entry() clamps req->ref_entry against…
+- [Medium] This problem wasn't introduced by this patch, but the
+  nix_maxlf get and set callbacks use different units.
+- [Medium] This problem wasn't introduced by this patch, but on non-cn20k
+  silicon a successful nix_maxlf change silently resets a previously…
+- [Medium] This problem wasn't introduced by this patch, but
+  rvu_npc_freemem() and npc_mcam_rsrcs_deinit() free the MCAM bitmaps…
+- [Medium] This problem wasn't introduced by this patch, but when
+  npc_mcam_rsrcs_init() fails during probe, the npc_err unwind in…
+- [Medium] This problem wasn't introduced by this patch, but the
+  npc_mcam_high_zone_percent devlink callbacks read and write the MCAM…
+
+--
+
+octeontx2-af: Fix NPC MCAM resource double-free and reinit rollback
+
+This commit allocates new NPC MCAM tables into local variables, swaps them
+in under mcam->lock, and clears freed pointers in npc_mcam_rsrcs_deinit() to
+avoid double frees. The nix_maxlf devlink callbacks now hold rvu->rsrc_lock,
+recheck that no NIX LFs are assigned, and restore block->lf.max when
+npc_mcam_rsrcs_init() fails.
+
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
+> index c7c7230dc588a..f76ee090f0e8c 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
+> @@ -1494,7 +1494,9 @@ static int rvu_af_dl_nix_maxlf_get(struct devlink *devlink, u32 id,
+>  	struct rvu_devlink *rvu_dl = devlink_priv(devlink);
+>  	struct rvu *rvu = rvu_dl->rvu;
+>  
+> +	mutex_lock(&rvu->rsrc_lock);
+>  	ctx->val.vu16 = (u16)rvu_get_nixlf_count(rvu);
+> +	mutex_unlock(&rvu->rsrc_lock);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but do the nix_maxlf get and set
+callbacks in rvu_devlink.c use different units?
+
+rvu_af_dl_nix_maxlf_set() stores the value into each NIX block, and
+rvu_af_dl_nix_maxlf_validate() checks it against each block's own limit:
+
+	block->lf.max = ctx->val.vu16;
+
+rvu_af_dl_nix_maxlf_get() returns the sum over all NIX blocks:
+
+rvu_nix.c:rvu_get_nixlf_count() {
+	...
+	max += block->lf.max;
+	...
+}
+
+On silicon with both NIX0 and NIX1, would setting N read back as 2*N?
+Writing the default read-back value could also fail validation, because the
+sum can exceed each per-block limit.
+
+Documentation/networking/devlink/octeontx2.rst describes the parameter as
+the maximum number of LFs in the NIX hardware block, which matches set but
+not get.
+
+>  
+>  	return 0;
+>  }
+> @@ -1505,21 +1507,49 @@ static int rvu_af_dl_nix_maxlf_set(struct devlink *devlink, u32 id,
+>  {
+>  	struct rvu_devlink *rvu_dl = devlink_priv(devlink);
+>  	struct rvu *rvu = rvu_dl->rvu;
+> +	u16 old_max[MAX_NIX_BLKS];
+>  	struct rvu_block *block;
+>  	int blkaddr = 0;
+> +	int err, i = 0;
+>  
+> -	npc_mcam_rsrcs_deinit(rvu);
+> +	mutex_lock(&rvu->rsrc_lock);
+>  	blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
+> -	while (blkaddr) {
+> +	while (blkaddr && i < MAX_NIX_BLKS) {
+> +		block = &rvu->hw->block[blkaddr];
+> +		if (rvu_rsrc_free_count(&block->lf) != block->lf.max) {
+> +			NL_SET_ERR_MSG_MOD(extack,
+> +					   "NIX LFs already assigned, can't resize");
+> +			err = -EPERM;
+> +			goto unlock;
+> +		}
+
+[Severity: High]
+This is a pre-existing issue, but is "no NIX LFs assigned" enough to show
+that the MCAM tables are idle in rvu_af_dl_nix_maxlf_set()?
+
+After this check, npc_mcam_rsrcs_init() in rvu_npc.c replaces the entry
+bitmap, counter bitmap, ownership maps and refcounts with empty ones. It
+does not carry over reservations or disable live hardware entries.
+
+MCAM entries and counters can be live with no NIX LF attached:
+
+- Exact-match drop rules installed at probe, before devlink is registered:
+
+  rvu_npc_hash.c:rvu_npc_exact_init()
+    rvu_npc_fs.c:npc_install_mcam_drop_rule()
+      npc_mcam_rsrcs_reserve(rvu, blkaddr, mcam_idx);
+
+- The AF-owned range cached by rvu_switch_enable() in rvu_switch.c:
+
+	rswitch->start_entry = alloc_rsp.entry;
+
+- Entries left by a PF/VF whose LF was detached without freeing them. This
+  includes the window in rvu.c:__rvu_flr_handler() between
+  rvu_detach_rsrcs() and rvu_npc_free_mcam_entries().
+
+After a successful nix_maxlf change these are marked free, while the
+hardware entries, mcam->mcam_rules, table->counter_idx[] and
+rswitch->start_entry still refer to them.
+
+Can they then be handed to another PF/VF? For the detached function case,
+npc_mcam_free_all_entries() finds entries only through the map that was just
+reset, so would those entries stay enabled in hardware?
+
+	if (mcam->entry2pfvf_map[index] != pcifunc)
+		continue;
+
+rvu_af_dl_npc_mcam_high_zone_percent_validate() already refuses to resize
+while entries are allocated:
+
+	if (mcam->bmap_fcnt < mcam->bmap_entries) {
+
+Could the nix_maxlf path make a similar check, covering counters as well?
+
+> +		old_max[i++] = block->lf.max;
+> +		blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
+> +	}
+> +
+> +	blkaddr = rvu_get_next_nix_blkaddr(rvu, 0);
+> +	i = 0;
+> +	while (blkaddr && i < MAX_NIX_BLKS) {
+>  		block = &rvu->hw->block[blkaddr];
+>  		block->lf.max = ctx->val.vu16;
+
+[Severity: Medium]
+Can rvu_probe() still read this lf.max value without rvu->rsrc_lock?
+
+rvu_register_dl() calls devlink_register(), which makes nix_maxlf settable
+before probe has finished. Later in probe, lf.max is read with no lock held:
+
+rvu.c:rvu_probe() {
+	...
+	err = rvu_register_dl(rvu);
+	...
+	err = rvu_enable_sriov(rvu);
+	...
+	rvu_alloc_cint_qint_mem(rvu, &rvu->pf[RVU_AFPF], BLKADDR_NIX0,
+				(rvu->hw->block[BLKADDR_NIX0].lf.max));
+	...
+}
+
+If nix_maxlf is set in that window, the helper receives the changed value.
+That may even be a provisional limit which the new rollback later reverts.
+
+rvu_alloc_cint_qint_mem() in cn20k/mbox_init.c then uses it as the LF index
+for the CINT and QINT context base registers:
+
+	rvu_write64(rvu, blkaddr, NIX_AF_LFX_CINTS_BASE(nixlf),
+		    (u64)pfvf->cq_ints_ctx->iova);
+
+The helper returns early on OcteonTX2 and cn20k, and when the AF PF has no
+NIX configuration, so this looks limited to other silicon such as CN10K. The
+effect on the hardware could not be confirmed from the source.
+
+Would it make sense to finish the LF-dependent setup before registering
+devlink?
+
+> +		i++;
+>  		blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
+>  	}
+>  
+>  	blkaddr = rvu_get_blkaddr(rvu, BLKTYPE_NPC, 0);
+> -	npc_mcam_rsrcs_init(rvu, blkaddr);
+> +	err = npc_mcam_rsrcs_init(rvu, blkaddr);
+
+[Severity: High]
+Can this new nesting deadlock against paths that take the two locks in the
+opposite order?
+
+The commit message says the nix_maxlf callbacks hold rvu->rsrc_lock
+"(keeping rsrc_lock -> mcam->lock order)". rvu_af_dl_nix_maxlf_set() now
+holds rsrc_lock here while npc_mcam_rsrcs_init() takes mcam->lock.
+
+Some mailbox handlers do the reverse:
+
+rvu_npc.c:rvu_mbox_handler_npc_read_base_steer_rule() {
+	...
+	mutex_lock(&mcam->lock);
+	...
+	rc = nix_get_nixlf(rvu, pcifunc, &nixlf, NULL);
+	...
+}
+
+nix_get_nixlf()
+  rvu_get_lf()
+    mutex_lock(&rvu->rsrc_lock);
+
+The same order appears in cn20k/npc.c in
+rvu_mbox_handler_npc_cn20k_read_base_steer_rule(), and in rvu_npc.c via:
+
+rvu_mbox_handler_npc_mcam_write_entry()    <- takes mcam->lock
+  npc_config_mcam_entry()
+    npc_fixup_vf_rule()
+      npc_get_default_entry_action()
+        nix_get_nixlf()
+
+These handlers already conflict with rvu_detach_rsrcs() ->
+rvu_npc_clear_ucast_entry(), so the inversion is not entirely new, but this
+adds another instance of it.
+
+The window on the devlink path is narrow. The swap is reached only when no
+NIX LF is assigned, and nix_get_nixlf() returns early if pfvf->nixlf is 0. A
+hang needs the LF to be detached between that unlocked check and
+rvu_get_lf() taking rsrc_lock. Lockdep can report the inversion without an
+actual hang.
+
+Could the reverse paths resolve the NIX LF before taking mcam->lock?
+
+> +	if (err) {
+> +		blkaddr = rvu_get_next_nix_blkaddr(rvu, 0);
+> +		i = 0;
+> +		while (blkaddr && i < MAX_NIX_BLKS) {
+> +			block = &rvu->hw->block[blkaddr];
+> +			block->lf.max = old_max[i++];
+> +			blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
+> +		}
+> +	}
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+> index 7fadd0e1329cb..f3b088d444fb6 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+> @@ -2358,19 +2358,37 @@ void npc_mcam_rsrcs_deinit(struct rvu *rvu)
+>  	struct npc_mcam *mcam = &rvu->hw->mcam;
+>  
+
+[ ... ]
+
+>  	kfree(mcam->entry2target_pffunc);
+> +	mcam->entry2target_pffunc = NULL;
+
+[Severity: High]
+Can rvu_mbox_handler_npc_delete_flow() write to this array after it has been
+freed, or through the NULL stored here?
+
+The runtime swap in npc_mcam_rsrcs_init() relies on mcam->lock to exclude
+users of the tables, but the delete handler writes to the array after
+dropping that lock:
+
+rvu_npc_fs.c:rvu_mbox_handler_npc_delete_flow() {
+	...
+	mutex_unlock(&mcam->lock);
+
+	list_for_each_entry_safe(iter, tmp, &del_list, list) {
+		u16 entry = iter->entry;
+
+		/* clear the mcam entry target pcifunc */
+		mcam->entry2target_pffunc[entry] = 0x0;
+	...
+}
+
+The recheck for assigned NIX LFs does not seem to exclude this caller. The
+handler has no is_nixlf_attached() check, and rvu_detach_block() removes only
+the default unicast rule. A function that installs flows and then detaches
+its resources without NIX_LF_FREE has no LF but still owns rules.
+
+If that function sends NPC_DELETE_FLOW during a devlink nix_maxlf change,
+the handler can load the old pointer before the kfree() and store after it,
+or load NULL before the new pointer is published.
+
+The unlocked store predates this patch, but would moving it into the
+existing locked section be needed for the swap to be safe?
+
+>  	kfree(mcam->counters.bmap);
+> +	mcam->counters.bmap = NULL;
+>  }
+
+[Severity: Medium]
+This is a pre-existing issue, but are the rvu_npc_mcam_rule objects still
+linked on mcam->mcam_rules leaked at final teardown?
+
+rvu_npc_freemem() calls npc_mcam_rsrcs_deinit() in rvu_npc.c, which frees
+the bitmaps and maps, but neither function walks mcam->mcam_rules.
+
+The AF-owned exact-match drop rules are allocated and linked on that list at
+probe:
+
+rvu_npc_hash.c:rvu_npc_exact_init()
+  rvu_npc_fs.c:npc_install_mcam_drop_rule()
+    rule = kzalloc_obj(*rule);
+    ...
+    rvu_mcam_add_rule()
+
+On driver removal, rvu_remove() -> rvu_free_hw_resources() ->
+rvu_npc_freemem() leaves them on the list, and rvu->hw, which holds the list
+head, is then freed. The same applies to probe failures after
+rvu_npc_exact_init() has installed any of these rules.
+
+>  
+>  int npc_mcam_rsrcs_init(struct rvu *rvu, int blkaddr)
+>  {
+
+[ ... ]
+
+> @@ -2412,106 +2429,118 @@ int npc_mcam_rsrcs_init(struct rvu *rvu, int blkaddr)
+
+[ ... ]
+
+> -	mutex_init(&mcam->lock);
+> +	mutex_lock(&mcam->lock);
+> +	npc_mcam_rsrcs_deinit(rvu);
+> +
+> +	mcam->keysize = cfg;
+> +	mcam->total_entries = total_entries;
+> +	mcam->banks_per_entry = banks_per_entry;
+> +	mcam->bmap_entries = bmap_entries;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can a runtime change of
+mcam->bmap_entries make npc_mcam_alloc_entries() loop forever with
+mcam->lock held?
+
+rvu_mbox_handler_npc_mcam_alloc_entry() in rvu_npc.c clamps ref_entry and
+checks for an attached NIX LF without holding mcam->lock:
+
+	if (req->ref_entry > mcam->bmap_entries)
+		req->ref_entry = mcam->bmap_entries;
+	...
+	if (!is_pffunc_af(pcifunc) && !is_nixlf_attached(rvu, pcifunc))
+		return NPC_MCAM_ALLOC_DENIED;
+
+	return npc_mcam_alloc_entries(mcam, pcifunc, req, rsp);
+
+On non-cn20k silicon, raising nix_maxlf shrinks bmap_entries. If an FLR
+detaches the requester's LF and the resize completes after these checks, the
+stale ref_entry can exceed the new bmap_entries.
+
+For a PF request with NPC_MCAM_HIGHER_PRIO, end is then ref_entry and this
+u16 subtraction wraps:
+
+rvu_npc.c:npc_mcam_alloc_entries() {
+	...
+	start = mcam->bmap_entries - start;
+	end = mcam->bmap_entries - end;
+	swap(start, end);
+	...
+}
+
+The search starts past its end and finds nothing, and the retry condition
+stays true on every pass:
+
+	} else if ((req->ref_prio == NPC_MCAM_HIGHER_PRIO) &&
+		   ((end - start) != req->ref_entry)) {
+		start = 0;
+		end = req->ref_entry;
+		reverse = true;
+		goto alloc;
+	}
+
+With NPC_MCAM_LOWER_PRIO the wrapped value becomes the search end, so can
+the scan run past bmap_reverse when the request can't be satisfied inside
+it?
+
+The race needs an FLR and a devlink write in a short window. Could the clamp
+and the attachment check be done after mcam->lock is taken?
+
+> +	mcam->bmap_fcnt = bmap_entries;
+> +
+> +	/* Reserve 1/8th of MCAM entries at the bottom for low priority
+> +	 * allocations and another 1/8th at the top for high priority
+> +	 * allocations. cn20k does not need offsets to alloc mcam entries.
+> +	 */
+> +	if (!is_cn20k(rvu->pdev)) {
+> +		mcam->nixlf_offset = bmap_entries;
+> +		mcam->pf_offset = mcam->nixlf_offset + nixlf_count;
+> +		mcam->lprio_count = bmap_entries / 8;
+> +		if (mcam->lprio_count > BITS_PER_LONG)
+> +			mcam->lprio_count = round_down(mcam->lprio_count,
+> +						       BITS_PER_LONG);
+> +		mcam->lprio_start = bmap_entries - mcam->lprio_count;
+> +		mcam->hprio_count = mcam->lprio_count;
+> +		mcam->hprio_end = mcam->hprio_count;
+> +	}
+
+[Severity: Medium]
+This is a pre-existing issue, but does a successful nix_maxlf change
+silently discard a previously configured npc_mcam_high_zone_percent?
+
+On non-cn20k silicon, this block in npc_mcam_rsrcs_init() (rvu_npc.c) always
+recomputes lprio_count, lprio_start, hprio_count and hprio_end from the
+built-in split. Those fields are the only place the user's setting is kept:
+
+rvu_devlink.c:rvu_af_dl_npc_mcam_high_zone_percent_set() {
+	...
+	mcam->hprio_count = (mcam->bmap_entries * percent) / 100;
+	mcam->hprio_end = mcam->hprio_count;
+	...
+}
+
+For example, setting npc_mcam_high_zone_percent to 50 and then setting
+nix_maxlf before any LF is attached would put the zone back to the default.
+The getter derives its value from hprio_count, so it would no longer report
+50.
+
+Neither octeontx2.rst nor an extack message mentions the reset. Should the
+configured percentage be reapplied here, or the reset be documented?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should the
+npc_mcam_high_zone_percent callbacks in rvu_devlink.c also take mcam->lock
+when they access these zone fields?
+
+rvu_af_dl_npc_mcam_high_zone_percent_set() updates four related fields one
+after another with no lock:
+
+	mcam->hprio_count = (mcam->bmap_entries * percent) / 100;
+	mcam->hprio_end = mcam->hprio_count;
+	mcam->lprio_count = (mcam->bmap_entries - mcam->hprio_count) / 2;
+	mcam->lprio_start = mcam->bmap_entries - mcam->lprio_count;
+
+npc_mcam_alloc_entries() in rvu_npc.c reads them under mcam->lock from
+mailbox context. Can an allocation racing with the devlink write see a mix
+of old and new values and search the wrong zone?
+
+rvu_af_dl_npc_mcam_high_zone_percent_validate() also reads bmap_fcnt without
+the lock, and the set callback does not recheck it. An allocation can land
+between the two, so the zones may be resized while entries are in use.
+
+> +
+> +	mcam->bmap = bmap;
+> +	mcam->bmap_reverse = bmap_reverse;
+
+[ ... ]
+
+>  free_bmap_reverse:
+> -	bitmap_free(mcam->bmap_reverse);
+> +	bitmap_free(bmap_reverse);
+>  free_bmap:
+> -	bitmap_free(mcam->bmap);
+> +	bitmap_free(bmap);
+>  
+>  	return -ENOMEM;
+>  }
+
+[Severity: Medium]
+This is a pre-existing issue, but when npc_mcam_rsrcs_init() returns this
+error during probe, does rvu_setup_hw_resources() in rvu.c leak the block LF
+bitmaps, the per-PF/VF MSI-X bitmaps and the MSI-X DMA mapping?
+
+The unwind path does not release any of them:
+
+rvu.c:rvu_setup_hw_resources() {
+	...
+npc_err:
+	rvu_npc_freemem(rvu);
+	rvu_fwdata_exit(rvu);
+msix_err:
+	rvu_reset_msix(rvu);
+	return err;
+}
+
+rvu_reset_msix() only rewrites RVU_AF_MSIXTR_BASE. The bitmaps and the
+mapping are released only by rvu_free_hw_resources(), and rvu_probe() skips
+it for this failure:
+
+	err = rvu_setup_hw_resources(rvu);
+	if (err)
+		goto err_put_ptp;
+
+The err_put_ptp label is below err_hwsetup, which is where
+rvu_free_hw_resources() is called.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230133601.2637549-1-junlin_0118%40163.com
