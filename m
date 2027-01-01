@@ -1,78 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.79.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798781557;
-	b=WhtCumvWxMgOT37PUCFS6J4NeQ1YrEsqu6WcLVpqR0IILJ0jh6mKqmWqR0nLMquHJwUO
-	 rrFjWXQnUF4480WZPU8snYaDWBwju0DboPP/ZWyTab2ASPtDwNuGKKlGZayN1nnE8Hg1w
-	 uN2n5FIistErOpxVEwcB7pMMzyBgCZkojsjWZ6Q7VqTFrCJgusvGtMgo4rkNL3oIt9QWO
-	 DyOELIlN4f5mU0NgdJ7nwuPeg6REaxJHszQ3haVeem8VfDnM9UvzHbRfTRdT8kvlahYjg
-	 +6pMdpFWD70VM2NDvJCwrQmxW5yAXQkVD2ff/1VxkUHFgo9O+5V69qLJEUnlTjWA8kw==
+	t=1798781643;
+	b=y7bp9V8i+iHr6/t/23Cx3PPmrtQA13agDuNh481qsX17uQ4oNfAxdBkTzQdGUzbX9NTG
+	 pkX5OTseocmywhT9W8msh4jqD4k8mC7EseFXGkpLJP96b7SvMUyf5vQbTNdQIhNEJ/EFT
+	 LOYJbNWZlkLjejqkLqiyTVc4f4TFSpKVOse43xyKSCbltrxqoORBdC342BwCPEyRxWDXi
+	 BWNfRvEQFmcQcF85+CfHWFWM8H3bWQ5uL0o0i9FMBNO2MzSpzdMUBppyKcudGzrLl372E
+	 X9SdaVDXkGJo6iMz3DJx2ipW+7hLBc1m3seG/b3MGuFCb5NTuHJ6SXFCZ/TW0I8p+/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798781557;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=Rmb2SVtkCe5nLgAnw14yUQkYtx9Z0l/6EPbM1ojL654=;
-	b=cAqxIRhK31Uwt1CJqOC8azUkoy1czez8h+i9bue8rniYVgZFbLov0ju3VALoHMcUXb2+
-	 rpv+tP3q7OqfFbusFi3pGkL7AsOtqxBEhwzJohG/VaLsFeIxYemg80XXRDETRr+2D5o7D
-	 j9iRnK2KrxKPHvXH89i0uFbIqNwAq+n+Dz90Dviw+YvtoHDT/ShZDqmdx9VTRUFHjds7G
-	 Tx4VdPWSaJay8uBZUIlR0m03YPqRqt+9LCT2hk96mWQPVnZtILXRKgl9kFfbnHT7SNPPD
-	 520T64XcNUBAB0LNDYroAJIdsRYHD1NMnCPXTV7tfekuh5pw1gUCNlRRPP49VlgXiGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798781643;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-JNJ;
+	bh=NNCpXdTk6D1hczOWpGDohJk2WcgP1GlqobhK29rCivU=;
+	b=vDy3iLhAElenTDstRtI3gtmqZjBZeIEcPL8brQ5rYrj1X4BirJJ7ecIOtoFAOgOawL+q
+	 DPJsOROwYWAqNbf0BbHcMPCnMAQTe+NYxNVfvvzt85vQwho83hLHXFtp6KJyy9MVX1nNZ
+	 mDABfVf4eZlswnpoeLOMY7QpZa2jNfcDJq5FD3klTImKRb5EPKB1zpIdfTMV8iW401tAy
+	 4YSwC/ohpjpggxL9PFOIr7reSC+RuTbGEHafi5jCRAuYPiiIJ6OuZ7f1e/njjptf3aK8e
+	 rpLUnJT59L17/tIkXn8DW1JJnzMAUHJ15OjqHZwkwDf+uhwR5bQ15c74Yz1kJY/oG9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="KRcQv/Nz";
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b="bhmS/taT";
+	arc=none smtp.remote-ip=57.103.79.73
+Received: from outbound.st.icloud.com (st-2005k-snip4-11.eps.apple.com [57.103.79.73])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CCE606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 05:32:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73CCE606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4AB606A684
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 05:34:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC4AB606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KRcQv/Nz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798781557; x=1830317557;
-  h=date:from:to:cc:subject:message-id;
-  bh=Rmb2SVtkCe5nLgAnw14yUQkYtx9Z0l/6EPbM1ojL654=;
-  b=KRcQv/NzlW/+MP8Efc1t+Haoi7hD5yjWLzX2Kuf7sU0GhgdEc013QS1s
-   v4jePfRNq38ty7GJWtuvt1C91/hJ7UttrAbuiyhZb7BQXbZtlGSruOgny
-   FnxK6bTwcsnrrqAa1r6BDviOg8k2Qxn0wwtimWNjVBfjfySu3YNWg1OFK
-   9mU1VKzcjBg5uTYkJFNkTVyp9qMmKz6CYFZ8QI/adwb0/D5f3W6AWRcBN
-   RGK9hblwIj0uEprKFj8y1gpqBTr9/D9fdcqWMCN4Z7FLkq04PLwq1rkh1
-   /5qm3Z+dKNAhI+yYS2AH8HQ/1yuHP/AvoezjAhCbJ4y3XSCUZ7xS76vrs
-   Q==;
-X-CSE-ConnectionGUID: RLl7rRuUTa2ESMIDrEu5Hg==
-X-CSE-MsgGUID: 7vIXrwPNQzS1FV1KySk6AA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7666384"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7666384"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 21:32:37 -0800
-X-CSE-ConnectionGUID: BnEOh8uZSs2wx8lxVYhbLg==
-X-CSE-MsgGUID: 3XOOGxX3QT2fpmS7GRGu+g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="21714739"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 31 Dec 2026 21:32:35 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjVFh-000000000oq-0jTF;
-	Fri, 01 Jan 2027 05:32:33 +0000
-Date: Fri, 01 Jan 2027 06:31:40 +0100
-From: kernel test robot <lkp@intel.com>
-To: Maoyi Xie <maoyi.xie@ntu.edu.sg>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jakub Kicinski <kuba@kernel.org>, Willem de Bruijn <willemb@google.com>
-Subject: net/ipv6/ip6_flowlabel.c:213:1-20: fl_intern() asserts
- &ip6_fl_lock is held but lacks __must_hold(&ip6_fl_lock) or
- __must_hold_shared(&ip6_fl_lock)
-Message-ID: <20270101062443.jPAyjTZL-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=bhmS/taT
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-5 (Postfix) with ESMTPS id 75A7B1800157;
+	Fri, 01 Jan 2027 05:34:00 +0000 (UTC)
+X-ICL-RepId: 01a2cfbd-9efb-7de7-83a5-addf308b271f
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798781641; x=1830317641; bh=NNCpXdTk6D1hczOWpGDohJk2WcgP1GlqobhK29rCivU=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=bhmS/taTxzBjiEMrJktrI2joG5PSysDiQS8D5tvPBb5TVKzE90fUFbCsDvV5/Sty7ZfrJBKc0dBHQrgCKMFA8kif1lrkI7GWaAWVw4vEhFjDFv8UlcvyDE3MPdeTSYrbAnXJCh0SywSEkXlY3EKVJC30VRdzlUqvGhVwTwxxRzyTwamjdjwxRI6VDatOBaBKXD2rFEPalSfetzove6f3pNF3lKpwHa3zuH3YpnWmzZ22J1N7JUAfQ5K9/5UeINmFHhkgP2Bp5a81t9mQoOHbE50sftwqzqyHmoe/dlf8zUas/Q6NgF8V1CxtkL7SNnzyzaPsj7Y1SAWooY9m4iMlng==
+Received: from localhost.localdomain (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-5 (Postfix) with ESMTPSA id 3B409180012B;
+	Fri, 01 Jan 2027 05:33:59 +0000 (UTC)
+From: Yating Zhou <tingsyscl@icloud.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Russell King <linux@armlinux.org.uk>
+Cc: Kartik Rajput <kkartik@nvidia.com>,
+	linux-serial@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yating Zhou <tingsyscl@icloud.com>
+Subject: [PATCH] serial: amba-pl011: fall back to PIO if aligned TX length is zero
+Date: Thu, 31 Dec 2026 21:33:47 -0800
+Message-ID: <20270101053347.43770-1-tingsyscl@icloud.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,69 +64,91 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: 3zWN0ZkI-u6j5rLuQKrDOqFyUjXPgIoT
+X-Authority-Info-Out: v=2.4 cv=DOEacCNb c=1 sm=1 tr=0 ts=6b373ac8
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=YY_-XKmoFe4A:10 a=x7bEGLp0ZPQA:10
+ a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22
+ a=fpMW3eChgMEhEGMGJwAh:22 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8
+ a=RCyWdm0oGJnm_TPxNJcA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAyMSBTYWx0ZWRfX18+j4v23PkCH
+ E9NEW7nT9t2hkERKw6BeEii+MqDuSBktAwm/N6DQnTKaqBe7a9vlfprq3JWT3KmnRs529MPzo+E
+ viycsyQOCSL/+lnz6m8oz21dmVV5ZNf5EL1O9krYWlCt0D8dtBeYyvqNpU+tp05CEMomfJ+3ifu
+ 9jBWXWapo/B/0pWnv5jxO7EX227CxVyPhW1VEmUxjXU8BVLNmHSNO7GYnzMNoKaMQUBGo7rfGVY
+ +hDsYDjrB2SlZgyrC8copEKZdciqD8d4GkxW7JW0PJF49bIxE68epEduMcaQYrguKmrNBshStrm
+ etHVIobGLRZDVX4Neh0MBvIkG40Rv6txzw+u7dWlG+2ZhD70owdLQ85jX33X4Q=
+X-Proofpoint-ORIG-GUID: 3zWN0ZkI-u6j5rLuQKrDOqFyUjXPgIoT
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAyMSBTYWx0ZWRfX8Qvuzq9B2drc
+ 9yT4Vzdnk1rrPXd85YRoBi4Ha2kAXzDhcZZEq6b8xRtyDiJSoG0GUJouG9AkcX/2Q6dUm60eN0W
+ qFHXLy/ZVgd8LpAvA8vu3jtaKzuc1cw=
+X-JNJ: AAAAAAABvYdSgj4SbdlQ0zd1s8Yh6ECXSSTBGibXJkjj/A+J+h3SiF7WE8asMxupgqu/0y
+ 38Y5DK6x6I1elrstgi1bON5uFMMYMAJeKpiR2ajDiraPmRBIBUoANsL0tV27l+LyaT+MrF
+ N9RVrfT6bHDcP0weHpHxkGlcKdvlOSBcnp0j88bV8QkAzbirBzPFFvJjldqCTd/7ioevny
+ ocJInlr+cpQI82eL+3VIn4E17TwoQbq/2LT1MEA+2Q9R8inl3UP6JqCiTsVjTOOuil+6oT
+ dq8CBWxxJakcs5lpedX3a8HAkBoODiya/Yd50FMMYF0LwIpfkjxzDOWxHoz/penEBU1UAg
+ 6xHfNMQy7WcVIuzHmTmS/1je97kKRy7aPOmu/580sBxAJ7Q+pvEUsJIZ/nEc8qVAiXgaPS
+ Er9ZhHGStsZkk+m/37RM7Sm/f6B4mn9MkgVsKzHAzgOgWn0VChvhMjJXAM8iIdod+tp84r
+ s/zhcCBVZRtm8YImzzrDzjFD0Yi59FwhZhxITq4rC0rR8JrUJzqUIlr92lmP6qHzZ4kopI
+ mAQYAUPfNkg4JYRp51diBg3nOJTXda/+SGzhvk04yhYD/uTHlvOgiMP5+R2YdjbqVrGSI3
+ uy/OxIhOyfVwZxBK6iL/3w/5miOlFz8MR6oncRf3EfniXa8kfmnNmNzxnlWmA7mEmC7xlJ
+ kCgG2bxjShMQL75ImDULf4tvdscXRYjzHE+ksolehYquF/1jhp/IgoH71Lwr3m/xFCDvPM
+ baDxcARTHz9UvgFJn2C3UOH9qpjb2LTibEJN0/o1nl3bQbA6qntwVrJUVNLB2RfZaClzbz
+ 25+3tDI/+N6up+K6VMc4w17IhzefE/BEB3XC0x2e6GCRPBk6+CzmxqZqZq76/5K6LX5WoU
+ V2j6Tekz+KiM/1BME3to2PGqhwBidK3P6nTeq7vNChd7uTcwWug01is0pLbJVP03NBa+Am
+ Fh7tO9f8MLMxdg76EYwNE2ac61me9NUVwZTP6xa4EM2CLH98tVmtf31NhCVkmA76S0eYEg
+ kS4NRmsmxYe1hSjbgehFBczjiIvB8m6NXg8QYWX2DOUHzZOIRpsLOQ+7+AoG55OjG2DUx3
+ PIo65afrc+HolqJYsiF9O1Ev1NvyTrgO9001yuxnZGgmej9w19FIzBlUBmZn9ZRXreI9DF
+ VNs0uwo57nJP7KF+grIDzt/Y24WEUgVWI6UAYBVuy5P5NUfmD8VJzYTVTA1eUKUpwKkAW0
+ BVTM67kVl7/QchhuDPPBSezTi+JGUX5n+8y0Mm6J9DAPIi29NFbQDFufMhCMJNZ6yeyTX4
+ Q=
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 7ce5556f255a680d80daa31b1cedecf7f89e2c22 ipv6: flowlabel: take ip6_fl_lock across mem_check and fl_intern
-date:   8 months ago
-config: hexagon-randconfig-r2105-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101062443.jPAyjTZL-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
+Commit d925538446d3 ("serial: amba-pl011: Respect DMA controller's
+copy_align requirement") aligns TX DMA lengths down to
+1 << chan->device->copy_align in pl011_dma_tx_refill().
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 7ce5556f255a ("ipv6: flowlabel: take ip6_fl_lock across mem_check and fl_intern")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101062443.jPAyjTZL-lkp@intel.com/
+On HiKey960, uart4 is a PL011 rev2 (fifosize = 16, so fifosize >> 1 = 8)
+using k3dma (copy_align = DMAENGINE_ALIGN_8_BYTES, 8 bytes). When an
+8-byte write arrives -- such as the 0xff36 baud-rate command during
+WL1837 Bluetooth init -- count passes the count < 8 check, gets
+decremented to 7, and ALIGN_DOWN(7, 8) turns it into 0.
 
-cocci warnings: (new ones prefixed by >>)
->> net/ipv6/ip6_flowlabel.c:213:1-20: fl_intern() asserts &ip6_fl_lock is held but lacks __must_hold(&ip6_fl_lock) or __must_hold_shared(&ip6_fl_lock)
->> net/ipv6/ip6_flowlabel.c:467:1-20: mem_check() asserts &ip6_fl_lock is held but lacks __must_hold(&ip6_fl_lock) or __must_hold_shared(&ip6_fl_lock)
+pl011_dma_tx_refill() then maps and submits a 0-byte DMA transfer,
+triggering "k3-dma: DMA ERR" and leaving uap->dmatx.queued set so TX
+stalls and Bluetooth fails to initialize.
 
-vim +213 net/ipv6/ip6_flowlabel.c
+Clear uap->dmatx.queued and return 0 to fall back to PIO when count
+aligns down to zero.
 
-   207	
-   208	static struct ip6_flowlabel *fl_intern(struct net *net,
-   209					       struct ip6_flowlabel *fl, __be32 label)
-   210	{
-   211		struct ip6_flowlabel *lfl;
-   212	
- > 213		lockdep_assert_held(&ip6_fl_lock);
-   214	
-   215		fl->label = label & IPV6_FLOWLABEL_MASK;
-   216	
-   217		if (label == 0) {
-   218			for (;;) {
-   219				fl->label = htonl(get_random_u32())&IPV6_FLOWLABEL_MASK;
-   220				if (fl->label) {
-   221					lfl = __fl_lookup(net, fl->label);
-   222					if (!lfl)
-   223						break;
-   224				}
-   225			}
-   226		} else {
-   227			/*
-   228			 * we dropper the ip6_fl_lock, so this entry could reappear
-   229			 * and we need to recheck with it.
-   230			 *
-   231			 * OTOH no need to search the active socket first, like it is
-   232			 * done in ipv6_flowlabel_opt - sock is locked, so new entry
-   233			 * with the same label can only appear on another sock
-   234			 */
-   235			lfl = __fl_lookup(net, fl->label);
-   236			if (lfl) {
-   237				atomic_inc(&lfl->users);
-   238				return lfl;
-   239			}
-   240		}
-   241	
-   242		fl->lastuse = jiffies;
-   243		fl->next = fl_ht[FL_HASH(fl->label)];
-   244		rcu_assign_pointer(fl_ht[FL_HASH(fl->label)], fl);
-   245		fl_size++;
-   246		return NULL;
-   247	}
-   248	
+Fixes: d925538446d3 ("serial: amba-pl011: Respect DMA controller's copy_align requirement")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yating Zhou <tingsyscl@icloud.com>
+---
+Tested on my HiKey960 (Linux 7.4): no more k3-dma DMA ERR or hci0 0xff36
+tx timeout, and WL1837 Bluetooth comes up fine.
 
+ drivers/tty/serial/amba-pl011.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
+index 7b1f99395..f9fd9ffe8 100644
+--- a/drivers/tty/serial/amba-pl011.c
++++ b/drivers/tty/serial/amba-pl011.c
+@@ -689,8 +689,13 @@ static int pl011_dma_tx_refill(struct uart_amba_port *uap)
+ 	 * requirements. Some DMA controllers (e.g., Tegra GPC DMA) require
+ 	 * word-aligned transfers. Unaligned bytes will be sent via PIO.
+ 	 */
+-	if (chan->device->copy_align)
++	if (chan->device->copy_align) {
+ 		count = ALIGN_DOWN(count, 1 << chan->device->copy_align);
++		if (!count) {
++			uap->dmatx.queued = false;
++			return 0;
++		}
++	}
+ 
+ 	dmatx->len = count;
+ 	dmatx->dma = dma_map_single(dma_dev->dev, dmatx->buf, count,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.47.3
