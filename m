@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.65.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762209;
-	b=RW2Aqn0eVikEvKIvySgyeg/kqWFXlRlQVVi/RgRk47JlnCiDla/X/B84hVyfKCjCh6Nd
-	 DV6xHF/jxbH0LpVmHQs1FbIKJPulKDa6a5MeydWYtK7JDvuke5eB3/tdbkWUz7WVhv4Ra
-	 1i45T4xyj8Y7CgaICDbDWYoPToMapkQN0H3vq2NeVH41kCBe2eCQygJyB9g8fopkVcmgj
-	 WF9yANrgXtBytSrmFWYF1uErHfp0ZwaIEy/z9OhsYwnPeK2jMYZST4O0gK9niR6NadtoR
-	 CpWsS0efLI5ojvnpDsrSTeE/NTNM/hAGNrEYWfdpVasyeDvsd5ADeRMTgxcaFy3UvGw==
+	t=1798762281;
+	b=SkHimXM3369QktO/ODmc4pEsQWCeFyuYyJNvdWq3MU3TAA0PY0ima6l+XaglY+w+hPxh
+	 2jyZG4DLGwiwqmlh1VW9VLVOwHQZKRfKUs+q/t3BNoXG0VzgqVuf6TIV1oaCPsWG8oXfy
+	 tNff9g76XblFLv2HbVqyS2XOxUKW5cAt+T+p09hx+cSiIUlz2ALr4H27XZzqt0oKrNmsS
+	 QM60p8LS/ZGvnY41km6SU+LOVp1HP5P2i8S7rHfocCdp52gdJsJpgyV/KHeHLmcy9K+Ir
+	 GQqLUw71dCXyiUOaKeoKpi0f/MHhmVmFUcwOuuFAiQx1i+5yHsjeSBViYvsyaZpKGTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762209;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:
-	 X-Proofpoint-ORIG-GUID:X-JNJ;
-	bh=PuQVe8Zo5Dpb0bR+N9Y4DCjLFwYETqSsLOFeFQg5oog=;
-	b=gBV66KCrRuZN/mHlAP/IARDajPBAzf0HcOwS+Ya0S/XdgFhHc5lRGHyJrJHF1u4j2tZX
-	 DfZEcEfOcMbIlgsVB4C0hh69ItgbpJvT7ugyXJ6LJub6XSWX5xtebvUGhGJAW7YemT8oo
-	 Vm64tUggIzxAZ2UszAcThYpwfBCB98cdbHimITxE0CX6iJ8orJSQb1mOhDGOAtZX5Zo4G
-	 qYwh/5F59+bpKZHTb6eMbEAIyG5LSo+cfyNGTpnIk4PpJ0T+sdQ1Tox/j51iV4AC7UYUD
-	 zdA1RtdpH0o5Pc7JgOxh1u8na8WTynQFVBqm1P4NZ0m+vDA6FXG+06jLrYrVhUznWWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762281;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=w8qJJUdw5yYr7dNurkn2c7DIbmlGAE/8WrZbF6EEWbk=;
+	b=cWLA9+FBDXNE7dRQGGvI77zi1hODuM/BliQ7RTIDEtQ3l+H+PxEDbOGPfzsTCDAI9lej
+	 HB2SE+beOuEpI/5gGyHMrbMKfBFCYJh7HJRRtH97znCH9kRF27GNAggBhTbd4n82l6+9F
+	 ix+KFPqH3KWb4fu+obgzeXdnRo8F/QUzYXWV3l3aNibxbf58ZijWRcdHqKa9OFlmqD0ed
+	 i1KRpvAoCHd/KCLrje8oV8hWAW52umlmca9MSbyHM+gHzFeaH+o2K6SbLUoLmijFQjQr6
+	 6F86qEcrYUIPhMHR7mY8DMp/OTTimb3UNVnHTHMPHAB1GMWDe2+gctPvtiQYo7Xha8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b="UI1prIS/";
-	arc=none smtp.remote-ip=57.103.65.233
-Received: from outbound.pv.icloud.com (pv-2004e-snip4-2.eps.apple.com [57.103.65.233])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mv0lVUU7;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1F4606A698
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:10:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC1F4606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0EA6606A697
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:11:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0EA6606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=UI1prIS/
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-20-percent-2 (Postfix) with ESMTPS id E67BD1803F42;
-	Fri, 01 Jan 2027 00:10:05 +0000 (UTC)
-X-ICL-RepId: 01a2ce95-12c0-759e-b608-cbf32af44bd8
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798762208; x=1830298208; bh=PuQVe8Zo5Dpb0bR+N9Y4DCjLFwYETqSsLOFeFQg5oog=; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme; b=UI1prIS/8/AEe1udUZ7CisWytBcDxzChqvsUUQmQAn6Z809FWypTr2JPHNbCeExQdXq49v9IHDJ2eLXxF/c2ZejD66yY9016TFrOzSg94FmY74JUIFPklovZKBVUIuW3787I9+kLdmG8HV7n6K97MTQrmT5RSUdxYuosiWrmZNwhGLGVAhYPqTvWvjV6OpiPHcrdco3M7K7ExAlsDBRumNL0Q7rq5afIlIZKVhSQrKs9jiHqaF9bYEhhx/i6LmiGOK9jhkNjkmXnod7m0G1SeRIReLhkn5WQVNVV6w8nZ3gDZHM7Y4Nj1EIh8d3a9/Qj+t7YHsEke5cODSKSS4VyeA==
-mail-alias-created-date: 1440949576000
-Received: from localhost.localdomain (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-20-percent-2 (Postfix) with ESMTPSA id 98502180244A;
-	Fri, 01 Jan 2027 00:10:03 +0000 (UTC)
-From: Aleksei Riapolov <tsbol@icloud.com>
-To: Melissa Wen <mwen@igalia.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-Cc: Roy <rongh7426@gmail.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] drm/v3d: Fix double free of the sg_table when a PRIME import fails
-Date: Fri,  1 Jan 2027 04:09:59 +0400
-Message-ID: <20270101000959.1380-1-tsbol@icloud.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mv0lVUU7
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bc6a363646so2120963a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:11:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798762279; x=1799367079; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w8qJJUdw5yYr7dNurkn2c7DIbmlGAE/8WrZbF6EEWbk=;
+        b=Mv0lVUU7lZjJzirnrok4i0KXbWinZgf48I9g+ApT3Evxr2b4Q+4O6prOfvU7mlYIAo
+         N7PxD+nDyNYGdJ5dlxEEhHpIPysH2zPuONPomYCg0O3LbVkVewTwPA24Jz22U6GNqKvd
+         WDtJLwlY5Hmam6NDIHufZfOIA89gTEU4rzfzo/NH23biHf+rffRJDuRJZJ14fV+bo4a8
+         b1WQdc0t8UE+3qCbxyFRDh6fcYaNe8qDoV/jN/N8Q3I1Koc8p5toURuRmkw3ECheskpo
+         F+H/e9k2YGfapyBse0RJb2dsF0UbaXrpEwDAtsPOJR8ePDVnJc2WFYyFhzEPzYQ6HkaY
+         Ggwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798762279; x=1799367079;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=w8qJJUdw5yYr7dNurkn2c7DIbmlGAE/8WrZbF6EEWbk=;
+        b=UB7tl70l0vliuGXwOoX7SaC25o6z3kEkPo/YpNnmPrb6A50Ppgbqx7HMP98G0i5oy3
+         riIzntJ6duAshyc8s6os2KYtJuuzCcj0QaoGb1cSVW/DwZMboc97btqZFuniZZya3MLt
+         fXnEFRLGmdYfX31gs48hfo/cKXXV2JCmnlMwAcNpQLPn2FgEuJJ4p1WZrouPUdwU58dh
+         Hap4jMkPqe8MNo0zovBRCUCp5LN6urYR3HqUDASXdttK1yvJ2JrKTE8+1i7EoPBXHKIY
+         KhlHv8ZLvNAD81VRCV32dEMivUaJUH/9a/EfamcYqHfm7IGTWw9md1YfUr9lRfy8/lZK
+         unuQ==
+X-Forwarded-Encrypted: i=1; AL+hErEr+AMCfMOfU+qWu0+++RahvmVI4CmvtrX3TQlKwbElCoUXAc8gpVyBaXEDXEgd+oF+v48aaI4IKXS+V4I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uElcWjBg8+Vkazet1+CqjtVYLM1W53khZ3Srm8dlFEbq3LCiVsd
+	IoKQa01DTMDVed8iE+2ib27xSMrJitkgQCugqZ7RU2keQ1S88Q+TbYPmTgDEsqGZ49w=
+X-Gm-Gg: AZFdTZfte6xU580H98aibTruO9Vf8PoymwuXxnx+p8UkJxDcRPP8mpj8xmn0htD4L8Q
+	UljLZ2moZl/M/46qDwn0wVqeG6dI29ABAw+M+CgkDywdQ016tUUcPgsMRGkF2v3zB7XuI2eWSow
+	OxbiN/w4505WzgH67eGXru1iwsO/J4EFGV+p0JUWKLai2EK5R8zwOINH6rospLFq9HIgFfVUQoP
+	Sf70MRWyuz5qmxhbH5VaMcTaekkO904FdASddHcKPLt1eL1gY/PidbSsFKSse/JHdGNnAyQ9UCC
+	P7+pl+XY4H6lGLO9wpMAGPAIAizavrIu8JAqJjCwaPupyftsdhbIrCksP0nt9de9+zJPlzD5dZ7
+	XeXdHUA5NWkmyiZ2RDZWY9b809VuN9zeNe5RCTr+l4Z/sjhM2hO5TDvBpWMHVSLMNjhBfe6tfbQ
+	OVqZjHMlgV08MzkoNNqtV9HeX1UcUlZq5varfdwDi66JJJceYBfe3iBRjB1KADqugLHHty+z0kB
+	6ya72W0B5mutqRYCWipLgCwuyQEUXAAqgpX/dO1nIlXjTmgYg93OGjOp4LZI6osM1JNDkhAY+cL
+	+plDD/gzPxxl5Tnvhl85x9ZpwIA4T/sVJYHeGs5CSE3uUedKxWSadtogHOKAK65jOPXG/RfmAqm
+	12GROgz5QoXDdQ6MvFHcgzqLVo1vpMlUb3gWkttgVTJ2d9DhmHhV6jubv
+X-Received: by 2002:a17:90b:442c:b0:3b9:4813:a6ef with SMTP id 98e67ed59e1d1-3bbbaeb57a5mr23911308a91.6.1798762279119;
+        Thu, 31 Dec 2026 16:11:19 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm68160449a91.10.2026.12.31.16.11.16
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 31 Dec 2026 16:11:17 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <yifan.feng@bytedance.com>
+Subject: [PATCH] fs/ntfs3: accept the removed prealloc mount option again
+Date: Thu, 31 Dec 2026 16:11:13 -0800
+Message-Id: <20270101001113.18577-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,140 +101,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAwMCBTYWx0ZWRfXxyNuahqGyDbE
- vvxG65jBfrbjIWjGT1D2oGOi4IfsQC+eJLnVQ0zrQzcQeSI4r1r70VNjBHlKoijjbWBzNGmeXxR
- cQTLmP4BRP/tK3dtI0SfabmrhN222Zg=
-X-Proofpoint-GUID: 9cfA9aW5gp0oXXKMNdwvJCYjQ-LPIOIG
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAwMCBTYWx0ZWRfX8lHqnDA+BdA+
- dRhUNewSAEmfHyfctYfFLCraaoNEexYT2iRBLlt+n3m4vnPYinlXESDS2rcxu0yaWptqiHskzIg
- DAYB+JHcude7oobUF8bPNDoigAWvuRIrYROl7rzR1nHHNoo/9C9Ovy/xv3WZxdnpBoa3GA6eWFo
- 6SBbun0D7yBacOjSLcNCyRHRdf0I7HTseqiN5+3aZTFyk4HXfGKypGRYtjZm0irHZODGDNevxxF
- /mQ3pab4Tn4dB5wHyQIEHKW6cs4pa4DnVGKnguAHfEuObY8Gqj6Pqtpj+DVlyq5K+sTKEekNgGs
- cVBcN1moyWPiOixr2Ay3RpVxYCLJDWZVXyx9v5MgbFWjMIiWlLXR1iL575TQ/k=
-X-Authority-Info-Out: v=2.4 cv=CaOdd7rl c=1 sm=1 tr=0 ts=6b36eede
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10
- a=x7bEGLp0ZPQA:10 a=RjkQatE54OUA:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=EYaFdmsEC1CjpenOt5ir:22 a=UEsLJONF-oFf6QCCyjuw:22
- a=NEAV23lmAAAA:8 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8 a=V2sgnzSHAAAA:8
- a=pGLkceISAAAA:8 a=-uAHn2yTiJs972FmFsUA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=Z31ocT7rh6aUJxSkT1EX:22 a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-ORIG-GUID: 9cfA9aW5gp0oXXKMNdwvJCYjQ-LPIOIG
-X-JNJ: AAAAAAAB8eMa5cQtIgqs4cDqyCBaYe7V+EvEUZ7GYC8gN9cd5DjYahXoRgHXP5O/oRqmiP
- qUnZcuxE6brdFYSKJjF9l9AQqljqJNjeCEAGeBGBcZJnZBk1Ar7q4VhAGPbnaD+xNms9ru
- dGZwWXUzKpPwXzt+orXc3OobpFJa9exedpEIScayWwEIykp0p2jOsB7Gyc+52vxBCCJvGY
- vHg1Rvlg5d+5PVmn5zseQjIVsd+jBUNgAWYCuhE278vfw2rSK67x95Gsb8KRCsVOy2jFim
- ZcPK2yzY9MpnNSjVVgtIAGOkyFZ6fNvMeONx+9pq9hlO3tSpB76oRCelhHO8KxZWxbGpUV
- ZhwzDiKUKya5g4SbcNZO9CWNFF637jKKuo3n8+3LjLDJuRD8Cly7WGCFcvQbtiMtPA66Pk
- eE4w9a7ZtajA8dCWYYq2kUaDOzpoM4HnSSmULK8fVADRbJGEBjgwoCf6qyir7NJbXtTmbC
- JM0Pb5JMFg4dZ/1agFVca9N9AsfUjOWHyGnt2lYpk1QyZ0Sdoe26X6c/5stiBba6cmQJ9o
- 504IMPL4D9BFPxPE4+RMxf893F2t+7SXdl5qGevCoxSKeYLzXLRQVn4zu4bnpGRWqnnDXE
- yk+6dcsNXszXOcSJ8il819/e/U7bH/DB0xZU2EcyWnIosz0xDTim6kHSN7iEp3+o3RbMIp
- xFY1Z2YqgC5QGCaFf1o11YGv65dGPw/NjZwel9KJNe0Qy437YAbgxtf9D2HmsFGWjGsCkQ
- 2qIg4sIrWlOD05b3CwFov3eTnNuD0occWkEwrzO84wazlh7HLbe+BOQbjfdtV/Ua9Q991h
- 6jo6U3JvHjayMYclB1ma43k3xmSfe2BAD5Fb+vidLEcrzICULNlPjGuWd5v8EVhkGR1SK/
- Eq9iNs1BkV+KQ8MxSvztrOuXlrgGvKyqDWQf4w8OW/5QqqrMJTfsZc7DJk2aTUUbSx9w08
- bVfLEMoIoKpm40kuOCgh/ZdYKJ2jNIc4SIjNZ7S3ETrmJGtGsNFhhJo2kOBDvL09EGnIzu
- 1vBiEThjb1XHH2vM2+vCZCg9CRPkf4ikFglxlc3u5piTyVHPpbl3xUcvEQMYXUt6avslUC
- y+Cip6UKRLmp2VPnqgHp4GFRagXtHu6UGp0h258UzHV4iFhAUwZ/xmSjx43GiNnu6Z19BF
- WfkQ4sDuIivyw1lKbxs0OClY2DhXqFfn12Uz98ua9KVNwZ1PtM1sLdbhkw4BKKb1OWT3pu
- sUAWJrtDGFNjf62P1AVMxw==
 
-When the V3D address space is full, a PRIME import fails and v3d frees
-the object before the DRM core has set obj->import_attach. The shmem
-helper takes it for a native object and frees the sg_table of the
-attachment. The core then unmaps and frees the same sg_table again, and
-the kernel oopses in dma_direct_unmap_sg() or sg_free_table().
+From: Yifan Feng <yifan.feng@bytedance.com>
 
-Allocate the GPU address in .gem_prime_import instead, after
-drm_gem_prime_import() has returned. The object is marked as imported by
-then, so on failure the sg_table is unmapped once and the attachment is
-released.
+Commit 9dfe4fa51199 ("fs/ntfs3: remove the prealloc mount option")
+took "prealloc" out of the option table, so a mount that names it now
+fails with "Unknown parameter 'prealloc'".
 
-Fixes: 40609d4820b2 ("drm/v3d: Use the new shmem helpers to reduce driver boilerplate.")
-Cc: stable@vger.kernel.org
-Closes: https://github.com/raspberrypi/linux/issues/7504
-Suggested-by: Maíra Canal <mcanal@igalia.com>
-Tested-by: Roy <rongh7426@gmail.com>
-Signed-off-by: Aleksei Riapolov <tsbol@icloud.com>
+The option has been documented since v5.15. From v6.19 to v7.4 it was
+on by default and ntfs_show_options() printed it for every mount that
+did not switch it off, so an /etc/fstab line written from /proc/mounts
+names it, and since v7.0 "prealloc=0" was the way to switch it off.
+Such a volume no longer mounts after a kernel update.
+
+Accept "prealloc" and "prealloc=<bool>" as deprecated options that do
+nothing, as exfat and fat do for the options they removed.
+
+Fixes: 9dfe4fa51199 ("fs/ntfs3: remove the prealloc mount option")
+Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
 ---
-v3: Shorten the commit message and the comments (Maíra). No functional
-    change.
-v2: https://lore.kernel.org/all/20261119144339.43896-1-tsbol@icloud.com/
-v1: https://lore.kernel.org/all/20261114164451.9222-1-tsbol@icloud.com/
+On the ntfs3 tree, master (1d02cfd37283); it also applies to Linus's
+tree (60033c8dd82d). Tested in QEMU on x86-64 with an empty NTFS volume
+on four kernels: the commit before the removal, the tree as it is, with
+this patch, and with this patch plus KASAN, lockdep and
+VALIDATE_FS_PARSER. 42 steps: mount(2), fsconfig() and remount with
+"prealloc", "prealloc=<bool>" and forms that were never valid; "mount
+-a" with an fstab line that holds the options the kernel before the
+removal printed (uid=0,gid=0,acl,iocharset=utf8,prealloc); a file
+written under the option. Right: 42 before the removal, 15 on the tree,
+42 with this patch. The other options of the table give the same result
+with and without the patch. No KASAN or lockdep report.
+Each use of the option now logs "ntfs3: Deprecated parameter
+'prealloc'". Not brought back: "noprealloc", which v7.0 stopped
+accepting.
+Found and written with the help of an AI coding assistant.
 
-Tested v3 on a Raspberry Pi 5 with drm-misc-next (73e21dbb0e09) and
-with rpi-7.4.y (7.4.0), both with slub_debug=FZPU, by importing 256 MiB
-udmabufs until the V3D address space is full. Without the patch the
-16th import oopses. With the patch it returns -ENOSPC and leaves no
-attachment behind (50 runs). Self-import (1000 runs) and import of a
-vc4 buffer work.
+ Documentation/filesystems/ntfs3.rst | 4 +---
+ fs/ntfs3/super.c                    | 6 ++++++
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
- drivers/gpu/drm/v3d/v3d_bo.c  | 10 ++++++----
- drivers/gpu/drm/v3d/v3d_drv.c |  3 ++-
- drivers/gpu/drm/v3d/v3d_drv.h |  5 ++---
- 3 files changed, 10 insertions(+), 8 deletions(-)
+diff --git a/Documentation/filesystems/ntfs3.rst b/Documentation/filesystems/ntfs3.rst
+index d230311c0877..4151ba85cedd 100644
+--- a/Documentation/filesystems/ntfs3.rst
++++ b/Documentation/filesystems/ntfs3.rst
+@@ -100,9 +100,7 @@ this table marked with no it means default is without **no**.
+        NTFS partition. By default, all meta-files are hidden.
+ 
+    * - prealloc
+-     - Preallocate space for files excessively when file size is increasing on
+-       writes. Decreases fragmentation in case of parallel write operations to
+-       different files.
++     - Deprecated. Accepted for compatibility and ignored.
+ 
+    * - acl
+      - Support POSIX ACLs (Access Control Lists). Effective if supported by
+diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
+index 506409d12742..c684f0f0827a 100644
+--- a/fs/ntfs3/super.c
++++ b/fs/ntfs3/super.c
+@@ -276,6 +276,7 @@ enum Opt {
+ 	Opt_acl,
+ 	Opt_acl_bool,
+ 	Opt_iocharset,
++	Opt_prealloc,
+ 	Opt_nocase,
+ 	Opt_delalloc,
+ 	Opt_delalloc_bool,
+@@ -305,6 +306,9 @@ static const struct fs_parameter_spec ntfs_fs_parameters[] = {
+ 	fsparam_flag("acl",		Opt_acl),
+ 	fsparam_bool("acl",		Opt_acl_bool),
+ 	fsparam_string("iocharset",	Opt_iocharset),
++	__fsparam(NULL, "prealloc",	Opt_prealloc, fs_param_deprecated, NULL),
++	__fsparam(fs_param_is_bool, "prealloc", Opt_prealloc,
++		  fs_param_deprecated, NULL),
+ 	fsparam_flag("nocase",		Opt_nocase),
+ 	fsparam_flag("delalloc",	Opt_delalloc),
+ 	fsparam_bool("delalloc",	Opt_delalloc_bool),
+@@ -432,6 +436,8 @@ static int ntfs_fs_parse_param(struct fs_context *fc,
+ 		opts->nls_name = param->string;
+ 		param->string = NULL;
+ 		break;
++	case Opt_prealloc:
++		break;
+ 	case Opt_nocase:
+ 		opts->nocase = 1;
+ 		break;
 
-diff --git a/drivers/gpu/drm/v3d/v3d_bo.c b/drivers/gpu/drm/v3d/v3d_bo.c
-index db95a2f..20ada8e 100644
---- a/drivers/gpu/drm/v3d/v3d_bo.c
-+++ b/drivers/gpu/drm/v3d/v3d_bo.c
-@@ -172,17 +172,19 @@ struct v3d_bo *v3d_bo_create(struct drm_device *dev, struct drm_file *file_priv,
- }
- 
- struct drm_gem_object *
--v3d_prime_import_sg_table(struct drm_device *dev,
--			  struct dma_buf_attachment *attach,
--			  struct sg_table *sgt)
-+v3d_prime_import(struct drm_device *dev, struct dma_buf *dma_buf)
- {
- 	struct drm_gem_object *obj;
- 	int ret;
- 
--	obj = drm_gem_shmem_prime_import_sg_table(dev, attach, sgt);
-+	obj = drm_gem_prime_import(dev, dma_buf);
- 	if (IS_ERR(obj))
- 		return obj;
- 
-+	/* Self-import returns the native BO, already mapped. */
-+	if (!drm_gem_is_imported(obj))
-+		return obj;
-+
- 	ret = v3d_bo_create_finish(obj);
- 	if (ret) {
- 		drm_gem_shmem_free(&to_v3d_bo(obj)->base);
-diff --git a/drivers/gpu/drm/v3d/v3d_drv.c b/drivers/gpu/drm/v3d/v3d_drv.c
-index d0dffc6..970bc74 100644
---- a/drivers/gpu/drm/v3d/v3d_drv.c
-+++ b/drivers/gpu/drm/v3d/v3d_drv.c
-@@ -266,7 +266,8 @@ static const struct drm_driver v3d_drm_driver = {
- #endif
- 
- 	.gem_create_object = v3d_create_object,
--	.gem_prime_import_sg_table = v3d_prime_import_sg_table,
-+	.gem_prime_import = v3d_prime_import,
-+	.gem_prime_import_sg_table = drm_gem_shmem_prime_import_sg_table,
- 
- 	.ioctls = v3d_drm_ioctls,
- 	.num_ioctls = ARRAY_SIZE(v3d_drm_ioctls),
-diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
-index 522b43c..2e558ce 100644
---- a/drivers/gpu/drm/v3d/v3d_drv.h
-+++ b/drivers/gpu/drm/v3d/v3d_drv.h
-@@ -587,9 +587,8 @@ int v3d_get_bo_offset_ioctl(struct drm_device *dev, void *data,
- 			    struct drm_file *file_priv);
- int v3d_wait_bo_ioctl(struct drm_device *dev, void *data,
- 		      struct drm_file *file_priv);
--struct drm_gem_object *v3d_prime_import_sg_table(struct drm_device *dev,
--						 struct dma_buf_attachment *attach,
--						 struct sg_table *sgt);
-+struct drm_gem_object *v3d_prime_import(struct drm_device *dev,
-+					struct dma_buf *dma_buf);
- 
- /* v3d_debugfs.c */
- void v3d_debugfs_init(struct drm_minor *minor);
+base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
 -- 
-2.54.0 (Apple Git-157)
+2.39.3 (Apple Git-146)
 
