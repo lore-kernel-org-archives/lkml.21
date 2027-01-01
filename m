@@ -1,110 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798825607;
-	b=J7psnRPQLbLJ+XXkV4dd6ogCTkhJ6Bxkyb+ZtmB0n5LJS/dAt/TgAOIUlIvscYkoxrNt
-	 3W4rWtVnzOL87E1sXxfx6qKGIG4IiF5+eNZNrqYeNhKtGV7hv0UrKAoIMljHLH/nQIReC
-	 5T3WRA8FRGY47fJdcKPrU60KfUgqsiaisac6BvZCfZNyFEWMBBzS44ruzv5drQmGPb9wz
-	 QhnKkDY93la/BmHr6zXKzuf/wC44COCXN3RyOoyNLcR+vRj5SgUBYz87YmKAye1YB9HM/
-	 WyB/JU7LBrdIYsg2kDwpv7EeAaTcY+72QkUM0xQKXKo+wvYBJX77MtK6nnTHcFMfWig==
+	t=1798825610;
+	b=D08MIuvWPhJZH8E36HAT3KiE/xPbNxBP9zsMMbyEav1gLt4s7ktFLj2iXBVjjYWIYHB4
+	 Uwd7JlecFLGJdkiMMsv6vWAox4ABSLTHv71z0fG7u4JNbdm3xVKbk1KntDltnDnzDx265
+	 3793omPxEetWQ5DkHGiMsg6uOcMfBooPZZBUDkYrhPD7MbhkSNJZmzaq4+EWLeoRlM8EI
+	 SM3BnXC/AsssQ6T8dWaiUKzYGldiW5D2CfNp2Z2Ey7K4ridN6FgytAFb4wu+z0DbZxno4
+	 D+nwVBHH7KHsBJ7TSB67AXO4KafAXJXzcFph2NtYR+jDYCEQKLq47STFWq0WTELCrDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798825607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798825610;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Rc887VjyojNUcGLr+R5bhsIEmsGtklEyNvsabVFfYfQ=;
-	b=fvfn6fEMXBaXTsgCJxuAOSvGMLsE07/TgP+Am9hyNN2IorrOfqcm8W9TiojIC9vy7+rR
-	 0rxHB2dHtNGE+KKVubB84zC6RyBB1r1tzibqqeJhf4/S4RA7fPrqHXnnQg4jy7XCHSiiv
-	 Or21Yo8ds2Ktzb2QnUHcA4tHEdASaD6GfDc76bNuuxt/sWrHUONmhjGoTSDSpaLGY9EAF
-	 /dB6Pnwkjvn77VV0ho9iVW65jALo9L3WLcku9Ap2dcECO0qa7t17ccPi0txxh2zei6wTC
-	 JhN0MOxaQ06JDFhwghTcnNg/YUbRpIaUrP3FfV+UltdrB0iRwKygSQYJZ0B5fv3mruw==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=PiinN2k0jznkLFNO1vc2EvFTw5GwYg8MqmG40Ecan7Y=;
+	b=boe+OUZNG0DF/rmPCC7deQ11+kw8mQ/EkDv16fJw+wyuDr2It2vBlpKEj62FH1nBG9Sl
+	 d2YfwfQcbVB8Dm48g2Z+dYl+FgXrnqRzcNeYu6K4idn7fcKYJ2fB0gWQfG+20aoktC12x
+	 1mN7go4zsAUjgvnm/1yrv+qIWF6SiaUOsHPM5pdju0nAUxJRPeaD2NdXccLBZIfrsnNLq
+	 0MD4HvXX5FtQBDwNPvTOtG0ylCvbBZG0a3hW+bMo7sVEIm6aUfEAzkYgjxmG9voQ7ZIcC
+	 BXgkgUxeNX5UmDaaknw0cC5bh2Y8HXMmSnsAOqA5kSlL2dqLqIUegicUKsORYJfgcZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=invisiblethingslab.com;
 	spf=pass smtp.mailfrom=invisiblethingslab.com;
-	dkim=pass header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=d2EyWm3L;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Nl4WCGFC;
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	dkim=pass header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=iQBhvxpQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BWMM5VuO;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A49DC606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 17:46:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A49DC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CFA606A68B
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 17:46:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9CFA606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=invisiblethingslab.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=invisiblethingslab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=d2EyWm3L;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Nl4WCGFC
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id C5D37EC067C
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:46:45 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=iQBhvxpQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BWMM5VuO
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 189A314001DD
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:46:49 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Fri, 01 Jan 2027 12:46:45 -0500
+  by phl-compute-01.internal (MEProxy); Fri, 01 Jan 2027 12:46:49 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	invisiblethingslab.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:from:from:in-reply-to:message-id
-	:mime-version:reply-to:subject:subject:to:to; s=fm1; t=
-	1798825605; x=1798912005; bh=Rc887VjyojNUcGLr+R5bhsIEmsGtklEyNvs
-	abVFfYfQ=; b=d2EyWm3LAJbTnrBVv3KbZEHymO5GrjxH5faCBAoaDiufBTD5hac
-	s5OQl/cdRE6gLHg+2USm+EAuo+iBQT8IcoNbfYRaAyLGiK/Xf7YYhsLN3O5T8YNo
-	m/V8QXspQm9QYEsQYlE0Uo+NvdahrzdzTuDzhfc6jZNTljL9Y3JM50fn2mPLSBzh
-	SsCvaOoGq3KNBQXMv9VoL12C+tqh9tHZL0m1T6ck/Y/FJJD3U8yQRAiqdBWZYQro
-	kb+4OWKyrYH+2zOMh+TdSMAUNl4afZAvOc3miqSWMrTUQ5Ny2Bgngab+/jbjB6PF
-	kUT61QM4DWgjjhGaYccQz9PLYjhJp3vAN/g==
+	:content-type:date:date:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to; s=fm1; t=1798825609; x=1798912009; bh=PiinN2k0jznkLFNO1vc2E
+	vFTw5GwYg8MqmG40Ecan7Y=; b=iQBhvxpQ0OiqC7v/uE8gq0AHlKXnk1DuekT/k
+	sOrPouMI9yDNdrdPgQek4WT2LaEGK68Y8zCbdZjez/7tl1JOM9E+eevIl+YLWqnK
+	DQIk/Niz/P33ck0Fa8EnGnxJvF/1rEdIOWgujPdu8O2eTxQUYPKW4P23nyg+P1Sr
+	0xyU4IxX/v0wC9DfzFHHgKBHJPc79Kgfp7S8WLec+dxuV+VBk10OW359gQ0we3MJ
+	b1MM2eaX6HFhD4ryxIEtKwojD9VHOiGxkB/rrqUVMwf8U9w1dPAShjFX6D1cN1ok
+	u2VaWhNPbuwtiQLPzyz6NZE0IuBbA/GKxnVOZpujDOfJAU5Ow==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798825605; x=1798912005; bh=Rc887VjyojNUcGLr+R5bhsIEmsGtklEyNvs
-	abVFfYfQ=; b=Nl4WCGFCdGyOzyPfHL9o5VIy3KAPRMQ+0OaKNmgpPi6ytYE201Q
-	+ej7ERaVREh9y53L8sf/tWo5jj0Z3pMGtEc9iSZZ//DFHSJPDzV4I0zCTUJrH/BE
-	tBBz8WLaAFc+WmRlNeBoCLuQvgUr5JbYvXFEVIzw2DmpvXGkRVWoIfOkps3F3ZUc
-	NwGmoQHq2eJ/qPVIkixdefKkSDvHCL3QlbrA+4R8XCWmbNFA4Dh8iVoRNlKGqxVK
-	yjlqX0XJPkKJKW4FtunjeLcLqid3+XOc1rkrX9oTT2L491fICP8OeaWb8a8vOvia
-	9M7S3GaWblWbLWHGi7/kmO7cDGqMk+dYE+w==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798825609; x=1798912009; bh=P
+	iinN2k0jznkLFNO1vc2EvFTw5GwYg8MqmG40Ecan7Y=; b=BWMM5VuOlAPtyk0Z/
+	vRxF4Dukc4AW93KjOLJUvTWwpyG0KYmpny1o2aHg3fG0t/imteW7LfEou+C2ukul
+	Qry4XIInSBfGcBCVyxDcQmQ89TS46B1/6/11Mee+Wty+sXePrTPOZX5ohm8bDptI
+	e5GxEl0g+u398oAg84I3zJnIVyq2q3Zb1w2vH1GMZNlTOQqJ+ED8swQARfwj8f1j
+	nGM9g9fGqHHIS8G4h0D2g0YiZIIIoJxxKbGqocLbqsmaRz7st6xh/sOpDuPYzYLD
+	NZ+wpEgqVkxN7YLRGUebo7ElEjaoZa41tTsMvGps7LCNT9F/4xid9yJd6E2Lrww4
+	VclwQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=invisiblethingslab.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798825605; d=invisiblethingslab.com;
+DKIM2-Signature: i=1; m=1; t=1798825609; d=invisiblethingslab.com;
 	mf=PHZhbEBpbnZpc2libGV0aGluZ3NsYWIuY29tPg==;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:J/pQBu8/gcSt9S0wvg3DKv21/WPfIYjcM80Jaqm4m33oVCr
-	HlElPS58U0iBCUPkkH8BfI/z+LquyLK+lzsAwgx84XZRafioZJqaXOTJsMViq3FZ
-	l+0ufGDlcjDRK8P9N71TKQFf10s5QI6l8Uqszsf8sKlM12G5ms3VbdfXRVs9OcRz
-	EEAze474s1UFMNR41WNdTe3ihQFIFWI5kSs2x92AqXYEU/h7cgtS2bLCJIktiLLo
-	jLox3Qqv9IiQOKQBSlqc1GtAyFgl+3Zi0TmA+ijTl80mLfNLskaPppmFHc/DfSV9
-	ffOLp6nSbOA/MKQGGulNs8A14zj+YzTQX9MabDg==;
+	s=fm1:rsa-sha256:gy6cqHdvwwdUyMz7WBXDVc1qtUydMPQhXDlU4qaTotmd2La
+	i0z/wwoEc0Qmyf/uljm1rsI5XAYZ5Vn4Pj19t20g9yYYMRCm7zI8XH7iwvKfXnS8
+	+aiPapozTdKvdrCp5niMtMP2s+3CK4HFxCkVUuvm2Qtmv0h1VUVCxNiSzJ3wjB8U
+	aPBrwB59Oete8osd1PGcI/bkNe9mTSOsfXm4M0HhtAmN/lRGU1AVAxiby/B8U/v2
+	YKzX5E7/lVjzjBhOAM0egkrgwmETuFDHNMWSOyZlPwPT55Sm5xR0avKAt+ImcBPl
+	1Y8fNgSIlDHaBTlrvay4zvUQJpSk3GUUUS1pAdQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
+	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:vsH4jPFgR+juOyuW4tKMXxAUDEkGUVNioQOLklOHT1Y=:bwyW9wkTMaU87MzX2dYoVc6nJdNl8qA2Q/Q78eeFlhA=;
-X-ME-Sender: <xms:heY3a7t1pf7XFFDNkQ9XUsDIIHy6j6rM0AKjwmPKdYDpuBo4bxAWbA>
-    <xme:heY3ax-5Jw1qB_0vwKNSKfQAWkfTmHbe8FYsamRnhXo-PM5qlvPj9F1F_cEhSb3By
-    kog3uV6879FmSYYp0s_dc9sLhVoiXm4okg0QkRO67k17s1zidPd>
-X-ME-Received: <xmr:heY3a919zv81Ccxt52tErjjKzqForOUc0L7vX5saXhVw9r7ErywAJKpByfq8DeozQfucdTUUKjXNV0h2OckSgkeOZxAZig>
-X-ME-Proxy-Cause: dmFkZTGO0BS2Y3mQHyyWJ2FGaf2dSxQ/JvV1o/jPiTZu+UBuiA2L/cAHcid+hhmcTGr8z0
-    d3Vo75EBoVEfonqMjf3JbquSVY7ZslRA7i91dsWCEH1zjIkK8X3z1BGMrsnHYZh3Q5+fQW
-    Ua8d8NihnkB1+YvxeghxWDsmihroP/Tje8TCYgPGKatphzx2ncSWelSWwj0guGuPcfdwjN
-    hQqNpzhC+GtJ8qv1+kEOtF44GiRurw6PzsoMYkg2pd5GE09c2CAN0nH6k/VTsA2qfOClJS
-    cFs/X7cwY25FX7dBZMCq0dleauzW+k2ZZ1uKKpJ70UFzSX4IA1NBuhXrDFYihGlI0WUWGv
-    Any5cUo5gRR/Ha+2l9Kc8hPVbX/2mor3uSH7iCIxss+FCZA4F3t1LiYegwMdDDHitufnNl
-    wneYJ/zn+eHYXNu9VaKmo9wozLQl+bWKFQb87XY70AgQHAHVJyXYzCq9ypHV++3bV3s4NH
-    OUKusA2lKUDHvBE7BIF1JplWe/iTlvnxuH3M8U3FxiuasrPu+0qjW2aqUdBdlHdUdUAzW0
-    H9swVIiUI++qcscXposJKNqrikvGmbzdn1odNGRAHbCshcTRFjBf6mAnoN3Yvr/D/JLY7G
-    DR/QnKGbsHw0wmb17VG0Z3zbEqHcuuYm8TZl3SnaNC/2U5/tFEBbrc3DW3Jw
-X-ME-Proxy: <xmx:heY3a-gyVecb2EEwsGfinfYTTdxzTXT2jXaAHrltFMaZH9mgYkg5SA>
-    <xmx:heY3a1abTXt_WB3WP00tAsJSNE-sofGufLEf9__xU0RT4VnS_je-Ig>
-    <xmx:heY3ayWJ0n2xrdjl0f1eU5mDs84lmrJc5s2GDUzHUWu6a8id5kBETA>
-    <xmx:heY3a1FCZaPr8J4BgYfs3RFjRQaYd4HZuxM1yn9YkmZVYe9T2MAGOg>
-    <xmx:heY3a-HvdOPSx2DaKNJWh3vDevGC1-KjCJBTCInqIdLBzuBuV1wsd148>
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:B+CxTxPVKU32fHqPGQAqmLt7bS+VfcY1Yd19VG5JINg=:n9v08r6A/gYcOhTeg+49nqaolGFOJnK34XmaoZNekD0=;
+X-ME-Sender: <xms:iOY3a2i3M0R_HraRHfFZtCiT-NFTp21gsNqMZhEw_SGt2Y8aqOlDWg>
+    <xme:iOY3azvTVtJ7vUz7KvnaHh7dVn7c6IDFYHHpeByD0EN_VU25Hbk03adq9bQIPvez6
+    -zh5XXYiPZ5pY9JJeePX2St5FAlJjWtRinS6Zw9E02DBlt3dctQYw>
+X-ME-Received: <xmr:iOY3ax_VEO_Erpkf7HXmhZCh9Ar4C3_XOXHV39cRCETVsCrJxyWY1-j0Ox5jhC573iimKnMotQKstSceBbqu9DOFkhNmZg>
+X-ME-Proxy-Cause: dmFkZTGD24/jYJ3DGBRGSJTwaMbk+uoSjabn+F/OZxaTFQtIqvu/UOxLC2mKFJwRSR1WB7
+    kJ83bTBsKJ1u1xjtWzehKrQ/DKxZoHxG9ccBXqSWM6B9/BJ+6brylDUO7xIY6ASCQ7PLrw
+    9zib6egeUNf43xMlUo8IQGYHpAZlEJi4XfUWNp9Iqnr3te+H6zZakOWoWOtuYgaE+riNbM
+    SqYW3Wl8dwDEAAVx7dEQwW5Y6/16YVsWBIDThP9aoJ3XpmRXXCUljZduLx2gBcuQrKvxhl
+    l0BrdcQQjZDvpMKR155I/r5/m3hzYp7BBu+sLiXuWOdrjj+Qciiy0o69d1mQTzGZtWuib3
+    WPIVpbB8joTbDhZHLc4zdofXWmDN3ZmYERePKA0ptQgei7LnNUJCUgfUUv5IJ5vPPhPXYW
+    4Z0tb3W8UCduzHSqKK12Az4cp7jg1/M+kHSzzYIKVNsH9zdw9dNKFBFhk6+y4x8hihwZDa
+    QXu/eTT9NZSGTqNoi1FaFvSwd32ZJbieWVK88io8OFcrONl4L3fJrTO8ejNc1go39XK6SY
+    qt1UbEDbWJATflAs4adOZrroJeCnElnyW+Fxo6RDWCGKpMh2riy294oQzth2mlgNkgKZd5
+    tqSX/8dnWDcbVPqR3cmdcKFB5mD+ZEU2hQdqtpIOR9lnUq2beCh87CtbCimg
+X-ME-Proxy: <xmx:iOY3a5aL_uEVVTg9Q-awHKxXRX5ShUSXgO9i-4vFGKTqBf7fgJW98w>
+    <xmx:iOY3a3qAiXT46O2DsRzNUEZ6cNk9pFu51tfGeJZxV60ZeHl206qFsA>
+    <xmx:iOY3a22X8ZQ-b3zB-D1uvQrMSK6ZUMWSmgtc9tklYrzxNm5CiO59kw>
+    <xmx:iOY3a3nvz7a3CDwP9c7U7LYtfjtBpG8ogdGAAFDlOSsvIAL-T_eejg>
+    <xmx:ieY3a2oqOm6iKvXdm10NRLFRdE25o2XoNak7VlVgtEnmGJplNJuFZwlK>
 Feedback-ID: i001e48d0:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 1 Jan 2027 12:46:42 -0500 (EST)
+ 1 Jan 2027 12:46:45 -0500 (EST)
 From: Val Packett <val@invisiblethingslab.com>
 To: 
 Cc: Val Packett <val@invisiblethingslab.com>,
@@ -118,11 +119,14 @@ Cc: Val Packett <val@invisiblethingslab.com>,
 	Jiqian Chen <Jiqian.Chen@amd.com>,
 	Huang Rui <ray.huang@amd.com>,
 	xen-devel@lists.xenproject.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/5] xen/*: various Xen driver fixes from Qubes
-Date: Fri,  1 Jan 2027 14:45:47 -0300
-Message-ID: <20270101174635.42972-1-val@invisiblethingslab.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/5] xen/grant-table: fix tail run pointer off-by-one
+Date: Fri,  1 Jan 2027 14:45:48 -0300
+Message-ID: <20270101174635.42972-2-val@invisiblethingslab.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20270101174635.42972-1-val@invisiblethingslab.com>
+References: <20270101174635.42972-1-val@invisiblethingslab.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -134,30 +138,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Happy new year!
+gnttab_size points one slot too far, so seq_count undercounts by one
+and the first new ref is skipped over and wasted. Use last_free instead.
 
-These are the fixes that were found while working on the Qubes virtio-gpu
-preview release[1]. We also have some more "feature"-like work that will
-come after this, but let's get the fixes in first.
+Fixes: 02a9e681a3f7 ("xen/grants: support allocating consecutive grants")
+Cc: stable@vger.kernel.org
+Signed-off-by: Val Packett <val@invisiblethingslab.com>
+---
+ drivers/xen/grant-table.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-[1]: https://forum.qubes-os.org/t/qubes-virtio-gpu-technical-preview/44790
-
-Thanks,
-~val
-
-Val Packett (5):
-  xen/grant-table: fix tail run pointer off-by-one
-  xen/grant-table: fix tail run corruption
-  xen/privcmd: prevent ioeventfd ioreq race with userspace frontend
-  xen/gntdev: do not use GNTMAP_device_map for dmabufs on x86
-  xen/pciback: Support devices without a legacy IRQ
-
- drivers/xen/gntdev-dmabuf.c        |  3 ---
- drivers/xen/grant-table.c          | 43 ++++++++++++++++++++++++------
- drivers/xen/privcmd.c              |  4 ++-
- drivers/xen/xen-pciback/pci_stub.c |  4 +--
- 4 files changed, 40 insertions(+), 14 deletions(-)
-
+diff --git a/drivers/xen/grant-table.c b/drivers/xen/grant-table.c
+index fc18fe4cf7a3..ea950a46ea0d 100644
+--- a/drivers/xen/grant-table.c
++++ b/drivers/xen/grant-table.c
+@@ -286,7 +286,10 @@ static int get_free_entries_seq(unsigned int count)
+ 		ret = get_free_seq(count);
+ 		if (ret >= 0)
+ 			goto out;
+-		ret = gnttab_expand(count - get_seq_entry_count());
++		if (gnttab_last_free == gnttab_size - 1)
++			ret = gnttab_expand(count - get_seq_entry_count());
++		else
++			ret = gnttab_expand(count);
+ 		if (ret < 0)
+ 			goto out;
+ 	}
+@@ -756,6 +759,7 @@ static int grow_gnttab_list(unsigned int more_frames)
+ 	unsigned int new_nr_grant_frames, extra_entries, i;
+ 	unsigned int nr_glist_frames, new_nr_glist_frames;
+ 	unsigned int grefs_per_frame;
++	grant_ref_t last_free = gnttab_last_free;
+ 
+ 	grefs_per_frame = gnttab_interface->grefs_per_grant_frame;
+ 
+@@ -773,7 +777,7 @@ static int grow_gnttab_list(unsigned int more_frames)
+ 	gnttab_set_free(gnttab_size, extra_entries);
+ 
+ 	if (!gnttab_free_tail_ptr)
+-		gnttab_free_tail_ptr = __gnttab_entry(gnttab_size);
++		gnttab_free_tail_ptr = __gnttab_entry(last_free);
+ 
+ 	nr_grant_frames = new_nr_grant_frames;
+ 	gnttab_size += extra_entries;
 -- 
 2.56.1
 
