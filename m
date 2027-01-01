@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798767153;
-	b=BoFPBgPEtFQrEMFJgynK2r9BjTFNn3JTUqM3Ez+KPHMivdXUuEArC0qiIJFh2kUjFBz8
-	 Bhm4spclnH1WZu1QSklxSw7ixbI142x32bs+K+wtcm2MfBIhEu/xZdYdfVCEeDmS4tCu2
-	 58DtFoJ4lx9iaRsE0m6z3tMhvajcnLe4D906hKmqiWy1kKLRJE8TIstu/WtdSe+PxOkYe
-	 C+0w2RC/MwABXFGPVaNp3iPssM6upssIgy8ZwEzn4/nnpoKC9u8nDQ9+MwdmWqonnctmp
-	 E/+CoK7o4OpG5EhZaOXdyfygq7Om52rcUHFr6U7RoE+It4X3pPI2dTMIJTQGyWb9C2Q==
+	t=1798767182;
+	b=nrv66/MAhv85WVoD+nDNYVWqhW+puI+C6oA4KRre9z7ONo8ops239DTzMMNfYoBr2HNZ
+	 5EFhG4p4IW9miQBxNJB7Oh4FbOsZiRXrAgdIAMAzt9X7WquO6Gj0OK9KkIitnLRx64KoO
+	 ArlbV6zb7d+lkIVWqxXP1wmv3yKFzD1RWScOj1WyXyNDpnkgS1/9ZQhEfAQ20T0RTYOOa
+	 yEKWboDa99+xzMtvmEulck5EIaFH2uFj2cfYMwXtVGBgbwmzolNVGsKqqGBCe0cG7W61I
+	 p9V87wNnbJ9u7dDS5pkmKGDpmQaSIfrHg+x2idVu4x7Tbpye3oKRG+wtcg3IUzAgh+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798767153;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=o8gUjMgsojn2i1WGfr9XwFV2QQpPtwqRrwgyccXvHBY=;
-	b=4iOvYSUi+aXktgsgDDA5dj8hEV/mXwkDZhkUl7crOwgurgu9hTCnXpO9/E0I4IyuLy1A
-	 3WJz2M3GdpguOXGFALJv3a4XDvRQK9tv3mRqwrNEc3S2apoyZB+C4EJvd7HQNcrSEYRW8
-	 fnGzscxZG9WwaxAeUz9dIUDQgmlxizzMz1aEHxoP2HVK2J51+2c12fvz6PBHdgjw5V9Q8
-	 PfxjTE+f15lQyTC9KQVX++WOv/0yoKv1j88kNelmUQDYKY8kqRGUOTJPCHN/fLzMt7v7s
-	 8AK2US60DS25GmQTJOVeHIGqc/PV3L9wXh6UYR8tNvEVfAcAw7rEQsiDwqwefT//xVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798767182;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=s08lp1GebAxiMCYlqRWoSYyQUm6sseiXjZe5Ii4imKk=;
+	b=WaGf3+QRJwxkMUBpzgLjrD8Umaka/WsSJGLztMPL5QrB5aKbH6d/gJX/XE2Fkpy9F+Vg
+	 /MMLSlZgebaHb+ZRNLMiHUelf4vahxmt48luOmCn43+yxi1cCCuucECq/rYfWWLrqKT+j
+	 2tKqEUg2/Cx81zhj0CRXgKyvrrGbE5PHU7Piepy4VhLbip/rAT4DqTX91aAD7G+F9wyim
+	 S2p4/Zib/6WKfi/0aYzSfywB3pzYM6LSiG6yG53LBVYxa5mx1LhkQylnO6Rw1ootGuMeN
+	 2O0tlAgrZ1pqwHQJNmD7JY+m0yIcabSjw2oF2tJcu512GZYjtNZ1AMZRYY/5nf8OFew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=PaRsGry7;
+	arc=none smtp.remote-ip=57.103.89.154
+Received: from outbound.ci.icloud.com (ci-2005c-snip4-3.eps.apple.com [57.103.89.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82B7A606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 01:32:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82B7A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-59542d21b00so3355268b6e.3
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 17:32:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798767152; x=1799371952;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=o8gUjMgsojn2i1WGfr9XwFV2QQpPtwqRrwgyccXvHBY=;
-        b=f9loNgYdgOj23VNmWJN3X6/TdyCxH9lMf07O5uMl+k8dO1cGr2NJ5PRhUSuOcQnxfq
-         ydtUj6TqcLZY0fXwq7Nsm+B6Yrvrmycwx//7BqsVQ6HqTsrfErO58Y+Ls00tlmvt8YOL
-         5tKi7xkGvA1kYPNbOTAzl8lcyfc57ZrAlSCY/Xfd90vd8WdOHuYuLnyrgljvg0by7X9X
-         MfpRfjsCDPEoBBmkZ71RlhsTuD7sgTGSl909FSUt8H/QmyPyWUXKWVymMD99Yi37DY7r
-         Y59mlAB81aFSPGonbEgGJBQquj7oFQN86YA55Y37eCue7VJE5xjGg7yoKDLq5NZ4KU4P
-         4QLg==
-X-Forwarded-Encrypted: i=1; AL+hErFa8KKOjNTleFayVbxXDY1iZkLgSNOJZo7Xez5KgomcdCFvIB603Et3omYUQUmbMDUgNy2g9iZXupxxVOs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4Zl4Y8bPyWzz2oQtYzNHO6h+TSgtLgpSCw30Qkmc30GdLCT/R
-	lHOlVkEvRbLVj+REzGb1KiAXQag8DWxVtXZH50GouPuu6rmf9RRivMmIN0JeJW23Ai4yRc922UV
-	ygXVSW+9HyvAEfl+MLG+G+lxQCwv9cdB/7CBDMJaJBF0JDy3LZ95wN8qLbw0=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E748606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 01:33:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E748606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=PaRsGry7
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-8 (Postfix) with ESMTPS id 4E8C518001D7;
+	Fri, 01 Jan 2027 01:33:00 +0000 (UTC)
+X-ICL-RepId: 01a2cee0-f9fb-75e5-acd8-99b8b05916ce
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798767181; x=1830303181; bh=s08lp1GebAxiMCYlqRWoSYyQUm6sseiXjZe5Ii4imKk=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=PaRsGry7Z9qKsKSS7ceOoyfnEEWx8sgJv6zLXPgu48RnI9H25rLs3a/u9tYbcLHi1zUG4GMk/b6Ep/QMYdrzKpSJb2O6/0yfHIx3u4X2r1mw8cxK6LQJQoKvo6H0jUC0bAuUiSzeaV1943TETbyM0Mu1IBd4QLsfFE6evJrEwIyUeyZ3lsznZLz1uTbb3ftX9CdfvHRqF/OJpDbCWnHn8JvfzIm2i6rkq1H2keY4yLIfdwbU6dttOC45zVSzLAzkp/Zet5bZksa4C/2cUkn50q0f2oJp9A6s79Un+8mblcOVoEhTmeWw+Qg5eB0VS/CeUxSbIy8690o5t/WGnmeafQ==
+mail-alias-created-date: 1440949576000
+Received: from localhost.localdomain (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-8 (Postfix) with ESMTPSA id B084B180018F;
+	Fri, 01 Jan 2027 01:32:58 +0000 (UTC)
+From: Aleksei Riapolov <tsbol@icloud.com>
+To: Melissa Wen <mwen@igalia.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/v3d: Don't arm a job timeout for the CPU and cache-clean queues
+Date: Fri,  1 Jan 2027 05:32:55 +0400
+Message-ID: <20270101013255.13375-1-tsbol@icloud.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,278 +62,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1a1b:b0:598:ab90:3d40 with SMTP id
- 5614622812f47-598ab903fbfmr4181158b6e.4.1798767152622; Thu, 31 Dec 2026
- 17:32:32 -0800 (PST)
-Date: Thu, 31 Dec 2026 17:32:32 -0800
-In-Reply-To: <6b348702.be6d0952.1f44bd.0027.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b370230.2bb10d91.2b21c9.0297.GAE@google.com>
-Subject: Re: [syzbot] [wireless?] general protection fault in
- __simple_recursive_removal (3)
-From: syzbot <syzbot+e702b8d949d476344187@syzkaller.appspotmail.com>
-To: benjamin.berg@intel.com, dakr@kernel.org, driver-core@lists.linux.dev, 
-	gregkh@linuxfoundation.org, gregory.greenman@intel.com, johan@kernel.org, 
-	johannes.berg@intel.com, linux-kernel@vger.kernel.org, 
-	linux-wireless@vger.kernel.org, miriam.rachel.korenblit@intel.com, 
-	netdev@vger.kernel.org, rafael@kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: Uv6bTfIy_sTKeotsnosAB65mDqsvOw62
+X-Authority-Info-Out: v=2.4 cv=UNZIjyfy c=1 sm=1 tr=0 ts=6b37024c
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=YY_-XKmoFe4A:10 a=x7bEGLp0ZPQA:10
+ a=RjkQatE54OUA:10 a=6gVrcd9FczAA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=c8vfPlyRl1mTKFn8zNL0:22 a=Ov8Tim2OtLt7Q1VHhWno:22 a=VwQbUJbxAAAA:8
+ a=v3ZZPjhaAAAA:8 a=c6Yztzlhs1MeDkyAZccA:9 a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAwNSBTYWx0ZWRfX/t92SKWQR7dt
+ y5uhVQSwuKwUp7gH0wtQl09Y5OJRKmuStxnnaaKlaBNW0AY1eZ/v0QC2QDwR7a3VCvqy1gBv+kI
+ gdSkfiP1VTT2e5NCNagEc452PuYx8uA=
+X-Proofpoint-ORIG-GUID: Uv6bTfIy_sTKeotsnosAB65mDqsvOw62
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAwNSBTYWx0ZWRfX/i9r/lzVFxlN
+ 7E70jbK0GjGABEbv/TrVpCT9wgRHGs99z0JxxdD+d4iP8s6ftO4WQK1ZnRAm3TSsngaNEL4cGfL
+ HPwgNzIMo0Hke5TJlsHsCO6ptOY3gFkO+FULowJCqVWVK9LjEfD1jRunQYVWujqxr31WKxbHA1B
+ o1oHyu9CO/R/Scy/odXmprlYBXmKId4QqmVSL2O7wI42pKDchQ89i8lEXg3Ae4BNgCT0j2aVfar
+ pLp/2hCW/LuTRfgdGN6fno7G3ujPeMV7IgHOSNShDezNww4wB1+ykXqIpEdma7zDvndxefblBb5
+ VE7tlcJJSFyRVtcINcbFyVMSt8fOERoQ6PYbyCHekq/BmWI09gs137t3lk51WM=
+X-JNJ: AAAAAAABkLl8mvUzEK4kV1uN77wGteOXng8zw6YHnx4WQ01R3MYzLSuaeDb6/lf43/Foro
+ Fm+O0m9MbLS3jp4GMHSqGp8X1L4WL+doLDooBhe0GN0CAVvEmTenLZ4OQ+G3scqgRdqzxs
+ JSxNARzJAMfsepX2Q18QRagz40PZLJzguSoeIWrbkkM5lyDZUuX2zrvx7yXzd3wHuX+eie
+ q/zuhQTDzadHJehPUeuo++hL2kmf2fT9aZR5isFEjxTr+y2tkQY1Q6nAkFM0zyHd4tgezH
+ rIMMYQ5BVu1FdVen4bLydlBytK+7YLCP8UlaO12LsJAj6epRCVzRrGnAV226pvYliVq28f
+ nYfbAE4QCbUi/1zv2eEERSsxqoIzZWD1BxhLfXeRf88FbgKByc+yo5PNnZ1BJkcslsN4aE
+ Umd1DMEgYzour0e7eZgY5occ3hSJsKCC2KDGjgndz1QoyBKWIh2UaVvYNoYAkxt91G3lO4
+ 3iv0S/vboUJ6WtckMBHU2iiHwWbPNZGWgUeNmSdL/amlzXUgG+xCQZmNxGmU++NpAHd98n
+ IRn5QOfzeU8ceqt+EgoISOJKSjf9zNcuPdvYn5MZejNG5mRIMmag5ev3sLZXh1TYSMqjCJ
+ AZ+3+Mak1Av/ciP/apNTVqWrA1yNCWyNknsfNuVLGeRhD25gJl/ZFD+bxifwJTGc1GAf4r
+ VE6wxB+dOiZcEKdEskWLPsfLYcyMK0znTpvjDu5kIRLLbuE0K2mzcrw5avKOIVBwhhZeiv
+ JD/tJtuLaUMkZcfOlwmd91NLW/cwoSyl7fJzzIEE33DD6GZquTgn5dIwonLGcD99w5Kv6i
+ ErDHQsnYx5GaJRtjz8i7KET4uF9HwqdajglVJhpYqXzl2HswOftrh0T293H2kxo+94KWY9
+ KZATBmOcbha4D1WavCHLcsgxmiBfW++kb0vvMs+eR0AbXIVuUqWyAbd/dSx14LlgI354vq
+ lfBkkgc406lzTILpDPeS5r+Laypkov5WSwPgUJkEmiFQwlCdIqyHSo0EKy7vLFE+7eYYPR
+ +AGEoNHe4lN3mU9IrLagjWDNBU5LVCIUhtdzmB+AL+bcCVbeXhXwYxAa1h6PgzyXvVNnW3
+ +5avoNkj6RzB0hOlxCGaBlN44d2sbQAgjWVspt9vwTZVOWu8f30CXS4fhJh75ZJufykJ+/
+ YwLzgcUKmoHh7ag/QvQEKDg0CIEdIRDpLAk2W+GQH8oOy9FM/1bg0+80aqiwBPoK5QxwPq
+ iX+dymk7i3GzIA==
 
-syzbot has found a reproducer for the following issue on:
+The CPU and cache-clean schedulers run their jobs synchronously in
+run_job() and have had no ->timedout_job since commit 78fe02d090d3
+("drm/v3d: Synchronous operations can't timeout"), yet
+v3d_queue_sched_init() still arms a 500 ms timeout for every queue.
 
-HEAD commit:    98540d5e5c12 Merge tag 'exfat-for-7.5-rc1' of git://git.ke..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=16a2e075580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=465b6c0a6f7d237e
-dashboard link: https://syzkaller.appspot.com/bug?extid=e702b8d949d476344187
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15646f83580000
+Because run_job() and the timeout work run on different workqueues, a
+job that takes longer than 500 ms lets the timeout fire while it is
+still running, which leads to a kernel panic. An unprivileged client
+triggers this with a single COPY_TIMESTAMP_QUERY CPU job, whose query
+count is unbounded.
 
-The issue was bisected by AI to:
+Fixes: 78fe02d090d3 ("drm/v3d: Synchronous operations can't timeout")
+Cc: stable@vger.kernel.org
+Signed-off-by: Aleksei Riapolov <tsbol@icloud.com>
+---
+Reproduced and fixed on a Raspberry Pi 5 (BCM2712), v3d 7.4.0, 16 KiB
+pages, PREEMPT: a COPY_TIMESTAMP_QUERY CPU job of ~4 million queries
+runs ~790 ms and panics in drm_sched_job_timedout(); rebuilt with this
+patch, the same job and larger ones (up to ~2.7 s) complete and the
+machine stays up. The bin/render/TFU/CSD queues keep their 500 ms
+timeout.
 
-commit 0a3d898ee9a8303d5b3982b97ef0703919c3ea76
-Author: Benjamin Berg <benjamin.berg@intel.com>
-Date:   Wed Dec 20 02:38:01 2023 +0000
+Built on drm-misc-fixes with W=1 (no warnings); applies to mainline and
+rpi-7.4.y as well.
 
-    wifi: mac80211: add/remove driver debugfs entries as appropriate
+ drivers/gpu/drm/v3d/v3d_sched.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=a31853ba-b09b-48fb-acf1-a17308c8842c
+diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
+index cc4e6d0dddab..b1e3b3c3a351 100644
+--- a/drivers/gpu/drm/v3d/v3d_sched.c
++++ b/drivers/gpu/drm/v3d/v3d_sched.c
+@@ -842,6 +842,14 @@ v3d_queue_sched_init(struct v3d_dev *v3d, const struct drm_sched_backend_ops *op
+ 	args.ops = ops;
+ 	args.name = name;
+ 
++	/*
++	 * CPU and cache-clean jobs run synchronously in run_job() and have no
++	 * timeout handler; arming a timeout would make drm_sched_job_timedout()
++	 * call a NULL ->timedout_job, so leave it disarmed for those queues.
++	 */
++	if (!ops->timedout_job)
++		args.timeout = MAX_SCHEDULE_TIMEOUT;
++
+ 	return drm_sched_init(&v3d->queue[queue].sched, &args);
+ }
+ 
+-- 
+2.47.3
 
-AI-generated root cause summary:
-ieee80211_debugfs_remove_netdev() and ieee80211_debugfs_recreate_netdev() in
-net/mac80211/debugfs_netdev.c recursively delete sdata->vif.debugfs_dir (which
-destroys stations/ and every child sta->debugfs_dir) without clearing or
-recreating sta->debugfs_dir on existing sta_info entries belonging to sdata.
-When drv_remove_interface() invokes ieee80211_debugfs_recreate_netdev() while
-stations remain alive (such as during __ieee80211_suspend() via debugfs
-reset_write or ieee80211_reconfig() rollback), sta->debugfs_dir becomes a
-dangling pointer to a killed/freed dentry with d_inode == NULL. Later station
-teardown in ieee80211_sta_debugfs_remove() passes that stale dentry to
-debugfs_remove_recursive() -> __simple_recursive_removal(), crashing on a NULL
-inode dereference in inode_lock_nested().
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=e702b8d949d476344187
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+e702b8d949d476344187@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 0a3d898ee9a8 ("wifi: mac80211: add/remove driver debugfs entries as appropriate")
-
-==================================================================
-BUG: KASAN: slab-use-after-free in instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
-BUG: KASAN: slab-use-after-free in atomic_long_inc include/linux/atomic/atomic-instrumented.h:3591 [inline]
-BUG: KASAN: slab-use-after-free in dget include/linux/dcache.h:549 [inline]
-BUG: KASAN: slab-use-after-free in __simple_recursive_removal+0x42/0x5c0 fs/libfs.c:576
-Write of size 8 at addr ffff888073926d80 by task syz-executor956/6072
-
-CPU: 0 UID: 0 PID: 6072 Comm: syz-executor956 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- __dump_stack lib/dump_stack.c:94 [inline]
- dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
- print_address_description mm/kasan/report.c:378 [inline]
- print_report+0x13d/0x4b0 mm/kasan/report.c:482
- kasan_report+0xdf/0x1c0 mm/kasan/report.c:595
- check_region_inline mm/kasan/generic.c:186 [inline]
- kasan_check_range+0x10f/0x1e0 mm/kasan/generic.c:200
- instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
- atomic_long_inc include/linux/atomic/atomic-instrumented.h:3591 [inline]
- dget include/linux/dcache.h:549 [inline]
- __simple_recursive_removal+0x42/0x5c0 fs/libfs.c:576
- debugfs_remove+0x5d/0x80 fs/debugfs/inode.c:792
- ieee80211_sta_debugfs_remove+0x38/0x80 net/mac80211/debugfs_sta.c:1316
- __sta_info_destroy_part1+0x679/0x1920 net/mac80211/sta_info.c:1501
- __sta_info_flush+0x3af/0x720 net/mac80211/sta_info.c:1919
- sta_info_flush net/mac80211/sta_info.h:1010 [inline]
- ieee80211_del_station+0x98/0xc0 net/mac80211/cfg.c:3011
- rdev_del_station net/wireless/rdev-ops.h:230 [inline]
- nl80211_del_station+0x595/0x930 net/wireless/nl80211.c:10294
- genl_family_rcv_msg_doit+0x214/0x300 net/netlink/genetlink.c:1116
- genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
- genl_rcv_msg+0x560/0x800 net/netlink/genetlink.c:1211
- netlink_rcv_skb+0x159/0x420 net/netlink/af_netlink.c:2591
- genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x668/0x950 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x9ac/0x10c0 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec net/socket.c:798 [inline]
- __sock_sendmsg net/socket.c:816 [inline]
- __sys_sendto+0x49e/0x4f0 net/socket.c:2281
- __do_sys_sendto net/socket.c:2288 [inline]
- __se_sys_sendto net/socket.c:2284 [inline]
- __x64_sys_sendto+0xe0/0x1c0 net/socket.c:2284
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f24f0d7e977
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffccbd1abc0 EFLAGS: 00000202 ORIG_RAX: 000000000000002c
-RAX: ffffffffffffffda RBX: 000055558ec45400 RCX: 00007f24f0d7e977
-RDX: 000000000000001c RSI: 00007ffccbd1d0d0 RDI: 0000000000000003
-RBP: 00007ffccbd1cfd0 R08: 00007ffccbd1ac14 R09: 000000000000000c
-R10: 0000000000000000 R11: 0000000000000202 R12: 00007f24f0dba1fd
-R13: 00007ffccbd1d0d0 R14: 00000000000007d0 R15: 00007f24f0dba1e8
- </TASK>
-
-Allocated by task 6072:
- kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
- kasan_save_track+0x14/0x40 mm/kasan/common.c:79
- unpoison_slab_object mm/kasan/common.c:354 [inline]
- __kasan_slab_alloc+0x89/0x90 mm/kasan/common.c:380
- kasan_slab_alloc include/linux/kasan.h:258 [inline]
- slab_post_alloc_hook mm/slub.c:4769 [inline]
- slab_alloc_node mm/slub.c:5093 [inline]
- kmem_cache_alloc_lru_noprof+0x265/0x6a0 mm/slub.c:5126
- __d_alloc+0x2c/0x260 fs/dcache.c:2220
- d_alloc+0x4a/0x200 fs/dcache.c:2326
- lookup_one_qstr_excl+0x171/0x250 fs/namei.c:1842
- __start_dirop fs/namei.c:2984 [inline]
- start_dirop+0x59/0xb0 fs/namei.c:3006
- simple_start_creating+0xf9/0x110 fs/libfs.c:2285
- debugfs_start_creating.part.0+0x7b/0x150 fs/debugfs/inode.c:401
- debugfs_start_creating fs/debugfs/inode.c:375 [inline]
- debugfs_create_dir+0x6c/0x440 fs/debugfs/inode.c:581
- ieee80211_sta_debugfs_add+0x13b/0x950 net/mac80211/debugfs_sta.c:1291
- sta_info_insert_finish net/mac80211/sta_info.c:1083 [inline]
- sta_info_insert_rcu+0x19ab/0x33c0 net/mac80211/sta_info.c:1163
- sta_info_insert+0x16/0xd0 net/mac80211/sta_info.c:1168
- ieee80211_add_station+0x58e/0x980 net/mac80211/cfg.c:2990
- rdev_add_station net/wireless/rdev-ops.h:219 [inline]
- nl80211_new_station+0x15ae/0x24b0 net/wireless/nl80211.c:10219
- genl_family_rcv_msg_doit+0x214/0x300 net/netlink/genetlink.c:1116
- genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
- genl_rcv_msg+0x560/0x800 net/netlink/genetlink.c:1211
- netlink_rcv_skb+0x159/0x420 net/netlink/af_netlink.c:2591
- genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x668/0x950 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x9ac/0x10c0 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec net/socket.c:798 [inline]
- __sock_sendmsg net/socket.c:816 [inline]
- __sys_sendto+0x49e/0x4f0 net/socket.c:2281
- __do_sys_sendto net/socket.c:2288 [inline]
- __se_sys_sendto net/socket.c:2284 [inline]
- __x64_sys_sendto+0xe0/0x1c0 net/socket.c:2284
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Freed by task 27:
- kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
- kasan_save_track+0x14/0x40 mm/kasan/common.c:79
- kasan_save_free_info+0x3b/0x60 mm/kasan/generic.c:599
- poison_slab_object mm/kasan/common.c:267 [inline]
- __kasan_slab_free+0x73/0x90 mm/kasan/common.c:299
- kasan_slab_free include/linux/kasan.h:240 [inline]
- slab_free_hook mm/slub.c:2807 [inline]
- slab_free mm/slub.c:6704 [inline]
- kmem_cache_free+0x297/0x6b0 mm/slub.c:6848
- rcu_do_batch kernel/rcu/tree.c:2651 [inline]
- rcu_core+0x5f0/0x1220 kernel/rcu/tree.c:2920
- handle_softirqs+0x216/0xa20 kernel/softirq.c:669
- run_ksoftirqd kernel/softirq.c:1141 [inline]
- run_ksoftirqd+0x38/0x60 kernel/softirq.c:1133
- smpboot_thread_fn+0x41f/0xb90 kernel/smpboot.c:162
- kthread+0x373/0x450 kernel/kthread.c:436
- ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Last potentially related work creation:
- kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
- __kasan_record_aux_stack+0xba/0xd0 mm/kasan/generic.c:561
- __call_rcu_common.constprop.0+0x7b/0x2b0 kernel/rcu/tree.c:3292
- dentry_free+0x167/0x2c0 fs/dcache.c:548
- dentry_kill+0x9d9/0x13a0 fs/dcache.c:1023
- finish_dput fs/dcache.c:1220 [inline]
- dput+0x194/0x3c0 fs/dcache.c:1261
- find_next_child+0x175/0x260 fs/libfs.c:567
- __simple_recursive_removal+0x2b8/0x5c0 fs/libfs.c:584
- debugfs_remove+0x5d/0x80 fs/debugfs/inode.c:792
- ieee80211_debugfs_remove_netdev net/mac80211/debugfs_netdev.c:1029 [inline]
- ieee80211_debugfs_recreate_netdev+0xb5/0x1790 net/mac80211/debugfs_netdev.c:1048
- drv_remove_interface+0x28f/0x610 net/mac80211/driver-ops.c:125
- __ieee80211_suspend+0xbc4/0x1310 net/mac80211/pm.c:169
- reset_write+0x7f/0x2a0 net/mac80211/debugfs.c:392
- short_proxy_write+0x133/0x1a0 fs/debugfs/file.c:384
- vfs_write+0x2aa/0x1040 fs/read_write.c:670
- ksys_write+0x12a/0x250 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-The buggy address belongs to the object at ffff888073926cc0
- which belongs to the cache dentry of size 344
-The buggy address is located 192 bytes inside of
- freed 344-byte region [ffff888073926cc0, ffff888073926e18)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x73926
-head: order:1 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-memcg:ffff888031e01101
-flags: 0xfff00000000040(head|node=0|zone=1|lastcpupid=0x7ff)
-page_type: f5(slab)
-raw: 00fff00000000040 ffff88801dbdf280 dead000000000100 dead000000000122
-raw: 0000000000000000 0000000200140014 00000000f5000000 ffff888031e01101
-head: 00fff00000000040 ffff88801dbdf280 dead000000000100 dead000000000122
-head: 0000000000000000 0000000200140014 00000000f5000000 ffff888031e01101
-head: 00fff00000000001 ffffffffffffff81 00000000ffffffff 00000000ffffffff
-head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000002
-page dumped because: kasan: bad access detected
-page_owner tracks the page as allocated
-page last allocated via order 1, migratetype Reclaimable, gfp_mask 0xd20d0(__GFP_RECLAIMABLE|__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5730, tgid 5730 (syz-executor), ts 90731215932
- set_page_owner include/linux/page_owner.h:33 [inline]
- post_alloc_hook+0xfd/0x120 mm/page_alloc.c:1893
- prep_new_page mm/page_alloc.c:1901 [inline]
- get_page_from_freelist+0xf24/0x31b0 mm/page_alloc.c:4030
- __alloc_frozen_pages_noprof+0x2b0/0x3070 mm/page_alloc.c:5577
- alloc_slab_page mm/slub.c:3432 [inline]
- allocate_slab mm/slub.c:3547 [inline]
- new_slab+0xb1/0x6d0 mm/slub.c:3598
- refill_objects+0x109/0x440 mm/slub.c:7632
- refill_sheaf mm/slub.c:2962 [inline]
- __pcs_replace_empty_main+0x365/0x640 mm/slub.c:4871
- alloc_from_pcs mm/slub.c:4947 [inline]
- slab_alloc_node mm/slub.c:5081 [inline]
- kmem_cache_alloc_lru_noprof+0x4bb/0x6a0 mm/slub.c:5126
- __d_alloc+0x2c/0x260 fs/dcache.c:2220
- d_alloc_pseudo+0x1c/0xc0 fs/dcache.c:2431
- alloc_path_pseudo fs/file_table.c:407 [inline]
- alloc_file_pseudo+0x118/0x290 fs/file_table.c:423
- sock_alloc_file+0x50/0x210 net/socket.c:557
- sock_map_fd net/socket.c:587 [inline]
- __sys_socket+0x1c0/0x260 net/socket.c:1828
- __do_sys_socket net/socket.c:1833 [inline]
- __se_sys_socket net/socket.c:1831 [inline]
- __x64_sys_socket+0x72/0xb0 net/socket.c:1831
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-page last free pid 1 tgid 1 ts 20967587778 stack trace:
- reset_page_owner include/linux/page_owner.h:26 [inline]
- __free_pages_prepare mm/page_alloc.c:1435 [inline]
- free_pages_prepare+0x586/0xe00 mm/page_alloc.c:1480
- __free_contig_range_common+0x14f/0x250 mm/page_alloc.c:7230
- debug_vm_pgtable_free_huge_page mm/debug_vm_pgtable.c:980 [inline]
- destroy_args+0xa8/0x770 mm/debug_vm_pgtable.c:993
- debug_vm_pgtable+0x1d69/0x3490 mm/debug_vm_pgtable.c:1368
- do_one_initcall+0xac/0x560 init/main.c:1422
- do_initcall_level init/main.c:1484 [inline]
- do_initcalls init/main.c:1500 [inline]
- do_basic_setup init/main.c:1520 [inline]
- kernel_init_freeable+0x733/0x7f0 init/main.c:1738
- kernel_init+0x21/0x1e0 init/main.c:1628
- ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Memory state around the buggy address:
- ffff888073926c80: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
- ffff888073926d00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->ffff888073926d80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                   ^
- ffff888073926e00: fb fb fb fc fc fc fc fc fc fc fc 00 00 00 00 00
- ffff888073926e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-==================================================================
