@@ -1,50 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798816337;
-	b=YhNAPicNfXkw9iG59VFA+lDCffA4TevyDD25EIFabQgzZ0H/4R5bfP9wdryDrpqL0yLT
-	 B0UlLPCNe6s8mTKvxjQFwnYndB4VQWjoX0K4+7X0GAcz8oY7Ljopg+9OwI/e1ptvh7vBl
-	 R44qWE2tyXD1dB5PYNVfAV09DXgvsMXnEc0zduf0DRkGeH2zFXeFkOibRH0Wg9KYmAeM8
-	 IN8OXx2pcuDhc80btAAOyp8zCiB+wZEkmlWG0umf6wInEEHOqaXYwp5ZxN5TjVUhBZzAj
-	 AY6EQgXLzAcjvk9R7NtrWvxNbqEJSP+NE/Mk6zpKkyEywot4Aw9rrGVR5rh/eMETkqA==
+	t=1798816518;
+	b=LxiFFuOh4WOTkG5e1fmGx6XUmztz7f8GdpkSmYxgSVzwZ52QXS6UBdW/h22xLuyR6DBy
+	 vaTY0VNCPaCivu5gI3t5Lzis8+8uweJZoiSj7Kv1+OZtX5wfv0P0fxXJpjJfAaquPTL3S
+	 sQXrULIBQZCyV5yPLuOc1CAXy5EjiBVtL7if8rStZxNbcWdDRY+g9BNmTt55zNloGM9tL
+	 wIKd0J3OBUJKj4nptZCeDrtUEh2jp71h/Z3TEYTqqMj95TLVIl6oj1pCRrUQTNJnAZEmF
+	 Vo/7aH8Jit+pg6KW56XzN0Ke8GN1putM5YiZhZ1AebgMS1pKmKSDkGy8VozZOptWejg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798816337;
-	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
-	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=2bF9DaOegAkYYErHMB21osEHYXPFuKn/CyqPfo2Wknw=;
-	b=CPwV8zrKqFYLB7mSiIbnuK8ICXHZkvjPHhDiqPaGcBaHif8p0tmDpkqdkvEE/kvu+aCD
-	 Hla5eZKPZQS+Q80jFJjdCu4WXDeHo1Mrmq2KiYAlur2v0dHLko5CY9Zxfr44TkYXL2Pem
-	 XdjXXxqo3JJepFowCcB7+v+4thfbItspv+CLk0Ns6O+i9ZV4K3ucpYl5fwNqcvRNBDWTo
-	 HIhNB0n3Rn9lr7Hjuisrx3JZxmCDzn0/3iA47m2LAB8vDobudOYdOa5DzqBubh+sHJ1tZ
-	 qr9r7NrM4M1g1eEj6hFUyYEYMZVnUcgCblQgk8xu5eilcwcLBiapHJoS2NLrLy+Z8sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798816518;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=51EgWeqscVPmnnVdnyaAmYBgrtOD/5/xbV0EOW4cgoY=;
+	b=1A4cQFZe/PvcJVlN7dQ1PA9utl27nAb/8XoSLnaUz4U6mo+d8hkqgLyxdm7gA7x8OW29
+	 HlEegnIHxhG5eNkaFRXysEVgbIF3et/vpodRJ4WaVQ3CGFjJX/MhQP0mENqOggOZjNx07
+	 xYvsPRCnIx+9cji024wFHRtQ8+eWk5/9Y+TMXrVR84o2sovYJMSSncwdz3Gg352So1NxS
+	 Z3lkTU/4TuLNGxhc3zHjAmRY+MI1tnIo1Miep5peMHuWc3LAfkvcknAWSOvaqcTc4o3Nc
+	 BZs0rbJ8HWmLciU2+JaZv8IhBNCJ/q8/PfF/90d17YGisqncXGomTlXhSib6wbgn98g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csu.edu.cn;
-	spf=pass smtp.mailfrom=csu.edu.cn;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14F21606A31F;
-	Fri,  1 Jan 2027 15:12:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14F21606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
-Received: from klc666$csu.edu.cn ( [100.64.42.9] ) by ajax-webmail-app2
- (Coremail) ; Fri, 1 Jan 2027 23:12:12 +0800 (GMT+08:00)
-Date: Fri, 1 Jan 2027 23:12:12 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: =?UTF-8?Q?[BUG]_target:_rd:_KASAN_slab-u?=
- =?UTF-8?Q?se-after-free_in_rd=5Fallocate=5Fs?=
- =?UTF-8?Q?gl=5Ftable()_on_concurrent_pi=5Fpr?=
- =?UTF-8?Q?ot=5Ftype_writes______=E7=94=A8=E9=87=8F_1.2M_tok?=
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
- 20230419(ff23bf83) Copyright (c) 2002-2027 www.mailtech.cn csu
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fKdtqs8/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D15D606A684;
+	Fri,  1 Jan 2027 15:15:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKdtqs8/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 693C11F000CA;
+	Fri,  1 Jan 2027 15:15:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798816517;
+	bh=51EgWeqscVPmnnVdnyaAmYBgrtOD/5/xbV0EOW4cgoY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=fKdtqs8/GE0+9WuPeyWxS2N5tHwyylpW8gme5/fL1K6qiT/NwdoKuSyK6mXRFY+FY
+	 DouDoEGahrKqggNO34FH81kOmp7f/DWGaS3wfKBDdYiw/TWh/EfoZmI2SztQU4btvI
+	 N3B2JeS5hi5UJKSU/M8XuOrdtix/hI1+dqNw7uBbxnHVrlhBrIk8c95+d19NskJ7/O
+	 CnT5tmZT9TNVFVyqUbgaXwdWlVB7gv6b6DGbjsFsvtnjsjVwAesEnXVfjMPleOFHgl
+	 C4yXcekpmYhJzOoW78a0Wj15xgrUpyQu34nLqR+deZ0NAHuuC0jcjMZsl9p7KF33TZ
+	 z9LZ8BDW6Y+2A==
+Date: Fri, 1 Jan 2027 15:15:07 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
+Cc: bruce.tsao@analog.com, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner
+ <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ linux@analog.com, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/9] dt-bindings: iio: dac: adi,ad5758: add the
+ supplies
+Message-ID: <20270101151507.7a931710@jic23-hlaptop>
+In-Reply-To: <20261231-ad5413-upstream-v3-1-cdb880ce3280@analog.com>
+References: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
+	<20261231-ad5413-upstream-v3-1-cdb880ce3280@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,76 +66,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <7d13cebe.14146.1a2d1cef943.Coremail.klc666@csu.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:FEDFygD3r9NMwjdrRcW6AA--.24730W
-X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAggSAms10xwMTgADsK
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkCw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-SGksCgpJIGFtIHJlcG9ydGluZyBhIEtBU0FOIHNsYWItdXNlLWFmdGVyLWZyZWUgaW4gdGhlIFND
-U0kgdGFyZ2V0IFJBTSBkaXNrCmJhY2tlbmQgKHJkX21jcCkgcmVwcm9kdWNlZCBvbiBMaW51eCA3
-LjMuMS4KClR3byB0aHJlYWRzIGNvbmN1cnJlbnRseSB3cml0aW5nIHRoZSBjb25maWdmcyBhdHRy
-aWJ1dGUgcGlfcHJvdF90eXBlIG9mCnRoZSBzYW1lIHJkX21jcCBkZXZpY2UgY2FuIGV4ZWN1dGUg
-cmRfaW5pdF9wcm90KCkgYW5kIHJkX2ZyZWVfcHJvdCgpIGF0CnRoZSBzYW1lIHRpbWUuIHBpX3By
-b3RfdHlwZV9zdG9yZSgpIHJlYWRzIGFuZCB1cGRhdGVzIGRhLT5waV9wcm90X3R5cGUKYW5kIGNh
-bGxzIHRoZSB0cmFuc3BvcnQgaW5pdF9wcm90KCkvZnJlZV9wcm90KCkgY2FsbGJhY2tzIHdpdGhv
-dXQgYW55CmxvY2tpbmcuIHJkX2J1aWxkX3Byb3Rfc3BhY2UoKSBpbnN0YWxscyBhIG5ldyBzZ19w
-cm90X2FycmF5IGFuZCBjYWxscwpyZF9hbGxvY2F0ZV9zZ2xfdGFibGUoKTsgcmRfcmVsZWFzZV9w
-cm90X3NwYWNlKCkgZnJlZXMgdGhlIHNnIHRhYmxlcy4KV2hlbiBhICIxIiB3cml0ZSByYWNlcyB3
-aXRoIGEgIjAiIHdyaXRlLCBvbmUgdGhyZWFkIGZyZWVzIHRoZSBzZyB0YWJsZQp3aGlsZSB0aGUg
-b3RoZXIgdGhyZWFkIGlzIHN0aWxsIGJ1aWxkaW5nL3VzaW5nIGl0LCByZXN1bHRpbmcgaW4gdGhl
-CnNsYWItdXNlLWFmdGVyLWZyZWUgaW4gcmRfYWxsb2NhdGVfc2dsX3RhYmxlKCkuCgpBbmFseXNp
-czoKSW4gZHJpdmVycy90YXJnZXQvdGFyZ2V0X2NvcmVfY29uZmlnZnMuYzoKCiAgICBzdGF0aWMg
-c3NpemVfdCBwaV9wcm90X3R5cGVfc3RvcmUoc3RydWN0IGNvbmZpZ19pdGVtICppdGVtLCAuLi4p
-CiAgICB7CiAgICAgICAgc3RydWN0IHNlX2Rldl9hdHRyaWIgKmRhID0gdG9fYXR0cmliKGl0ZW0p
-OwogICAgICAgIGludCBvbGRfcHJvdCA9IGRhLT5waV9wcm90X3R5cGUsIHJldDsKICAgICAgICAu
-Li4KICAgICAgICBkYS0+cGlfcHJvdF90eXBlID0gZmxhZzsKCiAgICAgICAgaWYgKGZsYWcgJiYg
-IW9sZF9wcm90KSB7CiAgICAgICAgICAgIHJldCA9IGRldi0+dHJhbnNwb3J0LT5pbml0X3Byb3Qo
-ZGV2KTsKICAgICAgICAgICAgLi4uCiAgICAgICAgfSBlbHNlIGlmICghZmxhZyAmJiBvbGRfcHJv
-dCkgewogICAgICAgICAgICBkZXYtPnRyYW5zcG9ydC0+ZnJlZV9wcm90KGRldik7CiAgICAgICAg
-fQogICAgICAgIC4uLgogICAgfQoKVGhlcmUgaXMgbm8gbG9jayBjb3ZlcmluZyB0aGUgcmVhZCBv
-ZiBvbGRfcHJvdCwgdGhlIGFzc2lnbm1lbnQgdG8KZGEtPnBpX3Byb3RfdHlwZSwgb3IgdGhlIGlu
-aXRfcHJvdCgpL2ZyZWVfcHJvdCgpIGNhbGxzLiBGb3IgcmRfbWNwOgoKICAgIHJkX2luaXRfcHJv
-dCgpICAtPiByZF9idWlsZF9wcm90X3NwYWNlKCkgLT4gcmRfYWxsb2NhdGVfc2dsX3RhYmxlKCkK
-ICAgICAgICAgICAgICAgICAgICAoc2V0cyByZF9kZXYtPnNnX3Byb3RfYXJyYXkgYW5kIHNnX3By
-b3RfY291bnQgYXQKICAgICAgICAgICAgICAgICAgICAgZHJpdmVycy90YXJnZXQvdGFyZ2V0X2Nv
-cmVfcmQuYzoyNTUpCiAgICByZF9mcmVlX3Byb3QoKSAgLT4gcmRfcmVsZWFzZV9wcm90X3NwYWNl
-KCkgLT4gcmRfcmVsZWFzZV9zZ2xfdGFibGUoKQogICAgICAgICAgICAgICAgICAgIChmcmVlcyBz
-ZyB0YWJsZXMgYW5kIGNsZWFycyBzZ19wcm90X2FycmF5L2NvdW50IGF0CiAgICAgICAgICAgICAg
-ICAgICAgIGRyaXZlcnMvdGFyZ2V0L3RhcmdldF9jb3JlX3JkLmM6MjI4KQoKVGhlIHJlcG9ydCBi
-ZWxvdyBzaG93cyB0aGUgYWxsb2NhdGlvbiBhbmQgdGhlIGZyZWUgYm90aCBjb21pbmcgZnJvbQpw
-aV9wcm90X3R5cGVfc3RvcmUoKSwgZnJvbSB0d28gZGlmZmVyZW50IHRhc2tzLgoKUmVwcm9kdWN0
-aW9uICgzLzMgZGV0ZXJtaW5pc3RpYyBvbiB0cmlnZ2VyLCAwLzEgb24gY29udHJvbCk6CjEuIE1v
-dW50IGNvbmZpZ2ZzIGFuZCBjcmVhdGUKICAgL3N5cy9rZXJuZWwvY29uZmlnL3RhcmdldC9jb3Jl
-L3JkX21jcF8wL3N5el9yZF9yZXByby4KMi4gV3JpdGUgInJkX3BhZ2VzPTEwMjQiIHRvIGNvbnRy
-b2wgYW5kICIxIiB0byBlbmFibGUuCjMuIFNwYXduIHR3byB0aHJlYWRzOiBvbmUgcmVwZWF0ZWRs
-eSB3cml0ZXMgIjEiIGFuZCB0aGUgb3RoZXIgcmVwZWF0ZWRseQogICB3cml0ZXMgIjAiIHRvIGF0
-dHJpYi9waV9wcm90X3R5cGUgZm9yIDIwIHNlY29uZHMuCkFzIGEgY29udHJvbCwgcnVuIGEgc2lu
-Z2xlIHRocmVhZCB0aGF0IGFsdGVybmF0aW5nbHkgd3JpdGVzICIxIiBhbmQgIjAiCmZvciA1MDAw
-IGl0ZXJhdGlvbnM7IGl0IGNvbXBsZXRlcyBjbGVhbmx5IHdpdGhvdXQgYW55IEtBU0FOIHJlcG9y
-dC4KClN1Z2dlc3RlZCBmaXg6ClNlcmlhbGl6ZSBwaV9wcm90X3R5cGVfc3RvcmUoKSB3aXRoIGEg
-bG9jayAoZS5nLiwgYSBwZXItZGV2aWNlIG11dGV4KQpjb3ZlcmluZyB0aGUgb2xkX3Byb3QgcmVh
-ZCwgdGhlIGRhLT5waV9wcm90X3R5cGUgdXBkYXRlLCBhbmQgdGhlCmluaXRfcHJvdCgpL2ZyZWVf
-cHJvdCgpIGNhbGxzIHNvIGNvbmN1cnJlbnQgY29uZmlnZnMgd3JpdGVzIGNhbm5vdCBmcmVlCmFu
-ZCByZWFsbG9jYXRlIHRoZSBwcm90ZWN0aW9uIHNnIHRhYmxlcyBjb25jdXJyZW50bHkuCgpUaGlz
-IGNhbiBiZSByZXByb2R1Y2VkIG9uOgpIRUFEIGNvbW1pdDogNzlhOTA3NjA5ZDUzZDVjZDY0NWI0
-MmMxMTU1MGQyOTVkNDNhYmY5OQpnaXQgdHJlZTogc3RhYmxlL2xpbnV4ICh0YWcgdjcuMy4xKQpr
-ZXJuZWwgdmVyc2lvbjogNy4zLjEtY2Z1enotZGVidWdsaXN0ICM0IFBSRUVNUFQobGF6eSkgKFFF
-TVUgeDg2XzY0LCBLQVNBTikKcmVwb3J0OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvUFBWVEp5
-VVIKY29uc29sZSBvdXRwdXQ6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy9YSlRORXdQRQprZXJu
-ZWwgY29uZmlnOiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvYTVZTFVEdFIKQyByZXByb2R1Y2Vy
-OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvTDluYmFRVVoKClsgICAxNi4wMzE3MThdIEJVRzog
-S0FTQU46IHNsYWItdXNlLWFmdGVyLWZyZWUgaW4gcmRfYWxsb2NhdGVfc2dsX3RhYmxlLmNvbnN0
-cHJvcC4wKzB4MzhjLzB4NDIwClsgICAxNi4wMzIzOTFdIFJlYWQgb2Ygc2l6ZSA4IGF0IGFkZHIg
-ZmZmZjg4ODAwYjEwNzBhMCBieSB0YXNrIHJlcHJvLzI2OQpbICAgMTYuMDMyNDUzXSBDUFU6IDAg
-VUlEOiAwIFBJRDogMjY5IENvbW06IHJlcHJvIE5vdCB0YWludGVkIDcuMy4xLWNmdXp6LWRlYnVn
-bGlzdCAjNCBQUkVFTVBUKGxhenkpClsgICAxNi4wMzQ1MjddIEFsbG9jYXRlZCBieSB0YXNrIDI2
-OToKWyAgIDE2LjAzNDc3NV0gIHJkX2FsbG9jYXRlX3NnbF90YWJsZS5jb25zdHByb3AuMCsweDll
-LzB4NDIwClsgICAxNi4wMzQ4MjhdICByZF9pbml0X3Byb3QrMHgxZTEvMHgyNDAKWyAgIDE2LjAz
-NDg3M10gIHBpX3Byb3RfdHlwZV9zdG9yZSsweDNmYS8weDY5MApbICAgMTYuMDM1MTc0XSBGcmVl
-ZCBieSB0YXNrIDI3MDoKWyAgIDE2LjAzNTQ1N10gIHJkX3JlbGVhc2Vfc2dsX3RhYmxlLmlzcmEu
-MCsweDExOC8weDE5MApbICAgMTYuMDM1NTE2XSAgcmRfZnJlZV9wcm90KzB4YWIvMHgxNDAKWyAg
-IDE2LjAzNTU1OV0gIHBpX3Byb3RfdHlwZV9zdG9yZSsweDQ5Yi8weDY5MAoKQmVzdCByZWdhcmRz
-LApMaW5nY2hlbiBLb25nCg==
+On Thu, 31 Dec 2026 22:45:37 +0800
+Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org> wrote:
+
+> From: Bruce Tsao <bruce.tsao@analog.com>
+> 
+> The AD5758 has four supply pins, AVDD1, AVDD2, AVSS and VLOGIC, but
+> the binding describes none of them. Add them.
+> 
+> AVDD1, AVDD2 and VLOGIC are needed for the device to work. AVDD2 may
+> share the supply of AVDD1, and VLOGIC may be driven by the VLDO
+> output. AVSS can be tied to AGND only for a unipolar current output;
+> the data sheet gives a negative maximum for a unipolar voltage output
+> and the bipolar ranges need a negative AVSS. Require avss-supply for
+> the voltage output and for the current ranges whose lower limit is not
+> 0 or 4000 uA.
+
+If vlogic is driven by vldo how do you describe it?  I think for similar
+cases where it is a standard circuit design to loop an output regulator
+back in as an input regulator we have previously just described it as
+optional and added detail in the description about that wiring.
+
+> 
+> Devicetrees that do not describe the supplies now get a warning from
+> dtbs_check. I found no users in the tree.
+
+Probably just: No users in tree.
+
+Actual dt bit looks good to me.
+
+Jonathan
+
+
+> 
+> Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
+> ---
+>  .../devicetree/bindings/iio/dac/adi,ad5758.yaml    | 39 ++++++++++++++++++++++
+>  1 file changed, 39 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> index a0f2649129e0..a9b040ac3dee 100644
+> --- a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> +++ b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> @@ -18,6 +18,20 @@ properties:
+>  
+>    spi-cpha: true
+>  
+> +  avdd1-supply:
+> +    description: Positive analog supply on the AVDD1 pin.
+> +
+> +  avdd2-supply:
+> +    description: Positive low voltage analog supply on the AVDD2 pin.
+> +
+> +  avss-supply:
+> +    description:
+> +      Negative analog supply on the AVSS pin. Optional only for unipolar
+> +      current output, where AVSS may be tied to AGND.
+> +
+> +  vlogic-supply:
+> +    description: Digital supply on the VLOGIC pin.
+> +
+>    adi,dc-dc-mode:
+>      $ref: /schemas/types.yaml#/definitions/uint32
+>      enum: [1, 2, 3]
+> @@ -97,6 +111,9 @@ required:
+>    - reg
+>    - spi-cpha
+>    - adi,dc-dc-mode
+> +  - avdd1-supply
+> +  - avdd2-supply
+> +  - vlogic-supply
+>  
+>  allOf:
+>    - $ref: /schemas/spi/spi-peripheral-props.yaml#
+> @@ -114,6 +131,24 @@ allOf:
+>          adi,range-microamp: false
+>        required:
+>          - adi,range-microvolt
+> +  - if:
+> +      anyOf:
+> +        - properties:
+> +            adi,dc-dc-mode:
+> +              const: 2
+> +          required:
+> +            - adi,dc-dc-mode
+> +        - properties:
+> +            adi,range-microamp:
+> +              items:
+> +                - not:
+> +                    enum: [0, 4000]
+> +                - {}
+> +          required:
+> +            - adi,range-microamp
+> +    then:
+> +      required:
+> +        - avss-supply
+>  
+>  unevaluatedProperties: false
+>  
+> @@ -128,6 +163,10 @@ examples:
+>              reg = <0>;
+>              spi-max-frequency = <1000000>;
+>              spi-cpha;
+> +            avdd1-supply = <&avdd1>;
+> +            avdd2-supply = <&avdd2>;
+> +            avss-supply = <&avss>;
+> +            vlogic-supply = <&vlogic>;
+>  
+>              reset-gpios = <&gpio 22 0>;
+>  
+> 
+
