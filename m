@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762992;
-	b=bHKID6FfuiMu6weKOexlG9sASZcQnnbuVX3JMHnmCFtOvjeApGRjZQBXipg2AK7Jnpeh
-	 M/KieK9a3FRtxxMuDyj+VOlMTyOw3Y5wAHcQ9fio/+hQuA5tsMu+mMpnxXWgiPUJK3AgT
-	 kelq9Sw2UZ99xO/0BnjA5/4762buNdiH3Wz+fgaY8Hvv4rdlkDDRn15agWrpJUk0uEQPP
-	 TM2tSSpPk/UU23OHRp/s9dxgAkl/OyBopp3mn75y9IggCHD4G/4S0EHqzkkPtQlx44kiU
-	 R5YghFGyPfwohtJWIzDXKltsaxIo+TXFjFPXocuS4BqjQ4O5+UwaT1vgdFqAWaRO94Q==
+	t=1798763009;
+	b=SEVnwSV15fDyULg2oZ8eknKIZJO5g+qDK9Fasy/2bpQDuo7JiUAKvXo00rKuseKL8rMC
+	 HCJjrSXKA5fStapHCOkn34s8l8muQ2Gt11sxZsZaQZAL+YgWvyRykw02peTiguND3T5R8
+	 30QjYsz1WO9/4hVyQ0eOC6Uv4yCaYCLpNS5yYx4EDNk1YrM4+qsTO4X2HodubYiXD6+TJ
+	 kbkzVEV+84hsOQVjc+djfPs/LK3k9iMCe9xYgNMbU199hSmHDTC/BoqfrWeETlYjKpXY/
+	 8EMH6are/ivOv27b4MJ0aJGdh77nn9+jVoeLnCac8TRaJpAiD1Qz1w+h2emy1WPvwrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798763009;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=tBlhoVyvsOjenrpbNV0L1Ckr4POeah/jL0UvegdhCmc=;
-	b=KilKrmyH8G04570wzdOgSqcw0RHeSITp2mEgOir7CHmMVG/U6m0nGOK4RiXI3Q7i6/Gv
-	 QJ3OqFmGk8YyeQs21uIFv8kbsVi6jm09yQlxyRJnOXsaxjmnvXz8qESfVpDv00CbNUOBB
-	 KbBXEAmriiExE4Qq0mDgJLMuTqz1Sttu5xZ2S6RD9t9W+n9lrMyiL8ICTz1gJIB60v7FR
-	 jL5sjLbGmROKGZAdmmUyH6dj4ZkUyE5bXlY2aKASuJnYkNnX7ihMy43a08Yu1I+kk9D3t
-	 /rPeAbZL4x4kKg2e7KlQV7E7/HpF2NFIN/Li2hzGxvuU+20fFNcj6AiIJxQe2rrgnuA==
+	bh=BPfjbhu5JmTm5sa1OETgspCkV9k6EmadtjwY+fRXjQs=;
+	b=Lrv+S0FbdukgN3Cl/ck5i8/b4UBDHSZP7i9gWpnypa5H4zGOAbFG2X2rkK2iYYtvx7gz
+	 Ctfn5m3e5ci/WTaafL6Git1tHWM5p4wX1Jw87byJa9XhyhK7pZmrW1O+8fayQ0DBM61ak
+	 L+wZ8zMUKHBf9lcBwVqW3XjccsepHKK6kxVS4PXiRp6WCyun+crPylY5KkwDLUJ33WNpR
+	 fsf0ajpX5guYoT0fyi0lI68PZoI7OjDmdDPBrsISCx3fidL/dXyCP3YTncStYYZDu7J/r
+	 12aD1FwVBuZAh8OE2e0UtrCqyRgqu7VsnInCCMgD33Kfw+rp+0lzh3T6MDMU+lttF+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AFfij3zC;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFcVEWEy;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B988606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:23:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B988606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBD8606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:23:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DBD8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AFfij3zC
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f1507310a7so3790916f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:23:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFcVEWEy
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so4685771f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:23:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762990; x=1799367790; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798763007; x=1799367807; darn=vger.kernel.org;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=tBlhoVyvsOjenrpbNV0L1Ckr4POeah/jL0UvegdhCmc=;
-        b=AFfij3zCzYDKcjxbFySmUnSIYCcUScuKiObhcx96nMyjLY8XUNz0BLAVGgsCK/R5qV
-         Q7fWHQLzlsRqYhG2Y9LWbJuOedBc9FVuwgWyQsTC351ddxObyEvafA83RVOoUE63Swb8
-         0Qtea50TN/lpX97wseq/Dib2QKD1yjzn+wZwlKrV0U+IwElsIO7Q+ohFvd+hbrGiscig
-         aNulqjUz8vRbA95K+vOB0IlTEEvb1c2/ooDl84R6gYBKARBrkwoIRtGdLzjVevM5kuRK
-         wleSwyQw4cKTY5ufVmU98aGH6MRkOKDI8QtNOUNtnIgbc821/mZNzhSshhmAPXdbJ4en
-         Lqpg==
+        bh=BPfjbhu5JmTm5sa1OETgspCkV9k6EmadtjwY+fRXjQs=;
+        b=VFcVEWEyy64f6Z1yjqNTSfAICijh7YDM/apwIsnxdIQMQQ2Zt/JmRpSPy76JJ3FR4S
+         z/Xl73ti4JKWgAgIefMotAXMu1ttChPZ0n6fzTW9cD6kE4xfU7LGDg4GIKeZUORqZG4D
+         nb2dH7TG2e0LNHFNdZsKe4A5ELcKEhYDe/ShK8rbbKNE0y7xVPHPeZGNuXcNOYj9C3ch
+         Ee2PKbaEbMPEE4Sp4UKfBYoGBeZeSPN2uukCNKlWcu3PPK3z8JkCY1QM5tcrM3u+0apO
+         kxOp4mH4twCCBOX2k4E9mXzUzQCJmrtxQ+JVXOfnMeJpnlCOatXogLjrH3U60gMSowOi
+         v52w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762990; x=1799367790;
+        d=1e100.net; s=20260707; t=1798763007; x=1799367807;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=tBlhoVyvsOjenrpbNV0L1Ckr4POeah/jL0UvegdhCmc=;
-        b=VhMe+iOOQ00Ulux4fmnXAkHhq2uMVSpLqN1IQtLaPgxPiVjRgs4AHNz5DxlL1AbldP
-         vRXpIvlihrNYH0mM5b99m87NDnpHCFMJxKu9XLvrEqQW1FurKLUp7XgbBWe6WpfKyP82
-         FerW1iLmkU/5ztGtsoUopb32BfRhFIMmv38A2qApjAcfF/4ufU+2PuQOJ1EnXDpaZbZu
-         wcfbhET019ELLjVQyfsARV+g2PHkUCNRPAm4eLRnMgNCvITqtiEkYro22Lbaj/DDQcpV
-         rORjZzkrFhwT/02hiS4f0Z3K5lNIftSewdPCoyQNBkIOZwGzhhpFaQbQMVyU3x73Z8hY
-         Sm0g==
-X-Forwarded-Encrypted: i=1; AL+hErHxZWfopN9abiBo6Gs+98BXkuR3v0xgkmMto6dKt28brBcxcE7ngYISUcNP+V+LcZ1dCiw9AxkBlhNYaWk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUWSbAOdL5H4hY9brzRLd+kUkJwTsni/n83fdCQBKQV4RwK/Ol
-	18Nr13SOZXWMoEIqE2iHZUhXDX20WQV51AyISk2453UorSHf/tKlUOWX
-X-Gm-Gg: AZFdTZcjSfYMgWMP61rV1Athk0gO2HZyzVXfaj+SQouqxBaKrylZUcZTxg4AdNWQ2bp
-	OTO1g9pYigSJhKJNLal8fNEJMrJasEatXD6+kGBXhANJigMaKCLbecfKjIuzrBiYDWvFzxq4SDH
-	3HR1Clxp/PnvPBVpC0cLvdDOLH82cU1xEM2AQnDg4yijoI9QgtkoEkJ/SPAT5iMTjM9pZ6DCDc3
-	5Jziwj5haBcU7wpug0dGWVQpTYidVr16Xq0BCZybQgiUqDZSwggK9AyiT3Vsi6OJvfOF+rBaqeV
-	M0PogLxjFhttntdQp1247oIM8I4ydpi+70ppVzpULXqz6nfYP/TxOloyhltAjyNSOiiWGTnOEx+
-	bkJPo9rLnX+YgvGzyzf2Usxj9fsQNCLR7oRvfv+gqEGY/7KNYCHfhOHN0td/jPqM7F+lpWCJQDw
-	HYupXVPkXhN6TgzrpTZ34g8CApHK+7O9nB08QBlx2h1oF2u+ncHAmxns/SX5PfF1zTgD+TdZzAL
-	9wpPUZQ5n62lE1PT5hv9Pwu/zzq+7185sQt3QPn2610aC3NQx2R+bHxs0pGSvePBuL/6hB3KL/f
-	0Cn9c1aBaJ7XOUSXzzSO28yRV5l4TxLZe5fboXecYN8apODSJmbt61j4+g==
-X-Received: by 2002:a05:6000:471b:b0:48c:585b:8825 with SMTP id ffacd0b85a97d-4f00dc0af06mr54282326f8f.18.1798762990483;
-        Thu, 31 Dec 2026 16:23:10 -0800 (PST)
+        bh=BPfjbhu5JmTm5sa1OETgspCkV9k6EmadtjwY+fRXjQs=;
+        b=K+Etnenyp/Ezq31M13P/ivRoeHV2ZX/pWNyG+vsD7++mZiuMfpXlImwIN9PRCpbJuy
+         MJI9ocu1Ck+D+LLju14E3HwhDfoL4McAgP4PLOr+xHPqWgZN2QvWrcnuTvYBko9Iq3Q6
+         xrirWdfghcKlaQUaOOTg6EN1gMswdEEaMfML+DLP7S8k91M9WGSRRzlGHUehlNLO92U3
+         VeXwSGdXLjzMotCb2YEHyQLFNTULMwnVZZD0kOHBcahga4cA11tz2rvrSOPrebRnmjIN
+         zY6H/D/v5St1cNbPWL221cXbRaKXxIRrBWzX1C+ydv6sz8MNgPwp8gpYM0uLOeud8qmU
+         oxUg==
+X-Forwarded-Encrypted: i=1; AL+hErFifuxLTbQrJCfcc1jUCmQp9rySDAXJwRmZdfMyPoJxoi1s3SAxXViPnHuaoZRL2CireVYRoTEnGA4RXCg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHILIeLN2+gyfxUdv1W9zeF6B1yoDjBVEB8GBa21aBTN4jmzulu
+	pHEOR8LSMhRAlgLy28oyu57pVYZp3D5D1SWLvShpHZ2x7v3ek+uAndYl
+X-Gm-Gg: AZFdTZfou1785fPiZhUCg7SZl0vwMxUVcIG3IQXtr40p5MHGOFqnr1p1taKbAnzab8F
+	JBkHSHzJUg9VjVNYsoTFpWBo+xa9R2qXwG4b3i72Tc22ZUC1MM38NXpy+h2ndKc89GpGKEyXx18
+	+MMCcMBcis0F9JHsJUe8L1s9Hrf5eZ89+MX95nTHr8VIqfP5sGOAF46CVe0zyHIjC+63fbJYfXM
+	NHX+KLBfuDK9C01+uDZGaJ/IiGbxAjKA+PWIwhz81VYZtQpkpWqt5uukx7SSGO+wFRGVyvKPT0I
+	d/2NQMQNGaDTSar9JNWD5YCvt0P2owHv93dSUGOIpWu14fOPXoZlmElUrx/OoXfpuI35Mkuyt7G
+	mtquWSfcDmnJ7zL0u0MeG404wpyJ7/zJK8tqDtRcWRL6l6q2DOx0P0IvTLjCWexbpt3gZ9vKUk/
+	rRibqKWLu23TcXHrr88XQZr8D7G0XEM6q7fkUgdg9QOLkOdGEqZbriRQNuRRYGuR4Ax2buajy7r
+	GqUOMMV0psOPfIBdBXScjOUZrPsi45qjFawWifyMutlqc4okIlYa+eBp8b00jVV6CZqMGXPKDtH
+	n/o+axulDAxGZ07uruaY/z2+fx4MWdxgehkD91ZJq2X/mGAzQRWbvI9bYA==
+X-Received: by 2002:a05:6000:430e:b0:4ee:223e:c7eb with SMTP id ffacd0b85a97d-4effbcc6e93mr39698583f8f.23.1798763007465;
+        Thu, 31 Dec 2026 16:23:27 -0800 (PST)
 Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f135d086desm58007021f8f.32.2026.12.31.16.23.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effb00e476sm58941724f8f.41.2026.12.31.16.23.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:23:10 -0800 (PST)
+        Thu, 31 Dec 2026 16:23:27 -0800 (PST)
 From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:23:03 +0300
-Subject: [PATCH] smb: client: use the PDU length for READs in encrypted
- compounds
+Date: Fri, 01 Jan 2027 03:23:20 +0300
+Subject: [PATCH] smb: client: fail SMB1 writes that report more bytes than
+ were sent
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,100 +94,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-smb-encrypted-compound-read-v1-1-f72997454d5c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAwA0F8ZORtoi3Xgr4iHrck0wtqSbKKM/
- btVj+/yNjBWYYNzt4HyU0xKbvCHDtJ9yDdGoWYILvTOO482j8g56bsuTJjKXMuaCZUHwlMMFI/
- cuxgmaENVnuT12y/Xv20dH5yWbwn7/gFjuj04fwAAAA==
-X-Change-ID: 20270101-smb-encrypted-compound-read-652d54e7052f
+Message-Id: <20270101-smb1-write-overlarge-v1-1-f09de1c00fca@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QqCQBCF4VeRuW5h1gLBV4ku3PGoI6YxYxaI7
+ 95Wlx+c8+/kMIVTXexk2NR1mTPiqSAZmrlH0DabSi4rjhyD31MML9MVYdlgU2N5c25FEncXBgv
+ l68PQ6fuXvd7+9mcaIeu3RcfxAeXKHJ14AAAA
+X-Change-ID: 20270101-smb1-write-overlarge-3dccb0f40e0c
 To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
 Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
  Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
- Bharath SM <bharathsm@microsoft.com>, Frank Sorenson <sorenson@redhat.com>, 
- David Howells <dhowells@redhat.com>, linux-cifs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
  =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762988; l=3453;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798763006; l=2225;
  i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=XHMgYLx154zbIkGWP3Xjc6z3YN5LBgnM/i3pmpJL/84=;
- b=2woJ1Syip0dd/w3Gn5e26tU+ECg7Pj0KJ0WGzZy3DIue6DVFAIW/kwGmYT+67ehh2HTahls4Q
- BDOMTRnQh5YBGg9RnHk/kfJ0zGr4lT4/glWBcV1M5IoHDbbD3xxBb8K
+ bh=K9yxph3MvTBcnFxif1FS9AgwNnB+ki/uEby1gSKL6jY=;
+ b=Wx8uQPRw8/HxTj+Lktxz5kOfKH49pqa9dXhRDjsGrhWoGzMaZtMYTc3/1DpN7SGPupduIv8NY
+ omEU3xpGa0/ANOv6Xez5UIkPTzRKoJosmdgFFLSRx8LhOMeIWhqMma/
 X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
  pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-receive_encrypted_standard() walks the PDUs of a decrypted compound
-frame.  For every PDU after the first, it copies the rest of the frame
-into a new buffer from cifs_buf_get() or cifs_small_buf_get(), which
-only clear the header or nothing at all, and sets server->total_read to
-the length of the current PDU.  server->pdu_size is left at the length
-of the whole transform frame.
+cifs_writev_callback() masks the byte count of a WRITE response with
+0xFFFF if it is larger than the request, for old OS/2 servers, and then
+returns it as the result.  The count can still be larger than the
+request after the mask, for example 0x8002 for a 5-byte write.
 
-smb3_handle_read_data() still passes server->pdu_size to
-handle_read_data() as the buffer length.  handle_read_data() only checks
-that DataOffset + DataLength fits in that length and then copies the
-data to the read iterator, so a READ response later in a compound can
-point past its own PDU, into the part of the buffer that was never
-written.  That memory holds whatever an earlier response on any cifs
-connection left there, and it ends up in the page cache or in the user
-buffer of the read.  A malicious server with an encrypted session can
-do this by answering two outstanding async reads in one compound.  The
-signature check does not apply, as the message was decrypted.
+cifs_write_subrequest_terminated() uses that result to work out the end
+of the write, so the remote file size and i_blocks, and for direct
+writes the zero point, are moved past the data that was sent.  netfs then hits the "Subreq excess
+write" WARN and clamps the result, but only after that.  A malicious or
+broken SMB1 server can do this with any write.
 
-Commit f73726b83e47 ("smb: client: fix server->total_read for compound
-encrypted PDUs") made total_read the length of the current PDU for
-smb2_check_message().  Use it for the READ handler as well.
+Commit f834c81f108f ("smb: client: do not let the server grow a write
+subrequest") fixed the same count in smb2_writev_callback().  Fail the
+SMB1 write with -EIO in the same way.
 
-Fixes: b24df3e30cbf ("cifs: update receive_encrypted_standard to handle compounded responses")
-Cc: stable@vger.kernel.org
+Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
-Found by reading the code; I have not reproduced it. The leak is of
-stale cifs_req mempool contents into file data on the client. I did not
-check whether the data can get back to the server through writeback.
-
-With the shorter length, a READ PDU whose data does not fit now takes
-the existing "payload in pages" or WARN_ONCE branches of
-handle_read_data(). Both were already reachable with a malformed
-response. They fail the read with -EIO, or copy nothing if DataLength
-is 0.
-
-mid->resp_buf_size is still the frame length for compound PDUs (it is
-set from pdu_size in cifs_demultiplex_thread()). This patch doesn't
-change that, and I haven't traced whether any caller relies on iov_len
-past the PDU.
-
-Stable trees need f73726b83e47 for this to have any effect, as before
-it total_read was the length of the whole frame.
+Found by reading the code next to f834c81f108f; not reproduced. Low
+impact: it needs CONFIG_CIFS_ALLOW_INSECURE_LEGACY and vers=1.0, and the
+result is a WARN (a crash with panic_on_warn) and a wrong file size on
+the client. I left out the stable tag for that reason.
 
 Based on current mainline (f69035c81d). Build-tested with LLVM=1 W=1 on
 x86_64 only.
 ---
- fs/smb/client/smb2ops.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ fs/smb/client/cifssmb.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 54f6d54336..7ac8516b41 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -5693,7 +5693,12 @@ smb3_handle_read_data(struct TCP_Server_Info *server, struct mid_q_entry *mid)
- {
- 	char *buf = server->large_buf ? server->bigbuf : server->smallbuf;
+diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
+index ecfd31b0f6..c726dfe284 100644
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -1937,6 +1937,13 @@ cifs_writev_callback(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+ 		if (written > wdata->subreq.len)
+ 			written &= 0xFFFF;
  
--	return handle_read_data(server, mid, buf, server->pdu_size,
-+	/*
-+	 * Only called from receive_encrypted_standard(), where total_read is
-+	 * the length of the current PDU.  pdu_size covers the whole transform
-+	 * frame, and in a compound the buffer only holds this PDU onwards.
-+	 */
-+	return handle_read_data(server, mid, buf, server->total_read,
- 				NULL, 0, false);
- }
- 
++		/* The server must not report more bytes than were sent. */
++		if (written > wdata->subreq.len) {
++			result = smb_EIO2(smb_eio_trace_write_overlarge,
++					  written, wdata->subreq.len);
++			break;
++		}
++
+ 		if (written < wdata->subreq.len) {
+ 			result = -ENOSPC;
+ 		} else {
 
 ---
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20270101-smb-encrypted-compound-read-652d54e7052f
+change-id: 20270101-smb1-write-overlarge-3dccb0f40e0c
 
 Best regards,
 --  
