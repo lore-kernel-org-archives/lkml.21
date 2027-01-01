@@ -1,33 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798779586;
-	b=HnO5Sr/2nPnwNorC2NBHGXAyi6ahS0hyaMllU1BI3GAXYYcFHmX/262zS04f/Az+pJ9x
-	 mvfjXmHlACXIPRIz0gSnzZDm/ReC/E8Y03Do+8WOTT6y0fHwfgCW0oVlBQEpTu6pPQCyD
-	 5SHOvaezfI5TCGuAZ/6xVu3CJmdirGExHerdNeBsbQ0dfsFRrpbN/yxpGTE8l2UAXHCf6
-	 /dqCBLw9L1hu52vpp3EoXfk2r/NKg7d3OlkcqTnhee8ghi4oi40kL//9VqNHoDCjiRI7J
-	 M5FLEDHHuaHgNswgf1MB3fKvxAAU4hOj6CcoNYeIT66QzMwzJH2FaJfEWuaOGTubm6Q==
+	t=1798779876;
+	b=WT81GbxWP6J9+ePbDiZJvst/GZFfz4knMvEYB8QpPpiSjaR60HZBHh2NtBd6k2JmrVP7
+	 xoTbHM/5qykEd1C1W8jqJNbFcZGSgWHna0DAKC1w/yh4SpVGg3tLP0FoUODsgfeyCXNvS
+	 9TGJsIL+kZ4VhgCOI6sg49sTYbNSUV+9WjuKFFZA4vdIzKdgkYjW1OR4vqzjKUB21W8a6
+	 lukW5ULl5BU+AHFYRAOL1Z1QsFBruPYVCcXNaI4uALmOS7rJMU7jSB44lhsZNNOJMSnjX
+	 s+/PvlwjsDwkkciJBceolAwVaic407TDzGeLFx4Bz4MaKLp6iFMNCDCj1tAhnK+jFsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798779586;
-	h=Received:Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:
-	 Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=EPn9I3QTOAfaGioyRM8tfiH4WtiR5IMPyBQTkvHYCKc=;
-	b=1ml0rGfYdO2FaPKRYPUaVjPK04HnhaXRYOuIVWQEcY8qC1fMQwpXulAiED6YZUbTXXmV
-	 1Vj7tYsMBVnURfBTCw9ZJrznJWqqOy3Hyf/pseNuf9HS4gCUbpwUzQaZHYSnTlbRykWqq
-	 6/yY9LO/NttYrjF+3+Nc+tYF6S0PFUuxudDZgYYTQDZyPDngSgjqn4Jk+9r0WyeJuI7Wn
-	 5ZSRZ+0uirWRIIPvybFTsTzUm+JkF7QVMXhGlCFr5uUp89iqufCxnkiI36htcdj5RZUJl
-	 YsOxX/wt23Yyk7B7NOEj6NR3Sdb07dtyEPZ0eQom9KGAr9D++gYPYMdY2Im0VoQNU5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798779876;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=eej8a6FA6STm3Z+RGJPg4DFJT7IYekKB6GjOPMnR+9w=;
+	b=Xdg6RFC+J94grnmICEHJ0txagrn8pdZoUMQbmX7MXK2h7pVk/ebhGycjwGRxhhi9Jpzh
+	 vQ2CZS/huYkHiuKcNXgu16DZa0al/3MtCxyQGB1Pwmswh43r16QSzexBhzx1iJxw3WYoP
+	 YPXU6J0aS50nKO/IS5jJtIvcdtSDCW3DKFDrzlrV3A7xq0vkCu3I+5WSwAoFzc6njLi9S
+	 3AW/yd0jkqFlid/i7U2yLnWlMif84tKJkbjgbz0B9DK4RRarAzfxSI77DThOqty0uXFAf
+	 21geMhSDw9CjX+yu5Y5n3ramG5DMmSSwif3DV4Akb3fhcqSvcOx4k5rInTnVxgzcyag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k+94aeAq;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91235606A31F;
-	Fri,  1 Jan 2027 04:59:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DBFC1F000C4;
-	Fri,  1 Jan 2027 04:59:44 +0000 (UTC)
-Message-ID: <8236d875-94e8-4cff-8f9c-ddc893423f44@linux-m68k.org>
-Date: Fri, 1 Jan 2027 14:59:42 +1000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F1D606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 05:04:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F1D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k+94aeAq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ee
+	j8a6FA6STm3Z+RGJPg4DFJT7IYekKB6GjOPMnR+9w=; b=k+94aeAqfRS4pJqCZV
+	fcR6JZ6Jf76Nl8sdFs8+iGVDe6VA3Z7RW8JVRLQ1aJaXEx+QEAy662fa9lTv9tY7
+	jxl3ZGsF2xhd7j/jVlW3daHGtSpj3oFLuahQ1cluszVMPR+QJF9vqiSH2UrBG5Ry
+	qgWfbc9syFM2aOboXOe0Ym+Z8=
+Received: from workspace (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDXdiXIMzdraIZVPQ--.33976S2;
+	Fri, 01 Jan 2027 13:04:08 +0800 (CST)
+From: Chi Zhiling <chizhiling@163.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>
+Cc: exfat@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Chi Zhiling <chizhiling@kylinos.cn>
+Subject: [PATCH] exfat: lock metadata buffers against raw block device reads
+Date: Fri,  1 Jan 2027 05:03:59 +0000
+Message-ID: <20270101050359.715646-1-chizhiling@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -37,50 +62,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Greg Ungerer <gerg@linux-m68k.org>
-Subject: [git pull] m68knommu changes for v7.5
-To: torvalds@linux-foundation.org
-Cc: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Linux/m68k <linux-m68k@vger.kernel.org>,
- Geert Uytterhoeven <geert@linux-m68k.org>, gerg@kernel.org
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgDXdiXIMzdraIZVPQ--.33976S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZryxuw1UXFW8Kry5Cw1xZrb_yoW5Jw4rpF
+	43KanYgrWDXwn7WF13Kr1F9a4Sv3s7Gr1UCrW3J3Wjqr1qywnYvry8trnavFsFy3sIvF1F
+	vF1qgrW5W3ZrG3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jn9N3UUUUU=
+X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC2winRWs3M8jCNAAA3g
 
-Hi Linus,
+From: Chi Zhiling <chizhiling@kylinos.cn>
 
-Please pull the m68knommu git tree changes for v7.5.
+exfat_zeroed_cluster() and exfat_mirror_bh() write into buffers from
+sb_getblk() without holding the buffer lock.  A concurrent raw read of
+the block device, as exercised by generic/076, shares those buffers, so
+an in-flight read completion can overwrite the cleared or copied
+metadata before the buffer is marked dirty, and the stale data is then
+written back.  Freshly allocated directory clusters showed
 
-Just a single change to use the ColdFire's "ff1" instruction
-when available for the standard fls() and __fls() functions.
+  ERROR: /p0: other entry(type: 0x58) follows unused entry
 
-Regards
-Greg
+and fsck.exfat reported a corrupted filesystem; the FAT2 mirror of a
+two-FAT volume could be corrupted the same way.
 
+Hold the buffer lock across both updates, marking the buffer uptodate
+and dirty with exfat_update_bh() while locked.  The optional
+synchronous write stays outside the lock because sync_dirty_buffer()
+locks the buffer itself.
 
+Fixes: 31023864e67a ("exfat: add fat entry operations")
+Signed-off-by: Chi Zhiling <chizhiling@kylinos.cn>
+---
+ fs/exfat/fatent.c | 31 +++++++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
+diff --git a/fs/exfat/fatent.c b/fs/exfat/fatent.c
+index ebeecbe45e61..645c966eeb1e 100644
+--- a/fs/exfat/fatent.c
++++ b/fs/exfat/fatent.c
+@@ -19,15 +19,25 @@ static int exfat_mirror_bh(struct super_block *sb, struct buffer_head *bh)
+ 	sector_t sec2;
+ 	int err = 0;
+ 
+-	if (sbi->FAT2_start_sector != sbi->FAT1_start_sector) {
+-		sec2 = sec - sbi->FAT1_start_sector + sbi->FAT2_start_sector;
+-		c_bh = sb_getblk(sb, sec2);
+-		if (!c_bh)
+-			return -ENOMEM;
+-		memcpy(c_bh->b_data, bh->b_data, sb->s_blocksize);
+-		err = exfat_update_bh(c_bh, sb->s_flags & SB_SYNCHRONOUS);
+-		brelse(c_bh);
++	if (sbi->FAT2_start_sector == sbi->FAT1_start_sector)
++		return 0;
++
++	sec2 = sec - sbi->FAT1_start_sector + sbi->FAT2_start_sector;
++	c_bh = sb_getblk(sb, sec2);
++	if (!c_bh)
++		return -ENOMEM;
++
++	lock_buffer(c_bh);
++	memcpy(c_bh->b_data, bh->b_data, sb->s_blocksize);
++	exfat_update_bh(c_bh, false);
++	unlock_buffer(c_bh);
++
++	if (sb->s_flags & SB_SYNCHRONOUS) {
++		err = sync_dirty_buffer(c_bh);
++		if (err)
++			mark_buffer_dirty(c_bh);
+ 	}
++	brelse(c_bh);
+ 
+ 	return err;
+ }
+@@ -404,9 +414,10 @@ int exfat_zeroed_cluster(struct inode *dir, unsigned int clu)
+ 		if (!bh)
+ 			return -ENOMEM;
+ 
++		lock_buffer(bh);
+ 		memset(bh->b_data, 0, sb->s_blocksize);
+-		set_buffer_uptodate(bh);
+-		mark_buffer_dirty(bh);
++		exfat_update_bh(bh, false);
++		unlock_buffer(bh);
+ 		brelse(bh);
+ 	}
+ 
+-- 
+2.53.0
 
-The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
-
-  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/gerg/m68knommu.git tags/m68knommu-for-v7.5
-
-for you to fetch changes up to a2e6cfedd7d98c72819423b573df4e1cbcbcc0bb:
-
-  m68k: coldfire: Use the builtin fls() and __fls() on ISA_A+ and ISA_C (2026-12-14 13:53:30 +1000)
-
-----------------------------------------------------------------
-m68knommu: updates and fixes for v7.5
-
-.use native ColdFire "ff1" instruction when possible
-
-----------------------------------------------------------------
-Tzu-Ching Yang (1):
-      m68k: coldfire: Use the builtin fls() and __fls() on ISA_A+ and ISA_C
-
- arch/m68k/include/asm/bitops.h | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
