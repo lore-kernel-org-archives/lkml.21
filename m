@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764093;
-	b=DdaaQgsZQPzAs6wSZ2BWWEUpHt8JxGLjJlvLRy53i0HFKc60ldsvTAjghti3NRj++Vt5
-	 egBlyaotYAREDjVtDyBSrVvZGwpNnt7xLC24k43Sqr2va+p37uwvjoQRX3eauBsYc8o6W
-	 TNnn/D8AIpmjKX+MDSiOsvKYJKpKAONgDKtydIhN/0tFY3jf+VtEIz6n+GQQcjrY1isaq
-	 0JFAjcAL6iG2xQakR/aQqkasezC53Hr6XBaKRPobnuvVzYU3NXKDZxd3WLdw9qGZ5CTDH
-	 9bpcysf2ZVtt5gRNGSc/dTDokrnlrZLyKNDWlphggRbaKq9xkyhSFm1u5GqHcZNoTQA==
+	t=1798764402;
+	b=cq7C4P+T6GB+GVZdVqV4y+rgp0fd0HnHWxCM5qAVEuiN31hrio2zIQd1IqMcyCtJbgiY
+	 R9l6HWSE70377knApOjogDoCeio1DQdXld/1QPpQZyMqRZeF0D5DbgX6eRN9ks4U2E/77
+	 o/6CNYNB8Wfp81paI/XiuGHUib3NkcK+GTAWaE+dXCuY53QB3KRhMWUpAE/lJORgqriSV
+	 XXn6KGDy7HItrkUI+wOVj6Hmmh/BUb7KpOvpWERKw2CDlYje6eYSzZB/UYjkZd2ZvITHN
+	 4aM2CoSinN59FxDwhodkXjVjoZ2FvEPUgJABPnV4A9FBLblV/EqvslfY+W+78lRBp2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764093;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=JxtOXtjuNuFf0dZSj7tvB9SufBN2NBrKWpWPDMMD/DU=;
-	b=vgKx2QPlxl+Ple1oYiIbJMSxgFBmw62qOgDa1VJYFkd+AoiaJpdOVv30osatBaZPSPOl
-	 rZEDSllR/8Vx623bqMDwULlijgTgfeBbV0nVPCAAeS0UcMGd/vfNS2W4pDf9li7HMQgXF
-	 ikq5zSKkGadKvrub5RtOElUTmdgtw6O5vUoqrABlIgqVUwPVv5+MTWXK9/bFc0XJ+75eu
-	 6rOxGMwK2ayYLhMZKNgfVNx9d4kcL3IjOM+iJ0iA3AqWj7/T3DMIdcpOiGgS9tQ5WE8p8
-	 vNBx4Z1lC1pMdFGRCBhB0vMPV9RlUPmkiqN3ozAFpAmqnViux5YLK9GJA0oO80nLFIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764402;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=TNtNwXmbTyEACdhu9UK/gVjJme+xT3mKfPdRyI189kE=;
+	b=jIrXqo50Wo30QW9nexsldSueipStwIz/NeVJj3zKLBHNnCf60AU1NUuV03FZz74PQ/CH
+	 fogWcc8RNWYBdzCwqwtayFEaVvZtYzMFoVcVR1oggUSLg04RrN3QgVLFYI0z/yLq7F2LY
+	 y3cvNkgDKZywouUCkwfRAI7B5W03N1AzIREUqO9qh2Q/spTftdEjMzoSRu9188LlaqoPN
+	 LAn1Hq6J/NHtsuTj2aUWjlPPtQpsP8s2U8RlsyQsnlWZM2ZBoXVsmQ0ZxQ1v9B4vhqV94
+	 cF/1+0S3cb7yuDOAD5GUuT6Of+eKoFJA+t8XJmZZj4Sw1bud2WWIXLnaUMGtYo4Z5GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fnsIIKiu;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eLPinyxg;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47352606A685
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:41:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47352606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9A7606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:46:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E9A7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fnsIIKiu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798764092; x=1830300092;
-  h=date:from:to:cc:subject:message-id;
-  bh=JxtOXtjuNuFf0dZSj7tvB9SufBN2NBrKWpWPDMMD/DU=;
-  b=fnsIIKiuNtJ0854a0VN5VeyJ1UDa57uZBvMvOE9IKgo5Fg6w7bSJ4XHr
-   B814zN2oUzAIqW+PkvhRGJjZkpCawFnovmp4+9nz41K7ZMtPY02ZSKhuA
-   UMFOlN4lotBDFTRX9jhrS4Qr2wH8joSGSQRqXArR38E8VsRjju5MloKLS
-   5oKL6tf3hpAqnGFspxh+Wu7b78fmAEVs0bdP08PJpAkNrH9A/eizGCOga
-   iZKRhs08P2BA7D/z3rfHS4XJanTvBKOG1ivM82e75MTzy1KRZBo60UcJg
-   jxw4/q891gMdUqFyDiHJbwY9xYeLrS9GHffubRV5zkJhVWuaDlZA3FvDV
-   w==;
-X-CSE-ConnectionGUID: AYz+HjWoTpG7Yn3MG8ysqA==
-X-CSE-MsgGUID: G/j7nSTATE2Cc5KgsLxzbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7700059"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7700059"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 16:41:32 -0800
-X-CSE-ConnectionGUID: u0Jea8azQradfj+aurT/ng==
-X-CSE-MsgGUID: uO4Y6vvTQSSCbCiWeM5pCQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="18170943"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 31 Dec 2026 16:41:31 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjQi0-000000000jT-0Ckd;
-	Fri, 01 Jan 2027 00:41:28 +0000
-Date: Fri, 01 Jan 2027 01:40:28 +0100
-From: kernel test robot <lkp@intel.com>
-To: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Matthew Brost <matthew.brost@intel.com>
-Subject: drivers/gpu/drm/xe/xe_migrate.c:292:1-20:
- xe_migrate_fence_set() asserts &m->job_mutex is held but lacks
- __must_hold(&m->job_mutex) or __must_hold_shared(&m->job_mutex)
-Message-ID: <20270101013858.JbJWPqoV-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eLPinyxg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798764400;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=TNtNwXmbTyEACdhu9UK/gVjJme+xT3mKfPdRyI189kE=;
+	b=eLPinyxgVIs+FNjvZ0U5WdHmdxLvtmngBxZd1g8KrBIKyEro+I7Ty+7hkoxhFKDTBB8LnL
+	kDTJ+xqsRwT/s10c1MDoucO0a5Mn0BR0Rtxd6qJ6v0pnmzcSggt9GVCNPL8drP+duJnarj
+	aPJ6+/t8Vioo4sYpL2+Xcx0SqnFykO8=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-186-We5SM3GBPNCvJxD_JI6xRQ-1; Fri,
+ 1 Jan 2027 00:46:36 +0000
+X-MC-Unique: We5SM3GBPNCvJxD_JI6xRQ-1
+X-Mimecast-MFC-AGG-ID: We5SM3GBPNCvJxD_JI6xRQ_1798764394
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 209F2195608C;
+	Fri,  1 Jan 2027 00:46:34 +0000 (UTC)
+Received: from dhowells-thinkpadp1gen8.rmtgb.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A80F3195609D;
+	Fri,  1 Jan 2027 00:46:30 +0000 (UTC)
+From: David Howells <dhowells@redhat.com>
+To: netdev@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Jeffrey Altman <jaltman@auristor.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-afs@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net 0/7] rxrpc: RACK-TLP fixes
+Date: Fri,  1 Jan 2027 00:46:10 +0000
+Message-ID: <20270101004623.2197878-1-dhowells@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,38 +81,66 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 78dcd686da6d0988b665291339f88ad522be911e drm/xe: Centralize migration fence updates
-date:   5 weeks ago
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20270101/20270101013858.JbJWPqoV-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+Here's a set of (mostly) RACK-TLP patches, mostly found by sashiko or
+Claude.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 78dcd686da6d ("drm/xe: Centralize migration fence updates")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101013858.JbJWPqoV-lkp@intel.com/
+ (1) Fix shadowed limit variable in rxrpc_transmit_fresh_data(), thus
+     restricting loss probes to the number of (sub)packets specified.
 
-cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_migrate.c:280:1-20: xe_migrate_ulls_enabled() asserts &m->job_mutex is held but lacks __must_hold(&m->job_mutex) or __must_hold_shared(&m->job_mutex)
-   drivers/gpu/drm/xe/xe_migrate.c:286:1-20: xe_migrate_ulls_toggle_enable() asserts &m->job_mutex is held but lacks __must_hold(&m->job_mutex) or __must_hold_shared(&m->job_mutex)
->> drivers/gpu/drm/xe/xe_migrate.c:292:1-20: xe_migrate_fence_set() asserts &m->job_mutex is held but lacks __must_hold(&m->job_mutex) or __must_hold_shared(&m->job_mutex)
-   drivers/gpu/drm/xe/xe_migrate.c:671:1-20: __xe_migrate_job_push() asserts &m->job_mutex is held but lacks __must_hold(&m->job_mutex) or __must_hold_shared(&m->job_mutex)
-   drivers/gpu/drm/xe/xe_migrate.c:693:1-20: xe_migrate_job_push() asserts &m->job_mutex is held but lacks __must_hold(&m->job_mutex) or __must_hold_shared(&m->job_mutex)
+ (2) Handle an ACK with a shorter SACK table that doesn't cover as far as
+     the preceding ACK's SACK table did.  This may cause packets to
+     incorrectly be considered reneged and may cause problems with loss
+     detection and congestion control.
 
-vim +292 drivers/gpu/drm/xe/xe_migrate.c
+ (3) Fix three cases of integer truncation in time unit conversion.
 
-   289	
-   290	static void xe_migrate_fence_set(struct xe_migrate *m, struct dma_fence *fence)
-   291	{
- > 292		lockdep_assert_held(&m->job_mutex);
-   293		dma_fence_put(m->fence);
-   294		m->fence = dma_fence_get(fence);
-   295	}
-   296	
+ (4) Fix the transmission of delay ACKs to add in tx_backoff.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+ (5) Mark reneged ACKs (ie. soft ACK->NAK transition) as lost so that they
+     get retransmitted more quickly.  The RACK-TLP loss-detection algorithm
+     doesn't really apply to them as we know they arrived and they weren't
+     lost due to intervening network issues.
+
+ (6) Fix detection of TLP probe responses in a couple of ways: don't detect
+     a probe by sequence number if one isn't in flight and check dismissed
+     out-of-order ACKs to see if they're TLP probe responses.
+
+ (7) Count in-flight packets directly by tracking them in the rxrpc_txqueue
+     structure rather than trying to derive the quantity from values that
+     change at different times.  Special handling for TLP probe
+     retransmission of an already-ACK'd packet is added (the ACK parser
+     ignores re-ACKs of already ACK'd packets) as is TLP probe loss
+     handling on RTO expiry.
+
+Tested by running fio doing DIO reads and writes against a local AFS server
+through kafs, by checking out and building a kernel again through kafs and
+by using Auristor's rxperf client to bounce large send and receive requests
+off of the in-kernel test rxperf server.
+
+David
+
+The patches can be found here also:
+
+	http://git.kernel.org/cgit/linux/kernel/git/dhowells/linux-fs.git/log/?h=rxrpc-fixes-3
+
+David Howells (7):
+  rxrpc: Fix limit on packets to be transmitted in one go
+  rxrpc: Fix the handling of a shorter SACK table in an ACK
+  rxrpc: Fix time unit conversion truncation
+  rxrpc: Fix missing backoff for delay ACKs
+  rxrpc: Fix ack parsing to mark reneged ACKs as lost for RACK-TLP
+  rxrpc: Fix detection of TLP probe response
+  rxrpc: Fix counting of in-flight transmitted packets
+
+ include/trace/events/rxrpc.h |  11 ++--
+ net/rxrpc/ar-internal.h      |  42 +++++++-------
+ net/rxrpc/call_event.c       |  34 ++++++-----
+ net/rxrpc/input.c            |  84 +++++++++++++++++----------
+ net/rxrpc/input_rack.c       | 107 ++++++++++++++++++++++++++---------
+ net/rxrpc/output.c           |  23 ++++++--
+ 6 files changed, 201 insertions(+), 100 deletions(-)
+
