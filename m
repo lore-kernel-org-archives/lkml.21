@@ -1,58 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798806864;
-	b=3rt+UntlBy/D5VYKSbuZUezptNd88PrPjmR0qaOJgqF3aUzIpGzzwz2zVdCKF5sz3TkK
-	 XbMwAu+RoRgsG638iGCew76yjhFDV4byd79Qb5lWvR1Mb81WcorIn7ht/ogM8UTfdUAEr
-	 LuP+t1VgNN0C7/k3DctaVjkpS23HR/14eFuKa1Jq65r7z+o5DPmX695g5e/sUUi2IExEd
-	 lCK8QtUD8qVIjE9q7jYZokaB0lorjfV8ZHtCVYJIIYwzTk5xPgOj9KoytIUFDO3Mqgl9j
-	 oxDwvM1hedOyN7TXH67bJQNDpq14sBhhuek4eGu376371OfhU3tBIrFb/DylJi3/kiw==
+	t=1798807025;
+	b=jdQElhtErfv+XVhaD97NV8ADyw0kaQIGNW4xKTKOTfWjiy3kpfKWsa23Z0cvOKDszxJ+
+	 pHeNAovjFm4Vqthgf4OLEbDvjLdeLOFPvK1hGpipFOhWB13DffVQJLHUCbE+IboDMO4vi
+	 8MIjdIF+qGqZgtiYp48OfsYRpyaRH4R0oOuuYA9f/xQPYFbNuS326Jxsv/Im2kMikbLCr
+	 ckmJHa8mFs4FXUo7/Whogcung4RUAhQouk0VhMPQnab7Rl3ao2YJVL8B65ZYo7fL5yPim
+	 8pcw2+77Q25JFTTV1n4feVVG4m+WyKFEljw2BvKvOAVHw1WyWGClYI/cKBTC5XE0O7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798806864;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=pbp4DKufxtnwVCvBvkkkfvhSuGVQcB0gMeyj1RABmxs=;
-	b=KC5B7dYZlUOWsTbANExD6Xbmht53yPNQmSd1M/JGLWblK67SqVkIU1J1CVvl0F6dUzuv
-	 BPTdYa93STP9+hEUuSRxinI81EdLut0Io/G6wbN/lMsUdD2csyw8UiXDxU0ScysAFqc7V
-	 /Lix+3k2yh08rqNEYUgP0g3O33w3G8pJ/8VziCEd+yBBbH+tBY3Fg5qxU3wvVYcJok7r/
-	 GcEonVWIxMRjH4JtACbIwQ0IaupoqzC6Bu8OScjITG4wOnhMl1lJ/v6YRSP26oO5HTWwH
-	 Kj7NJwNYx+4jIpKRQ7vxYjEdZDX0q+r2Sbz4dfO0bY1UXoLu9lrjC4E+Hi+MNmdjfQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798807025;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vUW73ThLypgNt/QWy+PUtitxRkQvW0jMjPWwwgnBhHs=;
+	b=0+KFqNyj69khhuvWFZ2L98xIBv1Dw8Bgckkdl+eGyONmQzl02SGvA2r6bFkDS02r3HAf
+	 pxMn5KBCelw1lRlOByHAc0mtptf/Wp+7SJUpBArQM+rGXcYAHSvYgw08YwTjN5cMFrgJv
+	 LwW8zd2+0OZ6mA2ApzS/pigP3jyQlw8GxZr6p61Y6PwvAIegZlp+aPDhxelbuc9Hj84+t
+	 tdUNijb2KGS7qWlb96sh/F+xbQ4Vhgq0lHWcrc0R6TyUMEABM8j+K+ZGjt/oedYFQRuB0
+	 C7HbXD13BxpbI6m9D4BPbPCE0/b/JI48FceoAud64RDUrvFEAKbHeKVjXvGcQFjxuXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cuc.edu.cn;
-	spf=pass smtp.mailfrom=cuc.edu.cn;
-	dkim=pass header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=XkAiIQJt;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VKSZYMJm;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E5A606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:34:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E5A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cuc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cuc.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C603606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:37:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C603606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=XkAiIQJt
-Received: from zyh-syzfuzzing.b903.lab (unknown [36.112.162.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72f34ffdb;
-	Fri, 1 Jan 2027 20:34:09 +0800 (GMT+08:00)
-From: Yihuai Zhang <ptilopsis@cuc.edu.cn>
-To: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VKSZYMJm
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so4125934f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 04:37:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798807024; x=1799411824; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vUW73ThLypgNt/QWy+PUtitxRkQvW0jMjPWwwgnBhHs=;
+        b=VKSZYMJm/fqIgenstRzJHrAA1HPpv6pqK3Hbwt7f8s7t3YZn7j8XxlJL3cGvuR92Ak
+         v6KWLWXdavoFPZEjgX4knTj5X3eRRhnL4x95RIIhvfUh+EYQ5Ae3UDLNGI+5CksdqUYB
+         2kijeY9pGY6Eo0RjMTP+zMNk3S0RNAoy8DOVRH5rIU5ceW7SFqm9S/a9TB78bWPjt5Xe
+         +PJl5gkPZov+vz2h/m2T5EWGRCW5zpirkaNpjvBXLNJYLzN89d5HhhXYGCAczmEja76h
+         1QhOyJqX7VI5kha8H13gFeRLtfTZxjbfvuXKRQfi03oHobscmvWmYboeXvFzuJ/ONdZc
+         CvhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798807024; x=1799411824;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vUW73ThLypgNt/QWy+PUtitxRkQvW0jMjPWwwgnBhHs=;
+        b=furXrzfGMudVbTrl5SYpPyOuFDioZwPKM46EETwrP7bXAXUi5cbJk02UdtvOTkeKbO
+         71qY09MCMu9HH6ElacNLq3dbmdsBUsqDwBc8o2VVliRMGSg0UTcjqiMhDliUAprQHSZS
+         18Afgx8DgNbnjeumUNliyT6apPB4sftW7lZhkCWkQxzRqKJQr0Ak/xrxmFxiyvYaj/b1
+         U36MGOXMe5ZA3kSTc7ye4zVrOvzsvbN9qsMoygT/EbFnVIk9j1fuM4Jfc0Hv1KPvpTza
+         +qUQeOMmx7l/aQJerhD7q6Td4R+KQIo4//7S+x73uyna2HxR6naxHqokEQDOzkUo7Nj1
+         ZGRw==
+X-Gm-Message-State: AB4q+uHa9wZILXqpYiR14XJIDgzlnMmnQwi3iZe5/wXTtEzpb5shi6AC
+	F+Q3EaHX4KvtoCYZ+3zcdOYtuqMarRt5GFTZicXpRPcYiAgep8JyzgRD
+X-Gm-Gg: AZFdTZcTQVT2ixljO791ygdfN7N4NqYYfdmSL6Mtsq/3Gm5RoT0NeByrCSoGEZwwt2P
+	taUT1ZZyBbUTGL9OgYWNW3TTZNpcIWztzOJI4zaSsFED/IE0k8R+7cJpvipr2CoFSKePTWBtC7w
+	HHiELvIY05X/g3smF+4R/2xEeTu8lQGdcDgVpxWhPp8VK0RtULvasmmZgNeX3NHRLgTDQVUQCgV
+	LJQQwi9t5DZ5zw7KQ/Gzzu3j/Syq6u6qUKENP1ndor0DGbAwJP9RvbocQFfTvm8zSTtuZM1kIHK
+	NCMKQK2pzLaKEudyOJZqadV2QhYDrF7Z+n6yf+i8r0fb8GxYWjAtfhB1rQsehH+m+Ck0MiDcSh8
+	4kiP2AEr9VDLfHLsdnRsBf0nEJuIwb2+A6vR7Z4eispZLoV7rStB4eR5HECpF1kM9ltT8y/CgCD
+	IKA3zo2YjNAKoHknPIWaKJsDQ62CGCMv2L2FK46L3knSe8W1ZaS2pfgeAS3gOrUdHsTa7O9CGYt
+	youP9DePQNbxaG3spaKKXlgIJwjAr8/0JSymk5RHTR5iU7HixJTAiDX4ZPmJuRB6/nv9+4MNLo0
+	WOoGzwG+tTWK4yu2sGdKCMphTLeKS2o9L9wNpf2PjvdGccqKRfZlTOB49eoRwrFnHLZ/v2MPXg4
+	HS8JmoEPSzna4fEs4y+lB8x8Z218X+iMPEg==
+X-Received: by 2002:a05:600c:1381:b0:4bf:3b66:7039 with SMTP id 5b1f17b1804b1-4bf3b6671a1mr213738195e9.10.1798807023827;
+        Fri, 01 Jan 2027 04:37:03 -0800 (PST)
+Received: from localhost.localdomain ([176.234.115.77])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm1015938805e9.5.2027.01.01.04.37.02
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 01 Jan 2027 04:37:03 -0800 (PST)
+From: Eren Sen <contact.sen.eren@gmail.com>
+To: linux-btrfs@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Yihuai Zhang <ptilopsis@cuc.edu.cn>
-Subject: [PATCH] sched/deadline: Avoid forwarding re-armed timer in dl_server_timer()
-Date: Fri,  1 Jan 2027 12:34:09 +0000
-Message-Id: <20270101123409.900929-1-ptilopsis@cuc.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	Chris Mason <clm@fb.com>,
+	David Sterba <dsterba@suse.com>
+Subject: [PATCH] btrfs: don't skip a dir index key when logging a directory
+Date: Fri,  1 Jan 2027 15:37:00 +0300
+Message-ID: <20270101123700.35109-1-contact.sen.eren@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,96 +95,60 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2d13e48c903a2kunm9a1a0aa7ae25c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQh5LVk1ISRhNSUpMHk8ZGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlITVVKSklVSk1JVUlJTllXWRYaDxIVHRRZQVlPS0hVSktJSE
-	5DQ1VKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=XkAiIQJt5QViG+S2kExYjWehRfFYWa6mrMP3xsrdsRXhAo9jU5gHsRv8AeJG5hwndF4YPg/bMFFNpw5iRHvy1nLJnHDXUoTGniLfdYSZTcJEja8+l7v8mU/dxIcfslrt04qm22EkD/G38Pc6x1k158Q5L3s4dfX7Vwn0SyzMEfE=; s=default; c=relaxed/relaxed; d=cuc.edu.cn; v=1;
-	bh=pbp4DKufxtnwVCvBvkkkfvhSuGVQcB0gMeyj1RABmxs=;
-	h=date:mime-version:subject:message-id:from;
 
-When a deferrable dl_server timer expires, __run_hrtimer() clears
-timer->is_queued before invoking dl_task_timer() -> dl_server_timer().
+log_dir_items() finds the first dir index key to log, releases the path
+and searches for the key again. If the key was deleted in between,
+btrfs_search_slot() returns 1 and the path is already at the next key, or
+beyond the last item of the leaf. btrfs_next_item() then skips that key.
 
-Inside dl_server_timer(), rq->donor->sched_class->update_curr(rq)
-propagates elapsed runtime into the server via update_curr_dl_se(). If
-that depletes the server's remaining runtime while deferred and
-throttled, update_curr_dl_se() calls hrtimer_try_to_cancel() (which
-returns -1 because the callback is currently executing), replenishes a
-new period, and calls start_dl_timer() -> hrtimer_start(), setting
-timer->is_queued = 1.
+If another old dir index key follows, we log a deletion range that covers
+the skipped key, and log replay deletes a dentry that nobody touched.
 
-Upon returning to dl_server_timer(), dl_defer_armed is still set and the
-newly replenished deadline satisfies the forward threshold, causing
-hrtimer_forward_now() to be called on an already-queued timer and
-triggering WARN_ON(timer->is_queued) in hrtimer_forward():
+Since commit 30b80f3ce0f9 ("btrfs: use delayed items when logging a
+directory") no concurrent change of the directory is needed: the deletion
+can be a delayed item from before the fsync. With the files a, b, c and d
+from a past transaction:
 
-  timer->is_queued
-  WARNING: kernel/time/hrtimer.c:1099 at hrtimer_forward+0x1e6/0x270
-  Call Trace:
-   <IRQ>
-   dl_task_timer+0xdbd/0x2b50
-   __hrtimer_run_queues+0x4b7/0xa00
-   hrtimer_interrupt+0x43c/0xa40
+  rename a new file over a
+  fsync the directory, while its delayed items are run
+  <power failure>
 
-Similarly, if the server transitioned from zero-laxity wait into
-idle-wait (dl_defer_idle = 1) and re-armed its timer during
-update_curr(), falling through would prematurely call dl_server_stop()
-while hrtimer_try_to_cancel() cannot cancel the running callback. In
-addition, the timer can be re-armed by another CPU holding rq->lock
-before dl_server_timer() acquires rq_lock.
+b is gone after log replay, but exists with rescue=nologreplay.
 
-Check hrtimer_is_queued(timer) after acquiring rq_lock and again after
-update_curr(rq), returning HRTIMER_NORESTART when the timer has already
-been re-armed.
+Use the slot found by btrfs_search_slot(), and go to the next leaf only if
+the slot is beyond the last item.
 
-Fixes: e636ffb9e31b ("sched/deadline: Fix dl_server time accounting")
-Fixes: f5a538c07df2 ("sched/deadline: Fix dl_server stop condition")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
+On an unmodified 6.18.44, with other tasks creating files, 2 to 7 of 1000
+such operations lost a dentry. On 7.4, with an msleep(20) before the
+second search, up to 299 of 300 directories did, and none with this fix.
+
+Claude Code was used to double check the root cause of the problem.  This
+patch was tested by the test cases it has written. Also Claude put together
+the final email.
+
+Fixes: 8bb6898da627 ("btrfs: fix directory logging due to race with concurrent index key deletion")
+CC: stable@vger.kernel.org # 6.1+
+Signed-off-by: Eren Sen <contact.sen.eren@gmail.com>
 ---
-Observed during customized syzkaller testing on mainline 72b3a0e6557f
-(x86_64, CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y). An LLM assistant was
-used to help craft the standalone stress test and draft the changelog;
-all changes were manually reviewed and verified across fair_server
-runtime/period reconfiguration and SCHED_FIFO / SCHED_OTHER handoffs
-under QEMU/KVM with panic_on_warn=1.
+Also reproduced, with the msleep(), on 6.1.197, 6.6.167 and 6.12.124.
+fstests was not run. I can send the reproducer.
 
- kernel/sched/deadline.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ fs/btrfs/tree-log.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 33fea0ce25dc..6af464061828 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -1269,6 +1269,9 @@ static enum hrtimer_restart dl_server_timer(struct hrtimer *timer, struct sched_
- 	scoped_guard (rq_lock, rq) {
- 		struct rq_flags *rf = &scope.rf;
- 
-+		if (hrtimer_is_queued(timer))
-+			return HRTIMER_NORESTART;
-+
- 		if (!dl_se->dl_throttled || !dl_se->dl_runtime)
- 			return HRTIMER_NORESTART;
- 
-@@ -1282,6 +1285,14 @@ static enum hrtimer_restart dl_server_timer(struct hrtimer *timer, struct sched_
- 		 */
- 		rq->donor->sched_class->update_curr(rq);
- 
-+		/*
-+		 * If update_curr() depleted the server's runtime in background,
-+		 * update_curr_dl_se() already replenished a new period and
-+		 * re-armed @timer via start_dl_timer().
-+		 */
-+		if (hrtimer_is_queued(timer))
-+			return HRTIMER_NORESTART;
-+
- 		if (dl_se->dl_defer_idle) {
- 			dl_server_stop(dl_se);
- 			return HRTIMER_NORESTART;
--- 
-2.34.1
-
+diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
+index a27fbee..094a097 100644
+--- a/fs/btrfs/tree-log.c
++++ b/fs/btrfs/tree-log.c
+@@ -4332,7 +4332,10 @@ static noinline int log_dir_items(struct btrfs_trans_handle *trans,
+ search:
+ 	ret = btrfs_search_slot(NULL, root, &min_key, path, 0, 0);
+ 	if (ret > 0) {
+-		ret = btrfs_next_item(root, path);
++		/* The path is already at the next key, do not skip it. */
++		ret = 0;
++		if (path->slots[0] >= btrfs_header_nritems(path->nodes[0]))
++			ret = btrfs_next_leaf(root, path);
+ 		if (ret > 0) {
+ 			/* There are no more keys in the inode's root. */
+ 			ret = 0;
