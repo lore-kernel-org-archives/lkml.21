@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798787589;
-	b=DNeqRKZDaVU7ZfFeyd1S32yiLVlbVu74hUc4azpLlWKjQO3YIfQY5BAepl0icFivKTan
-	 rHPurMhxsyrtImjidUSmVsInEdwGNGy/fbN2sP+ZuAtmncgmxnz/a2i+d5B8UeG/Q7cb1
-	 gXGKPcPT39/WzzyY4Y+AZQUAjDU6iQZZn9UKRLH94aQ2bB87x2XiPiGeqo+edMV7ttipJ
-	 ZEstQRXlCtPjUXIl6wlj9iXe3xdsTmWT0YDiaV3kxEjQnAGwCgDwUDC79bn57EKdPrdPO
-	 AwSSpo3T5YJkcVVO/CjrDcA5cdLlYgCqU29ZkrxJnsBB4MgxecaYqu4o8knlu7k5Eog==
+	t=1798787774;
+	b=CkQNB+9P6JRCU6S65MpaqBoyTsVEV6ydUasDsToXA4NkSwzlpbsc2gN6iludMd4Mb3Q1
+	 Sk5BV4CUkcV0+u9H0TtDt5hlWprIx1CAgIbk56Hcq+8YqqlnFyy3EE0WxFLrdloqDysUR
+	 lOsZ55oAmWP3GHghuxgWyKYtpKvfyJsY8pG2R8Imp5ndNWk5tHdSBCmJW1f9J+VVP2PYX
+	 HU5HjwT6oMXmHP16u3/luxI9dybNvipARX2vtObdwTbt/CacgbFZlTkI/la2OtUClSXuv
+	 e6gI5fVcnZ/nbwudnXMaI1kbEFPicswxdHo2hJJAe9KNU7OvnbDSVe4P10PJYQuElnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798787589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798787774;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=DNaC0O1dzW4TGl2TcFWTVmRHrHBQuKCOp2hE01YMc4U=;
-	b=lJ9Y4/LSz3y+xBqHYUYxwtbQ4D+O3JWTBIgg2fhOyc5SPP4Hv1OKQDuLfFLj7wlkunsy
-	 G6lTWwViuNGG5bunWEHNsJI8ynAhsiy/S2RGasDRqTHlJvhrp2YCnpaIap6I7HwG7KKUP
-	 WJsOn9vU5qAl7zigIV3pPQKH1uVQceBSLvkae/wW5JAcsDRU2Y+szJcocMRO+lOHF8Pyv
-	 3KwS6Ikn237zAUUmDAS+Ip5Ly+KGYvTFNsp5gQZap71XeCtaByBEmT8wvlGXxQi5Wy73O
-	 heRnhoNSDNn5MXhGeBARK0HEAXk6YGCPUPE+gZgM0U0TVlcTkXAnagK27bkP0hEG69w==
+	bh=BdZFNQ9qOJ85U5cAQeVt8CdRx+Wa5JVPJ0O1J5aiX6s=;
+	b=Pve6GgPHCt1o+4XEBfZw08meZi2fjQk06rHbPemrvdatwcMi9LmiBAWCIyeXi0JbyLnN
+	 0XvHEO5J4yGyb8KOUygwYGBB36wLBtN0yVH2v1AYUJBkhNb/kkphwXAy2lhY9agq8/4mU
+	 Bjev3bD0G66POvWZkOD/4nCC8/wLzh/cyW40E7crO29AVU+8eXYS2ZNiTuv9s1nxIPhzz
+	 BalgJOW/F3F9V86sRtYZaXy0bIQK+HTdJ5705GCZKoSFSPKfKamRAXVQSpeHHIFGt74VO
+	 X83FPtCSL1wlfq7WRa76bzqRMpcqC6KcayfPkJPavNurUTP6iXajGKjDMtR3p4zD29Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+julceV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8gX+zIF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC73B606A31F;
-	Fri,  1 Jan 2027 07:13:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD1D606A31F;
+	Fri,  1 Jan 2027 07:16:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+julceV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF6A31F000CA;
-	Fri,  1 Jan 2027 07:13:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8gX+zIF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1761F000C4;
+	Fri,  1 Jan 2027 07:16:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798787588;
-	bh=DNaC0O1dzW4TGl2TcFWTVmRHrHBQuKCOp2hE01YMc4U=;
+	s=k20260515; t=1798787774;
+	bh=BdZFNQ9qOJ85U5cAQeVt8CdRx+Wa5JVPJ0O1J5aiX6s=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=J+julceVUkmaJXN+WoOIIxkB/JymhC+igne3oLc90EyZ3pzHPQjeuoEhLYkxvBJZh
-	 7wbEPIQw/TTSJJpMe5mYkUMbY74KW0DveePWPZMZ3ftoYFku0lo8dKapuUtH2fUjwr
-	 4eyakn/u0xUmhHaboG9YGxHcMm7YZ7EHhKpq0Zi+nEtN0LkdSM5OW+cw/mWYtCyw7P
-	 aBl6vcHbT8osB74rA2ZdStzSMdS7AeScKidtMjZlfmbzpS1qUsqdF/3lN5yQXF3+jh
-	 MDrdgYCb3dYF4fg5wvOopCY3s6p0PoQNbWp2J55v2pSgZXQiP4aafwBYiew+gYpB+4
-	 om/oYReP7DSkw==
-Subject:
- Re: [PATCH net v2] net: macmace: free IRQs and DMA rings in mace_close()
+	b=Q8gX+zIFkZKXFxxE6OuHBCU94tfBKmE+XFArNFIijM2OTWxfFbWLccaOh/Wp6sMcD
+	 eoNo3Y88qEXysz7atj3oaegexgJp2zNUfrd1ZLiEaOg3sj6KWhxT0YeGLrZNJ6Qa3Y
+	 P/93F8X0BAmx6uZURpCqmo/FfUIxW4LsnRZYTI0UbTXXimOfEQImOABHl/4rYAEIN7
+	 IU99zp3FjijzHLOb3TiCZueWAZ1muX9Lc7zmxFRT5rS6YYyuAKecjV47S8ybZAGZjT
+	 UaS2N4yEWzubHJIZPK0ngCR9dgf6crUsMeGvkL3/FgBd5kYEah20b9L3PH7x0z5CqM
+	 qmEbWafrSs0mw==
+Subject: Re: [PATCH net] nfc: st-nci: shut down SE timers on remove
 From: netdev-bot+sashiko@kernel.org
-To: 0xbeac@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, fthain@linux-m68k.org,
- geert@linux-m68k.org, netdev@vger.kernel.org, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Fri, 01 Jan 2027 07:13:07 +0000
-Message-ID: <179878758731.2435140.13217916166729741520@kernel.org>
-In-Reply-To: <20261230071235.1412991-1-0xbeac@gmail.com>
-References: <20261230071235.1412991-1-0xbeac@gmail.com>
-X-sashiko-severity: Medium
+To: congnt264@gmail.com
+Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Fri, 01 Jan 2027 07:16:13 +0000
+Message-ID: <179878777316.2435140.849790600917693265@kernel.org>
+In-Reply-To: <20261230151556.827283-1-congnt264@gmail.com>
+References: <20261230151556.827283-1-congnt264@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -65,10 +63,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (3) · Medium: 1 (3) · Low: 0
+Critical: 0 (1) · High: 1 (7) · Medium: 1 (1) · Low: 1 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,293 +74,384 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-New issues:
-- [Medium] The netif_stop_queue() that this patch adds to mace_close() in
-  drivers/net/ethernet/apple/macmace.c can be undone by a pending MACE…
+- [High] st_nci_remove() calls st_nci_se_deinit() only after ndlc_close()
+  and nci_unregister_device() have returned, so bwi_timer stays live…
+- [Medium] st_nci_se_deinit() shuts down a pending bwi_timer without
+  completing the outstanding se_io request.
+- [Low] The patch removes the only read of st_nci_se_info.bwi_active.
 
 Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but the secure
+  element or NFC controller can make the driver invoke se_info.cb with…
+- [High] This problem wasn't introduced by this patch, but the st21nfca
+  driver has the same deinit logic that this commit message calls…
+- [High] This problem wasn't introduced by this patch, but ndlc_remove()
+  cancels t1_timer, t2_timer and sm_work before calling st_nci_remove(),…
 - [High] This problem wasn't introduced by this patch, but
-  mace_dma_rx_frame() in drivers/net/ethernet/apple/macmace.c builds a…
-- [High] This problem wasn't introduced by this patch, but the RX error
-  check in mace_dma_rx_frame() in drivers/net/ethernet/apple/macmace.c…
+  st_nci_se_wt_timeout() is a timer_list callback running in softirq…
 - [High] This problem wasn't introduced by this patch, but
-  mace_xmit_start() in drivers/net/ethernet/apple/macmace.c copies…
+  st_nci_i2c_probe() and st_nci_spi_probe() return the error from…
+- [High] This problem wasn't introduced by this patch, but
+  nci_hci_dev->msg_rx_work is queued on the system workqueue and is…
+- [High] This problem wasn't introduced by this patch, but nfc_se_io()
+  does not check dev->shutting_down, unlike nfc_enable_se(),…
+- [High] This problem wasn't introduced by this patch, but several HCI
+  response parsers in drivers/nfc/st-nci/se.c trust lengths and indexes…
 - [Medium] This problem wasn't introduced by this patch, but
-  mace_set_address() in drivers/net/ethernet/apple/macmace.c treats its…
-- [Medium] This problem wasn't introduced by this patch, but mace_open()
-  cannot detect a failed chip reset.
-- [Medium] This problem wasn't introduced by this patch, but
-  mace_set_multicast() in drivers/net/ethernet/apple/macmace.c never…
+  ndlc_remove() purges rcv_q and send_q and not ack_pending_q, so frames…
+- [Low] This problem wasn't introduced by this patch, but st_nci_probe()
+  calls nci_register_device() before st_nci_se_init(), so the device is…
 
 --
 
-net: macmace: free IRQs and DMA rings in mace_close()
+nfc: st-nci: shut down SE timers on remove
 
-This commit moves the free_irq() and dma_free_coherent() calls from
-mac_mace_device_remove() into mace_close(), so that they pair with the
-requests and allocations in mace_open(). It also allocates the rings and
-disables PSC DMA before requesting the IRQs, and reworks the mace_open()
-error unwinding. The TX queue is now started in mace_open() and stopped in
-mace_close().
+This commit calls st_nci_se_deinit() from st_nci_remove(), between
+nci_unregister_device() and nci_free_device(). It also makes
+st_nci_se_deinit() shut down bwi_timer and se_active_timer unconditionally
+with timer_shutdown_sync(). The aim is to stop either timer from firing
+after ndev and info have been freed.
 
-> diff --git a/drivers/net/ethernet/apple/macmace.c b/drivers/net/ethernet/apple/macmace.c
-> index 8989506e62482..b8d46da2af45c 100644
-> --- a/drivers/net/ethernet/apple/macmace.c
-> +++ b/drivers/net/ethernet/apple/macmace.c
-> @@ -369,36 +369,38 @@ static int mace_open(struct net_device *dev)
-
-[ ... ]
-
->  	/* Allocate the DMA ring buffers */
-> -
->  	mp->tx_ring = dma_alloc_coherent(mp->device,
->  					 N_TX_RING * MACE_BUFF_SIZE,
->  					 &mp->tx_ring_phys, GFP_KERNEL);
+> diff --git a/drivers/nfc/st-nci/core.c b/drivers/nfc/st-nci/core.c
+> index 1ad3275e6c14e..f535c8ecc3ff4 100644
+> --- a/drivers/nfc/st-nci/core.c
+> +++ b/drivers/nfc/st-nci/core.c
+> @@ -166,6 +166,7 @@ void st_nci_remove(struct nci_dev *ndev)
+>  	ndlc_close(info->ndlc);
+>  
+>  	nci_unregister_device(ndev);
+> +	st_nci_se_deinit(ndev);
 
 [Severity: High]
-This is a pre-existing issue, but can mace_xmit_start() in macmace.c write
-past the end of this 2048-byte tx_ring buffer?
+Can bwi_timer still expire while nci_unregister_device() is tearing down the
+resources its callback uses?
 
-It copies skb->len bytes without checking the length:
+The timer stays live until ndlc_close() and nci_unregister_device() have both
+returned. If an SE_IO request or ST_NCI_EVT_WTX_REQUEST armed it shortly
+before removal, this can happen:
 
-	skb_copy_from_linear_data(skb, mp->tx_ring, skb->len);
+CPU0
+st_nci_remove()
+  nci_unregister_device()
+    destroy_workqueue(ndev->tx_wq);
+    list_del(&conn_info->list);
+    nfc_remove_device()
+      device_del()
+        devres_release_all(dev);    <- frees conn_info
 
-An AF_PACKET socket using PACKET_VNET_HDR with a non-zero gso_type skips
-both MTU checks in packet_snd() (net/packet/af_packet.c):
+CPU1 (timer softirq)
+st_nci_se_wt_timeout()
+  nci_hci_send_event()
+    nci_hci_send_data()
+      conn_info = ndev->hci_dev->conn_info;
+      conn_info->max_pkt_payload_len
+      nci_send_data()
+        queue_work(ndev->tx_wq, &ndev->tx_work);
 
-	if (!vnet_hdr.gso_type &&
-	    (len > dev->mtu + reserve + VLAN_HLEN + extra_len))
-		goto out_unlock;
+nci_hci_send_data() in net/nfc/nci/hci.c only checks conn_info for NULL, and
+hci_dev->conn_info is not cleared when devres frees it. Depending on timing,
+the callback could use the freed conn_info, walk conn_info_list while it is
+being emptied without a lock, or queue tx_work on the destroyed tx_wq.
 
-If the supplied gso_size is at least as large as the payload,
-__virtio_net_hdr_to_skb() does not mark the skb as GSO:
+Would it make sense to shut down bwi_timer before ndlc_close() and
+nci_unregister_device()?
 
-	if (skb->len - nh_off > gso_size) {
+Moving the whole st_nci_se_deinit() call earlier doesn't look safe as is.
+st_nci_control_se() relies on se_active_timer to end this wait, which has no
+timeout:
 
-The skb is then never segmented and reaches mace_xmit_start() with its full
-user-supplied length. This path needs CAP_NET_RAW.
+	wait_for_completion_interruptible(&info->se_info.req_completion);
 
-The sibling driver mace.c checks the length against ETH_FRAME_LEN in its
-transmit path. Would a similar check be appropriate here?
-
-> -	if (mp->tx_ring == NULL)
-> -		goto out1;
-> +	if (!mp->tx_ring)
-> +		return -ENOMEM;
->  
->  	mp->rx_ring = dma_alloc_coherent(mp->device,
->  					 N_RX_RING * MACE_BUFF_SIZE,
->  					 &mp->rx_ring_phys, GFP_KERNEL);
+So se_active_timer needs to keep working until nfc_unregister_rfkill() has
+synchronized on device_lock.
 
 [Severity: High]
-This isn't a bug introduced by this patch, but can mace_dma_rx_frame() in
-macmace.c read past the end of an rx_ring slot, and past the end of rx_ring
-itself for the last slot?
+This is a pre-existing issue, but can a new SE_IO request still enter
+st_nci_se_io() while nci_unregister_device() is running?
 
-The length is a 12-bit value taken from the received frame header, and it is
-used as the copy size without a bounds check:
+nfc_unregister_rfkill() sets dev->shutting_down under device_lock, and
+nfc_enable_se() and nfc_disable_se() check it. nfc_se_io() in
+net/nfc/netlink.c does not:
 
-	unsigned int frame_length = mf->rcvcnt + ((frame_status & 0x0F) << 8 );
-	...
-	skb_put_data(skb, mf->data, frame_length);
-
-Each slot is MACE_BUFF_SIZE (2048) bytes, which leaves 2032 bytes for data
-after the 16-byte struct mace_frame header, while frame_length can be as
-large as 4095.
-
-If the hardware reports a count above 2032, the copy continues into the
-neighbouring slots. For the last slot passed in by mace_dma_intr(), it can
-run up to 2063 bytes past the allocation. It has not been confirmed on
-hardware that such counts are reported, but nothing in the driver appears to
-limit them.
-
-Should frame_length be checked against the slot size before the copy?
-
-> -	if (mp->rx_ring == NULL)
-> -		goto out2;
-> +	if (!mp->rx_ring) {
-> +		err = -ENOMEM;
-> +		goto err_free_tx;
-> +	}
->  
-> +	/* reset the chip */
-> +	mace_reset(dev);
-
-[Severity: Medium]
-This is a pre-existing issue, but what happens in mace_open() when the chip
-reset fails?
-
-If SWRST never clears, mace_reset() in macmace.c returns early:
-
-	if (!i) {
-		printk(KERN_ERR "macmace: cannot reset chip!\n");
-		return;
+	if (!device_is_registered(&dev->dev)) {
+		rc = -ENODEV;
+		goto error;
 	}
 
-At that point the interrupts have not been masked, the FIFO and port have not
-been configured, and the station address has not been loaded.
+	if (!dev->dev_up) {
+		rc = -ENODEV;
+		goto error;
+	}
 
-Since mace_reset() returns void, mace_open() goes on to request both IRQs,
-start DMA, enable the MAC, start the TX queue and return 0. __dev_open()
-then marks the device as up.
+nci_close_device() doesn't clear dev_up, and device_is_registered() stays true
+until kobject_del(), which device_del() calls after devres_release_all().
 
-Could mace_reset() return an error, so that mace_open() can unwind through
-the new err_free_rx label?
+With an SE enabled, an NFC_CMD_SE_IO request in that window could reach
+st_nci_se_io()->nci_hci_send_event()->nci_hci_send_data() and use the freed
+conn_info, or call queue_work() on the destroyed tx_wq.
 
-[Severity: Medium]
-This isn't a bug introduced by this patch, but mace_reset() shares the
-__mace_set_address() helper with mace_set_address() in macmace.c. Does
-mace_set_address() pass the wrong pointer to it?
+Should nfc_se_io() also reject the request when dev->shutting_down is set?
 
-mace_reset() passes dev->dev_addr, which is a raw MAC address. The
-ndo_set_mac_address path passes the core's struct sockaddr_storage pointer
-through unchanged:
-
-net/core/dev.c:
-	err = ops->ndo_set_mac_address(dev, ss);
-
-mace_set_address():
-	__mace_set_address(dev, addr);
-
-__mace_set_address():
-	for (i = 0; i < 6; ++i)
-		mb->padr = macaddr[i] = p[i];
-
-The first two bytes copied are then the address family, followed by only the
-first four bytes of the requested address. On big-endian m68k with
-ARPHRD_ETHER, a request for m0:m1:m2:m3:m4:m5 would set 00:01:m0:m1:m2:m3
-and return 0.
-
-Should mace_set_address() pass the address data from the sockaddr instead?
-
->  	mace_dma_off(dev);
->  
-> +	if (request_irq(dev->irq, mace_interrupt, 0, dev->name, dev)) {
-> +		netdev_err(dev, "can't get irq %d\n", dev->irq);
-> +		err = -EAGAIN;
-> +		goto err_free_rx;
-> +	}
-> +	if (request_irq(mp->dma_intr, mace_dma_intr, 0, dev->name, dev)) {
+>  	nci_free_device(ndev);
 
 [Severity: High]
-This is a pre-existing issue, but can the receive error check reached from
-this handler ever be true?
+This isn't a bug introduced by this patch, but can hci_dev->msg_rx_work still
+be pending or running when nci_free_device() is called here?
 
-mace_dma_intr() calls mace_dma_rx_frame() in macmace.c, which does:
+nci_hci_data_received_cb() in net/nfc/nci/hci.c queues it on the system
+workqueue:
 
-	unsigned int frame_status = mf->rcvsts;
+	skb_queue_tail(&ndev->hci_dev->msg_rx_queue, hcp_skb);
+	schedule_work(&ndev->hci_dev->msg_rx_work);
 
-	if (frame_status & (RS_OFLO | RS_CLSN | RS_FRAMERR | RS_FCSERR)) {
+nci_unregister_device() only destroys cmd_wq, rx_wq and tx_wq. Nothing in
+net/nfc/nci cancels or flushes msg_rx_work, and nci_hci_deallocate() is just:
 
-rcvsts is a u8 in struct mace_frame, while mace.h defines these masks in bits
-12-15:
+	kfree(ndev->hci_dev);
 
-	#define RS_OFLO		0x8000
-	#define RS_CLSN		0x4000
-	#define RS_FRAMERR	0x2000
-	#define RS_FCSERR	0x1000
+If an HCI command or event arrives shortly before removal, could
+nci_hci_msg_rx_work() then run on the freed hci_dev, ndev and info?
 
-The result is always zero, so a frame received with a FIFO overflow, late
-collision, framing error or FCS error is passed to netif_rx() as a good
-frame, and the RX error counters are never incremented.
+The separate HCI core calls cancel_work_sync() on its own msg_rx_work. Is the
+same needed here, after rx_wq is drained and before these structures are
+freed?
 
-The same function uses the low nibble of rcvsts as the upper bits of the
-length, which suggests the flags are in bits 4-7 of that byte. Should the
-status be shifted, or combined with rcvcnt, before it is tested?
+>  }
+>  EXPORT_SYMBOL_GPL(st_nci_remove);
 
-> +		netdev_err(dev, "can't get irq %d\n", mp->dma_intr);
-> +		err = -EAGAIN;
-> +		goto err_free_irq;
-> +	}
-> +
+[Severity: High]
+This is a pre-existing issue, but does st_nci_remove() re-arm the ndlc timers
+and work that its caller has just cancelled?
 
-[ ... ]
+ndlc_remove() in drivers/nfc/st-nci/ndlc.c does:
 
-> @@ -413,15 +415,22 @@ static int mace_open(struct net_device *dev)
->  	mb->maccc = ENXMT | ENRCV;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but does promiscuous mode ever
-stay enabled in maccc?
-
-mace_set_multicast() in macmace.c saves maccc, sets PROM only in the
-register, and then writes the saved value back:
-
-	maccc = mb->maccc;
-	mb->maccc &= ~PROM;
-
-	if (dev->flags & IFF_PROMISC) {
-		mb->maccc |= PROM;
+	timer_delete_sync(&ndlc->t1_timer);
+	timer_delete_sync(&ndlc->t2_timer);
 	...
-	mb->maccc = maccc;
+	cancel_work_sync(&ndlc->sm_work);
 
-When IFF_PROMISC is set, the final write clears PROM again. The core then
-considers the interface promiscuous while the chip keeps filtering by station
-address and multicast hash.
+	st_nci_remove(ndlc->ndev);
 
-The sibling driver mace.c updates its software copy of maccc and writes that
-at the end. Could the saved maccc value be updated here in the same way?
+If the device is up at removal, ndlc_close() and nci_close_device() then send
+commands through st_nci_send()->ndlc_send(), which calls:
 
->  	/* enable all interrupts except receive interrupts */
->  	mb->imr = RCVINT;
-> +	netif_start_queue(dev);
->  	return 0;
+	schedule_work(&ndlc->sm_work);
 
-[ ... ]
+llt_ndlc_send_queue() arms t1_timer and t2_timer for each frame written. The
+first ndlc_close() has already disabled the chip interrupt, so no
+acknowledgement can arrive to stop them.
 
-> @@ -433,10 +442,25 @@ static int mace_close(struct net_device *dev)
->  	struct mace_data *mp = netdev_priv(dev);
->  	volatile struct mace *mb = mp->mace;
->  
-> +	netif_stop_queue(dev);
-> +
+Nothing cancels the timers or sm_work again before ndev is freed and devres
+frees ndlc. Can they then run on freed memory?
+
+Could they be shut down after nci_unregister_device() and before
+nci_free_device()?
 
 [Severity: Medium]
-Can a pending MACE interrupt undo this netif_stop_queue()?
+This is also a pre-existing issue, but does ndlc_remove() leak the skbs left
+on ack_pending_q?
 
-In mace_close(), the queue is stopped while mace_interrupt() is still
-registered and the chip's interrupts are still unmasked. If an interrupt
-arrives before the write to mb->imr:
+After st_nci_remove() returns, only two of the three queues are purged:
 
-mace_close()
-  netif_stop_queue(dev);
-      <interrupt>
-      mace_interrupt()
-        if (mp->tx_count)
-                netif_wake_queue(dev);
-  mb->imr = 0xFF;
-  free_irq(dev->irq, dev);
-  ...
-  mp->tx_ring = NULL;
+	skb_queue_purge(&ndlc->rcv_q);
+	skb_queue_purge(&ndlc->send_q);
 
-Nothing stops the queue again after free_irq(), so the device is left closed
-with an awake TX queue and a NULL tx_ring.
+llt_ndlc_send_queue() moves every frame it writes to ack_pending_q, so any
+frame not yet acknowledged at removal is never freed.
 
-On the next open, __dev_open() sets __LINK_STATE_START before it calls
-mace_open(). Could a netpoll or netconsole transmit arriving before tx_ring
-is allocated then do this?
+[Severity: High]
+This isn't a bug introduced by this patch, but what happens if
+devm_request_threaded_irq() fails after ndlc_probe() has succeeded?
 
-__netpoll_send_skb()
-  if (!netif_xmit_stopped(txq))
-    netpoll_start_xmit()
-      mace_xmit_start()
-        skb_copy_from_linear_data(skb, mp->tx_ring, skb->len);
+st_nci_i2c_probe() in drivers/nfc/st-nci/i2c.c only logs the error and returns
+it, and st_nci_spi_probe() in drivers/nfc/st-nci/spi.c does the same:
 
-That would copy into a NULL tx_ring. Before this patch mace_close() did not
-free the rings, so this window looks new.
+	if (r < 0)
+		nfc_err(&client->dev, "Unable to register IRQ handler\n");
 
-Would it work to call netif_stop_queue() again, or move it, after the
-free_irq() calls and before the rings are freed?
+	return r;
 
->  	mb->maccc = 0;		/* disable rx and tx	 */
->  	mb->imr = 0xFF;		/* disable all irqs	 */
->  	mace_dma_off(dev);	/* disable rx and tx dma */
+ndlc_remove() is not called, so st_nci_remove() and st_nci_se_deinit() never
+run. The nfc device stays registered while devres frees info, ndlc and phy.
+
+Would a later NFC_CMD_DEV_UP then reach st_nci_open() and use the freed info?
+
+	if (test_and_set_bit(ST_NCI_RUNNING, &info->flags))
+
+[Severity: Low]
+This is a pre-existing ordering question rather than a confirmed bug, and it
+was not introduced by this patch. Could st_nci_probe() call st_nci_se_init()
+before nci_register_device()?
+
+	r = nci_register_device(ndlc->ndev);
+	...
+	return st_nci_se_init(ndlc->ndev, se_status);
+
+The device is visible to userspace before req_completion, both timers and
+se_status are initialized.
+
+No crash was confirmed from this. The paths that use se_info need a response
+from the chip, and the I2C and SPI probe functions request the interrupt that
+delivers responses only after st_nci_se_init() has returned.
+
+Swapping the order would remove that dependency.
+
+> diff --git a/drivers/nfc/st-nci/se.c b/drivers/nfc/st-nci/se.c
+> index 607ec768eb7b4..8ab18cb23386d 100644
+> --- a/drivers/nfc/st-nci/se.c
+> +++ b/drivers/nfc/st-nci/se.c
+> @@ -751,10 +751,8 @@ void st_nci_se_deinit(struct nci_dev *ndev)
+>  {
+>  	struct st_nci_info *info = nci_get_drvdata(ndev);
 >  
-> +	free_irq(dev->irq, dev);
-> +	free_irq(mp->dma_intr, dev);
-> +	mace_dma_off(dev);
+> -	if (info->se_info.bwi_active)
+> -		timer_delete_sync(&info->se_info.bwi_timer);
+> -	if (info->se_info.se_active)
+> -		timer_delete_sync(&info->se_info.se_active_timer);
+> +	timer_shutdown_sync(&info->se_info.bwi_timer);
 
-[ ... ]
+[Severity: Medium]
+Does this leak the struct se_io_ctx when an SE_IO request is outstanding at
+removal?
+
+nfc_genl_se_io() allocates the context, and st_nci_se_io() stores it in
+info->se_info.cb_context and arms bwi_timer. After that, only se_io_cb()
+frees it.
+
+If the device is removed before a response or timeout, timer_shutdown_sync()
+dequeues the timer without running st_nci_se_wt_timeout(), so this call never
+happens:
+
+	info->se_info.cb(info->se_info.cb_context, NULL, 0, -ETIME);
+
+The context is then never freed, and userspace gets no NFC_CMD_SE_IO
+completion or error.
+
+Should st_nci_se_deinit() complete the outstanding request exactly once? A
+pending timer alone doesn't show that cb_context is still owned, because
+ST_NCI_EVT_WTX_REQUEST can re-arm bwi_timer after the context was consumed.
+
+> +	timer_shutdown_sync(&info->se_info.se_active_timer);
+>  
+>  	info->se_info.se_active = false;
+>  	info->se_info.bwi_active = false;
+
+[Severity: Low]
+This isn't a bug, but is bwi_active still needed?
+
+The check removed from st_nci_se_deinit() was its only reader in st-nci. The
+field is still declared in struct st_nci_se_info in
+drivers/nfc/st-nci/st-nci.h and assigned in several places in se.c, but
+nothing reads it any more.
+
+Could it be removed, or used to track whether an se_io callback is still
+outstanding at deinit?
+
+[Severity: Critical]
+This is a pre-existing issue, but can the secure element or NFC controller
+make the driver call se_info.cb with no request outstanding?
+
+st_nci_hci_apdu_reader_event_received() in drivers/nfc/st-nci/se.c calls it on
+every ST_NCI_EVT_TRANSMIT_DATA:
+
+	timer_delete_sync(&info->se_info.bwi_timer);
+	info->se_info.bwi_active = false;
+	info->se_info.cb(info->se_info.cb_context,
+			 skb->data, skb->len, 0);
+
+st_nci_se_wt_timeout() also calls it on every expiry. Neither function checks
+for a pending request or clears cb and cb_context, while se_io_cb() frees the
+context on every call.
+
+Wouldn't any of these sequences use cb_context after it was freed, and then
+free it again?
+
+  - a response that arrives after st_nci_se_wt_timeout() has already run
+  - two ST_NCI_EVT_TRANSMIT_DATA events for one request
+  - ST_NCI_EVT_WTX_REQUEST after completion, followed by bwi_timer expiring
+
+If no SE_IO was ever issued, cb is NULL and is called anyway.
+
+Could cb and cb_context be claimed and cleared atomically before the callback
+is invoked?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can st_nci_se_wt_timeout()
+sleep in softirq context?
+
+It is a timer_list callback and calls se_info.cb directly. For netlink SE_IO
+requests that is se_io_cb() in net/nfc/netlink.c, which does:
+
+	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
+	...
+	genlmsg_multicast(&nfc_genl_family, msg, 0, 0, GFP_KERNEL);
+
+This path is taken whenever the secure element doesn't answer within
+wt_timeout.
+
+Could the timeout handling move to a work item, as st21nfca does with
+timeout_work?
+
+[Severity: High]
+This is a pre-existing issue in a different driver, but does st21nfca need the
+same change?
+
+st21nfca_se_deinit() in drivers/nfc/st21nfca/se.c still has the conditional
+deletes that this commit message describes as insufficient:
+
+	if (info->se_info.bwi_active)
+		timer_delete_sync(&info->se_info.bwi_timer);
+	if (info->se_info.se_active)
+		timer_delete_sync(&info->se_info.se_active_timer);
+
+st21nfca_se_wt_work() clears bwi_active, and ST21NFCA_EVT_WTX_REQUEST re-arms
+bwi_timer without setting it. A WTX request received after a timeout therefore
+leaves a pending timer that st21nfca_se_deinit() skips.
+
+st21nfca_hci_remove() in drivers/nfc/st21nfca/core.c also runs the deinit
+before unregistering the device:
+
+	st21nfca_se_deinit(hdev);
+	nfc_hci_unregister_device(hdev);
+	nfc_hci_free_device(hdev);
+	kfree(info);
+
+Since timer_delete_sync() doesn't prevent re-arming, an event arriving in
+between could queue the timer again. Can info be freed with bwi_timer still
+pending in either case?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but do the HCI response parsers in
+drivers/nfc/st-nci/se.c trust indexes and lengths supplied by the controller?
+
+In st_nci_hci_load_session(), pipe_info[2] is copied from skb_pipe_list->data
+and used as an index without a bounds check:
+
+	ndev->hci_dev->pipes[pipe_info[2]].gate =
+				st_nci_gates[j].gate;
+	ndev->hci_dev->pipes[pipe_info[2]].host =
+				dm_pipe_info->src_host_id;
+
+pipes[] has NCI_HCI_MAX_PIPES (128) entries. Would a pipe id from 128 to 255
+write past it into the adjacent gate2pipe[] table?
+
+The same function reads a struct st_nci_pipe_info from skb_pipe_info->data
+without checking the skb length.
+
+In st_nci_control_se(), the loop can end with i equal to sk_host_list->len
+when se_idx is not in the list. Does this then read one byte past the received
+data?
+
+	host_id = sk_host_list->data[i];
+
+In st_nci_se_get_bwi(), i can be incremented twice after the loop bound check.
+With i at 32 and both the TA and TB bits set, does this read atr[34] of the
+33-byte atr[] array?
+
+	return info->se_info.atr[i] >> 4;
+
+>  }
+>  EXPORT_SYMBOL(st_nci_se_deinit);
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230071235.1412991-1-0xbeac%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230151556.827283-1-congnt264%40gmail.com
