@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762281;
-	b=SkHimXM3369QktO/ODmc4pEsQWCeFyuYyJNvdWq3MU3TAA0PY0ima6l+XaglY+w+hPxh
-	 2jyZG4DLGwiwqmlh1VW9VLVOwHQZKRfKUs+q/t3BNoXG0VzgqVuf6TIV1oaCPsWG8oXfy
-	 tNff9g76XblFLv2HbVqyS2XOxUKW5cAt+T+p09hx+cSiIUlz2ALr4H27XZzqt0oKrNmsS
-	 QM60p8LS/ZGvnY41km6SU+LOVp1HP5P2i8S7rHfocCdp52gdJsJpgyV/KHeHLmcy9K+Ir
-	 GQqLUw71dCXyiUOaKeoKpi0f/MHhmVmFUcwOuuFAiQx1i+5yHsjeSBViYvsyaZpKGTQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762281;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798762286;
+	b=W/f54EiHZ/+iJeYZEa7N+GQI/PwdmoEQOE+WmNKPhfgO0ngMQyRjpwl32fC/l0aDoh3T
+	 caPiwZ0a+7peoHA9av9SraO/hF9oC2VAkeHTlBj5E6UTp8JPyG7cLQn62Nd+Lu3esT3XQ
+	 dTpPsfId5SYGQxQs98dKM+DBBLtsVCwiAZC2M7yNGU01zLZ2+8mIqUQxf66F/FwnGpEWH
+	 CWiTDXAdJFavv6KWhNIAVlwpEisA9ooEoTG3VIxmBiH5mIpPlXIePfSnjUy3sTBxnKnd/
+	 ije/y65YElSr4cdeIZFGDKeN3rHK46XJjDLmuzXhNDLJ4zqIOuRTInck+5TeqNZ/IHQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762286;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=w8qJJUdw5yYr7dNurkn2c7DIbmlGAE/8WrZbF6EEWbk=;
-	b=cWLA9+FBDXNE7dRQGGvI77zi1hODuM/BliQ7RTIDEtQ3l+H+PxEDbOGPfzsTCDAI9lej
-	 HB2SE+beOuEpI/5gGyHMrbMKfBFCYJh7HJRRtH97znCH9kRF27GNAggBhTbd4n82l6+9F
-	 ix+KFPqH3KWb4fu+obgzeXdnRo8F/QUzYXWV3l3aNibxbf58ZijWRcdHqKa9OFlmqD0ed
-	 i1KRpvAoCHd/KCLrje8oV8hWAW52umlmca9MSbyHM+gHzFeaH+o2K6SbLUoLmijFQjQr6
-	 6F86qEcrYUIPhMHR7mY8DMp/OTTimb3UNVnHTHMPHAB1GMWDe2+gctPvtiQYo7Xha8Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mv0lVUU7;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=/bG2jbK32nGI7qT5ZLqh9Xt226pTmSrn37TD6hWT02A=;
+	b=UibGcrQYbXicqjuRXZjQES2iAqE8Gs+o/jEAoUlynJy/3wFeZEp3SZyjCO3GGg810vwz
+	 FKGlFwL4YrBJOMhAIsJOvj3D5x/YiB9J8bKXoVu3n9a9rC4PB2yn91HcNAAMGXlXCVToB
+	 xR3g18F0qu/Sa94lxqyMfWmMCapzWpXwbGrzrQJMF9bJA9xdmSB7QVvk7a+5+C/GPwnDp
+	 FMmmYhzVX1u73md3tvN0pfhGxJNQr51514xfuQl+pSxOgTWhiSvu2Gjyr7P6o7lJ8o8R9
+	 /JV9CzInzHJJTaKYo9RmJvXyjDlmNqtkAwgfOPzOTPiP46ceoH4hbMGFFq7LwtS0gUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flashbots.net;
+	spf=pass smtp.mailfrom=flashbots.net;
+	dkim=pass header.d=flashbots.net header.i=@flashbots.net header.a=rsa-sha256 header.s=google header.b="I/N+YhOK";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0EA6606A697
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:11:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0EA6606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DA5606A69D
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4DA5606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=flashbots.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flashbots.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mv0lVUU7
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bc6a363646so2120963a91.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:11:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=flashbots.net header.i=@flashbots.net header.a=rsa-sha256 header.s=google header.b=I/N+YhOK
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-8661bde0190so5954297a34.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:11:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798762285; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PCFw2BthvwSSM7IT3LAXZlYRgqt0Vyk7GJhowtSyu9CfP3nDXTPKS86bQL/julJmjj
+         BVfFTSSdCpHKfcu6nJdKPeh89vmynK/SRErz1gPVliFutlYEcvny8mMr5r7CC5vs/prm
+         38+J9gH4hXy7amabJ+NM8c7Qr0xh3gM2ncZwQ7/4pEA9t4e/Er07z7gIohlS9e+Iuq/R
+         IPnrRExjRlOJoG9KlcfuJ4bUCiN44gcgb2pld3XoyO+ITgblMZkTbmxtfwiT+Ym6OZLI
+         lYPkLs3oIOWQDnmp4XApTvIgKt5irvpsHZyyngcuU2Ma+7P7+pK+55r0npCdk2A7y9Ge
+         OBjA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=/bG2jbK32nGI7qT5ZLqh9Xt226pTmSrn37TD6hWT02A=;
+        fh=wmMx+4ayrHVVN6qVYizDxWEwwfu2LLdi2gr0kvmqXKg=;
+        b=oTGAyy2OCsBHCkeWJkYcM5gE7jSayEbrKrSHdNmgWg9IVCWbJTeer9fyeIBGcmvvEe
+         n3RO7T55F8KFBXsyanxmzUyNrXtShJXGo3TVjldRO0ChHKLUCFitt3YP2rw/N5bz6Wfa
+         7nRzzH/Hx4tZH/arR07p9Ud6sbPFS+Dd2oWtIqN21aVQAufefMUpqWsk0vdDDZFmCkoS
+         +dtVdfHw8etPDX2eCotVceKwdXM/Gbp/PIxc88V8rhxhHtMaf8o9q6SRZa+ScZdXLWQ2
+         eZ4LD4eLAyeGM5IewR2nSq55VQ+5aZOz3Q0prUunRuA11cAa09EUGP0QSWC/e1xbGCw8
+         HILQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762279; x=1799367079; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w8qJJUdw5yYr7dNurkn2c7DIbmlGAE/8WrZbF6EEWbk=;
-        b=Mv0lVUU7lZjJzirnrok4i0KXbWinZgf48I9g+ApT3Evxr2b4Q+4O6prOfvU7mlYIAo
-         N7PxD+nDyNYGdJ5dlxEEhHpIPysH2zPuONPomYCg0O3LbVkVewTwPA24Jz22U6GNqKvd
-         WDtJLwlY5Hmam6NDIHufZfOIA89gTEU4rzfzo/NH23biHf+rffRJDuRJZJ14fV+bo4a8
-         b1WQdc0t8UE+3qCbxyFRDh6fcYaNe8qDoV/jN/N8Q3I1Koc8p5toURuRmkw3ECheskpo
-         F+H/e9k2YGfapyBse0RJb2dsF0UbaXrpEwDAtsPOJR8ePDVnJc2WFYyFhzEPzYQ6HkaY
-         Ggwg==
+        d=flashbots.net; s=google; t=1798762285; x=1799367085; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/bG2jbK32nGI7qT5ZLqh9Xt226pTmSrn37TD6hWT02A=;
+        b=I/N+YhOKh6jPyr1UJDIrvuvEIkh4cApaxkQ8L9ipfRK4eGtVAgjLZWlW954rhUQP08
+         5v44dEbpTc6l7vL/CLsQZDq9uWVB6fpyqdP6CQGklB9fl/DycOCTdd/cDBkbi59yukz0
+         0jpAt5aWt/hfRdocTbE376Af/Xux3XhxCBr5KL8UU21gtStfhY0WTkWnZ1HIY3YHzEP9
+         JAwg+2OpvXjAHE6tc//5lmrk/a0do8FiW33ZY9xJUECbFDL8IZSsSjNcz5ox9s5q/Rr3
+         Bhrn7C+SOP+BQaHCRPIJztdYkDnAlAKrS108L9lcdQmqafWKZJoFB+vcjVSv+Xyijr4k
+         3SQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762279; x=1799367079;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w8qJJUdw5yYr7dNurkn2c7DIbmlGAE/8WrZbF6EEWbk=;
-        b=UB7tl70l0vliuGXwOoX7SaC25o6z3kEkPo/YpNnmPrb6A50Ppgbqx7HMP98G0i5oy3
-         riIzntJ6duAshyc8s6os2KYtJuuzCcj0QaoGb1cSVW/DwZMboc97btqZFuniZZya3MLt
-         fXnEFRLGmdYfX31gs48hfo/cKXXV2JCmnlMwAcNpQLPn2FgEuJJ4p1WZrouPUdwU58dh
-         Hap4jMkPqe8MNo0zovBRCUCp5LN6urYR3HqUDASXdttK1yvJ2JrKTE8+1i7EoPBXHKIY
-         KhlHv8ZLvNAD81VRCV32dEMivUaJUH/9a/EfamcYqHfm7IGTWw9md1YfUr9lRfy8/lZK
-         unuQ==
-X-Forwarded-Encrypted: i=1; AL+hErEr+AMCfMOfU+qWu0+++RahvmVI4CmvtrX3TQlKwbElCoUXAc8gpVyBaXEDXEgd+oF+v48aaI4IKXS+V4I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uElcWjBg8+Vkazet1+CqjtVYLM1W53khZ3Srm8dlFEbq3LCiVsd
-	IoKQa01DTMDVed8iE+2ib27xSMrJitkgQCugqZ7RU2keQ1S88Q+TbYPmTgDEsqGZ49w=
-X-Gm-Gg: AZFdTZfte6xU580H98aibTruO9Vf8PoymwuXxnx+p8UkJxDcRPP8mpj8xmn0htD4L8Q
-	UljLZ2moZl/M/46qDwn0wVqeG6dI29ABAw+M+CgkDywdQ016tUUcPgsMRGkF2v3zB7XuI2eWSow
-	OxbiN/w4505WzgH67eGXru1iwsO/J4EFGV+p0JUWKLai2EK5R8zwOINH6rospLFq9HIgFfVUQoP
-	Sf70MRWyuz5qmxhbH5VaMcTaekkO904FdASddHcKPLt1eL1gY/PidbSsFKSse/JHdGNnAyQ9UCC
-	P7+pl+XY4H6lGLO9wpMAGPAIAizavrIu8JAqJjCwaPupyftsdhbIrCksP0nt9de9+zJPlzD5dZ7
-	XeXdHUA5NWkmyiZ2RDZWY9b809VuN9zeNe5RCTr+l4Z/sjhM2hO5TDvBpWMHVSLMNjhBfe6tfbQ
-	OVqZjHMlgV08MzkoNNqtV9HeX1UcUlZq5varfdwDi66JJJceYBfe3iBRjB1KADqugLHHty+z0kB
-	6ya72W0B5mutqRYCWipLgCwuyQEUXAAqgpX/dO1nIlXjTmgYg93OGjOp4LZI6osM1JNDkhAY+cL
-	+plDD/gzPxxl5Tnvhl85x9ZpwIA4T/sVJYHeGs5CSE3uUedKxWSadtogHOKAK65jOPXG/RfmAqm
-	12GROgz5QoXDdQ6MvFHcgzqLVo1vpMlUb3gWkttgVTJ2d9DhmHhV6jubv
-X-Received: by 2002:a17:90b:442c:b0:3b9:4813:a6ef with SMTP id 98e67ed59e1d1-3bbbaeb57a5mr23911308a91.6.1798762279119;
-        Thu, 31 Dec 2026 16:11:19 -0800 (PST)
-Received: from localhost.localdomain ([71.18.96.12])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm68160449a91.10.2026.12.31.16.11.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 31 Dec 2026 16:11:17 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	ntfs3@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <yifan.feng@bytedance.com>
-Subject: [PATCH] fs/ntfs3: accept the removed prealloc mount option again
-Date: Thu, 31 Dec 2026 16:11:13 -0800
-Message-Id: <20270101001113.18577-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+        d=1e100.net; s=20260707; t=1798762285; x=1799367085;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/bG2jbK32nGI7qT5ZLqh9Xt226pTmSrn37TD6hWT02A=;
+        b=zoo617BpfO0WfFOJnaetDx2uLRrATb179Tb87IAl5shllkMpHMCfkBt0nN77xsf4OU
+         wGPHIGRQtgP3VpsbjabFRRATgEYEIjysBFEymWucMOR1KntoRW2pFr4qAEurCeKxy1pU
+         dIWq8M2Re89fvYAtUwrH0VYzIRGS1BSCT3a5raBxVBWMOzEJrbde8EcAGIVKcF74Px3A
+         BU0ldDWuL3z4iVeWYuvFATZLR3RaxkfrkdlqneJy28HDc2nJ0VM30y6T561rp1oBV++p
+         ulno0O3gRKpYlL4gL8QaFTZObXnF6QIP6zgqYqavucBiSQfr1OgVzEHJTVXGje1lzGSD
+         EBRA==
+X-Forwarded-Encrypted: i=1; AL+hErG4hUzVC6xrWd0FP4Aebp8yBjIcSNNW2r7iCAxTtlBmTaHruyGyeGyuzEaK/dLxdgWl2OKACqp9kiQ1cY8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJh6cUpePVQByLOCzbUxFDW+3ZLMKkc7L4MSvpt0GFb+p7TXwl
+	wBNhShvI/+UiPnllZwikQXAf9l4xZH18zbDqwYR+n4Pr4oIaoy+LgTysEPG8jgygrfmEeZ9i1CQ
+	3pKiXNnF+pRDqwMFYIT7erxOE4CHDpUlTMyQpWzBGbw==
+X-Gm-Gg: AZFdTZftaFTaKasoyxbp3BUCvIKfjZKXntEmn19Urv+zm5izrun3tReGK5cp1mcwi3u
+	4fmX1VZxdPOqIuUQRHGxvumqRgtbsCPTNofUkYBieogmN2wFK6a3ELakM+K9MGuLelxRj8BjN2X
+	U8ATFl623XDSJwAaluLWI9mHwTz6HGtXXGkTrzqe1VkLIbhNnJFCuw6RHJzDe4bX8e5LIK7rhBC
+	FRg9X0A1nldnH1MoGxfNIC4LYTTiVp5KhbzVzhrRzlMrU6tx7kGFA+BkjF0y/O6tCQxTmLCq/dF
+	l3PyCgd2eeHIzODLthvAgewX8nnTril2BNXLsYwdhJFm9kH982dci5YVjuPyVgLupSgfbM8DXGE
+	oHNmHOL7VZiQOcIELHTRsDR1mB53xLRWer1XoH4Oybb+DD4zDNAkRURrCgoCxlmeDjJFSi141d+
+	+gJPFDrO4ytAQNcZmuZ/NFtDuxQsMNAJQvsEWC5Ys0M0dQsOppKHYlPRzJoAMO/vc9n83io5lxb
+	QUGHAu/efNgurqORBEStfFf1kXcclAyUk7qBa8SsgRt+DRICiihej6iZ0mTACPyeVwcCskcDNFN
+X-Received: by 2002:a05:6808:c1a6:b0:598:566e:36bc with SMTP id
+ 5614622812f47-598566e393fmr5356740b6e.9.1798762284801; Thu, 31 Dec 2026
+ 16:11:24 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,94 +105,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261125-tdx-guest-quote-poll-v4-0-d89f26854b88@flashbots.net> <ayyZYWl65tBm0lht@intel.com>
+In-Reply-To: <ayyZYWl65tBm0lht@intel.com>
+From: Moe Mahhouk <moe@flashbots.net>
+Date: Fri, 1 Jan 2027 00:11:13 +0000
+X-Gm-Features: Aa3M54oaweYH9FqdGZu1XnvAD-vK8rDKPaDHGyPLmuwAQRxkY7y1Gqk_Q1EDwwg
+Message-ID: <CAKV3HMO+LCZQCRash+HY9R6c9fKFDRdmjeRr02h79bwPq9LqoQ@mail.gmail.com>
+Subject: =?UTF-8?Q?Re=3A_=5B=F0=9F=9A=A8ext=5D_Re=3A_=5BPATCH_v4_0=2F2=5D_virt=3A_tdx=2Dguest=3A_Fi?=
+	=?UTF-8?Q?x_and_speed_up_the_wait_for_a_Quote?=
+To: Peter Fang <peter.fang@intel.com>
+Cc: Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Erdem Aktas <erdemaktas@google.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, Dan Williams <djbw@kernel.org>, 
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, 
+	Xiaoyao Li <xiaoyao.li@intel.com>, Jun Miao <jun.miao@intel.com>, x86@kernel.org, 
+	linux-coco@lists.linux.dev, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Yifan Feng <yifan.feng@bytedance.com>
+On Wed, 2026-12-23 at 20:02 -0800, Peter Fang wrote:
+> This sentence is imprecise, as previously pointed out by Xiaoyao [1].
 
-Commit 9dfe4fa51199 ("fs/ntfs3: remove the prealloc mount option")
-took "prealloc" out of the option table, so a mount that names it now
-fails with "Unknown parameter 'prealloc'".
+You are right. I told Xiaoyao I would fix this in v4 and I did not do it
+properly. v5 will say:
 
-The option has been documented since v5.15. From v6.19 to v7.4 it was
-on by default and ntfs_show_options() printed it for every mount that
-did not switch it off, so an /etc/fstab line written from /proc/mounts
-names it, and since v7.0 "prealloc=0" was the way to switch it off.
-Such a volume no longer mounts after a kernel update.
+  The driver checks if a TDX Quote is ready immediately after the
+  request, and then once per second. If the Quote is not ready at the
+  first check, the request takes at least one second.
 
-Accept "prealloc" and "prealloc=<bool>" as deprecated options that do
-nothing, as exfat and fat do for the options they removed.
+> This talks about a different series but does not mention what this
+> series does (the fixed 10ms approach). It is only mentioned in the
+> changelog. And IMO it'd be great to see a comparison of these two
+> series and reasons why this one is preferred.
 
-Fixes: 9dfe4fa51199 ("fs/ntfs3: remove the prealloc mount option")
-Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
----
-On the ntfs3 tree, master (1d02cfd37283); it also applies to Linus's
-tree (60033c8dd82d). Tested in QEMU on x86-64 with an empty NTFS volume
-on four kernels: the commit before the removal, the tree as it is, with
-this patch, and with this patch plus KASAN, lockdep and
-VALIDATE_FS_PARSER. 42 steps: mount(2), fsconfig() and remount with
-"prealloc", "prealloc=<bool>" and forms that were never valid; "mount
--a" with an fstab line that holds the options the kernel before the
-removal printed (uid=0,gid=0,acl,iocharset=utf8,prealloc); a file
-written under the option. Right: 42 before the removal, 15 on the tree,
-42 with this patch. The other options of the table give the same result
-with and without the patch. No KASAN or lockdep report.
-Each use of the option now logs "ntfs3: Deprecated parameter
-'prealloc'". Not brought back: "noprealloc", which v7.0 stopped
-accepting.
-Found and written with the help of an AI coding assistant.
+I will add this comparison to the v5 cover letter:
 
- Documentation/filesystems/ntfs3.rst | 4 +---
- fs/ntfs3/super.c                    | 6 ++++++
- 2 files changed, 7 insertions(+), 3 deletions(-)
+  Jun Miao's patch [1] fixes the same delay. It polls every 2 ms and
+  lowers the timeout from 30 s to 1 s. This series polls every 10 ms
+  and keeps the 30 s timeout.
 
-diff --git a/Documentation/filesystems/ntfs3.rst b/Documentation/filesystems/ntfs3.rst
-index d230311c0877..4151ba85cedd 100644
---- a/Documentation/filesystems/ntfs3.rst
-+++ b/Documentation/filesystems/ntfs3.rst
-@@ -100,9 +100,7 @@ this table marked with no it means default is without **no**.
-        NTFS partition. By default, all meta-files are hidden.
- 
-    * - prealloc
--     - Preallocate space for files excessively when file size is increasing on
--       writes. Decreases fragmentation in case of parallel write operations to
--       different files.
-+     - Deprecated. Accepted for compatibility and ignored.
- 
-    * - acl
-      - Support POSIX ACLs (Access Control Lists). Effective if supported by
-diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
-index 506409d12742..c684f0f0827a 100644
---- a/fs/ntfs3/super.c
-+++ b/fs/ntfs3/super.c
-@@ -276,6 +276,7 @@ enum Opt {
- 	Opt_acl,
- 	Opt_acl_bool,
- 	Opt_iocharset,
-+	Opt_prealloc,
- 	Opt_nocase,
- 	Opt_delalloc,
- 	Opt_delalloc_bool,
-@@ -305,6 +306,9 @@ static const struct fs_parameter_spec ntfs_fs_parameters[] = {
- 	fsparam_flag("acl",		Opt_acl),
- 	fsparam_bool("acl",		Opt_acl_bool),
- 	fsparam_string("iocharset",	Opt_iocharset),
-+	__fsparam(NULL, "prealloc",	Opt_prealloc, fs_param_deprecated, NULL),
-+	__fsparam(fs_param_is_bool, "prealloc", Opt_prealloc,
-+		  fs_param_deprecated, NULL),
- 	fsparam_flag("nocase",		Opt_nocase),
- 	fsparam_flag("delalloc",	Opt_delalloc),
- 	fsparam_bool("delalloc",	Opt_delalloc_bool),
-@@ -432,6 +436,8 @@ static int ntfs_fs_parse_param(struct fs_context *fc,
- 		opts->nls_name = param->string;
- 		param->string = NULL;
- 		break;
-+	case Opt_prealloc:
-+		break;
- 	case Opt_nocase:
- 		opts->nocase = 1;
- 		break;
+  - Polling every 2 ms returns a fast Quote sooner. Polling every 10 ms
+    wakes the guest less often. Rick agreed to 10 ms in the v3
+    discussion.
+  - With a 1 s timeout, every Quote that takes longer than 1 s fails.
+    Rick expects Quote times to change, so this series keeps 30 s.
+  - Patch 1 fixes the timeout check separately, so that it can be
+    backported to stable.
 
-base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
--- 
-2.39.3 (Apple Git-146)
-
+Thanks for the review.
