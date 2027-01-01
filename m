@@ -1,88 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798763009;
-	b=SEVnwSV15fDyULg2oZ8eknKIZJO5g+qDK9Fasy/2bpQDuo7JiUAKvXo00rKuseKL8rMC
-	 HCJjrSXKA5fStapHCOkn34s8l8muQ2Gt11sxZsZaQZAL+YgWvyRykw02peTiguND3T5R8
-	 30QjYsz1WO9/4hVyQ0eOC6Uv4yCaYCLpNS5yYx4EDNk1YrM4+qsTO4X2HodubYiXD6+TJ
-	 kbkzVEV+84hsOQVjc+djfPs/LK3k9iMCe9xYgNMbU199hSmHDTC/BoqfrWeETlYjKpXY/
-	 8EMH6are/ivOv27b4MJ0aJGdh77nn9+jVoeLnCac8TRaJpAiD1Qz1w+h2emy1WPvwrw==
+	t=1798763166;
+	b=ox0u+y3PBMWQVAOJAY0nIGYsfJ4od7VgfK9yw7SMUqG4sfMSIfuKTiQ6vrCBgjJypwHj
+	 Z9xTDCkuctBFjlvcdv2H+bYYe+czaNeMLKX+crDG4jUmxKG1h6UqY6Uf6hdo+I0OBKRLH
+	 4othaE7sE4Lnkffis0EB/RS+MybrYpE72Qo0DbzH/C0JMveZB1eif2XQOO7CxQoEXQuIW
+	 EZykVBxVIvonqXYUlrYBVl+jFdkw1znF4AqsSrcASarhrAuFfwETeUyhkZPL1biSZccp8
+	 QuZuJxGnNCASFJo25VNFvqmFWDrbOv5PUFXh4lt9Rsk7FIzpQZaM0jAijVzH7qCtfTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798763009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798763166;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=BPfjbhu5JmTm5sa1OETgspCkV9k6EmadtjwY+fRXjQs=;
-	b=Lrv+S0FbdukgN3Cl/ck5i8/b4UBDHSZP7i9gWpnypa5H4zGOAbFG2X2rkK2iYYtvx7gz
-	 Ctfn5m3e5ci/WTaafL6Git1tHWM5p4wX1Jw87byJa9XhyhK7pZmrW1O+8fayQ0DBM61ak
-	 L+wZ8zMUKHBf9lcBwVqW3XjccsepHKK6kxVS4PXiRp6WCyun+crPylY5KkwDLUJ33WNpR
-	 fsf0ajpX5guYoT0fyi0lI68PZoI7OjDmdDPBrsISCx3fidL/dXyCP3YTncStYYZDu7J/r
-	 12aD1FwVBuZAh8OE2e0UtrCqyRgqu7VsnInCCMgD33Kfw+rp+0lzh3T6MDMU+lttF+g==
+	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tt9IefM4tIyt0rYzfETf6dSET06kpBL+hK0Y7ldd6uo=;
+	b=qmqQ+P3/rp8fk49RHOpOFI48z844KIbwtbWAKLt1McwtMazLMz17OaRGF0KV77VDO9/c
+	 oQFg2Bl7EQClr8/5tJbOAezYTlGdGm3+0dSQwwlxhZxacl65ED5LqMGRonbM/+X4ymKdS
+	 y+n+xi/spwopifUDhxkEZziYAwOLIGJsfqpiT7fDgU0nKR1gmflLvxkCQp7E/a5WJrWdo
+	 4OY28OkZJzx5XcyMzvspJMHkbxkDq6f0RFj4m3zLpxCe/IlCLccPkdFhyP+5qtqLGLMe5
+	 LodDijyAWQo0k1rcs26UOYFMhkyFY4a4q9qw2dVIdgAVxtaogKqu1HbY+HAM57U2kLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFcVEWEy;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HtkqPsXe;
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBD8606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:23:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DBD8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B96AF606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B96AF606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFcVEWEy
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so4685771f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:23:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HtkqPsXe
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-924a08243a5so55906176d6.1
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:26:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798763007; x=1799367807; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=BPfjbhu5JmTm5sa1OETgspCkV9k6EmadtjwY+fRXjQs=;
-        b=VFcVEWEyy64f6Z1yjqNTSfAICijh7YDM/apwIsnxdIQMQQ2Zt/JmRpSPy76JJ3FR4S
-         z/Xl73ti4JKWgAgIefMotAXMu1ttChPZ0n6fzTW9cD6kE4xfU7LGDg4GIKeZUORqZG4D
-         nb2dH7TG2e0LNHFNdZsKe4A5ELcKEhYDe/ShK8rbbKNE0y7xVPHPeZGNuXcNOYj9C3ch
-         Ee2PKbaEbMPEE4Sp4UKfBYoGBeZeSPN2uukCNKlWcu3PPK3z8JkCY1QM5tcrM3u+0apO
-         kxOp4mH4twCCBOX2k4E9mXzUzQCJmrtxQ+JVXOfnMeJpnlCOatXogLjrH3U60gMSowOi
-         v52w==
+        d=gmail.com; s=20260707; t=1798763164; x=1799367964; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tt9IefM4tIyt0rYzfETf6dSET06kpBL+hK0Y7ldd6uo=;
+        b=HtkqPsXe37AZx8EoIfAFnsGWYrF5ECJnJwsNEGaHBCx/TdDBxACUGFCvUGo89e+ZLS
+         IIv5bVkCab8UcYEqYOGjfvEqxa75Htp5M4R5TeP11WUEi4/HwtO/iTCXFSblbZJbZH0p
+         Hwwd+itmixHaDW5oLyW1KjA3ASLiLkamIyoeKeHvtxgrCZ69883HrbRz1Vx6sEgewQDs
+         phxER7bP05rBozax73lCrJ3+2pQNwYK9H7ZOqdB7/oOMwDkYR47R1K7+zjZV5qFWRoRl
+         DItwzviFk8nGAL+tkZBdgIWbFcUWAbOBCS1rXfvwtjHItS4mhwZ+OiiFr3EOx7SUCUGv
+         UQlQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798763007; x=1799367807;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=BPfjbhu5JmTm5sa1OETgspCkV9k6EmadtjwY+fRXjQs=;
-        b=K+Etnenyp/Ezq31M13P/ivRoeHV2ZX/pWNyG+vsD7++mZiuMfpXlImwIN9PRCpbJuy
-         MJI9ocu1Ck+D+LLju14E3HwhDfoL4McAgP4PLOr+xHPqWgZN2QvWrcnuTvYBko9Iq3Q6
-         xrirWdfghcKlaQUaOOTg6EN1gMswdEEaMfML+DLP7S8k91M9WGSRRzlGHUehlNLO92U3
-         VeXwSGdXLjzMotCb2YEHyQLFNTULMwnVZZD0kOHBcahga4cA11tz2rvrSOPrebRnmjIN
-         zY6H/D/v5St1cNbPWL221cXbRaKXxIRrBWzX1C+ydv6sz8MNgPwp8gpYM0uLOeud8qmU
-         oxUg==
-X-Forwarded-Encrypted: i=1; AL+hErFifuxLTbQrJCfcc1jUCmQp9rySDAXJwRmZdfMyPoJxoi1s3SAxXViPnHuaoZRL2CireVYRoTEnGA4RXCg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHILIeLN2+gyfxUdv1W9zeF6B1yoDjBVEB8GBa21aBTN4jmzulu
-	pHEOR8LSMhRAlgLy28oyu57pVYZp3D5D1SWLvShpHZ2x7v3ek+uAndYl
-X-Gm-Gg: AZFdTZfou1785fPiZhUCg7SZl0vwMxUVcIG3IQXtr40p5MHGOFqnr1p1taKbAnzab8F
-	JBkHSHzJUg9VjVNYsoTFpWBo+xa9R2qXwG4b3i72Tc22ZUC1MM38NXpy+h2ndKc89GpGKEyXx18
-	+MMCcMBcis0F9JHsJUe8L1s9Hrf5eZ89+MX95nTHr8VIqfP5sGOAF46CVe0zyHIjC+63fbJYfXM
-	NHX+KLBfuDK9C01+uDZGaJ/IiGbxAjKA+PWIwhz81VYZtQpkpWqt5uukx7SSGO+wFRGVyvKPT0I
-	d/2NQMQNGaDTSar9JNWD5YCvt0P2owHv93dSUGOIpWu14fOPXoZlmElUrx/OoXfpuI35Mkuyt7G
-	mtquWSfcDmnJ7zL0u0MeG404wpyJ7/zJK8tqDtRcWRL6l6q2DOx0P0IvTLjCWexbpt3gZ9vKUk/
-	rRibqKWLu23TcXHrr88XQZr8D7G0XEM6q7fkUgdg9QOLkOdGEqZbriRQNuRRYGuR4Ax2buajy7r
-	GqUOMMV0psOPfIBdBXScjOUZrPsi45qjFawWifyMutlqc4okIlYa+eBp8b00jVV6CZqMGXPKDtH
-	n/o+axulDAxGZ07uruaY/z2+fx4MWdxgehkD91ZJq2X/mGAzQRWbvI9bYA==
-X-Received: by 2002:a05:6000:430e:b0:4ee:223e:c7eb with SMTP id ffacd0b85a97d-4effbcc6e93mr39698583f8f.23.1798763007465;
-        Thu, 31 Dec 2026 16:23:27 -0800 (PST)
-Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effb00e476sm58941724f8f.41.2026.12.31.16.23.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:23:27 -0800 (PST)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:23:20 +0300
-Subject: [PATCH] smb: client: fail SMB1 writes that report more bytes than
- were sent
+        d=1e100.net; s=20260707; t=1798763164; x=1799367964;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tt9IefM4tIyt0rYzfETf6dSET06kpBL+hK0Y7ldd6uo=;
+        b=vw704jef0SAzU1IBZ7mEIClN0LJ9OhSaB0M4kaXQcYqvvZfi1sQF7LNjznE9nUhzIv
+         jxo899JY1BryWsHhPvJJOeQA7Mv3vSGcAdUnAvgpZePS05gBbLXjdWMPnBvqN3p9Rxdr
+         IrI5q0ysere3+NTIZOSo8fqbmx6ybDGGm45ZQIOlQjo+rpl27tRxsM3sFx0XOczMBKG/
+         HWMTxElZbyKXIOJIrZ7bgOKv0dBtSrmGJRHhZZyesoewsirAq5fh9Qda8qGmp+UZ/WCm
+         Ii5A9wOv3zaqX82OxzxKjUZK9MOiy0nUYZ9XDwgiVVvkixXkHKnv5OTVQYjjSL6mtVhr
+         Kj+A==
+X-Forwarded-Encrypted: i=1; AL+hErGzCALuVMyryonlZ4KVfn4YYPqkNmkbWG23xkAYZuVjVljpRbWk62pGPeEXE2O6b5F6PuRbNcnu34/UjA8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGroa3mTrcs+vpIfPf3KEEd2ugnlCf1uI9m7c50GVIPgPIsg8J5
+	FI4uj1317TXOYvtL/Hc8o8jshUCncbZb8Hhy78+vi1seluEBZ/dJlOY+
+X-Gm-Gg: AZFdTZey7XD/BwFYLJeZyquOz3doX8FW3aBAiZI4ydRPCOBqWziRyxtePg8ivuWmO3G
+	T21m3cv0jUt0VqnzhdFyW/04RE/qphucjnNviw/sbU5ecXeAUSzTUv448LlOn33Noy3dnBtsebI
+	s+Cl58rrjoolqlvjZfjhO4WwxZhrz+04Zf/KeGYhUWr9XcOr0ksSQMCs3kAOYCe6DYV7ETTVNi3
+	3yZywAcfVZ/iW18WpQBrEaSKvWAIEEKasVQohVXoTc9miDhE7IIrlnKoDh+rUFC/RJYqtpkDlaa
+	HATJSG9xeZYHCoPCftikIHcROQznXhWLLSVIGUYpOIQohW3mGqUByZueqDw6eDd0aI9atsgfUFP
+	ensD0y6H7QjJ4/22wZth3UrrxSOl3a/m3bSUWMgQH8KkCv9kq/TpnqbihsOVAl/OGhF2JlmlEst
+	dAAe3YusNrrMR8LXogzxzPHOn9ZgSyoy5HM0K3+0N2Y1gL47iLOCvv82JTQzxpQbe6giufL8htn
+	xB6yO8v9BGHWz9MOpfuK4r2vGbFmq40AEupnC4y2YKNvQCg7GTrYxBgyTDW82q1UzGnhCNELfuE
+	7Rx0c8RnsYKi1ApQQADzsEa8A1dnvbRDgscAzmJENV0lTEkL3xpoa02QE//0HShan6sGc9W1DKK
+	tZVhQoNBbuIozPQfx64mfc7Je9WCcmgzsbtqecRKjiES865YEMGYHB3baszdGWGfY9OUlIxYI9z
+	BmKCS1uHKNV7es0T7O6tl3SRIztDLBhsd8YB+DNcrevaDVtiPe0VVd
+X-Received: by 2002:a05:6214:19ec:b0:926:acb2:8919 with SMTP id 6a1803df08f44-926acb2897fmr54572256d6.50.1798763164570;
+        Thu, 31 Dec 2026 16:26:04 -0800 (PST)
+Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92660890250sm182305186d6.7.2026.12.31.16.26.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 16:26:04 -0800 (PST)
+From: Olivier Pinard <olivierpinard92@gmail.com>
+X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
+Message-ID: <110e6dde-ed74-478a-9d8a-41a1aa558ff5@gmail.com>
+Date: Thu, 31 Dec 2026 19:25:32 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,82 +95,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-smb1-write-overlarge-v1-1-f09de1c00fca@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QqCQBCF4VeRuW5h1gLBV4ku3PGoI6YxYxaI7
- 95Wlx+c8+/kMIVTXexk2NR1mTPiqSAZmrlH0DabSi4rjhyD31MML9MVYdlgU2N5c25FEncXBgv
- l68PQ6fuXvd7+9mcaIeu3RcfxAeXKHJ14AAAA
-X-Change-ID: 20270101-smb1-write-overlarge-3dccb0f40e0c
-To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
- Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
- Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798763006; l=2225;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=K9yxph3MvTBcnFxif1FS9AgwNnB+ki/uEby1gSKL6jY=;
- b=Wx8uQPRw8/HxTj+Lktxz5kOfKH49pqa9dXhRDjsGrhWoGzMaZtMYTc3/1DpN7SGPupduIv8NY
- omEU3xpGa0/ANOv6Xez5UIkPTzRKoJosmdgFFLSRx8LhOMeIWhqMma/
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] soc: qcom: smem: map the RPM message RAM as Device memory
+To: Alexandre Rapaille <arapaille@atlr-engineering.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261218-smem-msgram-device-v1-1-7866eb6a692d@atlr-engineering.com>
+Content-Language: en-US
+In-Reply-To: <20261218-smem-msgram-device-v1-1-7866eb6a692d@atlr-engineering.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-cifs_writev_callback() masks the byte count of a WRITE response with
-0xFFFF if it is larger than the request, for old OS/2 servers, and then
-returns it as the result.  The count can still be larger than the
-request after the mask, for example 0x8002 for a 5-byte write.
+Hi Alexandre,
 
-cifs_write_subrequest_terminated() uses that result to work out the end
-of the write, so the remote file size and i_blocks, and for direct
-writes the zero point, are moved past the data that was sent.  netfs then hits the "Subreq excess
-write" WARN and clamps the result, but only after that.  A malicious or
-broken SMB1 server can do this with any write.
+This patch also helps on a Samsung Galaxy S5 (SM-G900W8, MSM8974Pro),
+so the problem is not only on the Fairphone 2. This phone sometimes
+froze early in the boot, when the RPM stopped answering.
 
-Commit f834c81f108f ("smb: client: do not let the server grow a write
-subrequest") fixed the same count in smb2_writev_callback().  Fail the
-SMB1 write with -EIO in the same way.
+Restarts, all with my other local changes for this phone:
 
-Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
----
-Found by reading the code next to f834c81f108f; not reproduced. Low
-impact: it needs CONFIG_CIFS_ALLOW_INSECURE_LEGACY and vers=1.0, and the
-result is a WARN (a crash with panic_on_warn) and a wrong file size on
-the client. I left out the stable tag for that reason.
+  older kernels without this patch:   3 freezes in 43 restarts
+  7.3.10 with this patch:             0 freezes in 500 restarts
+  7.3-rc6 with this patch:            0 freezes in 100 restarts
 
-Based on current mainline (f69035c81d). Build-tested with LLVM=1 W=1 on
-x86_64 only.
----
- fs/smb/client/cifssmb.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+There were no RPM timeouts in the runs with the patch.
 
-diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
-index ecfd31b0f6..c726dfe284 100644
---- a/fs/smb/client/cifssmb.c
-+++ b/fs/smb/client/cifssmb.c
-@@ -1937,6 +1937,13 @@ cifs_writev_callback(struct TCP_Server_Info *server, struct mid_q_entry *mid)
- 		if (written > wdata->subreq.len)
- 			written &= 0xFFFF;
- 
-+		/* The server must not report more bytes than were sent. */
-+		if (written > wdata->subreq.len) {
-+			result = smb_EIO2(smb_eio_trace_write_overlarge,
-+					  written, wdata->subreq.len);
-+			break;
-+		}
-+
- 		if (written < wdata->subreq.len) {
- 			result = -ENOSPC;
- 		} else {
+An earlier run with the patch on 7.3.10 stopped after 36 restarts, when
+the phone hung once while shutting down. The log showed nothing. It
+looks different from the boot freeze, and I don't know the cause.
 
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20270101-smb1-write-overlarge-3dccb0f40e0c
+Tested-by: Olivier Pinard <OlivierPinard92@gmail.com> # Samsung Galaxy S5
+
+Happy New Year!
 
 Best regards,
---  
-Orkun Emin Sarı <sariorkunemin@gmail.com>
-
+Olivier
