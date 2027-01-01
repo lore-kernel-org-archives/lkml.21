@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798822629;
-	b=O6g4miDWNPnZyZIMsbetNV3TFxvtbNvRDqK1LquHhn3zzffW8+6wSQUDWtkiPb2FlGQf
-	 jvRlT0uY/RBf51setG3JqgN9LC85K3vsOuDEBZBavN803q+RqMbZAFjq39hV7qSLkNLXp
-	 njMKF+VcOTLOLiIl043SgtVgegWseHlsPmSt799a4AumShlhOOWFQYkJ8C/ciJC9LCfq5
-	 Y0kfeykthK5FL9hgYNChdlCxKO3paNSA+NZMJ/GMcm1Xv3n32Ai5t5p+R9dXUnq0hEse6
-	 mYS+H1sLwNbSehRGhOrtMaUkVkNYiRfMAA5UZ1He/ofy94SPhuBIYxzaN6uXjEVbqgQ==
+	t=1798823714;
+	b=hdlZZCtWNTO8AXKuHSpVrD6qYYzjZZPyJ/ufA+EAS6uljFlhApDqi82yUVBOCbzFqKut
+	 6DS+5EGn3UWp2r5tXqbxT8vZ2QiSwUGSSToqpUlYQNIVWpbQRoiWmV8rdpG2+jqy7mR4a
+	 akak58Iq8PP+dcRb50xZI1I9g9ea24LumyABKZM19ImRwr0IT2tR/95bcEFIUCy+CLAUT
+	 UM47Xvrjv9gki13zVjxuI6lVaV+Hynx6qFxAxvtwFPoDhuD4FZsyrk57JOiV72I58nPHs
+	 vjB9aiihIl0WJGbsggvGjL4ZVBkkQ+M3i5gvcEWuH2xPWEEgBjtkLlbub1m9XiTZOnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798822629;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798823714;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=d4OZHAi6hTsHhx6oskzLic9ai9Lc7xzEUVRzbmH4yJU=;
-	b=wOOgZ+Gxod/JY0yEGuoo6CLRNtDwxgiGWdS1TLKOOkLNXgN6QQOcPGFyL5vVl1vXYKWb
-	 In0T0SEoCRecNOi6aOipxdn5DiwYsnnQh/+4psdSK2eXp4iXr82WJILAl9rPRscpWCiBJ
-	 PL9eHRhhHVbbLBDbQOhaG5GBKmmpXg91+tHia2t2DyMgyIecbCkC//dIMfgNzyOMbmNiU
-	 7O7+/65XAiwUQe9hqIUsWe4lO9fObORHxx/odMyBa42Xf/FLMKdGvVoAIJSTpiNF28AaW
-	 nV7NR4F3ncQb71mk+n+EdlxADVy8/SIxZI8y+kYcXSXdCk1XlitQgc67DPYbildmFqA==
+	bh=xfu/0r7f4YccQyXXE5s5ByQUHaG5vklHHpddrtD4G98=;
+	b=Wrwow5APbmYTEwuTMdNoma9yfTmD73yKj/TW+G3JRevl0qE54VTzSlmAg5xxy+eO5mjg
+	 c1qdoEv2S3jkXF/eWOFqoSJnkcJCCpkNy3kZWqW3J1iGuHxEFsBn1fwylGWiIid7odNJG
+	 ans9le+xOcGzEixOqRyXBWfPI/cmLj/LGPtHTK8/YYxY2OODvtfYeZHlLm4WYnbqT/83x
+	 FE3ASK+Ppn8H2JFgv6IXm0l0Xu7pwC5tCXfQGf7yeApj9KeECtBbyrcxSQg36+IMAlaDS
+	 1fJdl4CQ6V+tGcfG0l69qoWSJEdaTESyNTbWPZxSlR03gb2iQ3/VUiKFMzBXSb7A91g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U1IpAc2t;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b="TSO+zi/g";
+	arc=none smtp.remote-ip=185.70.43.17
+Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3047606A31F;
-	Fri,  1 Jan 2027 16:57:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3047606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E336606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 17:15:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E336606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U1IpAc2t
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=d4OZHAi6hTsHhx6oskzLic9ai9Lc7xzEUVRzbmH4yJU=; b=U1IpAc2t3ijKfltl0b0bAZ+5r8
-	gL168tuw0n9i8oRwVFWbjW87kdG7O0Dfo8t22Ah0w0mhB0UWhArrj/Fjjw2qjv/Udo9EAXooXFTR6
-	JQiydyt4+x+nPEdk8RpatPyPuqhyfwWi6RocXgXCpLvrMGCeZbu91RqZiInkiojEqej01XpT6YBX0
-	8sQoCAvCXMofZ8revNFKjOrK+bkPsgwt0qsz39bHEdfeCL2pHRcuPI9AWyKGSghkhG99otKaxTdnf
-	K0UnfmyzHRaaalQ86+LWkhlxU9nEGSEwBlXH435Juzdo5jrRWUhORVjFCkX0POcrKllSku3+7A/cC
-	Q3a6sznw==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjfw3-00000001hK3-44KV;
-	Fri, 01 Jan 2027 16:57:00 +0000
-Message-ID: <4f0dc891-3826-4b92-a58f-eaa3962d7f8c@infradead.org>
-Date: Fri, 1 Jan 2027 08:56:59 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=TSO+zi/g
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1798823709; x=1799082909;
+	bh=xfu/0r7f4YccQyXXE5s5ByQUHaG5vklHHpddrtD4G98=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=TSO+zi/gY1hVkglMTjL+B+XgwbOPAReqRcQeE5ZVnBGSQNy+VbT2G0PchuO95+erp
+	 Gi2hCeQuCZKgsg+woqB8Pf0pcrLyE/zbPg03PVtWpjE/lpALKQqlcI7ah6+swcfHJQ
+	 cxwpVwuBOhQ/Wv6xFVMQ5480gOcxvCH1djEKiadZZkvEp6Ji3aR49bue5PAHk7dbng
+	 vU2Xh9iuK5Uz2GWt/bP82W9DzavqZK199VEIO9Hc53NxPx4f6NyP8qJw2lLfxGs91u
+	 4DMC1VUc8FEAsYNzKYHiemI/JDq761RanCcLDwmkiv/P/h7QELebE8gGUc3WuadoJb
+	 TGjb6rKkbcUTQ==
+Date: Fri, 01 Jan 2027 17:15:05 +0000
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+From: Miroslav Cimerman <mc@raidlab.org>
+Cc: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>, Ni Xiao <nixiao@fygo.io>, linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] md: check for a reshape before a resync
+Message-ID: <RYR3cNuyV15Vye5dBF22NFJZm7keC2pCVcOhgThwahNtG0pemlEuj-BVD1LAbfNYaNr1UUT3ITuu0UIRpykl_yCZ3zVJb43p1lITpfCJXLE=@raidlab.org>
+In-Reply-To: <273ecaef-3ba5-4757-95aa-6779b8d91ef2@molgen.mpg.de>
+References: <20261228041134.2734962-1-mc@raidlab.org> <273ecaef-3ba5-4757-95aa-6779b8d91ef2@molgen.mpg.de>
+Feedback-ID: 232820807:user:proton
+X-Pm-Message-ID: d383ae7c30830588716802f0269db3fc536450b7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,47 +64,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] gen_compile_commands: Drop *.o from the help text
-To: "Tasuku, ARAI" <mf20005@shibaura-it.ac.jp>,
- Nathan Chancellor <nathan@kernel.org>, nsc@kernel.org
-Cc: linux-kbuild@vger.kernel.org, llvm@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <CAO+_YLVa4CEa28ZYPji0Y+BY39Gt_uSM+kh-duZCnKrZf9dUHQ@mail.gmail.com>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <CAO+_YLVa4CEa28ZYPji0Y+BY39Gt_uSM+kh-duZCnKrZf9dUHQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hi Paul,
 
-On 1/1/27 2:20 AM, Tasuku, ARAI wrote:
-> Commit 321648455061 ("kbuild: use obj-y instead extra-y for objects
-> placed at the head") removed support for passing individual object
-> files, but the help text still lists *.o. Such paths are rejected
-> with "unknown file type".
-> 
-> Update the help text to match the accepted inputs without changing
-> input processing or compilation database generation.
-> 
-> ChatGPT assisted with the source and history review, reproduction
-> tests, and preparation of this change. Claude assisted in reviewing
-> the proposed fix.
-> 
-> Fixes: 321648455061 ("kbuild: use obj-y instead extra-y for objects
-> placed at the head")
-> Reported-by: Omer Zalman <omerzalman42@gmail.com>
-> Closes: https://lore.kernel.org/all/CAGLNFZfd65P3C7wd=ShsG3BwVqx56-3FTXRARvFXVoXEJmj6Lg@mail.gmail.com/
-> Signed-off-by: Tasuku Arai mf20005@shibaura-it.ac.jp
-> ---
-> Omer proposed restoring *.o support in the original report. This
-> patch instead corrects the help text, since support was removed
-> intentionally in the 2022 change.
-> 
+thank you for testing, and for checking the older versions as well. If I
+send a v2, I'll add your two observations to the commit message.
 
-Where is the patch? I dont' see it...
-
--- 
-~Randy
-
+Miroslav
