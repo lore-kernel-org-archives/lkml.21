@@ -1,64 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894563;
-	b=euJzb6eyXY+SdxVdlWZ7LDYQJImAqRn5cpkYNLHyqfwJE83k5YVUJbF3skhyoHZlOJij
-	 mGMlym7kv8Ru1EhWSbaUzRJhwBt/3Rrmr1+GdQSZeK3D7Jurm86p8abahVFcJJjw2wGlO
-	 bSbLD1O/YAM2rahBm5+LzV8aP1y/GJqpXUwGHDAMFG3dGhjWivnGrsFy52oqEiloElyEW
-	 Vw6HS8Q+CCxMcqArdVj3UfVwq2nKBzayzgLXqucYCldmywrLhLFSoudO1fSgH2mYZKnkg
-	 cl/9LtWikcSZ9vH2U1j3EDr0aIjT+7doE+nRyz7M0NZSAGpwckvvgNa+RjpvMdm474Q==
+	t=1798894589;
+	b=WE/pflDduufX7PR+ZYAXRjo4W0Qvp1L/nBTn3boPPbxtOvcFji0Wb/pTZ+xaLRrQhe3z
+	 7GKWWeZH3b1TZGfFhxiJTobgbXqU5yDQI8mwb/bzGHWA+feqJbVWa0UPNKNNzZ6YKeXkJ
+	 L9JwfuHUXaFRrTM+4plMGrGhyVj/7iEm0fsHree23XUljJSMmuXJFvfPC7ZscAfvkl670
+	 96lrjBCPZh/0CdcSiySD3Bqy1eHQ6+GKrdPNjGeYppT/CXXuBTjH9PWn2chNG5IzPdo4m
+	 /e5Z1nkDbTlR1gpKC8gUAsIzc5HdZBu1KknQFSVWQxZgSSHoa/N1Om7yYPhxpf5cN5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894589;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=xIZdYMXG1Df2eTUBA0+wKkbXWuccbkiMesBncoBj6aU=;
-	b=5K5CZW+zpUdysTtyI2Si5u7UVelbIGSs7LFWWbrjFGsOhxrcyhgzROiYrhf9BtA6Vqg/
-	 0f3tYEuh7rSt05gD7xURZDLkYocd2ubOON7me4GLz6CIhHfQVUBTspZH+2dyoSanJ1a2B
-	 51kTWkfPKFfva1OwMSwiNdnOVJ1ygoAw/9O6tDzx2gt7zYgQe8PU/ByRzScKuVXHt6ilR
-	 lCKrdKT7TLzSlbJnUK5bGjnakhYZgDbHrVjHoDQa7EaPM02NwY2SIV0WRHg6hOxsuAfYR
-	 pcqsKUVsN3TGsPCb8Ovs5mgrigN4KCn/ynoZaw7o8iEQyVwrMSfYF1PDp4y2Pv92KyQ==
+	bh=QK+ZbhjmfW1c2DFUaFL0JkGZRh+p8syWMuRCJDhiK9k=;
+	b=0lnTctTiRZj8FQrGajvCfeJfQvtqxF1BFmkEqHb7vZMnzDYye7+2bI3oYhVjXrL8i6/d
+	 dA+fg/0toJL9YfiiudTU/eRP0q3iTX+M3aEviZispZCtn5Y+v1vv/6s+BXKqzEIe5AbAM
+	 eQmc0SC+tFxvbvJ3DntbaCSZ4A7a1dBHZ4lPvpKNjqiUPXqqz/8kK2Cig4jeJSp+ZsmbI
+	 uVSUJljpw885hyvqPpEqYngfp4mlnXIxb6Qnkx9jsP5UeP0TrA+W7AYYb8lQildP+ryme
+	 p1sIlDPGmCUo9Tz6ZaqzcOVrWUSsgr8Y6kO9hSqEiRbDcVGCxqtCbA1TegOcQ6RiWHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P7BHSceX;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DF5p6Rmo;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 503A1606A31F;
-	Sat,  2 Jan 2027 12:55:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 503A1606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D48606A31F;
+	Sat,  2 Jan 2027 12:56:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86D48606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P7BHSceX
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DF5p6Rmo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=xI
-	ZdYMXG1Df2eTUBA0+wKkbXWuccbkiMesBncoBj6aU=; b=P7BHSceXOAp9YCbYGg
-	wzPv3wE2rjoy9x+cnA2EBviI7VXPUOvYwDfUaDAZMRdQwhjWXoB+35tPxT+6HLFg
-	W9A7Ekr5Q5nAYuXuVFMiQQjU0rACdWr0QWswhADXTUDz2oK2NTQc9VO5rh3fWKbB
-	tVZctwSQJtDy8qWsRWDFlrlxw=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=QK
+	+ZbhjmfW1c2DFUaFL0JkGZRh+p8syWMuRCJDhiK9k=; b=DF5p6RmooSaaRUs4+6
+	K8qF+/r3JY+X9rO3Or6FIogP02PYz3UsjxGrOAINXdGtAMDVEsZt3DqFk85t/vOX
+	jUYUx4eCiITvNmZhwhXKtDe/kO0Kx+NjpCEE1vG+IH3Dwige8jXAY1Kwr293IT9V
+	u3etEboJaiazPsqOaCTdjFMtE=
 Received: from rog (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgAXQTWi8zhrhmhHPg--.6204S2;
-	Sat, 02 Jan 2027 20:54:59 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3d9XX8zhryRoDSw--.35745S2;
+	Sat, 02 Jan 2027 20:55:52 +0800 (CST)
 From: Wenpeng He <zeknes@163.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Len Brown <lenb@kernel.org>
-Cc: Andrey Konovalov <andreyknvl@gmail.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Alexander Potapenko <glider@google.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-pm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	kasan-dev@googlegroups.com,
+To: Stefan Achatz <erazor_de@users.sourceforge.net>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: Hyunwoo Kim <imv4bel@gmail.com>,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	syzbot+461576769f21a04b4bc0@syzkaller.appspotmail.com
-Subject: [PATCH] PM: hibernate: reset KASAN tags when copying snapshot pages
-Date: Sat,  2 Jan 2027 20:54:51 +0800
-Message-ID: <20270102125451.2187134-1-zeknes@163.com>
+	syzbot+43e24a1b51c50bb61dbf@syzkaller.appspotmail.com
+Subject: [PATCH] HID: roccat: fix sleeping in atomic context in roccat_report_event()
+Date: Sat,  2 Jan 2027 20:55:44 +0800
+Message-ID: <20270102125544.2190142-1-zeknes@163.com>
 X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -70,67 +64,300 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgAXQTWi8zhrhmhHPg--.6204S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw1xtr1UCFW8JFW8Jry5Jwb_yoW8tw4rpF
-	Z3AFWUGrWYyF18tFs2qF1qkry7Xas5Ga1UJrWay3yru34ayrn0vw1q9ryqvry8urWIyayU
-	JF4avrWYvan8JwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j02NtUUUUU=
-X-CM-SenderInfo: x2hn0vrv6rljoofrz/xtbC7QMOiWs486ObAwAA3y
+X-CM-TRANSID:_____wD3d9XX8zhryRoDSw--.35745S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Jr1kur13Jr47WryUJw45GFg_yoWfAFWxpF
+	4fKF9IkF15Wry5Wr47XF4UXr1Utw1vva4rK34DGw12kay29r9I9FyrCFW2934YyryxtF4D
+	WayYqrn5Aa18Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j-fHUUUUUU=
+X-CM-SenderInfo: x2hn0vrv6rljoofrz/xtbC7Rgcl2s489ifAgAA3b
 
-Under CONFIG_KASAN_HW_TAGS (arm64 MTE), KASAN_SANITIZE_snapshot.o := n
-only suppresses compiler instrumentation and does not disable hardware
-tag checking. During swsusp_save(), safe_copy_page() passes
-page_address(s_page) to do_copy_page(). For slab or sub-page tagged pages,
-page_address(s_page) carries the page tag while individual granules in the
-page carry per-object or KASAN_TAG_INVALID (0xfe) tags, triggering a
-hardware tag check fault ("KASAN: invalid-access Read in swsusp_save").
+roccat_report_event() is called from USB HID URB completion handlers in
+interrupt/softirq context, yet it acquires two sleeping mutexes
+(device->readers_lock and device->cbuf_lock). This triggers
+"BUG: sleeping function called from invalid context" and lockdep
+"Invalid wait context" warnings.
 
-Similarly, during resume get_buffer() stores page_address(page) in
-pbe->orig_address, which architecture resume code writes directly when
-restoring pages that overlap live kernel memory.
+Replace readers_lock and cbuf_lock with a single spinlock_t cbuf_lock
+protecting both the readers list and the circular buffer. In
+roccat_open(), device->open and the sleeping hid_hw_power()/hid_hw_open()
+calls are already serialized by devices_lock, so only the readers list
+insertion and initial cbuf_end read need cbuf_lock (which also fixes the
+previously unlocked read of device->cbuf_end). In roccat_read(), copy the
+report into a temporary kernel buffer under cbuf_lock before calling
+copy_to_user() outside the spinlock. In roccat_report_event(), defer
+kfree() of the replaced report until after releasing cbuf_lock.
 
-Reset the KASAN pointer tags with kasan_reset_tag() in do_copy_page() and
-when populating pbe->orig_address so raw hibernation page copies bypass
-per-object tag checks.
-
-Fixes: 94ab5b61ee16 ("kasan, arm64: enable CONFIG_KASAN_HW_TAGS")
-Reported-by: syzbot+461576769f21a04b4bc0@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=461576769f21a04b4bc0
+Fixes: cacdb14b1c8d ("HID: roccat: Fix use-after-free in roccat_read()")
+Reported-by: syzbot+43e24a1b51c50bb61dbf@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=43e24a1b51c50bb61dbf
 Signed-off-by: Wenpeng He <zeknes@163.com>
 ---
- kernel/power/snapshot.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/hid/hid-roccat.c | 105 +++++++++++++++++++++------------------
+ 1 file changed, 58 insertions(+), 47 deletions(-)
 
-diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
-index 69e526319f2..c47a023bb6d 100644
---- a/kernel/power/snapshot.c
-+++ b/kernel/power/snapshot.c
-@@ -31,6 +31,7 @@
- #include <linux/compiler.h>
- #include <linux/ktime.h>
- #include <linux/set_memory.h>
-+#include <linux/kasan.h>
- #include <linux/kfence.h>
+diff --git a/drivers/hid/hid-roccat.c b/drivers/hid/hid-roccat.c
+index 4ed8822fec2..0932951951e 100644
+--- a/drivers/hid/hid-roccat.c
++++ b/drivers/hid/hid-roccat.c
+@@ -23,6 +23,7 @@
+ #include <linux/cdev.h>
+ #include <linux/poll.h>
+ #include <linux/sched/signal.h>
++#include <linux/spinlock.h>
+ #include <linux/hid-roccat.h>
+ #include <linux/module.h>
  
- #include <linux/uaccess.h>
-@@ -1420,6 +1421,8 @@ static inline bool do_copy_page(long *dst, long *src)
- 	long z = 0;
- 	int n;
+@@ -46,8 +47,6 @@ struct roccat_device {
+ 	struct device *dev;
+ 	struct hid_device *hid;
+ 	struct list_head readers;
+-	/* protects modifications of readers list */
+-	struct mutex readers_lock;
  
-+	dst = kasan_reset_tag(dst);
-+	src = kasan_reset_tag(src);
- 	for (n = PAGE_SIZE / sizeof(long); n; n--) {
- 		z |= *src;
- 		*dst++ = *src++;
-@@ -2769,7 +2772,7 @@ static void *get_buffer(struct memory_bitmap *bm, struct chain_allocator *ca)
- 	pbe = chain_alloc(ca, sizeof(struct pbe));
- 	if (!pbe)
- 		return ERR_PTR(-ENOMEM);
--	pbe->orig_address = page_address(page);
-+	pbe->orig_address = kasan_reset_tag(page_address(page));
- 	pbe->address = __get_safe_page(ca->gfp_mask);
- 	if (!pbe->address)
- 		return ERR_PTR(-ENOMEM);
+ 	/*
+ 	 * circular_buffer has one writer and multiple readers with their own
+@@ -55,7 +54,8 @@ struct roccat_device {
+ 	 */
+ 	struct roccat_report cbuf[ROCCAT_CBUF_SIZE];
+ 	int cbuf_end;
+-	struct mutex cbuf_lock;
++	/* protects readers list and circular buffer */
++	spinlock_t cbuf_lock;
+ };
+ 
+ struct roccat_reader {
+@@ -88,8 +88,6 @@ static void roccat_free_device(struct kref *ref)
+ 		kfree(device->cbuf[i].value);
+ 
+ 	devices[device->minor] = NULL;
+-	mutex_destroy(&device->readers_lock);
+-	mutex_destroy(&device->cbuf_lock);
+ 	kfree(device);
+ }
+ 
+@@ -100,17 +98,32 @@ static ssize_t roccat_read(struct file *file, char __user *buffer,
+ 	struct roccat_device *device = reader->device;
+ 	struct roccat_report *report;
+ 	ssize_t retval = 0, len;
++	unsigned long flags;
++	u8 *buf = NULL;
+ 	DECLARE_WAITQUEUE(wait, current);
+ 
+-	mutex_lock(&device->cbuf_lock);
++	/*
++	 * If report is larger than requested amount of data, rest of report
++	 * is lost!
++	 */
++	len = min_t(size_t, device->report_size, count);
++	if (len) {
++		buf = kmalloc(len, GFP_KERNEL);
++		if (!buf)
++			return -ENOMEM;
++	}
++
++	spin_lock_irqsave(&device->cbuf_lock, flags);
+ 
+ 	/* no data? */
+ 	if (reader->cbuf_start == device->cbuf_end) {
+ 		add_wait_queue(&device->wait, &wait);
+-		set_current_state(TASK_INTERRUPTIBLE);
+ 
+ 		/* wait for data */
+-		while (reader->cbuf_start == device->cbuf_end) {
++		for (;;) {
++			set_current_state(TASK_INTERRUPTIBLE);
++			if (reader->cbuf_start != device->cbuf_end)
++				break;
+ 			if (file->f_flags & O_NONBLOCK) {
+ 				retval = -EAGAIN;
+ 				break;
+@@ -124,10 +137,9 @@ static ssize_t roccat_read(struct file *file, char __user *buffer,
+ 				break;
+ 			}
+ 
+-			mutex_unlock(&device->cbuf_lock);
++			spin_unlock_irqrestore(&device->cbuf_lock, flags);
+ 			schedule();
+-			mutex_lock(&device->cbuf_lock);
+-			set_current_state(TASK_INTERRUPTIBLE);
++			spin_lock_irqsave(&device->cbuf_lock, flags);
+ 		}
+ 
+ 		set_current_state(TASK_RUNNING);
+@@ -135,31 +147,32 @@ static ssize_t roccat_read(struct file *file, char __user *buffer,
+ 	}
+ 
+ 	/* here we either have data or a reason to return if retval is set */
+-	if (retval)
+-		goto exit_unlock;
++	if (retval) {
++		spin_unlock_irqrestore(&device->cbuf_lock, flags);
++		goto exit_free;
++	}
+ 
+ 	report = &device->cbuf[reader->cbuf_start];
+-	/*
+-	 * If report is larger than requested amount of data, rest of report
+-	 * is lost!
+-	 */
+-	len = device->report_size > count ? count : device->report_size;
++	if (len)
++		memcpy(buf, report->value, len);
++	reader->cbuf_start = (reader->cbuf_start + 1) % ROCCAT_CBUF_SIZE;
+ 
+-	if (copy_to_user(buffer, report->value, len)) {
++	spin_unlock_irqrestore(&device->cbuf_lock, flags);
++
++	if (len && copy_to_user(buffer, buf, len))
+ 		retval = -EFAULT;
+-		goto exit_unlock;
+-	}
+-	retval += len;
+-	reader->cbuf_start = (reader->cbuf_start + 1) % ROCCAT_CBUF_SIZE;
++	else
++		retval = len;
+ 
+-exit_unlock:
+-	mutex_unlock(&device->cbuf_lock);
++exit_free:
++	kfree(buf);
+ 	return retval;
+ }
+ 
+ static __poll_t roccat_poll(struct file *file, poll_table *wait)
+ {
+ 	struct roccat_reader *reader = file->private_data;
++	unsigned long flags;
+ 	bool avail;
+ 
+ 	poll_wait(file, &reader->device->wait, wait);
+@@ -167,9 +180,9 @@ static __poll_t roccat_poll(struct file *file, poll_table *wait)
+ 	if (!roccat_device_available(reader->device))
+ 		return EPOLLERR | EPOLLHUP;
+ 
+-	mutex_lock(&reader->device->cbuf_lock);
++	spin_lock_irqsave(&reader->device->cbuf_lock, flags);
+ 	avail = (reader->cbuf_start != reader->device->cbuf_end);
+-	mutex_unlock(&reader->device->cbuf_lock);
++	spin_unlock_irqrestore(&reader->device->cbuf_lock, flags);
+ 
+ 	return avail ? EPOLLIN | EPOLLRDNORM : 0;
+ }
+@@ -179,6 +192,7 @@ static int roccat_open(struct inode *inode, struct file *file)
+ 	unsigned int minor = iminor(inode);
+ 	struct roccat_reader *reader;
+ 	struct roccat_device *device;
++	unsigned long flags;
+ 	int error = 0;
+ 
+ 	reader = kzalloc_obj(struct roccat_reader);
+@@ -195,34 +209,32 @@ static int roccat_open(struct inode *inode, struct file *file)
+ 		goto exit_err_devices;
+ 	}
+ 
+-	mutex_lock(&device->readers_lock);
+-
+ 	if (!device->open++) {
+ 		/* power on device on adding first reader */
+ 		error = hid_hw_power(device->hid, PM_HINT_FULLON);
+ 		if (error < 0) {
+ 			--device->open;
+-			goto exit_err_readers;
++			goto exit_err_devices;
+ 		}
+ 
+ 		error = hid_hw_open(device->hid);
+ 		if (error < 0) {
+ 			hid_hw_power(device->hid, PM_HINT_NORMAL);
+ 			--device->open;
+-			goto exit_err_readers;
++			goto exit_err_devices;
+ 		}
+ 		kref_get(&device->ref);
+ 	}
+ 
+ 	reader->device = device;
++	spin_lock_irqsave(&device->cbuf_lock, flags);
+ 	/* new reader doesn't get old events */
+ 	reader->cbuf_start = device->cbuf_end;
+-
+ 	list_add_tail(&reader->node, &device->readers);
++	spin_unlock_irqrestore(&device->cbuf_lock, flags);
++
+ 	file->private_data = reader;
+ 
+-exit_err_readers:
+-	mutex_unlock(&device->readers_lock);
+ exit_err_devices:
+ 	mutex_unlock(&devices_lock);
+ 	if (error)
+@@ -234,13 +246,14 @@ static int roccat_release(struct inode *inode, struct file *file)
+ {
+ 	struct roccat_reader *reader = file->private_data;
+ 	struct roccat_device *device = reader->device;
++	unsigned long flags;
+ 
+ 	if (WARN_ON(!device))
+ 		return -ENODEV;
+ 
+-	mutex_lock(&device->readers_lock);
++	spin_lock_irqsave(&device->cbuf_lock, flags);
+ 	list_del(&reader->node);
+-	mutex_unlock(&device->readers_lock);
++	spin_unlock_irqrestore(&device->cbuf_lock, flags);
+ 	kfree(reader);
+ 
+ 	mutex_lock(&devices_lock);
+@@ -273,7 +286,8 @@ int roccat_report_event(int minor, u8 const *data)
+ 	struct roccat_device *device;
+ 	struct roccat_reader *reader;
+ 	struct roccat_report *report;
+-	uint8_t *new_value;
++	u8 *new_value, *old_value;
++	unsigned long flags;
+ 
+ 	device = devices[minor];
+ 
+@@ -281,14 +295,10 @@ int roccat_report_event(int minor, u8 const *data)
+ 	if (!new_value)
+ 		return -ENOMEM;
+ 
+-	mutex_lock(&device->readers_lock);
+-	mutex_lock(&device->cbuf_lock);
++	spin_lock_irqsave(&device->cbuf_lock, flags);
+ 
+ 	report = &device->cbuf[device->cbuf_end];
+-
+-	/* passing NULL is safe */
+-	kfree(report->value);
+-
++	old_value = report->value;
+ 	report->value = new_value;
+ 	device->cbuf_end = (device->cbuf_end + 1) % ROCCAT_CBUF_SIZE;
+ 
+@@ -303,8 +313,10 @@ int roccat_report_event(int minor, u8 const *data)
+ 			reader->cbuf_start = (reader->cbuf_start + 1) % ROCCAT_CBUF_SIZE;
+ 	}
+ 
+-	mutex_unlock(&device->cbuf_lock);
+-	mutex_unlock(&device->readers_lock);
++	spin_unlock_irqrestore(&device->cbuf_lock, flags);
++
++	/* passing NULL is safe */
++	kfree(old_value);
+ 
+ 	wake_up_interruptible(&device->wait);
+ 	return 0;
+@@ -361,8 +373,7 @@ int roccat_connect(const struct class *klass, struct hid_device *hid, int report
+ 
+ 	init_waitqueue_head(&device->wait);
+ 	INIT_LIST_HEAD(&device->readers);
+-	mutex_init(&device->readers_lock);
+-	mutex_init(&device->cbuf_lock);
++	spin_lock_init(&device->cbuf_lock);
+ 	kref_init(&device->ref);
+ 	device->minor = minor;
+ 	device->hid = hid;
 -- 
 2.98.0
 
