@@ -1,70 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798852857;
-	b=tWYAcmatCWr3zW7TMwjgTy3Uhr4NFqxCQdX+IdFneSWqdr8sleNNznuEyMyg5FjhCaN0
-	 CWaOgVjTy8P/YMOyC3K6PrRcpdtx/bLLD1hP4MMFQNmmNdMcstCztwW0CPMGsQ6O5ebHD
-	 eLbqoSGt3uF+BPbEtBCY7JRrJv9z50g06O4Px2lcjJRtMAQEDebSXufod/wOy4C2Us2eN
-	 OnRveqXCPJ0nnFgbNbvUxLRetV1n70S5mANTGYnJppQF7z8jWDlzMPHRB2lKM06pDYwjY
-	 tkD2st2uxqQEQL8k3cWFwqCfrWgJSEnuj4CJqvV9bdDpmeILai3jGwtodL+PSJx1N4g==
+	t=1798853018;
+	b=p5kq/n+1joUMesu+i5JxjyNR8YGX4zxsLsm4PZA071/wXnOKL4+kaVLyk9EwID881U5s
+	 +wSbPkPhmGtud+YFGdfk1JbbpW09QB0cLxiARNW0L49gAvPrsFmZqkqxj6yM9SKiTcn2D
+	 YW5lxN9uToDrvu430whH2EKXoGiJIbLdVUMoyff4mH1mXELNzIBGx2yiLYv+7ehQv4Agg
+	 tzx41pJwjQeXJMQ1qL6dUejXWpgu0fEVYLFH2dIvRXE3vEPfkchfdaf3IMxzAK22DLFnb
+	 3YRikkbXOGdQ6t1JzdoT1xoVfimZ4w9gYIy9vpK1CBbeFA8i3hYfP4/YfBrBh0TGcaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798852857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798853018;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zrAuQGyAGwqREsT9cfzfiJ+gaomoD+GRKUPAR7gMqDI=;
-	b=ZmwwTHhgrvs4M8OhtYqA6Drz9IA8AFyBk6dNeIAIA9zFSJ59to+q68vLOKm2Y7VtTXR4
-	 z7696st3dYC+7YPgKknpCraZZHBL5MBw992nloTwtS7W9QqkeQrL2V/huLFhA5F8i23IL
-	 haLXLdZQh6rpkY5t4Bj38LOp/8OpKM/L/SZgGxfK7B/F//z6yzm04bkTqBsn45muKMLwM
-	 6kTiTPtVUmpydxBpFC60cA5Q+MSgI3GaO4pJA87M8QpHZxXTwHREUBaiRWO0ypbNQkEcI
-	 fhjgLO8E7VNWLDEAHsAuawd8eVKpLuekOOqJRte/onZLAmxyI8ObYZgpcTrMlDZLOIg==
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=n2vbXXQgagRnkF7MAQZBtkQEGHjI3LEglc7fCeprY/0=;
+	b=VUW11rcgfXK0nx+SesAwTnFkG6R0IJHhyHeS4ctkE89fOHFyW3O7xxHQSwUsNrRGchaG
+	 TeLba3JCR/Ihaog7Vf4e46ytG3TVfDo8xzcZy3NEOxXQCEneAmhFxquqPEPHsXTQiWc1X
+	 +xslyuOf0ZxE4df4uTUwq9E6m384A+z5QjNR6dPdl8IaJk4cgKH4c8g4sQ80H4c+R5lBj
+	 aUW0uKAR+Bign1aqMnp2jVYGDWzEKWjFxTM8zRk6sArtATleMw5diBqvvGuIkpYGTNZ1w
+	 Qf4eTqdvJ2HVDIcoDWy/zQ1iD4Zy3Cq46uRa945KXR0QFAOmD2cXoi/dwNY4l7gQ+8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=mYGiieFI;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4CC59606A31F;
-	Sat,  2 Jan 2027 01:20:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CC59606A31F
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=D2xFIhiu;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AEC93606A68C;
+	Sat,  2 Jan 2027 01:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEC93606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=mYGiieFI
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=D2xFIhiu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=mYGiieFI26CjoZcc//u2UFzhYu+dxVRnmepnNuJm1DhfBDDpr9xTNbTMCGCD27M0kmF39fJUGs32i
-	 xYKZDWMp1QkLBB4w9kd+/EY7NHhRuqvCgT70GmnaoDnb1lCREg63NxjrfvsDmcXgoGe1EqhhQJ8kd6
-	 Zjb7Ph89jIWdZEhk=
+	b=D2xFIhiunR33nE8pTuYOqC5B78jEZYyxGsbu5HyzNaMyomTgQfbA1I4NIJ+XiT+UokW4O6d9/ndR3
+	 2plhgo/lnbSMyCKn8AGpj+b/zkF7Pq/i8xXlk1KEh92mgpNBkaZWHttYH4xWJuvAPHWoFJMZJASerQ
+	 XYv2fYudPNENtAZY=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b3850f49dd-69343;
-	Sat, 02 Jan 2027 09:20:52 +0800 (CST)
-X-RM-TRANSID:2ee36b3850f49dd-69343
+	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b385196106-7a5b9;
+	Sat, 02 Jan 2027 09:23:35 +0800 (CST)
+X-RM-TRANSID:2ee16b385196106-7a5b9
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b3850f0b86-f2ce6;
-	Sat, 02 Jan 2027 09:20:52 +0800 (CST)
-X-RM-TRANSID:2ee86b3850f0b86-f2ce6
+Received:from  (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b38518ce4d-ff5db;
+	Sat, 02 Jan 2027 09:23:34 +0800 (CST)
+X-RM-TRANSID:2ee66b38518ce4d-ff5db
 From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 To: netdev@vger.kernel.org
-Cc: Andrea Mayer <andrea.mayer@uniroma2.it>,
-	davem@davemloft.net,
+Cc: davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
 	willemb@google.com,
 	horms@kernel.org,
-	David Lebrun <dlebrun@google.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] seg6: segment GSO packets before L2 encapsulation
-Date: Fri,  1 Jan 2027 17:20:51 -0800
-Message-ID: <20270102012051.87244-1-yanhaishuang@cmss.chinamobile.com>
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	William Tu <u9012063@gmail.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Thomas Graf <tgraf@suug.ch>,
+	Pravin B Shelar <pshelar@ovn.org>,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net 2/4] ip6_gre: take the checksum flag from the metadata for GSO
+Date: Fri,  1 Jan 2027 17:23:22 -0800
+Message-ID: <20270102012324.87438-3-yanhaishuang@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20270102012324.87438-1-yanhaishuang@cmss.chinamobile.com>
+References: <20270102012324.87438-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,118 +85,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The L2ENCAP modes put the received Ethernet frame behind an IPv6 header,
-but GSO has no support for Ethernet in IPv6. GSO packets, which GRO
-creates by default, are dropped on transmit, and TCP through an SRv6
-L2VPN stalls.
+In collect_md mode, __gre6_xmit() builds the GRE header from the flags in
+the tunnel metadata, but its callers take the GSO type from the flags of
+the device. As in ip_gre, GSO packets with a checksum then go out with
+stale bytes in the checksum field.
 
-Segment the frame before it is encapsulated, and give each segment the
-MAC header.
+Call gre_handle_offloads() in __gre6_xmit(), where the flags of the
+header are known.
 
-Found by code review. In a VM, 1.5 s of TCP transfers less than 5 MB
-before and about 2 GB after, the same as with GRO off.
+Found by code review. In a VM, 1.5 s of TCP to a peer that verifies the
+checksum transfers less than 1 MB before and 4.3 GB after.
 
-Fixes: 38ee7f2d4756 ("ipv6: sr: add support for encapsulation of L2 frames")
+Fixes: 6712abc168eb ("ip6_gre: add ip6 gre and gretap collect_md mode")
+Cc: stable@vger.kernel.org
 Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
-Also tested on x86 and arm64 with KASAN and lockdep, emulated e1000e and igb
-NICs, frag list GRO and UDP GRO forwarding. srv6_hl2encap_red_l2vpn_test.sh
-and srv6_hencap_red_l3vpn_test.sh pass.
+ net/ipv6/ip6_gre.c | 28 +++++++++++++---------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-The issue was found with the help of an AI coding assistant.
-
- net/ipv6/seg6_iptunnel.c | 62 ++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 60 insertions(+), 2 deletions(-)
-
-diff --git a/net/ipv6/seg6_iptunnel.c b/net/ipv6/seg6_iptunnel.c
-index f5002a26495f..11cc8757b3e1 100644
---- a/net/ipv6/seg6_iptunnel.c
-+++ b/net/ipv6/seg6_iptunnel.c
-@@ -10,6 +10,7 @@
- #include <linux/skbuff.h>
- #include <linux/net.h>
- #include <linux/module.h>
-+#include <net/gso.h>
- #include <net/ip.h>
- #include <net/ip_tunnels.h>
- #include <net/lwtunnel.h>
-@@ -589,8 +590,8 @@ static int seg6_input_finish(struct net *net, struct sock *sk,
- 	return dst_input(skb);
- }
+diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
+index 3ed1adbcff34..6a01a5ffc94d 100644
+--- a/net/ipv6/ip6_gre.c
++++ b/net/ipv6/ip6_gre.c
+@@ -735,6 +735,7 @@ static netdev_tx_t __gre6_xmit(struct sk_buff *skb,
+ 	struct ip6_tnl *tunnel = netdev_priv(dev);
+ 	IP_TUNNEL_DECLARE_FLAGS(flags);
+ 	__be16 protocol;
++	int err;
  
--static int seg6_input_core(struct net *net, struct sock *sk,
--			   struct sk_buff *skb)
-+static int __seg6_input_core(struct net *net, struct sock *sk,
-+			     struct sk_buff *skb)
- {
- 	struct dst_entry *orig_dst = skb_dst(skb);
- 	struct dst_entry *dst = NULL;
-@@ -651,6 +652,63 @@ static int seg6_input_core(struct net *net, struct sock *sk,
+ 	if (dev->type == ARPHRD_ETHER)
+ 		IPCB(skb)->flags = 0;
+@@ -773,6 +774,11 @@ static netdev_tx_t __gre6_xmit(struct sk_buff *skb,
+ 		ip_tunnel_flags_and(flags, flags, key->tun_flags);
+ 		tun_hlen = gre_calc_hlen(flags);
+ 
++		err = gre_handle_offloads(skb, test_bit(IP_TUNNEL_CSUM_BIT,
++							flags));
++		if (err)
++			return err;
++
+ 		if (skb_cow_head(skb, dev->needed_headroom ?: tun_hlen + tunnel->encap_hlen))
+ 			return -ENOMEM;
+ 
+@@ -784,11 +790,16 @@ static netdev_tx_t __gre6_xmit(struct sk_buff *skb,
+ 				 0);
+ 
+ 	} else {
++		ip_tunnel_flags_copy(flags, tunnel->parms.o_flags);
++
++		err = gre_handle_offloads(skb, test_bit(IP_TUNNEL_CSUM_BIT,
++							flags));
++		if (err)
++			return err;
++
+ 		if (skb_cow_head(skb, dev->needed_headroom ?: tunnel->hlen))
+ 			return -ENOMEM;
+ 
+-		ip_tunnel_flags_copy(flags, tunnel->parms.o_flags);
+-
+ 		gre_build_header(skb, tunnel->tun_hlen, flags,
+ 				 protocol, tunnel->parms.o_key,
+ 				 test_bit(IP_TUNNEL_SEQ_BIT, flags) ?
+@@ -815,11 +826,6 @@ static inline int ip6gre_xmit_ipv4(struct sk_buff *skb, struct net_device *dev)
+ 		prepare_ip6gre_xmit_ipv4(skb, dev, &fl6,
+ 					 &dsfield, &encap_limit);
+ 
+-	err = gre_handle_offloads(skb, test_bit(IP_TUNNEL_CSUM_BIT,
+-						t->parms.o_flags));
+-	if (err)
+-		return -1;
+-
+ 	err = __gre6_xmit(skb, dev, dsfield, &fl6, encap_limit, &mtu,
+ 			  skb->protocol);
+ 	if (err != 0) {
+@@ -855,10 +861,6 @@ static inline int ip6gre_xmit_ipv6(struct sk_buff *skb, struct net_device *dev)
+ 	    prepare_ip6gre_xmit_ipv6(skb, dev, &fl6, &dsfield, &encap_limit))
+ 		return -1;
+ 
+-	if (gre_handle_offloads(skb, test_bit(IP_TUNNEL_CSUM_BIT,
+-					      t->parms.o_flags)))
+-		return -1;
+-
+ 	err = __gre6_xmit(skb, dev, dsfield, &fl6, encap_limit,
+ 			  &mtu, skb->protocol);
+ 	if (err != 0) {
+@@ -883,10 +885,6 @@ static int ip6gre_xmit_other(struct sk_buff *skb, struct net_device *dev)
+ 	    prepare_ip6gre_xmit_other(skb, dev, &fl6, &dsfield, &encap_limit))
+ 		return -1;
+ 
+-	err = gre_handle_offloads(skb, test_bit(IP_TUNNEL_CSUM_BIT,
+-						t->parms.o_flags));
+-	if (err)
+-		return err;
+ 	err = __gre6_xmit(skb, dev, dsfield, &fl6, encap_limit, &mtu, skb->protocol);
+ 
  	return err;
- }
- 
-+/* There is no GSO for an Ethernet frame in IPv6, so segment the frame before
-+ * it is encapsulated.
-+ */
-+static int seg6_input_l2_gso(struct net *net, struct sock *sk,
-+			     struct sk_buff *skb)
-+{
-+	unsigned int mac_len = skb->mac_len;
-+	struct sk_buff *segs, *next;
-+	int err, ret = 0;
-+
-+	err = -EINVAL;
-+	if (!skb_mac_header_was_set(skb))
-+		goto drop;
-+
-+	err = skb_cow_head(skb, mac_len);
-+	if (err)
-+		goto drop;
-+
-+	/* each segment needs the MAC header */
-+	skb_mac_header_rebuild(skb);
-+	skb_push(skb, mac_len);
-+
-+	segs = __skb_gso_segment(skb, NETIF_F_SG, false, 0);
-+	if (IS_ERR_OR_NULL(segs)) {
-+		kfree_skb_reason(skb, SKB_DROP_REASON_SKB_GSO_SEG);
-+		return segs ? PTR_ERR(segs) : -EINVAL;
-+	}
-+	consume_skb(skb);
-+
-+	skb_list_walk_safe(segs, skb, next) {
-+		skb_mark_not_on_list(skb);
-+		skb_pull(skb, mac_len);
-+		err = __seg6_input_core(net, sk, skb);
-+		if (err && !ret)
-+			ret = err;
-+	}
-+
-+	return ret;
-+
-+drop:
-+	kfree_skb(skb);
-+	return err;
-+}
-+
-+static int seg6_input_core(struct net *net, struct sock *sk,
-+			   struct sk_buff *skb)
-+{
-+	struct seg6_iptunnel_encap *tinfo;
-+
-+	tinfo = seg6_encap_lwtunnel(skb_dst(skb)->lwtstate);
-+	if (skb_is_gso(skb) && (tinfo->mode == SEG6_IPTUN_MODE_L2ENCAP ||
-+				tinfo->mode == SEG6_IPTUN_MODE_L2ENCAP_RED))
-+		return seg6_input_l2_gso(net, sk, skb);
-+
-+	return __seg6_input_core(net, sk, skb);
-+}
-+
- static int seg6_input_core_nf(struct net *net, struct sock *sk,
- 			      struct sk_buff *skb)
- {
-
-base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
 -- 
 2.43.0
 
