@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798884776;
-	b=np7kfabLArKv7sVTsboSswnPekPj6J/9T0OJU2HxNSRU4FIQBF22VSyNjHpPOB1hM6ee
-	 uon/qxOB6MjWt6ymVgYEZNxCYIWG2ss92jmUA7jNgmdk1PibeKfJRCA4fKjiFbh0zYQWR
-	 pYDEw+LvOvs4Fs10m8gZ1lkKze87dXKnXMD+0EHl6Lg1k+sDKgQRWS9m/+Dmsr2yKyxRm
-	 vAs5CUr2XWacdDRGX3p4BG1cbESw0Um8d9X4cKmyCwETYYapCv2KdV7C4M7s43xpWs0m+
-	 4XFSxnBA0/IC8JYlYn914uidlOTrx4E/fy6622uUIVU4SQujFxuWHS5uG3UrR5Aidzw==
+	t=1798884778;
+	b=uXP7AhxVzgfLVtrm81JLKNyvowIrbGQlxZQyuljAT8d1Ay5UzzMNY0aKsXeRZhsL/Sfj
+	 sS2lkOd6RUaLATDa5CedRQcSC+s+LKdwWJzkU2PzFyvLveRgSX+OfimSCyCUL/gfWHNlB
+	 I1PJ3qtmahldGkSVdDr80ufrnPF+V7xlJ/jZa6EPAKpaZBZiOBHQMbsUH3aoqBdpCc6Fx
+	 7lBv9jixjfSy3jbLQTNNKHX/z5RrIEE69OBIafrGiIzlAMT/Wx4/Bi7pGubaImTQBRGAg
+	 zi3b2t/hT2OEs40Uq0s8zn0IJnC44lVPT+wBG01gK6/29V59Clz8lbsLNH0x/cboq0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798884776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798884778;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3dRP461KanGB+o3tD5YFC5tSPo3gPAmgGoPWo805PNQ=;
-	b=XNth343jPQMuuu+B3rOBJEnyY80i4PogNTHdrdNKhLSIrnNhpqJRdZmF6hpWWdYtve6Z
-	 5JQpX7k8GJwxa0586tFHe8AJeMsd51LOqMBEIDc8ihITTQIFJKxwb/BMwvirK1jK3MVDw
-	 zVBFwwJDLdVEEj2pZ1QqM0fLeXzpHLHRQas151cl4jCHmTS5iRvPov4lev9UI4+HImTZ4
-	 iItI6Y65iCqzBZs+WRwj4aVP/EHF50jtR99wlt/HKo28nGAYY11qA7t9abKEy+wpePMk+
-	 aCmHsixwShL3FvIckbzID7ZC8yeoOrtlGJiC00etKrfKEpcOBb5BK86de1F9312F+ZA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=zVzCOVKXN5UX4ZULA2vYK3NuTg34d3Jf8UYWsVRog+w=;
+	b=nUYiVcNctqzIaNCfIy4tnnNYWzHOly1B0DvyzPo+ARCcpYJyjt3v0vS/I+OuDNj9/+sn
+	 7oF26JVcd8I1OTOtMwqBOAAZlOwnC8gCznM79HejDN5wNnkmrGjbR9nsv5oYqyaPcfGN3
+	 9R6YOU5+bkTkvCzPGclFrgbwgHgZ1KDt2RvrPFsUXiOFB2DvaxumWACs2M7c1Ok1OzFsF
+	 oCkc6Dul6E9jdwhG5GoBdURSCMC8yrB1x5AqBc47XdmL2xE1Z4c7f5JDjEIa9xIAv4LTV
+	 51HbY+wO0yU7qyLQRynjvMsjYLDOUmJWzGujztr7MMGEI/kmN8daFdIfh7/i/M6if6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OzUEdiPz;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nY3Mhuy+;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09A6606A684
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 10:12:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F09A6606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65AD3606A697
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 10:12:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65AD3606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OzUEdiPz
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso55753285e9.2
-        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 02:12:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nY3Mhuy+
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso79180405e9.3
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 02:12:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798884774; x=1799489574; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3dRP461KanGB+o3tD5YFC5tSPo3gPAmgGoPWo805PNQ=;
-        b=OzUEdiPzducTXQEsWDw5sP6IFaTg0279WHGkDypSnl0OKS+ZfGAbSG3WvaA6PXoI0u
-         8+OlIpD3Zg+kAr45hwchR460Z6mZw66Eb0LkMkiiSfATEp30FR50vqFizYkXV1QCUJe4
-         frlziJLyV8QLl8duf5x3wvgSSBfdQ1HszZpS1ZHi3LleTFWmW8e1599JB7BikIKtqOHe
-         457b0Ib6uUR56QeKGQ3qAO3bXUWvFG3a9zvbqjm6eHhh3p5fQDGywca2AWcYO1khT04b
-         nv0YN9MzkHvv53umTRcuUgSDnHLlh+glCmoXQEgRg5JiwjNzoEtx2xprUCPFVgfx6Bmu
-         Ko0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798884774; x=1799489574;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798884776; x=1799489576; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3dRP461KanGB+o3tD5YFC5tSPo3gPAmgGoPWo805PNQ=;
-        b=eJ+gyF+r+TcAxiYbGtUZyx1qfSewsrBDscNjCTDUFWW+AyDdontnN1YY5ZEZ9paGJL
-         vnfQ7E/WNX1ya7YuJp5HATMjKekB8uodDAluSMwDzFD5KQszeBK9f/gH44H4FHXNzcyp
-         7PVT1QOw64w0F6T4nv2rtyrAz8uUpVb/Y0Yt0BgOk42InrNTkY8EhQS+l4keYvUSpNoV
-         f9sZHFABbjQMoOm+ZCKDhAIGkO0VKN2QtauekyTFfXkPb4cBE2CJ6rjx0UPYaTPaPqzw
-         63Ztiat4o5oYQUjcLb4ABTrXFjNnls7kJbFQAWLNj1fgnhNtciL2Lz9MnCSkL+x+1YhL
-         6zoA==
-X-Forwarded-Encrypted: i=1; AL+hErHclL2b6/pTMN/xbThLUmUUlVbu7I/l3v1rO5Wy0+sgvCQCsG6mCmPeWljtqKFeqTSJqWpOxAwD9UnZamM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqhWmEGugVV2Ijd0rUPX9TAIyZyoBk1+CLtrDgJvWDkYrQMK3r
-	LAvdihuSqX+mcil4X/wl1KeIHj4NZt6/lFvTqrcSC9sMU4X/CLa4pf8X
-X-Gm-Gg: AZFdTZcLvhexhWsfz32m6i4IJM6gBuyLp7195/q5qSymg9OUNg9na7k6Xf7norTfgc4
-	Pdle64rU8PVE2KzheecLcApqeKNaUvSzauTxLREeQCcfcT34VXnjtFQHlKUJlr645tkwJoWukhi
-	y4QT2TgL4uj/eawEvsAb9NUbRha6NuayzNCeRZSncs9cNqjOXVLCs9xGGuECI4YVwdXhXRF+wfh
-	mFB2zMUm4jiOa5rI/68U4sxZT6UAn5jysYhQukqB7ycGMO+W+Spnok1hci2/JsFZygacQqYw/Sj
-	uiVJfhDkVuFhn0PFY/9ibvQ4nupg+AqDWHX2xj7bT1+/JK29Wmgh/43UgXi9m+NP7k7+ZVh4YwV
-	F5LGl3DLybfgfS96QcJTj51SLtCAnf/bA7bYTWIUMzhterXh6QkHcxLsXWOm0wPSBVLMYjrRriG
-	Wd+ZW0rKeyGcK+PowTTTaugaqs+7AYxfyY4xPxLmhsVevgh9TrkSSrq/s3JUKgIN7+t3nDZcjVF
-	iVLlfFTqcuLImSq8HDAK9dVyMbQwFIJcbFyCB3JWEY/8aRlG8BbE+c2+9nkncU0YeZRo7vVWaXt
-	m8+AxgFvNWeaQkWU45eP1vX8s6ds568xlQ==
-X-Received: by 2002:a05:600c:1990:b0:4bd:cad9:6b39 with SMTP id 5b1f17b1804b1-4bdcf8d76a3mr553560025e9.25.1798884774085;
-        Sat, 02 Jan 2027 02:12:54 -0800 (PST)
+        bh=zVzCOVKXN5UX4ZULA2vYK3NuTg34d3Jf8UYWsVRog+w=;
+        b=nY3Mhuy+cNMJ6NvR0lAnBo8x0kZx8gcS/5iNE806lC/1A1CSlxF/gWrPjvPVnt1qfz
+         j4dcqAhIJsCyLUf6tDB/VgOx8UJLWfvJdw4o02a8PeFgwWE8R9kLD94gKM85T2oL87TN
+         heU+9N94OpAtW1zU4nETGpkiZGGpozYE3nDPXs5v14EO3WEhjuxdbzckjswwLHniLYyP
+         GzKYsIfjQXCJjo+C82vRQmSsIgWvv/ma0gq7QyHRDvzSjZzkqwA+3Wk8n2XaSXB8gkGr
+         h3HZEl3OBaK/3stdxaOVXeTeoXjUXL1hB5JKsNUYDttwy66UeJ+lPSzavYisOtfRNRcu
+         km4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798884776; x=1799489576;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zVzCOVKXN5UX4ZULA2vYK3NuTg34d3Jf8UYWsVRog+w=;
+        b=hYRR5NNCbjvpiT2Jwb/wLAHfGgcumDooSV3waxVvCpUfUpEA6cPImNt0u2+IcMZLpD
+         ysiXMuu0ULy8oh4+N9GvObw0Co2J6FdaG2CO7DOmB6y4ZGynE9m/LJHnhS4BVtwE7WUO
+         tjU1aR0fxb/1z4WSU43+Yn4P6LYjhP+L3IUo3jmCgep0HFVdHkCD9n2FGKLFqSZ0zFKr
+         Y5OSadaplOqYT1ZZLyQdXkpaczhbSU/NOJao6ngRjq7ndxFQRrYlddYR22F+fvkQeMtw
+         bBirDiMQXwBN3QyNuApSIiQjxdZ2jJs3yW3fXLAVpmyUjRHvmSZvTcpwprHKAoLjw1lN
+         m9KA==
+X-Forwarded-Encrypted: i=1; AL+hErFCjhzK5tamZVqEJiwXJHmTf5A9xiJkzVE96nYuEjt15e4lwf5BmST4J2Ow1S8D03i/bInoG2i4iEkrv2A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uErTqqtCH6Rvn7Mh5xXP+Nm+6uMqMPE5gUJ3MSCncfDc+uZ10nX
+	Ju04oj7K83E+v3DHPvuGZIstczHcfF96a93DHAYhMTIx9Dk0E3qI10mK
+X-Gm-Gg: AZFdTZcKO6DlkcSR/CddmqVh4HI2fv+LAdGCsq033szrJeadLDW4Pz9R4Nc+UotkBjL
+	3rW7GZKqt46OXiKyTIfV7Q+yYzmb3b2bdXGg0SXA968tqlaO5tuKA+urBqmMQgegzVYf3DKkVbA
+	js/xRxTB6v0ZogcclqNCG1BmQBkS68OOE9OW8eiAoShAq6pSbrIOVVz+ur3J38EYVwt7FA01PFW
+	0sjVuSGnXZFSzF0nNzm6GjH9O4zcyp73GynwmD5AjphUYLxv/aSFp0NSwbsV4pomUNmx0P/4Io6
+	Ibv2bxrdkAMC9Rug7Ro5mg9RsyIRnl5E6E/91XgeX7ve/B1DdW8qf82GfhC1hlc4j9H6bVrc8k4
+	Fuc/9GqIU2XECH9eLL3/Ms63knqJzGUZ59gSuhavyqRfw2g7X7W99cf/NfwabsYZQ0ciyNGWHoa
+	9Ne5y7P4uEiIX5nL9cilP8+E0D2pQrRDjaEt9+n6FLQJp2Rd0hsxdTaKSRCHb8uG6ZHOS8AbQV0
+	A/8cfVscz04xJyddjhqwrtryoNOK4ji7opr/7WSJepeOvKUFQL4tFziPmOD0ornKIUW6aLtV5zm
+	PFBinR+5RjNi3aUkjCj6xch+EITqLUjv+Q==
+X-Received: by 2002:a05:600c:34cd:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bdcf8e348amr574476525e9.27.1798884775705;
+        Sat, 02 Jan 2027 02:12:55 -0800 (PST)
 Received: from LENOVO.zte.com.cn ([178.135.20.28])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102afe0sm931021385e9.6.2027.01.02.02.12.52
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102afe0sm931021385e9.6.2027.01.02.02.12.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 02:12:53 -0800 (PST)
+        Sat, 02 Jan 2027 02:12:55 -0800 (PST)
 From: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
 To: Theodore Ts'o <tytso@mit.edu>,
 	Andreas Dilger <adilger.kernel@dilger.ca>
@@ -89,10 +90,12 @@ Cc: Jan Kara <jack@suse.cz>,
 	linux-ext4@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] ext4: stale data and lost mmap writes when a file grows past a mapped EOF folio
-Date: Sat,  2 Jan 2027 12:12:48 +0200
-Message-ID: <20270102101250.534007-1-karimjobeily@gmail.com>
+Subject: [PATCH v2 1/2] ext4: fix stale data and lost mmap writes after direct write beyond EOF
+Date: Sat,  2 Jan 2027 12:12:49 +0200
+Message-ID: <20270102101250.534007-2-karimjobeily@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20270102101250.534007-1-karimjobeily@gmail.com>
+References: <20270102101250.534007-1-karimjobeily@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,415 +107,255 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+A buffered write that starts beyond EOF zeroes the part of the old EOF
+block that lies beyond EOF (ext4_block_zero_eof() in
+ext4_write_checks()) and calls pagecache_isize_extended() once i_size
+has been raised. A direct write that starts beyond EOF does neither.
+iomap_dio_rw() writes back and invalidates the page cache only over
+the range being written, which does not reach the folio straddling the
+old EOF.
 
-this is v2 of the two patches for what a direct write that starts beyond
-EOF leaves in the folio straddling the old EOF. Data stored through
-mmap beyond EOF becomes file data and reaches the disk, and with
-blocksize < PAGE_SIZE stores made through the mapping afterwards are
-lost. Patch 1 fixes that and is reworked. Patch 2, for an EOF block
-that is a hole, is as in v1.
+This has two user-visible effects.
 
-v1: https://lore.kernel.org/r/20270101164304.472307-1-karimjobeily@gmail.com
+1) Data stored through a shared mapping beyond EOF, in the folio
+   straddling EOF, becomes file content when a direct write extends
+   the file past it, and is written to disk later:
 
-Changes since v1, all in patch 1 and all from the review that Sashiko
-made of it. I wrote a test for each point first; the numbers are from
-f69035c81d74 plus v1 in a 4-CPU KVM guest:
+	pwrite(fd, buf, 1000, 0);
+	p = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+	memset(p + 1000, 0xee, 3096);
+	munmap(p, 4096);
+	pwrite(dfd, abuf, 4096, 8192);		/* O_DIRECT */
+	pread(fd, buf, 4096, 0);
 
- - With O_SYNC or O_DSYNC and blocksize < PAGE_SIZE the stale data
-   stayed in the file: generic_write_sync() commits the journal before
-   iomap_dio_rw() returns, the ordered data writeback cleans the EOF
-   folio with the new i_size, and the pagecache_isize_extended() call
-   that v1 made after iomap_dio_rw() found a clean folio. dio-eof-mmap.c
-   with O_SYNC or O_DSYNC: 400 of 400 bytes stale in every run with 1k
-   and 2k blocks.
+   Bytes 1000..4095 read back as 0xee instead of zeroes, also after a
+   remount. With a buffered write at offset 8192 they are zeroes.
 
- - A store to the blocks just exposed, made between the i_size update
-   in ->end_io and that call, was zeroed. With a thread that stores as
-   soon as fstat() shows the new size, the data was gone in 1944 of
-   2000 rounds with 1k blocks and in 1942 with 2k blocks.
+2) With blocksize < PAGE_SIZE, the folio straddling the old EOF stays
+   writably mapped, so page_mkwrite() is not called for stores to the
+   blocks of that folio that are now inside i_size. No blocks are
+   allocated for them and the stores are lost:
 
-   Both are fixed in the same way: the folio is handled in
-   ext4_dio_write_end_io() before i_size is raised, with the invalidate
-   lock held over both, and no longer by pagecache_isize_extended()
-   afterwards. See the commit message for why the order matters.
+	pwrite(fd, buf, 1000, 0);		/* 1k blocksize */
+	p = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+	p[0] = 1;
+	pwrite(dfd, abuf, 4096, 8192);		/* O_DIRECT */
+	memset(p + 1500, 0x44, 2000);
+	msync(p, 4096, MS_SYNC);
 
- - ext4_block_zero_eof() before the write goes through the page cache,
-   and v1 did not wait for direct I/O in flight to the EOF block. On a
-   dm-delay device that holds writes for 30 ms, a 512 byte AIO
-   overwrite inside the EOF block followed by a direct write beyond EOF
-   lost the overwrite in 150 of 150 rounds, with 2k and with 4k blocks.
-   Patch 1 now calls inode_dio_wait() first if EOF is inside a block.
+   Once the page cache is dropped, bytes 1500..3499 read back as
+   zeroes.
 
- - v1 made the call only if iomap_dio_rw() returned more than 0, so not
-   after an error that came once i_size had been raised. The return
-   value plays no role any more.
+Before the write, zero the partial block beyond the old EOF as the
+buffered write path does. That zeroing goes through the page cache, so
+if there is such a block, wait for in-flight direct I/O first: an
+overwrite inside that block may still be in flight under the shared
+lock, and the zeroing would read the block before the overwrite lands
+and write the old data back over it.
 
-With v2 all of these tests show 0, see below.
+On the iomap buffered I/O path ext4_block_zero_eof() can leave the
+inode in the DISKSIZE_GROW_PENDING state, in which the size update at
+I/O completion would not advance i_disksize while the inode is still
+removed from the orphan list. Wait for the zeroed block there.
 
-The helper that patch 1 adds, ext4_dio_zero_eof_folio(), is
-pagecache_isize_extended() with the order changed: write-protect and
-zero first, then raise i_size, with faults locked out over both. exfat
-has exfat_pagecache_isize_extended() for the same order, and "[PATCH
--v2 27/32] ext4: zero dirty EOF folio tail before raising i_size in
-ext4_setattr()" adds ext4_zero_eof_folio_tail() for the zeroing part in
-truncate. If that one goes in first I will rebase and use what can be
-shared. The XFS patch for the same problem has the same helper with
-XFS locking; if you would rather have one function next to
-pagecache_isize_extended() in mm/truncate.c that both call, I can do
-that.
+The blocks behind the EOF block in the folio, which are holes, are
+handled where the write updates i_size, in ext4_dio_write_end_io(),
+with page faults locked out: take the invalidate lock, write-protect
+the folio, zero it from the old EOF to the start of the write or to the
+end of the folio, update i_size, and drop the lock. A store made before
+that is zeroed as data beyond EOF; a store made after it faults and
+sees the new i_size.
 
-Not changed by this series:
+This cannot be left for after the update, which is where
+pagecache_isize_extended() does it, and it zeroes a dirty folio only.
+If the folio is written back in between, it is clean by then and the
+stale data stays. And a task that sees the new i_size may store to
+these blocks at once; zeroing after that destroys its data.
 
- - With blocksize == PAGE_SIZE, data stored through the mapping beyond
-   EOF while the write is in flight, after the zeroing and before
-   i_size is raised, stays in the file. It is not lost, and the page
-   cache and the disk agree; a buffered write has the same window.
+An extending direct write holds i_rwsem exclusively and is always
+completed by the task that submitted it, so i_size is stable in
+->end_io and the invalidate lock can be taken there. Everything that
+waits for direct I/O to drain while it holds the invalidate lock takes
+i_rwsem first.
 
- - Everything that is not a direct write still raises i_size first and
-   calls pagecache_isize_extended() afterwards. On base with 1k blocks
-   the test with the thread that stores as soon as the new size is
-   visible loses the store in 1062 of 2000 rounds for a buffered write
-   beyond EOF, in 908 for ftruncate() and in 1211 for fallocate(). As
-   far as I know that window is known, and v1 simply had it too; what
-   is different for a direct write is that generic_write_sync() sits
-   inside it, so with O_SYNC it is hit every time. With -o data=journal
-   a direct write is done through the page cache and shows the same
-   (1383 of 2000 on base, 1543 with the series).
+With blocksize == PAGE_SIZE there are no such blocks, and only the
+zeroing before the write applies, as for a buffered write.
 
-What this costs: an extending direct write holds i_rwsem exclusively
-and is waited for on ext4 already, so nothing changes in the locking.
-What is new is the zeroing before the write when EOF is inside a block:
-ext4_block_zero_eof() reads that block, zeroes its tail and leaves it
-to be written back, as for a buffered write. With 600 AIO direct writes
-of 1024 bytes at offsets i * 8192 on a dm-delay device that holds
-writes for 2 ms (six runs each): 1.70 to 1.75 s with and without the
-series with 1k blocks, where EOF is block aligned each time, and 1.92
-to 1.99 s instead of 1.71 to 1.79 s with 4k blocks.
+Found with a randomized file operation tester that compares every read
+with an in-memory model and stores data beyond EOF through mmap, run
+on User Mode Linux; the two sequences above were reduced from its
+failures. An AI coding assistant (Claude) was used to write the
+tester, to analyse the failures and to prepare this patch.
 
-Testing on f69035c81d74 with and without the series, in a 4-CPU KVM
-guest (x86-64, 4k pages, CONFIG_TRANSPARENT_HUGEPAGE=y, e2fsprogs
-1.47.0), with 1k, 2k and 4k blocks:
+Signed-off-by: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
+---
+v2:
+ - handle the folio straddling the old EOF in ext4_dio_write_end_io(),
+   before i_size is raised and with the invalidate lock held, instead
+   of calling pagecache_isize_extended() after iomap_dio_rw(). That
+   left stale data in the file with O_SYNC and O_DSYNC, zeroed a store
+   made right after the size update, and was skipped after an error
+   (Sashiko)
+ - wait for direct I/O in flight to a partial EOF block before it is
+   zeroed (Sashiko)
+Tests and numbers for each are in the cover letter.
 
- - dio-eof-mmap.c from v1 ("stale" of 400 bytes stored beyond EOF
-   before the write, "lost" of 2000 bytes stored after it), modes
-   direct, aio, aio-store and unaligned: 400 stale with all three block
-   sizes and 2000, 1452 and 0 lost on base; 0 and 0 with the series.
-   New in v2: direct, aio and unaligned also with O_SYNC and with
-   O_DSYNC, three runs each: 0 and 0.
+No Fixes tag: as far as I can tell the direct write path never did
+this. The first sequence also fails on a 6.6 kernel.
 
- - The test for the window that v1 left, 2000 rounds each without a
-   flag, with O_SYNC and with O_DSYNC: 0 rounds fail with 1k, 2k and 4k
-   blocks.
+This overlaps with "ext4: sync pending zeroed EOF block before extending
+direct I/O" from Jingbo Fan (20261219031419.24008-1-fanjingbo1@gmail.com),
+which adds the same ext4_iomap_sync_zeroed_eof() call at the top of the
+extend branch. If that one goes in first, the ext4_block_zero_eof() call
+has to sit in front of it and the call added here goes away. I can
+rebase on whichever order you prefer.
 
- - Four AIO direct writes beyond EOF submitted at once while a thread
-   stores into the mapped EOF page, 300 rounds: no failure. On base the
-   first five rounds fail with all three block sizes.
+"[PATCH v11] ext4: keep disksize grow blocked on failed zeroed EOF
+writeback" (20261224115958.92752-1-zhuruofan.zrf@alibaba-inc.com) moves
+that call into ext4_dio_write_checks(), so the same applies there.
 
- - The test with a direct write in flight to the EOF block (dm-delay),
-   150 rounds with 2k and with 4k blocks: 0 lost, as on base.
+ fs/ext4/file.c | 97 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 97 insertions(+)
 
- - All of the above also with -o buffered_iomap, -o nodelalloc and
-   -O bigalloc -C 16384: same results.
-
- - fsx from fstests, 30000 operations per run:
-   fsx -q -S 0 -e 1 -Z with -r/-w/-t 4096, 1024 and 512, two runs each,
-   with 1k blocks (default options, -o buffered_iomap, -o nodelalloc)
-   and with 4k blocks (default options, -o data=writeback,
-   dioread_nolock): 30 of 30 runs pass. On base with 1k blocks 6 of 6
-   fail ("READ BAD DATA").
-
- - The tester that found this (buffered, direct and mmap I/O against an
-   in-memory model, data stored beyond EOF up to the end of the page),
-   2500 operations per run, seeds 1 to 7, in the same five
-   configurations: 35 of 35 runs pass. On base with 1k blocks 6 of 7
-   fail.
-
- - fsx -q -e 1 without -Z, which is what generic/363 runs, 30000
-   operations, seeds 1 to 12: with 4k blocks 12 of 12 pass with and
-   without the series. With 1k blocks 5 of 12 fail on base and 3 of 12
-   with the series, and not the same seeds: that is the buffered write
-   path, see the v1 cover letter.
-
- - With PROVE_LOCKING, DEBUG_ATOMIC_SLEEP and DEBUG_VM in addition: all
-   of the above in shorter form with 1k and 2k blocks, default options
-   and -o buffered_iomap, and fsstress -n 1500 -p 6 with more weight on
-   dwrite, mwrite, truncate, fallocate, punch and zero. Also a direct
-   write beyond EOF whose source buffer is a shared mapping of the EOF
-   page of the same file, so that the write faults the page in when it
-   is submitted and handles it when it completes, sync and AIO. No
-   hang, right data, no lockdep report, nothing else in the kernel log,
-   e2fsck -fn clean. One fsx run without -Z failed there (2k blocks,
-   -o buffered_iomap); on base 4 of 12 such runs fail with these
-   options, see the previous point.
-   fstests -g quick with 1k blocks on that kernel: 696 tests, 280 not
-   run, no failure.
-
- - fstests (51346b3cce8c), with the series:
-
-   -g quick, 1k blocks: 696 tests, 280 not run, no failure.
-   -g quick, 4k blocks: 696 tests, 275 not run, no failure.
-   -g auto -x quick, 4k blocks: 167 tests, 67 not run, 4 failures:
-   ext4/053 and generic/044, 045 and 046, which fail in the same way
-   without the series.
-   -g auto -x quick, 1k blocks: 167 tests, 68 not run, 5 failures: the
-   same four and generic/363, which is fsx -e 1 without -Z, see above.
-
-   Most of the tests that did not run need reflink, encryption or
-   verity.
-
-Not tested: real hardware, page sizes other than 4k.
-
-t_dio_beyond_eof_mmap.c at the end of this mail has the two cases of
-dio-eof-mmap.c and the test for the window in one program, each also
-with O_SYNC and O_DSYNC. It is written as a test program for fstests,
-and I have the test that runs it as well; it fails on base with 1k and
-with 4k blocks and passes with the series. I will send it to fstests
-once it is clear what the fix looks like. The dm-delay test is a longer
-script; I can send it on request.
-
-For transparency: an AI coding assistant (Claude) was used to write the
-test programs, to analyse the failures and to prepare these patches.
-The test results above come from runs on the commit named.
-
-Thanks,
-Karim
-
-Karim Al Houssam al Jobeily (2):
-  ext4: fix stale data and lost mmap writes after direct write beyond
-    EOF
-  ext4: zero stale pagecache data over a hole when zeroing the EOF block
-
- fs/ext4/file.c  | 97 +++++++++++++++++++++++++++++++++++++++++++++++++
- fs/ext4/inode.c | 19 +++++++---
- 2 files changed, 110 insertions(+), 6 deletions(-)
-
-
---- t_dio_beyond_eof_mmap.c ---
-// SPDX-License-Identifier: GPL-2.0
-/*
- * Copyright (c) 2027 Karim Al Houssam al Jobeily.  All Rights Reserved.
- *
- * Direct write that starts beyond EOF while the page that straddles EOF is
- * mapped shared and writable.
- *
- *   t_dio_beyond_eof_mmap [-s|-d] [-r rounds] file
- *
- * The file gets 1000 bytes and its first page is mapped.  A direct write of
- * one page at the start of the third page then extends the file, with O_SYNC
- * (-s) or O_DSYNC (-d) if asked for.
- *
- * Without -r: data is stored through the mapping beyond EOF before the write.
- * It must read back as zeroes after the write.  Data stored through the
- * mapping after the write, beyond the old EOF, must be on disk after msync().
- *
- * With -r: a second thread stores through the mapping as soon as fstat()
- * shows the new size, which can be before the write returns.  What it stores
- * must stay in the page cache and must be on disk after msync().
- *
- * Prints nothing and exits with 0 if all is as it must be.
- */
-#ifndef _GNU_SOURCE
-#define _GNU_SOURCE
-#endif
-
-#include <sys/mman.h>
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <err.h>
-#include <fcntl.h>
-#include <pthread.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-
-#define OLD_SIZE	1000
-#define JUNK_LEN	400
-#define STORE_LEN	2000
-
-static const char *path;
-static long ps;
-static int extra_flags;
-static int fd, dfd;
-static unsigned char *map, *wbuf, *rbuf;
-static size_t junk_off, store_off;
-static volatile int go, stored;
-
-static void setup_file(void)
-{
-	unlink(path);
-	fd = open(path, O_RDWR | O_CREAT, 0644);
-	if (fd < 0)
-		err(2, "%s", path);
-	dfd = open(path, O_WRONLY | O_DIRECT | extra_flags);
-	if (dfd < 0)
-		err(2, "%s: O_DIRECT", path);
-	memset(rbuf, 0x41, OLD_SIZE);
-	if (pwrite(fd, rbuf, OLD_SIZE, 0) != OLD_SIZE)
-		err(2, "pwrite");
-	if (fsync(fd))
-		err(2, "fsync");
-	map = mmap(NULL, ps, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-	if (map == MAP_FAILED)
-		err(2, "mmap");
-	map[0] = 0x42;				/* mapped writable now */
-	memset(map + junk_off, 0xee, JUNK_LEN);	/* beyond EOF */
-}
-
-static void extend_file(void)
-{
-	ssize_t ret = pwrite(dfd, wbuf, ps, 2 * ps);
-
-	if (ret < 0)
-		err(2, "direct write beyond EOF");
-	if (ret != ps)
-		errx(2, "direct write beyond EOF: short write");
-}
-
-static int count(const unsigned char *p, size_t off, size_t len, int want)
-{
-	int bad = 0;
-	size_t i;
-
-	for (i = 0; i < len; i++)
-		bad += p[off + i] != want;
-	return bad;
-}
-
-/* msync, drop the page and read it back from disk */
-static void reread_first_page(void)
-{
-	if (msync(map, ps, MS_SYNC))
-		err(2, "msync");
-	munmap(map, ps);
-	posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);
-	if (pread(fd, rbuf, ps, 0) != ps)
-		err(2, "pread");
-}
-
-static int test_once(void)
-{
-	int stale, lost;
-
-	setup_file();
-	extend_file();
-	if (pread(fd, rbuf, ps, 0) != ps)
-		err(2, "pread");
-	stale = count(rbuf, junk_off, JUNK_LEN, 0);
-
-	memset(map + store_off, 0x44, STORE_LEN);	/* inside the file now */
-	reread_first_page();
-	lost = count(rbuf, store_off, STORE_LEN, 0x44);
-	close(dfd);
-	close(fd);
-
-	if (stale)
-		printf("%d of %d bytes stored beyond EOF before the write are in the file\n",
-		       stale, JUNK_LEN);
-	if (lost)
-		printf("%d of %d bytes stored through the mapping after the write are lost\n",
-		       lost, STORE_LEN);
-	return stale || lost;
-}
-
-static void *writer(void *arg)
-{
-	while (!go)
-		;
-	extend_file();
-	return NULL;
-}
-
-static void *storer(void *arg)
-{
-	struct stat st;
-
-	while (!go)
-		;
-	for (;;) {
-		if (fstat(fd, &st))
-			err(2, "fstat");
-		if (st.st_size > OLD_SIZE)
-			break;
-	}
-	memset(map + store_off, 0x55, STORE_LEN);
-	stored = 1;
-	return NULL;
-}
-
-static int test_race(int rounds)
-{
-	int r, bad_cache = 0, bad_disk = 0, stale = 0;
-	pthread_t tw, ts;
-
-	for (r = 0; r < rounds; r++) {
-		setup_file();
-		go = stored = 0;
-		if (pthread_create(&tw, NULL, writer, NULL) ||
-		    pthread_create(&ts, NULL, storer, NULL))
-			errx(2, "pthread_create");
-		go = 1;
-		pthread_join(tw, NULL);
-		pthread_join(ts, NULL);
-
-		if (pread(fd, rbuf, ps, 0) != ps)
-			err(2, "pread");
-		bad_cache += count(rbuf, store_off, STORE_LEN, 0x55) != 0;
-		stale += count(rbuf, junk_off, JUNK_LEN, 0) != 0;
-		reread_first_page();
-		bad_disk += count(rbuf, store_off, STORE_LEN, 0x55) != 0;
-		close(dfd);
-		close(fd);
-	}
-	if (stale)
-		printf("data stored beyond EOF before the write is in the file in %d of %d rounds\n",
-		       stale, rounds);
-	if (bad_cache)
-		printf("data stored once the new size was visible is lost from the page cache in %d of %d rounds\n",
-		       bad_cache, rounds);
-	if (bad_disk)
-		printf("data stored once the new size was visible is not on disk in %d of %d rounds\n",
-		       bad_disk, rounds);
-	return stale || bad_cache || bad_disk;
-}
-
-int main(int argc, char **argv)
-{
-	int c, rounds = 0;
-
-	while ((c = getopt(argc, argv, "sdr:")) != -1) {
-		switch (c) {
-		case 's':
-			extra_flags = O_SYNC;
-			break;
-		case 'd':
-			extra_flags = O_DSYNC;
-			break;
-		case 'r':
-			rounds = atoi(optarg);
-			break;
-		default:
-			errx(2, "usage: %s [-s|-d] [-r rounds] file", argv[0]);
-		}
-	}
-	if (optind != argc - 1)
-		errx(2, "usage: %s [-s|-d] [-r rounds] file", argv[0]);
-	path = argv[optind];
-
-	ps = sysconf(_SC_PAGESIZE);
-	/* both in the second half of the page, so in a block beyond the EOF block */
-	store_off = ps / 2 - 548;
-	junk_off = ps - 496;
-	if (posix_memalign((void **)&wbuf, ps, ps) ||
-	    posix_memalign((void **)&rbuf, ps, ps))
-		errx(2, "out of memory");
-	memset(wbuf, 0x43, ps);
-
-	return rounds ? test_race(rounds) : test_once();
-}
-
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+diff --git a/fs/ext4/file.c b/fs/ext4/file.c
+index 1957311b5..091920b62 100644
+--- a/fs/ext4/file.c
++++ b/fs/ext4/file.c
+@@ -23,10 +23,12 @@
+ #include <linux/fs.h>
+ #include <linux/iomap.h>
+ #include <linux/mount.h>
++#include <linux/pagemap.h>
+ #include <linux/path.h>
+ #include <linux/dax.h>
+ #include <linux/filelock.h>
+ #include <linux/quotaops.h>
++#include <linux/rmap.h>
+ #include <linux/uio.h>
+ #include <linux/mman.h>
+ #include <linux/backing-dev.h>
+@@ -487,11 +489,79 @@ static void ext4_inode_extension_cleanup(struct inode *inode, bool need_trunc)
+ 	}
+ }
+ 
++/*
++ * A store through a shared mapping can put data anywhere in the page that
++ * straddles EOF, while ext4_page_mkwrite() only maps blocks up to EOF.  If the
++ * block size is smaller than the page size, the blocks behind the EOF block in
++ * that page can be holes: data stored there is beyond EOF, and no block is
++ * there to write it back to.  A direct write that starts beyond EOF moves
++ * these blocks inside i_size without touching the folio.
++ *
++ * So before such a write updates i_size, write-protect the folio and zero it
++ * from EOF to the start of the write or to the end of the folio.  No stale data
++ * is exposed then, and the next store calls ext4_page_mkwrite() again, which
++ * maps blocks up to the new EOF.  Page faults are locked out from here until
++ * the caller has updated i_size and drops the invalidate lock.
++ *
++ * This is what pagecache_isize_extended() does after an i_size update, with
++ * the same test for when there is nothing to do.  Here it is done before the
++ * update and atomically with it: after the update, the folio could be written
++ * back and a task could store to these blocks before the folio is handled.
++ *
++ * An extending direct write holds i_rwsem exclusively and is completed by the
++ * task that submitted it.  So i_size is stable here, and no task that holds
++ * the invalidate lock can be waiting for direct I/O to drain.
++ *
++ * Returns true if the invalidate lock was taken.
++ */
++static bool ext4_dio_zero_eof_folio(struct inode *inode, loff_t pos)
++{
++	struct address_space *mapping = inode->i_mapping;
++	unsigned int bsize = i_blocksize(inode);
++	loff_t isize = i_size_read(inode);
++	loff_t rounded_isize;
++	struct folio *folio;
++
++	if (bsize >= PAGE_SIZE)
++		return false;
++	/* Is there a block behind the EOF block in the page with EOF? */
++	rounded_isize = round_up(isize, bsize);
++	if (pos <= rounded_isize || !(rounded_isize & (PAGE_SIZE - 1)))
++		return false;
++
++	filemap_invalidate_lock(mapping);
++
++	folio = filemap_lock_folio(mapping, isize >> PAGE_SHIFT);
++	if (IS_ERR(folio))
++		return true;
++
++	/*
++	 * See folio_clear_dirty_for_io() for details why folio_mark_dirty()
++	 * is needed.
++	 */
++	if (folio_mkclean(folio))
++		folio_mark_dirty(folio);
++
++	/* Writeback has zeroed a clean folio beyond EOF already. */
++	if (folio_test_dirty(folio)) {
++		size_t offset = isize - folio_pos(folio);
++		size_t end = min_t(loff_t, pos - folio_pos(folio),
++				   folio_size(folio));
++
++		folio_zero_segment(folio, offset, end);
++	}
++
++	folio_unlock(folio);
++	folio_put(folio);
++	return true;
++}
++
+ static int ext4_dio_write_end_io(struct kiocb *iocb, ssize_t size,
+ 				 int error, unsigned int flags)
+ {
+ 	loff_t pos = iocb->ki_pos;
+ 	struct inode *inode = file_inode(iocb->ki_filp);
++	bool locked;
+ 
+ 
+ 	if (!error && size && (flags & IOMAP_DIO_UNWRITTEN) &&
+@@ -515,7 +585,11 @@ static int ext4_dio_write_end_io(struct kiocb *iocb, ssize_t size,
+ 	if (pos + size <= READ_ONCE(EXT4_I(inode)->i_disksize) &&
+ 	    pos + size <= i_size_read(inode))
+ 		return 0;
++
++	locked = ext4_dio_zero_eof_folio(inode, pos);
+ 	error = ext4_handle_inode_extension(inode, pos, size, size);
++	if (locked)
++		filemap_invalidate_unlock(inode->i_mapping);
+ 	return error < 0 ? error : 0;
+ }
+ 
+@@ -694,6 +768,29 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	count = ret;
+ 
+ 	if (extend) {
++		loff_t old_size = i_size_read(inode);
++
++		/*
++		 * If the write starts beyond EOF, zero out the partial block
++		 * beyond the existing EOF, as it may contain stale data
++		 * written through mmap.  iomap_dio_rw() writes back and
++		 * invalidates the page cache only over the range being
++		 * written, which does not reach the old EOF block here.
++		 *
++		 * The zeroing goes through the page cache, so first wait for
++		 * direct I/O that is in flight to that block.
++		 */
++		if (offset > old_size) {
++			if (old_size & (i_blocksize(inode) - 1))
++				inode_dio_wait(inode);
++			ret = ext4_block_zero_eof(inode, old_size, offset);
++			if (!ret)
++				ret = ext4_iomap_sync_zeroed_eof(inode, 0,
++								 LLONG_MAX);
++			if (ret)
++				goto out;
++		}
++
+ 		handle = ext4_journal_start(inode, EXT4_HT_INODE, 2);
+ 		if (IS_ERR(handle)) {
+ 			ret = PTR_ERR(handle);
 -- 
 2.43.0
 
