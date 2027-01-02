@@ -1,141 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798877747;
-	b=o39tBsNFVU1X1jC8czrlEp/3XnVL4IHDpq8e1N+QeuVXo8j0tLbvzMNZgAPu5/9piFzO
-	 k+689VOWcaEPNPmmtDhNgkW+FnqdQr5Z1pzHXLGxiKqSz4FbFF5krJwL3Oj4dTEEZkDfW
-	 XsoJ7nZ5CJuoNHKU0bwguBKWQ3PYVDc50F3QCWq18AuEQzF4G77pdOO0tHoeCUBAwwm0i
-	 0q9+0gn+h8f19WhCmlpcznY9LM8epdzXmfNnaqzXKHPXWgD2OSuMDhfHrXiwPeG3q7z7B
-	 RWtLLH9S9ovDsrt1VWcsgjSKAPEurhBppma2Es38RQfSOsGAFVTYqStAfLfRM2Z1qtQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798877747;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FakBrtLuyP9AqTrc038x17t2jcqBLhA5TJqjVAv8MSo=;
-	b=yTB8tcNH/Z4NPkPBWACO3kBR60VYJcWQgPrJ06OTehkVJo47IP2iPd4tIouw13Vs07mY
-	 O5dqcN1Ej5WuWsS+hW5e/Pw2ZOIzETx3zFhhr0UjSQpZOBZomB83HdrLBeaX1OVC+4NOH
-	 2os3ujWEecdz2sayhxBbFg8oLR8GirHThe0ojS2lEqsapJMwFk1U/lhTWaZwxZj0/KZqu
-	 7dm9zxDwrc8Yr8OYYAnT4mRkHmpy8gSD3dqpSdZowyjugtDmUarN7o7mFO2Ol8+c4Zf/l
-	 rllTZmRvKz1mmfVME+sm/MzcxLasxvYzW/avKc5hs/O/3UvFt3N35Nunn2s2PHjj+mA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eastwillow.dev;
-	spf=pass smtp.mailfrom=eastwillow.dev;
-	dkim=pass header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm2 header.b=MSIztdfK;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nWl5Xmng;
-	arc=none smtp.remote-ip=103.168.172.137
-Received: from flow-a2-smtp.messagingengine.com (flow-a2-smtp.messagingengine.com [103.168.172.137])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798878139;
+	b=vBFr1crlVmZrm2TuEG1bpCZseeXHBEdxPYlqBiqdTwi/6GwwV4B3mM1afRUKKpz3IbRs
+	 nXiWvxrZ3yOvUqndrGlzo2vJ27lA2snx4vOOqdjA1KdwfMWRd0Pya80aUImgOjfvPHrCy
+	 NsRdxf7J6fEgCSloHnGgJtu+XFzulerLydgnbMle+BS0F6wbczz8e1n3wu2DrClWRjmgp
+	 uxezGKQnWyRwfiQtWMt9bDjnj/MKlTMFVIaG+kjzzTkoJkq8Pqq2O+B/7XrOSLmQK2grN
+	 68BcNvAXdeIrCPdJAfflKNc4J57MhBVJ8t5QfyN1aykOuMVNp74RJsVOghXi2yl1U/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798878139;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zCkLHNCSs6KTh/7NZpunu+N5MLu+g8I++N2F9Eeghu8=;
+	b=goPTq/Wp4+A4+wRw2B2EoblCgc+8fSGlvSrvwpCZ/2qleyMVep6JlbJ4KMy/GuezIg5C
+	 02V/RoIGdo9p/4xzzjcdUhB66J7tWMLyd+bb9x0AqnE8g59I1xEz4WClStxJHif8z2ZjN
+	 BlbdVPLVnItwaGbFOhctLcTeJcKyRoKoa91upj8oR+01kbohyIuL2KeusHdI9bKKaxl/1
+	 etPuCddC/ODycOdPPBR4H+HjH4BYXNRDd519p93rTxnvDxmgbL8opTaV5J4/d9jbmrYza
+	 oXwArrq0Rid0bBtwNurJf0OGOvKqODPK1zWtxANEB7V2/itIG2CXPe2BwR7O+oiPk4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPFONaFP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54EE606A31F;
+	Sat,  2 Jan 2027 08:22:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPFONaFP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798878139;
+	b=AZA0lgzxa9UaH5EVfvOBGgkQzw02j8P+jD7LeTqR0x3Uk0wltfu982iAlc/Fje6v2HQG
+	 QEc1PucRt4Ao0Bctm7Xtkp+qL96Eu69GIBkEGy1U5azDAPZfYzk6Dbli2k1vz8lXwI7pF
+	 HwhNK3nPyu4dMSk1uQKP5/JjnK36fjRp8P+1NKp6Ax6bXSHMqfP06ZAJ1DRfDi+C43Uh7
+	 vPhUjoiVfLUwhSJhFdroiMnXUy+aQqVCS5NvP5N1gHy/83xfqv9bXw80uy3ctIDEs8TDd
+	 bqukj3DonOfPKpImtyJQldfybEjqlE5FN6L+r+DogjCXNtQi7TbCyWKAslo0bcHH1CA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798878139;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zCkLHNCSs6KTh/7NZpunu+N5MLu+g8I++N2F9Eeghu8=;
+	b=PuUiXTxZG+vIOi4GaJQ2e4PjDq+enmb99Ty1d8xIsWCJ9+kXJW3EaXh2DgrASQnc+XlL
+	 7ikWxvMU5g9gwH4LpAc2Uc4r/8CL8oh0AnYFVcVLaj5tpQ/gZd5t9V3mYglsRUFPM46ps
+	 y0RSpD+Ft793n9gFFDV4NpvCKPrxF+RA7GRE4iQvAg/v+U1KdEN8l6+4IrPmh8UHFVtS6
+	 LaktUxWqdviO322O2UEfSZ5laoHmr4x88daJwOKJobtktq2d9FEB4CRQO/h4MFZp+c9PO
+	 ugydrb/1qbLFwL9zI7qnUHTb2RcMDIh6SwNMx4jrlnn/etHHeumNVEVcunNaKkIR0SQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66392606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 08:15:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66392606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eastwillow.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eastwillow.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm2 header.b=MSIztdfK;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nWl5Xmng
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailflow.phl.internal (Postfix) with ESMTP id 7F1271380946
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 03:15:45 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Sat, 02 Jan 2027 03:15:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eastwillow.dev;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
-	 t=1798877744; x=1798881344; bh=FakBrtLuyP9AqTrc038x17t2jcqBLhA5
-	TJqjVAv8MSo=; b=MSIztdfKm8I3OIzMnC8DgdoUNVzL+evj6KX4T8i03zUXB1pD
-	N2NSt2s7umaZgSJZcD/yK7iz9AyW986IEyOgHzFCox6yiHI9WQGmjNRX8wg/pW7y
-	bIRauYxWZlCeFhAsh/FvvCHUp+QJoOqelgLu2h+/Mt9UlzZ+lZmdwgNYgXSd6BTe
-	1HfUW6GxupxXoJVkvWmKyQ4vSloEV795J+GMAQV3jsWyL4ecb035fm5W/zSZMXpX
-	bz+3z0xYPabWpYn43JR8zx8/qi5uY2yGx4/Lw7j7YwtsyNiACxrsE2Ifrun18Zp+
-	enBne03J8h2dMYjteXzgIrJ50H62OPsiTa7vRw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798877744; x=
-	1798881344; bh=FakBrtLuyP9AqTrc038x17t2jcqBLhA5TJqjVAv8MSo=; b=n
-	Wl5XmngtqWDBe7TP1f22f8nu+aqesdt63qDIUosy+yfBs2hfL/+CT3XTg/Wx67ft
-	Lw042pRoBy/7EUGfaemUvYaINGOxQoDzNazdQ0Tt3NXowFb5SY1uA531LratlBko
-	f87AtATMsuQM9zbNlISX6BKe0CM6nZDt0kMKOTVB+13CraHaVZ/NvmhSRHIwUHcm
-	XF4WujvZIRKrDsGdRyPWkDPQVjZU7Vt9+UDVLDj/O6FK/cuMDZm00bGfEf0Cng44
-	w/k+Jo+qz/DwUotk6quORNPIXIfS5U4FMS1I+3tRLxDRpUEHrqQO6kh0yOO/7+ua
-	M596HjugyCJis3zR0zYMQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=eastwillow.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798877744; d=eastwillow.dev;
-	mf=PHl1dGlAZWFzdHdpbGxvdy5kZXY+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:a8E1mgGzUtDcBaVyTS0P7ojAKBJaBOhbMLGwxJOhBP1Mdg6
-	AfBQqfp36LZRHYTaRmuCIycuwF8s47InVjzFAbU0/k1MMrnWSk0HV5rJ4pI3Q8TW
-	0Y6U9HqgDPawW1+dH9Vlk46nlxhQPXGbHXP8XGm1Fn+KxbNVp+8vkPGEYKzUCwEA
-	l4nymo6kJCbSXOCyLc6oH5Yphh+o3hMMcbEvxeabxoS/BZPCR0imBQSLQAVUs/GD
-	tMRRxgWhUmjqj6i5kzjGBCDecaKTYymKic5wb10Z50bp5XycgsiL6IMGWPwczVjl
-	ACBwM1PQNMXi6vfA1dMx3HQkVPK1SfzZK4jPRbw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:+UKliWWW5y8S/voC3q3EwnNQcB3NXURYtsvhkbi4QQE=:FakBrtLuyP9AqTrc038x17t2jcqBLhA5TJqjVAv8MSo=;
-X-ME-Sender: <xms:LbI4a2Y1fSy2FWVru7QPNex5CnPs-hYZcw8cGjJqhjyGga-FxaMPJw>
-    <xme:LbI4a-RToh85RQtvFNbrYP-rnul_O7FQQDIDD2Z-hz3QXeK71UwnVxFWOiO68jTjb
-    nWuucuBYFEcSCf5vzT2iGggu9y-jBz3dGTlt3NCj2z55MZwXris9zw>
-X-ME-Received: <xmr:LbI4a-ig2LXEcbcBb60uGNeAOfISXL6wspMRJvdhe9br6DBJ4la0RmJNfmDXY1bjifwQpZVCncfw3ZwoGnadUaynZATdchlPC08k2JE>
-X-ME-Proxy-Cause: dmFkZTGeGA6LtAseNRowAzeHO0ul6hXzjKA/BdJMYqNkmwnX+3DnOlmXwIrjwH9MeJuxQV
-    aUztf2iaPCSsNEgGCImpkHx2Wf90vpClLnIoMBhWfwi+/byScX2pTvE3mXgB3wtDgsR1Qr
-    TkoyDRK+b0fBDXLdRwL1zbJ3jhi9UERpTOXQNpFbYq9I6P7NHLssOZM3rsYRqgRAW+7wRJ
-    yvqhya81S8V8cdWU7fQ422034vIWsVHY6rJYHx41kV3dQ0dOfxZu9st+CGLlMAC7RvlTd0
-    pV6kWRWiY5ChXlBOlK3vV7ngUKba9EsszuoEUvmsQ9mdZ5ztFG+9pR09Eetx1qUv8xOrEG
-    nM4w57CInziKxwhXqi24oMdoAkIH62zwrw8L/qdo8iCQwkVbcFUItLvvx+H6Di5jUaC01u
-    YXXl1vh1wfch7uwMj/kg45/87CTxBVzR0IQiFdmGseqNKNkre7zlQL2qp17J9tAnTRQLuh
-    nlIAlYBH3g5ZklXXuUoFEaA/5cd5Y5qbc4DTwbjobKeGEGF31SXGo8PG3RanzmIQmlzmuB
-    X0cpNMOR+2HLimXT9gt9f6GkXDGCIBayE397brIpgXLFPg+y57aSeYpVA4ssp/G3VN6rQT
-    avK2Fn27Mtw0vmbmPWeAiutBtZWewss57uxs89l0mD1Ze07pW4EwCdaWGP4Q
-X-ME-Proxy: <xmx:LbI4a6vCT6AbsvxAbw-5rDKdo9KFTZEbRqOi0lijMl7ZNeD5OfS2NA>
-    <xmx:LbI4awzex0ZK8yCFCqAcJA3ACcCXjGfaPEmlaKdO09qBju2C6dqAGg>
-    <xmx:LbI4a4Oa0p0qTuK1TM5kXSUsHPvyf5StbJsQsX7CvMq3lurVA8tW7w>
-    <xmx:LbI4a627_rxMwWYpc8B_UgHEgVfujGr4PGSpERnQVwJG43CZK4ZkAA>
-    <xmx:MLI4a2-Ss-rnU-rGs1h3B7aQ3PLiEBKWjS62QNL8X5hRbHqhoWpWLPIq>
-Feedback-ID: i2ab64a9a:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 2 Jan 2027 03:15:35 -0500 (EST)
-From: Yu-Ti Kuo <yuti@eastwillow.dev>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Sandy Huang <hjc@rock-chips.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	Algea Cao <algea.cao@rock-chips.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] drm/bridge: dw-hdmi-qp: Restrict register reads to readable registers
-Date: Sat,  2 Jan 2027 16:14:47 +0800
-Message-ID: <20270102081447.1085469-1-yuti@eastwillow.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222-dw-hdmi-qp-readable-v1-1-4dd8e015201d@flipper.net>
-References: <20261222-dw-hdmi-qp-readable-v1-1-4dd8e015201d@flipper.net>
+	by smtp.kernel.org (Postfix) with ESMTPS id C5CA91F000CA;
+	Sat,  2 Jan 2027 08:22:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798878139;
+	bh=zCkLHNCSs6KTh/7NZpunu+N5MLu+g8I++N2F9Eeghu8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=SPFONaFP6MsSP68q3nZ+M3jvyZ1iX4EPbI3ba7+Vv33TnhRWRtXk93dM+p0hTW4ZR
+	 Ql1f4vu9OfzZ3jgodeQJcyVS7DmEOb/ZcehItAoU7vRzcKdquV5UU8yx4W1iCzypne
+	 KhE91qhtkwawX4sTJkxpoEvQZt8Npm8aDCvK6jsPRcch+UO78K4R8sTzGoRGNj1gS3
+	 Mo5E9t6yfRloiBBK6Zi9kFHtsHe5mYF5GAnZxV+hXJxLvZWu+2Ya3cReTQPSD8b67f
+	 TjPZKhQCZrPuNZFmbbSQZZy8QrM0/QD/p4hJVNXmcbWebKpO1bGFRO6EaLI1etMLxS
+	 gab7AhRDTPXiA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 21A52594DE;
+	Sat,  2 Jan 2027 08:22:18 +0000 (UTC)
+From: Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org>
+Date: Sat, 02 Jan 2027 03:21:30 -0500
+Subject: [PATCH] ASoC: dt-bindings: nxp,uda1334: convert to DT schema
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -145,22 +82,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-dt-yaml-uda1334-v1-1-95de11ec182c@mailum.com>
+X-B4-Tracking: v=1; b=H4sIAImzOGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDI3MDQwMj3ZQS3crE3Bzd0pREQ2NjE91kQ2Mz02TTNPNUy0QloK6CotS0zAq
+ widGxtbUAHB/pfGEAAAA=
+X-Change-ID: 20270102-dt-yaml-uda1334-c1365c5f7e9a
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Andra Danciu <andradanciu1997@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Joseph Morse <still_@mailum.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798878137; l=2821;
+ i=still_@mailum.com; h=from:subject:message-id;
+ bh=bEVpR6Sxhr30NTO44AFwMekFLhugripzJnNPIgv+N2U=;
+ b=Cp1/1YtIdd9s+aZbwR98+HEHSzIOE2A6IgJ+f1GDejyKcixttC466Ar+78BZcA5ZDduQF7Kc0
+ suf7xPn6MaHAtJc1FoCfc4rZHEfDfS+keieE2mteg1GCivM3ZZygmpG
+X-Developer-Key: i=still_@mailum.com; a=ed25519;
+ pk=d7bcGc+qnTDxWd1aJoR3V3NFdLQI+2CPCFcfY0+641o=
+X-Endpoint-Received: by B4 Relay for still_@mailum.com/default with
+ auth_id=2077
+X-Original-From: Joseph Morse <still_@mailum.com>
+Reply-To: still_@mailum.com
+Content-Transfer-Encoding: 7bit
 
-I tested this patch in isolation on an Orange Pi 5 Plus (RK3588) on
-next-20261127 with fde80000.hdmi (HDMI-A-1) looped directly to the
-onboard snps_hdmirx (/dev/video0).
+From: Joseph Morse <still_@mailum.com>
 
-Without the patch, reading fde80000.hdmi/registers triggered a
-synchronous external abort at offset 0x10 in regmap_mmio_read32le()
-with irqs and preemption disabled.
+Rewrite the UDA1334 audio CODEC binding from plain text to YAML schema
+so dt_binding_check can validate it automatically instead of relying on
+manual reading.
 
-With the patch applied, reading fde80000.hdmi/registers returned all
-504 registers (skipping 0x0010) cleanly without external aborts or
-dmesg warnings.
+Signed-off-by: Joseph Morse <still_@mailum.com>
+---
+ .../devicetree/bindings/sound/nxp,uda1334.yaml     | 49 ++++++++++++++++++++++
+ .../devicetree/bindings/sound/uda1334.txt          | 17 --------
+ 2 files changed, 49 insertions(+), 17 deletions(-)
 
-Note: on this RK3588 board, CONFIG_REG (0x000c) read back as 0x11e0d501
-and TMDS_FIFO_CONFIG0 (0x0970) read back as 0x00000001.
+diff --git a/Documentation/devicetree/bindings/sound/nxp,uda1334.yaml b/Documentation/devicetree/bindings/sound/nxp,uda1334.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..25daa8ca6124b3bb725c203ee9f315e02b473ac6
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/nxp,uda1334.yaml
+@@ -0,0 +1,49 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/nxp,uda1334.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: NXP UDA1334 Audio CODEC
++
++maintainers:
++  - Andra Danciu <andradanciu1997@gmail.com>
++
++description:
++  The NXP UDA1334 is a low-power audio DAC controlled via simple GPIO pins
++  for mute and de-emphasis settings.
++
++properties:
++  compatible:
++    const: nxp,uda1334
++
++  nxp,mute-gpios:
++    description: GPIO specifier for the MUTE pin.
++    maxItems: 1
++
++  nxp,deemph-gpios:
++    description: GPIO specifier for the De-emphasis pin.
++    maxItems: 1
++
++  "#sound-dai-cells":
++    const: 0
++
++required:
++  - compatible
++  - nxp,mute-gpios
++  - nxp,deemph-gpios
++
++allOf:
++  - $ref: dai-common.yaml#
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    audio-codec {
++        compatible = "nxp,uda1334";
++        nxp,mute-gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
++        nxp,deemph-gpios = <&gpio3 3 GPIO_ACTIVE_LOW>;
++    };
+diff --git a/Documentation/devicetree/bindings/sound/uda1334.txt b/Documentation/devicetree/bindings/sound/uda1334.txt
+deleted file mode 100644
+index f64071b25e8d271f764cd6c419bc21085ea3766c..0000000000000000000000000000000000000000
+--- a/Documentation/devicetree/bindings/sound/uda1334.txt
++++ /dev/null
+@@ -1,17 +0,0 @@
+-UDA1334 audio CODEC
+-
+-This device uses simple GPIO pins for controlling codec settings.
+-
+-Required properties:
+-
+-  - compatible : "nxp,uda1334"
+-  - nxp,mute-gpios: a GPIO spec for the MUTE pin.
+-  - nxp,deemph-gpios: a GPIO spec for the De-emphasis pin
+-
+-Example:
+-
+-uda1334: audio-codec {
+-	compatible = "nxp,uda1334";
+-	nxp,mute-gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
+-	nxp,deemph-gpios = <&gpio3 3 GPIO_ACTIVE_LOW>;
+-};
 
-Tested-by: Yu-Ti Kuo <yuti@eastwillow.dev>
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20270102-dt-yaml-uda1334-c1365c5f7e9a
+
+Abra cadabra,
+-- 
+Joseph Morse <still_@mailum.com>
+
+
