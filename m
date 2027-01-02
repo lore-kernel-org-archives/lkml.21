@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798879555;
-	b=Wtxjlrin8DRF0eAmNowHigQojyYxkvI1mTVYB0sNh16LHCtDQ77um+P+HzUFiHQasYWs
-	 v7+K9PCPr0DPcTG+5Ev1sbDDllWTSojZI5nNw0wszuLM7cjIqpaPVl4GjKHtGcnvh7vi3
-	 To5Rh/0GNXm0wIgQiUoSP3bJ+xT2QZMbYNCrkcqgDmmUXJlpbzpHlSYaQedXETbglPEPu
-	 jC5MIjA4tHZ/aZC2fv70WcEtB9mMd8e5+8YlvvFMSBOzUtSbTckiTkpHrHdFoZNdEHWVj
-	 ETYMDDpRz0sdULVhkRhMxgk1GgCgeW+LEQEXBmqzZC+d2rbV96zt1avBUyEq21V0DOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798879555;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=ThywWxBC6/7QsETAbNeOT66XKcB+AoaT82ovJCxT94E=;
-	b=vOBoAt0/qQ4jv6troaNyI9pD6NwH2VDCKRCP0e6w09vgh3eRxNGbvf88lpa9afzj+EwM
-	 aEUGt3Mz32x/1SLeJ6fXQQaj7eNzcwAG/cxf7QTQZQQGsz+NRQDCQQnSzAPTYkGo2gaQf
-	 r3iy5yNHOEnUQJqSBm8BfcDPKRIbsjbd5+4xo2W6IIR8YiodSMLl6ZnFdz9eUlkXrbfUC
-	 aI/s6dEDOVknoA5PgJ6VUcp1pQXpePdMjjEA3jEuFSuJZpQVgCP32D6selWYBnVUAoyeP
-	 5eDKvs9r5j/xyV9B/wSouyvbZuj6vEtEq6HyarAEtli9eJiaIqgLU7QufZ3esoFhU9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="V/3qmYz2";
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798879649;
+	b=WnmT/SOVEaPdwXeDp54z0Lhf/IGGInxqHVxWwBTG02WM1F6WW0WQUmAXnXoh00z0V+yK
+	 /a+EBGVe2G4IgVjjWw1VxxlygZ5APV5JGAm79aD9TCZrIbhEGO3FN9RzazGdRy2Ndd2j1
+	 Za1z7E9HbAzMcZ3hMNOFe2smP9GlTKYR9GPiT7hJGrEBXzK55gxN6jysokEM8/VuXWab5
+	 rqtaZhxq9Fb9zdKqKN4lDrLhfqUgvrpjmtqNz+ffOl/LiQEAIFJwYoonVcnlF9DZytUSU
+	 Ieg/flOb+oWichjx1uz5vnkBjZNHLZeGF3mDtC0c8iHOr9AR9ASg97DTx/1yzD/9jIA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798879649;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=aDuJOQyI8Abh0nZ40dLWQzICPonn5t/3H8UBQkND8oA=;
+	b=cBc1YBw2eC7WpzNkkI1pxuu//F6kHZCApg1HksV2Xsmnnms3dNAJH8laOrmURaxJTApv
+	 ikg/V2LCZNuUq+8G0pzkLxeGh1SRKVF8roeq6hDlv0wZHJuipfytSf2zzfPFZyizwrf3H
+	 60hBfoG3QlTmencM2XXFkwOiNP52vt83IAHD+O1TLdykfozQl0xUWv5m0+txnj30oifmG
+	 qWE74QtoLkLoOT3wS3bM43AG2Vmr13ToQ8sl5ry1k5lkGLWBXUazkRwV41roSl5T+/yEo
+	 iicurhfnPok9/1e1p0Bkpey7hmJxHM8AHF6uiyFliDOhhNPECSzqIZHRfeBkfTbNAOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngYZTxpS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB35606A31F;
+	Sat,  2 Jan 2027 08:47:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngYZTxpS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798879649;
+	b=SqMMjuGSSw/SF6QfHOqEh3GIVeDzGrsqjpcIF6xu2WiLakeS2vb+S9E+IkrGi2j6pRyI
+	 3hF+SYr+4vFFkBteIF46Ti25uZTp6ER6JmlCsFiZtuMoVsmkLlTkpaIUETRCrdX3jcsGA
+	 T8LF9n5ZZq/Xb/A7Ir25V7U1hhyUaQOakqz0Dwhkhwve9Ig1/Xzgy78sJ9m2Lv3aRkAV+
+	 xTVKuNTbRgNheAqyl61/oTtlHW42e4Ii2pePXUYWjwVpwGXnCMV9oVz+0OrjZucX6TBHD
+	 vmPigv4Ap3SiVr+Gpnc1AZGdS7L5RFvDST5E9675yk8bzoJM8B6UcEknd6UnGl6/zoQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798879649;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=aDuJOQyI8Abh0nZ40dLWQzICPonn5t/3H8UBQkND8oA=;
+	b=Aiqa2bbjp7vS3xxz0g967MHrhAj5e0Ljze8ySuO7LSemIobi5GgqC9c2GmlgYdR45EWc
+	 28VgblA8Ituw7hLKykmI4I2I/4qBiF6rJ6qyzyjcbp4UDJcf9V0aNC/9UuFDeQ7yZLhJw
+	 5aVoTS5gAXUlrwUFGSPukJxg3JYGKVoW6wvSSITuKmhfghKPjRCyH0cf4Yoo+IMgJoSPv
+	 FFIjn/1y2yqjZclgS3+1n/ldHEYD8YbAKWKa8sHeLfxYLgLnIfqE2eWZT8s1mcdpI6t+v
+	 L4SwwUQ0mKqDQtkq3zq3cVWQkKAZeflPraf54jHOqJhlzT9cz8VW/LzbZiwzpj/LhIg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9949B606A31F;
-	Sat,  2 Jan 2027 08:45:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9949B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=V/3qmYz2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Th
-	ywWxBC6/7QsETAbNeOT66XKcB+AoaT82ovJCxT94E=; b=V/3qmYz22kuvu/fvXo
-	V7VUig7AFys1zv1bDseeXqcV+MVVl0krKTqAbZms5IMgMDoyNaKl94BbIrTHqokw
-	NIIk16iCTnX0qOd8VfFjmr83GeVISABFEcjrD7e0RxwYbi3we6CviC8YHH7IUQZo
-	o/WRQlY2MUxQja037RwaV0Vlo=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wC3vxgyuThrMaULSA--.32423S2;
-	Sat, 02 Jan 2027 16:45:39 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: miriam.rachel.korenblit@intel.com,
-	gregory.greenman@intel.com
-Cc: linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH wireless] wifi: iwlwifi: mvm: free ptk_pn with kfree_rcu() on key error
-Date: Sat,  2 Jan 2027 16:45:37 +0800
-Message-ID: <20270102084537.3262854-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 11DC61F000C4;
+	Sat,  2 Jan 2027 08:47:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798879649;
+	bh=aDuJOQyI8Abh0nZ40dLWQzICPonn5t/3H8UBQkND8oA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ngYZTxpSHf4VHdlWPYjUW4EfE6Oc0vWoKBAJDz6uEpzm09DXX7yfze2zFFnTPAMR7
+	 Ybx+/dqRQdKCqxlFi1I76/UJOlTWM7EjErA2rkVBmDahsMkJQ0bvneAulZuJkobJrH
+	 3nI4MrVE9nII8JLx+Pp1yBBzKHEDjBpPaTktokZliaVsJ6Cp9hdXdr9uA29sd7UsZJ
+	 3U7d0D91ePgggRy81DT/LmDIMrjt9DfPZ8NNf1s85fB1lSLjDSVMAQwSTguGzfD8aR
+	 /9ar5pHDYOunlSidhwf1pu/AvMbRSuvkW53XisGOiaCNTkuUcvdApCwTIpXr4LieS1
+	 cqc1qppmIYPtw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 991BA594F3;
+	Sat,  2 Jan 2027 08:47:28 +0000 (UTC)
+From: Emir Faruk Topal via B4 Relay <devnull+topalemirfaruk1.gmail.com@kernel.org>
+Subject: [PATCH RESEND 0/2] insert-sys-cert: fix certificate comparison and
+ System.map lookup
+Date: Sat, 02 Jan 2027 11:47:28 +0300
+Message-Id: <20270102-insert-sys-cert-fixes-v1-0-3b2a340ace84@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,55 +84,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wC3vxgyuThrMaULSA--.32423S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw4fJF1UtFyrtr4rKw4DJwb_yoW8AFykpF
-	ZIka47tr1UGa1Ig348GF4fCa4DJayfKan3CFZF9wnxC3WYgas5Zr4akrW3GryY9rZ8J3ya
-	vFyqqFZxGFyDJFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U9a9fUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hNjs2s4uTNn2gAA3J
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKC5OGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDI3MDQwMj3cw8oI4S3eLKYt1kECMtsyK1WNfYwtwyNcnYKNUkzVAJqLegKBU
+ sAdQarRTkGuzq56IUCxEvLk3KSk0uARmqVFsLAFypfAiBAAAA
+X-Change-ID: 20270102-insert-sys-cert-fixes-3879eb32e4f1
+To: jarkko@kernel.org, zohar@linux.ibm.com, dhowells@redhat.com
+Cc: linux-kernel@vger.kernel.org, keyrings@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798879648; l=853;
+ i=topalemirfaruk1@gmail.com; s=20270102; h=from:subject:message-id;
+ bh=rZ3IM5d0WE3U4s82Q7I309FHRoTF0qKcxB4Igdj7npk=;
+ b=RGX6fccQz4HOeDIh/Dn9SbFa3CIochoyh4Y1DIrsNgsEZ2K3Tp/rZ+gVMyAssCkohv4pOiq75
+ 8nOELxT4d6ICag82Pn/YtJrKMfbhyjR60GcfE0Fruyc+L/O/1Xnw9/X
+X-Developer-Key: i=topalemirfaruk1@gmail.com; a=ed25519;
+ pk=sJyGqxY2+7IhwfepHMbk+wkQRiIqWUk3jbsPfB4XWlc=
+X-Endpoint-Received: by B4 Relay for topalemirfaruk1@gmail.com/20270102
+ with auth_id=2091
+X-Original-From: Emir Faruk Topal <topalemirfaruk1@gmail.com>
+Reply-To: topalemirfaruk1@gmail.com
 
-In __iwl_mvm_mac_set_key(), the SET_KEY path publishes ptk_pn into
-mvmsta->ptk_pn[keyidx] via rcu_assign_pointer() before sending the
-key command to firmware via iwl_mvm_sec_key_add() or
-iwl_mvm_set_sta_key().
+Two fixes for scripts/insert-sys-cert.c:
 
-If installing the key in firmware fails, mvmsta->ptk_pn[keyidx] is
-cleared with RCU_INIT_POINTER(..., NULL) and ptk_pn is freed
-immediately with kfree(). Concurrent RX processing in
-iwl_mvm_rx_mpdu_mq() -> iwl_mvm_check_pn() dereferences
-mvmsta->ptk_pn[keyidx] under rcu_read_lock() for incoming frames
-carrying keyidx without holding mvm->mutex, which can cause a
-use-after-free.
+- Compare stored and new certificates with memcmp() instead of strncmp(),
+  so DER data containing NUL bytes is compared in full.
+- Match System.map symbol names exactly instead of with strstr(), so
+  system_extra_cert is not confused with system_extra_cert_used.
 
-Use kfree_rcu(ptk_pn, rcu_head) on the SET_KEY error path to match
-the DISABLE_KEY path.
+Resending because the first posting was rejected by the vger lists for
+containing an HTML part. No changes.
 
-Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64; not tested on real hardware.
-
-Fixes: d066a530af8e ("wifi: iwlwifi: mvm: fix ptk_pn memory leak")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Emir Faruk Topal (2):
+      insert-sys-cert: compare certificates with memcmp()
+      insert-sys-cert: match System.map symbol names exactly
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
-index daa05339e3fb..a8d34f275d63 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
-@@ -4385,7 +4385,7 @@ static int __iwl_mvm_mac_set_key(struct ieee80211_hw *hw,
- 			key->hw_key_idx = STA_KEY_IDX_INVALID;
- 			if (ptk_pn) {
- 				RCU_INIT_POINTER(mvmsta->ptk_pn[keyidx], NULL);
--				kfree(ptk_pn);
-+				kfree_rcu(ptk_pn, rcu_head);
- 			}
- 			/*
- 			 * can't add key for RX, but we don't need it
+ scripts/insert-sys-cert.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270102-insert-sys-cert-fixes-3879eb32e4f1
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.43.0
+Best regards,
+--  
+Emir Faruk Topal <topalemirfaruk1@gmail.com>
+
 
