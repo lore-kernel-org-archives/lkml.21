@@ -1,98 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798860132;
-	b=VyHhpnTB6ojKuQjhRCrEDBFDDn+QDAl1wEs2gv70o2ZqXFPBCRBBiqP3cHyGmcly9Q3h
-	 +oAywsjVUyyAvCqG3Iph366yiPGOTWdAyMsvCK5McZ/Io6+Md9+dvkvSDRv+blzjVhI/m
-	 S9KQaMBOuDRLAZwtGFdFa/ImTVZvicv6w8iYgdL6jQkaFzSfXIYAqPJl4Jq7D4ZVZXVZZ
-	 NjtS/h6grNHnxMeN9ZEwK4XWyTovXPBzlSPdWQ6ZTx/ISKtTu7TtbTmkKLvMFkV8kxjHb
-	 ETaVOCt0cxxcOkNerBO0nABUlJaxq/FX2E92RnqxDLWU8urELuc90cKPZ/I7ZbnTnsA==
+	t=1798860425;
+	b=NFqGH8hMY2sDW6fTXd1quYy+NM+A7EVR3IzOBm+QVP6lRUXtvWBxsFvEbxgkE90ML5Tg
+	 7AzAvk5PeE9hD7iwVmwVEjLtrNx5MxrwgfPJVpvlirTERSyBSAKq8Kmlo4RcEmECm3xJa
+	 uRoUOkGS9ne3CpgH9SUYlyveq/ZC8aJUJO5BDldq0vgTHpmyqr1iMFp4tlf38KWCNo63e
+	 Am4IUbJsUTKMdAyGVrsSXXbLjNJ0iFB5Jg1bmGTeX3I766LhE9oCsMwGNbOCcDZIOM2HJ
+	 OKMkoCA+aAxmgSUQj0EStCtmt/oshjnFK7TN66A4kgdTpvoTkPGQijWhw5DjqHc1DjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798860132;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=H+VaAp2hL6uAs0mjD8SZ9j+rpIYpzZSZOUn6zbfYH9U=;
-	b=I3W6m460hRDcykenu0lxN4iijFoxOPPbHgha6fXuhejl56Z2rRha5RYOTyTTLZmDuZA0
-	 V1cZoQCd6XsVlTkVlzB55HzFZwJ750pTK7D6pclAPuRo8fP4IMLLCrCpzH65A7vkodVD6
-	 enlQ+wWiKtJ9P+b6tVOodkMKEj1ftaFRHCwp+hhs7MPNdAv/b9Vl/dBnDObpPra+2NcTT
-	 0EBBuxPOdJEHLqR7I4Uo057x+fYOi9I5jT3dTROVC9ptun0KKLqfRBEkENS2kQbrUWww9
-	 Zjlo/dck/QPXfbY2HH4r6FoqvmPCq8XE1qEj75MUH0S0rYsC/EEkfPD9SrsMBWNU4gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798860425;
+	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-Authenticated-Id;
+	bh=lzlWn8u3HR24/wnPwjhWAxCFwMOj2m/OA3/SfcNaxBY=;
+	b=lDi4pWDhDi3+/29M24jW1M5qcWswkyYM7QyPN4Vb3utRQB4757uFXpM7sJxWqgvETYPa
+	 JSLVmGmchFQNWaNf0vkqZ3jGoA6oLRz5vGPeSJmfxWcVSQGBgx2vbvyGwJViWK++AG8nR
+	 YpfcqtbHCXFG3m26mSjH7/XcaVDOelUxg3FZ20k9DVvNTa66oM21h5xTBBlWH8WhrrdRi
+	 VdXZXti3W2TofH5rwVaU26p/Ht4isA3cEueInxIZPXeuasfJ+IcZhJgSbjnCHHP/YkNxC
+	 KuAyAbZ6tBDvyV6pGD0NaCcKrU2p/QIxCzOAzp0dLlAQYCpnMRdOhrxs6Y1RMJKy/dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=R26ANGrw;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bydra.dev;
+	spf=pass smtp.mailfrom=bydra.dev;
+	dkim=pass header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=e1ZqrQ9M;
+	arc=none smtp.remote-ip=136.175.108.71
+Received: from mail-108-mta71.mxroute.com (mail-108-mta71.mxroute.com [136.175.108.71])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4061606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 03:22:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4061606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88899606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 03:27:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88899606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bydra.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bydra.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=R26ANGrw
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38d387cb0a3so4892942eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 19:22:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1798860131; x=1799464931; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H+VaAp2hL6uAs0mjD8SZ9j+rpIYpzZSZOUn6zbfYH9U=;
-        b=R26ANGrwegrJfAMyqPgbagCU9wDPGdzL1ntN2HkQTHKuQ76bSrv6gU3v6b/b5HnlKA
-         F4ECzsKEcKf5Yb7U1OJsUFUhLG+E6zrIhgpy+GSmaNILpxWZGY1DYZVcKs9JG13so6/2
-         FqbmA9cUKRYN7Z848SEmGCPLGKHGGlXO9av6jSpQqGSHsvXb6/zHyWsrrjuWY4eWVdzk
-         Sc7hzV8Hg7rrYXM3/Mvf3Ow4MHDkjdzWw/RkexEK3RBJecLLDFMo5KHPi6JQ9g2aixH7
-         HE/ruNZqS62RItdRvpVIgV+7pA8lCocyhRG1XfmUKRGRLWS29Bs6kPhkkRd3PwfXwzgR
-         nOnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798860131; x=1799464931;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H+VaAp2hL6uAs0mjD8SZ9j+rpIYpzZSZOUn6zbfYH9U=;
-        b=zl4qNUGj/L/JjFqY3KvGrABzbPV039G0YiX/yjdkVybQeZK4oHlHFqmiT8oOa+FBIK
-         DDx3WzUyEPhuHkpxQeWyEXlY+qxYFtIJ/4XZIJ6nQpNJycGDsVdeGbi/Yk7jMtN0dNGn
-         V6KOOGUNdJDEN6sMIV6sosCFfzYwKHGOtZE22HQm1/GjDiwcxs+60qq3Shnly9e+Xfdf
-         fALQqM0nrX3Hi8eOUlWGLGedPjg3kh0VcMuc+IX4s9U6S+eNc8zIQUfPubRqi2lTpD99
-         Ep75V4VG5x95qdOMBhUQ9pWAQKaqqtwPA5nlXlS4XR3JKrUoI3iEwS6V2J82s0rMyGwM
-         UqOw==
-X-Forwarded-Encrypted: i=1; AL+hErHNjT9brjxbf2trrSrunELJhhAMIlnkGSqiuKsg3elOBaoyFD9yojkzIZNldI37eVvFrhYmfIMozlyJ1Cs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFevwm9U5QQiz3rOZDdpTpAwnDbcGLJfDfQpmQ4Eth4Btcbj8vq
-	0SKxHM4GIpcjAOBEjsErYTYdFJR2RzQcIJH+Nl7rP5qu1bPrHWOMxXHsCQ9O/TOJ7jjnzGU2X5C
-	rXIZQ
-X-Gm-Gg: AZFdTZf+aXb3E3iVvkEjQ9SUubLpOvCnqdlL/eNh7iywtKag/jRGygbXICFPfgdBCdv
-	JBuGCIVAMqyCUVpbUp4Oyo2Q13iCTmHYxS5HuwSqSAxrM1FFseLqO1H8u9hiDfKergiFGUQic+5
-	o0+XHwxZwlpP3Z2gGk0BAl/byc3Zm5TrV9JfnMJinkGiOd7PaZ9iV0wr+Gpp1WBhkeQlLEnsnkK
-	u0IEhZZ3VQL9jIZaEMjCJhFerawSgV8Pq1TRkRV8Mu7vh//qeI0BHpyHACsD8QbOJykXXvHG2Tj
-	o9SanOegT5bN7nSPY2OyZva3WRVT6UxoQ3Py5zI7pEAQ3hyJsYISFqK6A1Y6c6aGFNgdWomDoWl
-	LUh4GS1vGMrSkMWUFAr+O49I10XSHI9dsmIzrnsAPuNJ1Tk75HQszkz3Z08JZInWT9sZFiO/FB8
-	mw6QwqbKekhgP0joxTTIthQ7cn8I03A5sFmeGdn6+y1I7NQOs01Hx8gmFShjzWnP8Av25Y/Nsej
-	NMDROdZmiH4aVVuSE+7sYDuweQ5ZH1s6BYAf7/hkFJc2bPtRXrcbrEgN355swZenPuhJ8ibli1t
-	onZ1VlfmNLagJcP+He+F1MDo+9GaF5knS5I=
-X-Received: by 2002:a05:693c:41cb:20b0:38d:2bad:2267 with SMTP id 5a478bee46e88-38d2bad262bmr26950034eec.9.1798860130475;
-        Fri, 01 Jan 2027 19:22:10 -0800 (PST)
-Received: from ceto ([2607:fb92:581:19cd::b968])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38da5a22b2csm12259345eec.24.2027.01.01.19.22.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 19:22:09 -0800 (PST)
-From: Mohamed Khalfella <mkhalfella@purestorage.com>
-To: Hannes Reinecke <hare@suse.de>,
-	Keith Busch <kbusch@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>
-Cc: Jens Axboe <axboe@kernel.dk>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Martin George <marting@netapp.com>,
-	Mohamed Khalfella <mkhalfella@purestorage.com>,
-	linux-nvme@lists.infradead.org,
+	dkim=pass (2048-bit key) header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=e1ZqrQ9M
+Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
+ (Authenticated sender: mN4UYu2MZsgR)
+ by mail-108-mta71.mxroute.com (ZoneMTA) with ESMTPSA id 1a2d46f9e2a000b42b.008
+ for <linux-kernel@vger.kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Sat, 02 Jan 2027 03:26:54 +0000
+X-Zone-Loop: 11048fadcdb5dc05ad973e43db4f9da766ceaf601332
+Received: by filter007.mxroute.com (Postfix) id 4k1R1N3FrwzWZcJ;
+	Sat, 02 Jan 2027 03:26:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bydra.dev;
+	s=x; h=Content-Transfer-Encoding:MIME-Version:Date:Subject:Cc:To:From:Sender:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References;
+	bh=lzlWn8u3HR24/wnPwjhWAxCFwMOj2m/OA3/SfcNaxBY=; b=e1ZqrQ9M3EzTvH/yATF7Lf0sjw
+	RbQM1iSSZwtS7bWAzZ04mu6tbd+5fbvMBRWU1mC5BuF3fcwR/xx6VqrwYMLKoUL7z3re4HWeZxA5U
+	2E32czGSDaktLu667/HaWhHvJfLQ1X0OX9kHzYW3BFYL8ilT3AJ5VcPaZNF0eWXV7HnP0lV3H8AHA
+	xffIY7boxW0z2KB1qzBFNlDfdelocCJhQzIgMTlBoxWP6YuRil6/DYftrqoBJN7gO6ULgZBRd9q7Y
+	DVXHKGxmLCpDZROindkE94zuRx/2nBLMjjEJPNBFmVpsbItNDNNOpUdGW3NVScWLt9BtHfPopq02q
+	FJosw/tQ==;
+Received: from submission.mxroute.com
+	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <oss@bydra.dev>)
+	id 1xjplW-000000031mo-2xAC;
+	Sat, 02 Jan 2027 04:26:47 +0100
+From: Dra <oss@bydra.dev>
+To: Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
+	Oreoluwa Babatunde <quic_obabatun@quicinc.com>,
+	Wandun Chen <chenwandun1@gmail.com>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] nvme: do not requeue authentication commands if queue is not ready
-Date: Fri,  1 Jan 2027 19:21:40 -0800
-Message-ID: <20270102032140.1294763-1-mkhalfella@purestorage.com>
-X-Mailer: git-send-email 2.56.1
+Subject: [PATCH] of: reserved_mem: Reserve /memreserve/ entries before allocating memory
+Date: Sat,  2 Jan 2027 14:26:34 +1100
+Message-ID: <20270102032634.92576-1-oss@bydra.dev>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,157 +81,200 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: oss@bydra.dev
 
-If a controller hits an error while it is being re-authenticated, error
-recovery can deadlock:
+fdt_scan_reserved_mem() allocates memory for dynamically placed regions
+and for the reserved_mem array, but the /memreserve/ entries of the FDT
+header are only reserved after it returns. Until then memblock can hand
+out the memory they are meant to protect:
 
-  INFO: task kworker/u32:1:66 blocked for more than 122 seconds.
-  Workqueue: nvme-reset-wq nvme_tcp_error_recovery_work [nvme_tcp]
-  Call Trace:
-   __flush_work+0x6e4/0x750
-   __cancel_work_sync+0x93/0xc0
-   cancel_work_sync+0x10/0x20
-   nvme_auth_stop+0x15/0x20 [nvme_core]
-   nvme_tcp_error_recovery_work+0xbe/0x140 [nvme_tcp]
+- Since commit 8a6e02d0c00e ("of: reserved_mem: Restructure how the
+  reserved memory regions are processed") a dynamically placed region can
+  end up on top of an entry.
 
-nvme-tcp and nvme-rdma tear down the queues and then call
-nvme_auth_stop(), which waits for the re-authentication to finish.
-Authentication commands are submitted with NVME_SUBMIT_RETRY, so they do
-not fail when the queues are torn down. nvme_fail_nonready_command()
-keeps requeueing them while the controller is RESETTING, and it stays
-RESETTING because error recovery is waiting for them. The only way out
-is to delete the controller.
+- Since commit aa05faf81583 ("of: reserved_mem: allocate and map the
+  reserved_mem array early") the array can, too. It is taken from the
+  lowest free memory. If an entry covers that, the kernel overwrites
+  memory protected by the entry while it fills the array.
 
-Fix it by failing authentication commands in nvme_fail_nonready_command()
-instead of requeueing them. They are still retried, but each attempt now
-counts as a retry. This is bound by nvme_max_retries, after which the
-command fails, error recovery finishes, and the reconnect authenticates
-the controller again. Authentication commands sent during connect are not
-affected, as __nvme_check_ready() allows them while the controller is
-CONNECTING.
+Nothing is reported, as memblock_reserve() accepts the overlap.
 
-Fixes: 48dae46676d1 ("nvme: enable retries for authentication commands")
-Signed-off-by: Mohamed Khalfella <mkhalfella@purestorage.com>
+Reserve the entries before the first allocation, but still after the
+statically placed regions: memory that is already reserved can no longer
+be marked no-map, which is why the entries are scanned last since
+commit b41328187629 ("of: fdt: Scan /memreserve/ last").
+
+If the init function of a statically placed region fails, the region is
+freed, together with any entry that it overlaps. Released kernels lose
+such an entry, because they run the init functions long after the
+entries are reserved. Since the second commit above, mainline runs them
+before that, so the entry survives. To keep that, reserve the entries
+again right after the region is freed, before anything else is allocated.
+
+The call at the end of early_init_fdt_scan_reserved_mem() stays for
+device trees without a usable /reserved-memory node.
+
+The same kind of problem was fixed for the elfcorehdr by
+commit 3e8ade58b71b ("arm64: kdump: Fix elfcorehdr overlap caused by
+reserved memory processing reorder").
+
+Tested in QEMU on arm64, arm (with and without LPAE), riscv64 and MIPS
+Malta. The device trees put an entry where a dynamically placed region or
+the array would go, on top of no-map regions, and on top of static
+regions whose init function fails.
+
+The problem was found, and the patch, its description and the tests were
+written, with an AI coding assistant (Claude Code).
+
+Fixes: 8a6e02d0c00e ("of: reserved_mem: Restructure how the reserved memory regions are processed")
+Fixes: aa05faf81583 ("of: reserved_mem: allocate and map the reserved_mem array early")
+Signed-off-by: Dra <oss@bydra.dev>
 ---
+Found by reading the code. Nothing was tested on hardware, and I know of
+no board that fails.
 
-Changes since v1 ("nvme-auth: do not retry commands when
-re-authenticating"):
- - Keep NVME_SUBMIT_RETRY when re-authenticating, so that a command is
-   still retried if the controller fails it without setting DNR. Fail
-   authentication commands in nvme_fail_nonready_command() instead.
+From the source only, not run: fvp-base-revc.dts and rtsm_ve-aemv8a.dts
+have an entry for the first 64 KiB of RAM and a /reserved-memory node.
+With aa05faf81583 the array should be placed on top of that entry when
+the model is booted without UEFI. The EFI stub removes the entries.
 
-v1: https://lore.kernel.org/all/20270101220859.1203119-1-mkhalfella@purestorage.com/
+Not addressed here: a statically placed region whose init function fails
+still frees every other reservation that overlaps it, for example the
+elfcorehdr. Mainline does that today. This patch only restores the
+/memreserve/ entries.
 
-The re-authentication work is blocked too, waiting for the authentication
-work of the admin queue:
+One intended change in behaviour: a dynamically placed region that would
+only fit on top of an entry now fails to allocate, as it did before
+8a6e02d0c00e.
 
-  INFO: task kworker/u32:2:68 blocked for more than 122 seconds.
-  Workqueue: nvme-wq nvme_ctrl_auth_work [nvme_core]
-  Call Trace:
-   __flush_work+0x6e4/0x750
-   flush_work+0x28/0x30
-   nvme_auth_wait+0x4b/0x90 [nvme_core]
-   nvme_ctrl_auth_work+0xb5/0x3b0 [nvme_core]
+Related work in the same file that does not cover this case:
+- "reject static mapped regions overlapping existing reservations", v3
+  https://lore.kernel.org/all/20260920092852.614973-6-chenwandun1@gmail.com/
+- keep the reservation when node_init returns -EBUSY
+  https://lore.kernel.org/all/20261103162429.2053989-3-radhey.shyam.pandey@amd.com/
+  A new version of it may change the branch that the last hunk touches.
+  I will rebase if it goes in first.
+- an automated review of 18 August 2026 already named /memreserve/
+  entries under a failed region
+  https://lore.kernel.org/all/20260818094117.8D2471F000E9@smtp.kernel.org/
 
-The authentication work of the admin queue is waiting for its command,
-from /proc/<pid>/stack:
+Stable: aa05faf81583 is not in a release yet, so its half needs no
+backport if this lands before 7.5. The dynamic region case is also in
+6.12.y (since the backport 9a0fe62f93ed), 6.18.y, 7.3.y and 7.4. This
+patch does not apply there. I left out Cc: stable because no affected
+board is known. I can prepare backports if you want them.
 
-  Workqueue: nvme-auth-wq nvme_queue_auth_work [nvme_core]
-   nvme_execute_rq+0x18/0xb0 [nvme_core]
-   __nvme_submit_sync_cmd+0x187/0x200 [nvme_core]
-   nvme_auth_submit+0x12e/0x220 [nvme_core]
-   nvme_queue_auth_work+0x2a14/0x4290 [nvme_core]
+Based on mainline 4282ca8931bb.
 
-The only way out is to delete the controller. This changes its state to
-DELETING, in which nvme_fail_nonready_command() fails the command instead
-of requeueing it. The re-authentication then ends with an error,
-nvme_auth_stop() returns, and error recovery finishes without
-reconnecting.
+ drivers/of/fdt.c             | 36 +++++++++++++++++++++++-------------
+ drivers/of/of_private.h      |  1 +
+ drivers/of/of_reserved_mem.c | 14 ++++++++++++--
+ 3 files changed, 36 insertions(+), 15 deletions(-)
 
-Steps to reproduce with nvmet, run as root in bash:
-
-1. On both the target and the host:
-
-   HOSTNQN=nqn.2014-08.org.nvmexpress:uuid:11111111-2222-3333-4444-555555555555
-   KEY=DHHC-1:01:52+ueHmxs8FXuYnSou//Uo4gSPPDx5CgqFGzeM4snyxSxRHG:
-
-2. On the target, require authentication and select a large DH group to
-   make it slow:
-
-   modprobe -a null_blk nvmet-tcp
-   mount -t configfs none /sys/kernel/config
-   mount -t debugfs none /sys/kernel/debug
-   mkdir /sys/kernel/config/nvmet/hosts/$HOSTNQN
-   echo "$KEY" > /sys/kernel/config/nvmet/hosts/$HOSTNQN/dhchap_key
-   echo ffdhe8192 > /sys/kernel/config/nvmet/hosts/$HOSTNQN/dhchap_dhgroup
-   mkdir /sys/kernel/config/nvmet/subsystems/testnqn
-   echo 0 > /sys/kernel/config/nvmet/subsystems/testnqn/attr_allow_any_host
-   ln -s /sys/kernel/config/nvmet/hosts/$HOSTNQN /sys/kernel/config/nvmet/subsystems/testnqn/allowed_hosts/
-   mkdir /sys/kernel/config/nvmet/subsystems/testnqn/namespaces/1
-   echo /dev/nullb0 > /sys/kernel/config/nvmet/subsystems/testnqn/namespaces/1/device_path
-   echo 1 > /sys/kernel/config/nvmet/subsystems/testnqn/namespaces/1/enable
-   mkdir /sys/kernel/config/nvmet/ports/1
-   echo tcp > /sys/kernel/config/nvmet/ports/1/addr_trtype
-   echo ipv4 > /sys/kernel/config/nvmet/ports/1/addr_adrfam
-   echo 192.168.11.22 > /sys/kernel/config/nvmet/ports/1/addr_traddr
-   echo 4420 > /sys/kernel/config/nvmet/ports/1/addr_trsvcid
-   ln -s /sys/kernel/config/nvmet/subsystems/testnqn /sys/kernel/config/nvmet/ports/1/subsystems/
-
-3. On the host, connect and keep re-authenticating:
-
-   modprobe nvme-tcp
-   nvme connect -t tcp -a 192.168.11.22 -s 4420 -n testnqn \
-           --hostnqn=$HOSTNQN --dhchap-secret="$KEY"
-   while :; do
-           echo "$KEY" > /sys/class/nvme/nvme0/dhchap_secret
-           sleep 0.1
-   done
-
-4. On the target, fail the controller:
-
-   echo fatal > /sys/kernel/debug/nvmet/testnqn/ctrl1/state
-
-The controller stays in RESETTING. This was reproduced on a kernel with
-KASAN, PROVE_LOCKING and DEBUG_KMEMLEAK enabled. They slow down the
-authentication, which makes the problem easier to hit. It may take more
-attempts without them, as the error has to hit during a
-re-authentication.
-
- drivers/nvme/host/core.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index cb2773773398..9cd1956dd9c0 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -770,6 +770,15 @@ void nvme_init_request(struct request *req, struct nvme_command *cmd)
+diff --git a/drivers/of/fdt.c b/drivers/of/fdt.c
+index a58efdc..ad61d45 100644
+--- a/drivers/of/fdt.c
++++ b/drivers/of/fdt.c
+@@ -485,26 +485,17 @@ static void __init fdt_reserve_elfcorehdr(void)
+ 		elfcorehdr_size >> 10, elfcorehdr_addr);
  }
- EXPORT_SYMBOL_GPL(nvme_init_request);
  
-+static bool nvme_is_auth_request(struct request *rq)
+-/**
+- * early_init_fdt_scan_reserved_mem() - create reserved memory regions
++/*
++ * fdt_reserve_memreserve() - reserve the /memreserve/ entries of the FDT header
+  *
+- * This function grabs memory from early allocator for device exclusive use
+- * defined in device tree structures. It should be called by arch specific code
+- * once the early allocator (i.e. memblock) has been fully activated.
++ * Reserving an entry again is harmless.
+  */
+-void __init early_init_fdt_scan_reserved_mem(void)
++void __init fdt_reserve_memreserve(void)
+ {
+ 	int n;
+ 	int res;
+ 	u64 base, size;
+ 
+-	if (!initial_boot_params)
+-		return;
+-
+-	fdt_reserve_elfcorehdr();
+-	fdt_scan_reserved_mem();
+-
+-	/* Process header /memreserve/ fields */
+ 	for (n = 0; ; n++) {
+ 		res = fdt_get_mem_rsv(initial_boot_params, n, &base, &size);
+ 		if (res) {
+@@ -517,6 +508,25 @@ void __init early_init_fdt_scan_reserved_mem(void)
+ 	}
+ }
+ 
++/**
++ * early_init_fdt_scan_reserved_mem() - create reserved memory regions
++ *
++ * This function grabs memory from early allocator for device exclusive use
++ * defined in device tree structures. It should be called by arch specific code
++ * once the early allocator (i.e. memblock) has been fully activated.
++ */
++void __init early_init_fdt_scan_reserved_mem(void)
 +{
-+	struct nvme_command *cmd = nvme_req(rq)->cmd;
++	if (!initial_boot_params)
++		return;
 +
-+	return blk_rq_is_passthrough(rq) && nvme_is_fabrics(cmd) &&
-+		(cmd->fabrics.fctype == nvme_fabrics_type_auth_send ||
-+		 cmd->fabrics.fctype == nvme_fabrics_type_auth_receive);
++	fdt_reserve_elfcorehdr();
++	fdt_scan_reserved_mem();
++
++	/* fdt_scan_reserved_mem() may return before it gets to the entries */
++	fdt_reserve_memreserve();
 +}
 +
- /*
-  * For something we're not in a state to send to the device the default action
-  * is to busy it and retry it after the controller state is recovered.  However,
-@@ -788,7 +797,8 @@ blk_status_t nvme_fail_nonready_command(struct nvme_ctrl *ctrl,
- 	    state != NVME_CTRL_DELETING &&
- 	    state != NVME_CTRL_DEAD &&
- 	    !test_bit(NVME_CTRL_FAILFAST_EXPIRED, &ctrl->flags) &&
--	    !blk_noretry_request(rq) && !(rq->cmd_flags & REQ_NVME_MPATH))
-+	    !blk_noretry_request(rq) && !(rq->cmd_flags & REQ_NVME_MPATH) &&
-+	    !nvme_is_auth_request(rq))
- 		return BLK_STS_RESOURCE;
+ /**
+  * early_init_fdt_reserve_self() - reserve the memory used by the FDT blob
+  */
+diff --git a/drivers/of/of_private.h b/drivers/of/of_private.h
+index 895f868..5aa1533 100644
+--- a/drivers/of/of_private.h
++++ b/drivers/of/of_private.h
+@@ -185,6 +185,7 @@ static inline struct device_node *__of_get_dma_parent(const struct device_node *
+ #endif
  
- 	if (!(rq->rq_flags & RQF_DONTPREP))
-
-base-commit: 64e4446f19f661322bbf332b8f656e564fda1b18
--- 
-2.47.3
-
+ int fdt_scan_reserved_mem(void);
++void fdt_reserve_memreserve(void);
+ 
+ bool of_fdt_device_is_available(const void *blob, unsigned long node);
+ 
+diff --git a/drivers/of/of_reserved_mem.c b/drivers/of/of_reserved_mem.c
+index a5cd8c2..b6fe1d5 100644
+--- a/drivers/of/of_reserved_mem.c
++++ b/drivers/of/of_reserved_mem.c
+@@ -430,6 +430,13 @@ int __init fdt_scan_reserved_mem(void)
+ 	if (!cnt)
+ 		return 0;
+ 
++	/*
++	 * Reserve the /memreserve/ entries before anything is allocated, but
++	 * after the static regions: a region that is already reserved cannot
++	 * be marked no-map anymore.
++	 */
++	fdt_reserve_memreserve();
++
+ 	array_bytes = array_size(cnt, sizeof(*array));
+ 	/*
+ 	 * Allocate bottom-up, as some architectures (e.g. Xtensa, C-SKY,
+@@ -590,10 +597,13 @@ static void __init fdt_init_reserved_mem_node(unsigned long node, const char *un
+ 		pr_info("node %s compatible matching fail\n", rmem->name);
+ 		rmem->name = NULL;
+ 
+-		if (nomap)
++		if (nomap) {
+ 			memblock_clear_nomap(rmem->base, rmem->size);
+-		else
++		} else {
+ 			memblock_phys_free(rmem->base, rmem->size);
++			/* Keep /memreserve/ entries that overlap the region */
++			fdt_reserve_memreserve();
++		}
+ 		return;
+ 	} else {
+ 		phys_addr_t end = rmem->base + rmem->size - 1;
