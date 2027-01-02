@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798883989;
-	b=NsHC/+URBDC/e6KDEa89xOEff4Awi7AmDBqSVK/+j2usYUdqNkDMgabkGqP8K5n+5CUb
-	 X0bFaO+MyG3D4vVQPUe6G+Lms8JX4SCNGCWJmqLCOrlk2VqRTFivhmGuM47OH1pC3R2Tp
-	 4uMoQEbyC4sUBPIS+CfjZlKOtrgY2tUbKuuTY2tI7hL34/ZRUjp5emc0Y1pucCT9Ex8zw
-	 E6xWmXScq+8VoiK3pLY7KBT6ke0cWEbnOy1HFHTFy92QvVe56lVVo62h8VzlNeHrpwMqO
-	 xZSR/kKjXAsKrE3vsVUKtRzBTKAGukGTkO+xoufnoeVCOeSy8BvMagT5DDKAAq9ZB5g==
+	t=1798883990;
+	b=nDXU+mrxWZSELbeWP9NSSQsXF8pSva7pEaXopR4gfQPulOWMAYjYNBmtfX6wGI6JD+rK
+	 zCXQbGwh7PO33K2I8Na3Saqd+gZlrfsT5EoeWv1S8yD5zWqcp0OnPECsyiBFftYFepSFt
+	 HmDzG+xjGGamfiW/aVAnoIWeo7FZ3+I+5K71WXtGt2GexHYNME69V9F4Fyx9GEABqZ2hM
+	 1AA9lMXzrgOo8RIDIKxr5dS5JRokYsl/MI9tGi90XZPXPK4OTyUk8iIDN44TPE8LUb84M
+	 48/FfRgY9npEHFyRGLbP3pi8UYBjb2SBDQiCrEUaca/+5h7tEXTGP1Dx080N7Oq4EKw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798883989;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=xo1gLqEikVXae2DedCfKoEDtc7TOMQC9COXK4RAJbmg=;
-	b=F1s8jcSnIWvkCQ//giOqOsTGcGfrGYF3/nHLdLM2iv3xs/05V4FOCWHYr/0Y/mcGeWml
-	 toKM8KU9XL9zogiZHAFfX7tL9GsApa5RqUDXi+pnpZX89U+FACr5v6GtNI5h4KXaJxPEX
-	 R4G+d3oiMHc8Tbh1tYzDf/guIEjgraXpIOrsOtiXPd6Ll7kpehBaydm2fjhL36bsxsIhP
-	 9jjtrcp4ljALJC+C4ILvzFeyhKCa9U+4rkBWGnbNdWhS+aZQ65dvMbPhFGdPLDu1WJgRu
-	 Hjq2QbkF/iyMhjCyvzo4CYJH1t8EktOHCJDeNcUnGDZOYO98PyWFlXepHau+7s0g7ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798883990;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q6n9VQ6fXXkr1iZR1QPDO27PRsEZL9XrhMrDJYRVvHY=;
+	b=OP1nz5xkdWbZujZgkIn/H4d6yKfqHBbzUZP6aopKsLsM3WjCgkyqb+v3HeRytrO7Q67B
+	 tUIQln8vNf2JtLX8Bd1kEETK1VQXZsz6niSM4NA2oXx5CP81EDtGUxGISxjQTt2l5Ih/3
+	 4hPZ2vipkdC/dzosatdiiEktVs2VxBJy2/aU+hfEsujDxVIPmYBIYSC9AmA/SMhsNNqXQ
+	 7udH7vqNTIBR/zHZFGkX6E6M6vJb4Z79CFR43oFrm9tAsl7I4D4PWvOXbJbNIUY7CV+hm
+	 LAAhdfx0/ZpicammpKpQYpjPSL09fGvBfTqbJvSmMuORGGHK2iynhl9jDFSIihDeXBg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHNMLWvx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rsb9k3Yr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7098F606A31F;
-	Sat,  2 Jan 2027 09:59:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE7C606A68B;
+	Sat,  2 Jan 2027 09:59:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHNMLWvx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rsb9k3Yr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798883989;
-	b=pqMkTD1IAPUiXslqex+dT3iKFwxwS4STzijC3+weUL6AbM/2HrpJZDlJyB/vLwkNDubH
-	 lB3jT25qVPiAw980aNWbwnjnuIfYUBLZyCbJ/COGYv5WbPAjRVcRddp80wpJTA6+mymrM
-	 Mkx52+2k6vXF/36PAvHe99vtjSuuYl0+ZhCb1TZevlaj36GLrRUErimmgDcDYfOXvqjCN
-	 pM74b6MVhzKvFpTGRF4JDUc5sxBI7JSQZZT1PVt/v33cyzI/re3Ovc2+f5ApfJCoi/ccm
-	 pEay5DQx5IIcZ2pLvLaq0TV3x9YOohtqh2slQSj+eRVlbxyigbXyr5iPq252wA0LrQA==
+	t=1798883990;
+	b=jemjRa8cwP6y7XRogRlnRvFSpBaJbIbH7qPnWXFYQ5xwcdw+e2DkRIG2+VBxqlRTvyyT
+	 oIwxgoZ0P3GT5nXkFQophwPGAzZnG3QBY/Zl7EgsUbYR2tFozVGv1h3/4uwnFQJSHIgw7
+	 SRyNX+uvhjcKd3QY35l30C5HccP/DcWu2QK+HaNs7RiSN9UacnhctzUyJjZna+bUPMdAT
+	 Cou1A+uHcnqu8230MnXP7S2eNYOuYtsV1+tuPPoffhZ/fN7ccRNhMwwWKF+u+u9kc4ZB1
+	 nUV4zpTLB96Dhq3l4A8Ctfe9U7qcMH/JP7ucwYEZzHrH68POg8DApTCLANy698EKoIQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798883989;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=xo1gLqEikVXae2DedCfKoEDtc7TOMQC9COXK4RAJbmg=;
-	b=0+APDiGTvl5si0buEK5IuBhuy67vXaNoTfgoYfJcBO+5e8yDl17lw+4JrYBftK9ZvRAB
-	 nNobNIOnVW/CemL3jFWZEJ047AcuuO5SqaDWi5slWdc7kaSLN7TP8X4EKrL47hdCJ6ldv
-	 98DUQJnStZOv9x1k0tu/jg3DRTmOgzOJUDSU00f+mDZClvHQ6oc9/lHS3LS9I+rzGuOXp
-	 GLSyQ4m4SAc0Yii9C42S0ojItNwZ7TXHQFtUboCi62tTraJGQ4waun3o0ddy/H5VOt4Nl
-	 vAZjdUN3DYTGPhp3/qCx1mydcic6J5Af83IlyLfJ1wngx4Yp4JalfWg2MqfxNdqGifw==
+	c=relaxed/relaxed; t=1798883990;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q6n9VQ6fXXkr1iZR1QPDO27PRsEZL9XrhMrDJYRVvHY=;
+	b=exmEYQua+69Zia5Ua4LB9fB9v5toG/qoAb/eWA7+glVjj/ihj01zi+FPXsWKaw4Fk4eG
+	 GsEq4j/3tD1JdJm3WUS5m7MHqWFICgDXjxgrZpDJMtOkNwTi6KIbqXv80Tdju/EzU7j9U
+	 9j88w5c8GeHu1YOH5+g23DHPTK6LMqvkn627w+/Uxm8lEzSUo+65pryAag0gTN1KcjH4Z
+	 loIMBPSS0C+cKKr7Yp7J+t/ziVP3WNwRyXbf89ht7YX5CB3FrR/abuQZ8muoR4IkgdGw0
+	 iBpmGhfZWf4nxvPfY5MUrLUdOtEtVMeD1e3nMs0flcuBl4UCsSrPCxKWz4I+4fou46A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8D7FA1F000C4;
-	Sat,  2 Jan 2027 09:59:48 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D50831F000D0;
+	Sat,  2 Jan 2027 09:59:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798883989;
-	bh=xo1gLqEikVXae2DedCfKoEDtc7TOMQC9COXK4RAJbmg=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=UHNMLWvx1Hb4NVzuOD4F96uawOqawupCKfW6wmhofvkr1fVoDhkc8gsYYRznwFluk
-	 nH5ShkasYROi2BGVJqBMTON6fgMIjo3gN/WhAvBKg/QeEvnLNJ3QNqprDuXhoe2FCH
-	 +FnNuX1vNJQSYy79ihJ8yGUtT1sgTiAwRggiCiXQbMCJh/3Uu6FzHjPOi1NJSXjMCk
-	 2UnRlxZ3AIEb+PRLyxGQ56HWlgpyJrb2juf3lJvRIBjoRaq0WEeieq1pUP64otRr9X
-	 AUFN55BXYWrfGL8L9rRJM5QG/Bdw0b+V8nLcRuB1EcCUqA/K2dY3Goo0T9K47NSuti
-	 6jF+CXvttH7Xw==
+	s=k20260515; t=1798883990;
+	bh=q6n9VQ6fXXkr1iZR1QPDO27PRsEZL9XrhMrDJYRVvHY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Rsb9k3YrdIyq4GiAzq12EG57wauGPxm3r3Oz00XJyEK7oNJohHcFsGh3aY8XVr1ii
+	 jEshQwu51hO9Cq6uYmHCDTzETKfIflOh+hqXQFV7ldAkzlZGhL0P95QNYxSUnojwhP
+	 uolvXPL2r7RmjDTbsODTSqlFaNNmP3T5z4ElxmIQESHh8edfWoMxiBK0ccKg8n8+Gt
+	 4xCMzAlv3uWk5tEN1Od9hP+bSYvr1BCbADKD6SZy2IMhx0KHf7q7F1Um23pJj9tRU3
+	 zXPrC2pN7ZkvhvAQoDmzd4BzTArWHE0iAddFDZB6ayPkGtLXqkljAtdKqoNVeqmrWW
+	 f02CJU5OAtmfA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E2FE359520;
-	Sat,  2 Jan 2027 09:59:47 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 61EAE59527;
+	Sat,  2 Jan 2027 09:59:49 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Subject: [PATCH net v2 0/3] net: ethernet: mtk_eth_soc: fix stale and
- unbound offloaded flows
-Date: Sat, 02 Jan 2027 09:59:44 +0000
-Message-Id: <20270102-mtk-ppe-flow-fixes-v2-0-f1dba0cd65bf@gmail.com>
+Date: Sat, 02 Jan 2027 09:59:47 +0000
+Subject: [PATCH net v2 3/3] net: ethernet: mtk_eth_soc: do not copy ib1
+ from an unbound FOE entry
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/31OOxKCMBC9CrO1qyQIopX3cCgS2EAUCJNE1GG4u
- wn2dvvevt8CjqwmB5dkAUuzdtqMAfBdAnUnxpZQNwEDT3nBeMZw8A+cJkLVmxcq/SaHRX4qz1J
- lQjUKgnGytD2C7wYjeah+pHvKO9U+xkWZFI5QWjHWXaQkhePgvLA+Fmz5M4/CTjtv7GfbOLMt9
- d+cmWGKx0ayJk+poJKu7SB0v6/NANW6rl+51KHq9AAAAA==
-X-Change-ID: 20261231-mtk-ppe-flow-fixes-65789bf3afdf
+Message-Id: <20270102-mtk-ppe-flow-fixes-v2-3-f1dba0cd65bf@gmail.com>
+References: <20270102-mtk-ppe-flow-fixes-v2-0-f1dba0cd65bf@gmail.com>
+In-Reply-To: <20270102-mtk-ppe-flow-fixes-v2-0-f1dba0cd65bf@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -102,76 +98,75 @@ Cc: Matthias Brugger <matthias.bgg@gmail.com>,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798883987; l=2735;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798883987; l=2288;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=2klmgGFf9YP5uuH8m5dj9Qs4nUof2gLt9QOzazIVG1U=;
- b=kMlzqrk5BA443LiReWwQMtQD2nhFk5YlCYUYwA1T3IVqguVrQMHMnLaQzzI3nGbCb9OODN6Bx
- Gvp5tYDxQU6DPmXzBMMeVUgKcNUNZ0DVz7bur5HjTYWMju7r3XdeukW
+ bh=zUjrg29auRkcfmkomitxpUL21KtFJH5mKs7vWZM6l9c=;
+ b=02EOQTZSGSi4E+XyN1wGXlTF/lTkUJ1EfSNyeqTf51ZQC8ocg3t2uYUSER+urE1fm63GSphmP
+ +0rR0EInAl1Bl3v+30nVnAxZOQXLVZ0GTPjWuowDBFnpcoLs2uOi3i0
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
  auth_id=1799
 X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Three fixes for the flowtable offload of mtk_eth_soc.
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-Patch 1: flows that are still offloaded when the flowtable is deleted
-stay in the PPE and in the driver's table, and new flows that reuse
-their cookie are rejected.
+mtk_flow_entry_update() refreshes the driver's copy of ib1 from the
+hardware entry whenever the tuple still matches. When the PPE ages a
+flow out it clears the bind state but leaves the tuple in place, so the
+driver's copy gets a state other than BIND while entry->hash still
+points at the slot.
 
-Patch 2: lastused is computed from a timestamp that was never written
-for a flow direction the PPE has not bound. On 32-bit kernels one-way
-UDP flows are then removed and added again every few seconds.
+If the same flow shows up again while netfilter still has it,
+__mtk_ppe_check_skb() finds the entry and commits that copy, writing an
+unbound entry to the hardware. This repeats for every packet the PPE
+reports, and the flow stays on the software path until netfilter drops
+it.
 
-Patch 3: a flow that the PPE has aged out is written back as unbound
-when its traffic resumes, and stays in software.
+Take ib1 from the hardware only while the entry is bound, so that the
+next commit binds the flow again. Keep entry->hash, as the slot still
+has the counters that were not read yet.
 
-The series was compared with net/main on a Zbtlink Z8102AX (MT7981). The
-bug of patch 2 needs a 32-bit kernel; it was seen and tested on a
-WE826-T2 (MT7620A) with an out-of-tree port of the PPE code to that SoC.
-The numbers are in the changelogs. The WED part of patch 1 is only
-compile-tested.
+On a Zbtlink Z8102AX (MT7981), a 300 Mbit/s UDP stream that is stopped
+for 18 seconds and started again with the same ports is not bound in
+four of four cases and loses 1.3 to 8.1% of the datagrams. With the
+change four of four are bound and lose 0.1 to 0.3%.
 
-Patch 1 works around the flow block being unbound before the flows are
-destroyed. Other drivers that keep per-flow state may see the same, so
-a fix in the flowtable core might be preferable. Comments welcome.
+The same is seen on a WE826-T2 (MT7620A) with an out-of-tree port of the
+PPE code to that SoC: four of four restarted 90 Mbit/s streams were not
+bound and lost 20 to 21% of the datagrams, and with the change six of
+six were bound and lost none.
 
-The patches were written with Claude (claude-fable-5-2,
-claude-opus-5-6).
+This change was written with Claude (claude-fable-5-2, claude-opus-5-6).
 
-Changes in v2:
-- Patch 1: remove leftover flows from the release callback of the block
-  instead of on FLOW_BLOCK_UNBIND, so that tc can still destroy its
-  filters and keep its offload counters. Track flows in a list per block
-  instead of walking the whole table. Cover the WED block callback. Do
-  not access PPE registers once the clocks are off. Read the counters of
-  a removed flow, so that they are not added to the next one in the slot.
-- Patch 2: check the bound state and read the timestamp under ppe_lock.
-  Correct the Fixes tag.
-- Patch 3: keep the slot of an aged-out entry, so that its last counters
-  are still read.
-- Update the test results.
-- Link to v1: https://lore.kernel.org/r/20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com
-
+Fixes: c4f033d9e03e ("net: ethernet: mtk_eth_soc: rework hardware flow table management")
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
-Gleb Pesin (3):
-      net: ethernet: mtk_eth_soc: remove offloaded flows when their block is unbound
-      net: ethernet: mtk_eth_soc: report lastused only for bound flows
-      net: ethernet: mtk_eth_soc: do not copy ib1 from an unbound FOE entry
+ drivers/net/ethernet/mediatek/mtk_ppe.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
- drivers/net/ethernet/mediatek/mtk_eth_soc.h     |  14 ++-
- drivers/net/ethernet/mediatek/mtk_ppe.c         |  35 ++++++--
- drivers/net/ethernet/mediatek/mtk_ppe.h         |   1 +
- drivers/net/ethernet/mediatek/mtk_ppe_offload.c | 111 +++++++++++++++++-------
- drivers/net/ethernet/mediatek/mtk_wed.c         |  21 +++--
- 5 files changed, 135 insertions(+), 47 deletions(-)
----
-base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
-change-id: 20261231-mtk-ppe-flow-fixes-65789bf3afdf
+diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
+index 37478b5a53b1..90797e75dc61 100644
+--- a/drivers/net/ethernet/mediatek/mtk_ppe.c
++++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
+@@ -612,6 +612,13 @@ mtk_flow_entry_update(struct mtk_ppe *ppe, struct mtk_flow_entry *entry)
+ 		return false;
+ 	}
+ 
++	/* The hardware unbinds an entry that aged out but keeps its tuple and
++	 * counters. Keep the slot, but not ib1: the next commit would write an
++	 * unbound entry.
++	 */
++	if (FIELD_GET(MTK_FOE_IB1_STATE, foe.ib1) != MTK_FOE_STATE_BIND)
++		return false;
++
+ 	entry->data.ib1 = foe.ib1;
+ 
+ 	return true;
 
-Best regards,
---  
-Gleb Pesin <dormancygrace@gmail.com>
+-- 
+2.53.0
 
 
