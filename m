@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894611;
-	b=37IHAR/KTosGR/1/G5VBx8e1ob6RVvM8qQGtGIjOALpj0CQ4lpl63bnr16Uohv1VnzIq
-	 z5pfj6MRF7DkpvG8IeiFPW0jjFQ9V2D+JHQ8PHvmqGHzwiEl8T8Ikz/2/Tt3LKYsXZj7p
-	 YfpxJl8ov1vDL9Wrj+y7L69T6f/SKAKKCZUgX35rgFFDe6d7qH3G6fLMzAlmz2pbLptkh
-	 81mR35kfCmPW+2rO/0MHLwVDDftbOHxbC2cC3UVW7JAzzQhju7VhqiRUz0w20hrFyOr+A
-	 zZCOrF/myZekqtZO0vqfbm+3pjuj90j0RjXaTKajCsYUJqKZz5rklu5guF5Uh2dBxyw==
+	t=1798894690;
+	b=tSyjhCc1BFIPgxImOqF1eD7IMfcjhFiDqYhLTcervHewBkEWJjhABV7qImbQeZd9aZI9
+	 TORMDU2oqdmbrf0X8ILHuF5HW4OMFNpGISfBysnXwmzRqTY5wTenS6OfaXdq0Aj86UO6w
+	 qpAr5omWcSfnTTy/Q8LRQO3w+QW3O5nTg6xSmBXJgKhwGXK3iP5oG03IeNBqa1FnHBIah
+	 Urmft1Nq3u4lZg0xN2UntkLztlQlTr4lTKOsBwUwRrA9Q+iJajg9TMctN6PuS9UY4RDb8
+	 QAYqVK3+bvzwYuYJOQKyynIZCrzbOUdnGahGn8Jc9OZS5aBpQxwx3HATvgwss+6gfoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894611;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=PjzMjjetxfg5FT4eaNCnHmZCdfrG0hC8KM/4kI/VX/A=;
-	b=Bjrd5BTAkpr/BKvPqg/76vkFJqbQxWdSw5gpXCPvqYhF2BAzhsxjheGv7ZIxIreSuu0Z
-	 iK360P5VMsMn4DjIADFYuj54aHbt/8Yf3hG2CSoeRhByXk9pUixzlVcaiQGr8Us1rJCfb
-	 Trgs17LZRTemTvyaC0fs/DAVB/kdsSzraYRvuxlbygmRUcCOpRRVhRJZ2o8RPpCl4y9QL
-	 iUezdCKTgZgfpUSY9jCCSWBm9tC7uFm7lFNtRz1IhPZ20slqBdvkuKHfTIsI0kRiY67dn
-	 IaFDNSNgO3tSuva4uLrn4sWszuGD98n9Cc5DUv8PI+7qmB1Kn4OYwDmOTqFsSlElqcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894690;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JLnwSpb59+66tWylQcCQCwD4Vaq7G+O6p3khJPqZoF4=;
+	b=voFe/m/XHimy7lySvt+W+gBHGuQ7aGJT+DGwHoUKxggdGJbWceZbd4iziog5X1emMKFw
+	 3+hXiIW9uvHO2Jct3NYYQrcFKTgD41d6TF3c0JiJaIHKAcBW1c8Na/mD1jy/uzAoP0D++
+	 hR59GQJU8MNrdSXqJArX45kQVV3b6fXgEmtHmi7VyuD2dj4yJGUPqm4S2wMM1dwAsVsMS
+	 YMtGHplfwBJczCOGr5UdZ1Sb9Fo6qRGKWYSq977tBRlqzwYSd90wZvUDhcDsacjV2Pu/w
+	 3qIu1b25XMy7oUpDdsUMwmOqdINfx2duQ0UiD8ZqghTqoOFBKsv+P9agxxLV7jRxIUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aUzHmZsn;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tg7vaW14;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCCB606A31F;
-	Sat,  2 Jan 2027 12:56:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBCCB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B5F606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 12:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20B5F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aUzHmZsn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Pj
-	zMjjetxfg5FT4eaNCnHmZCdfrG0hC8KM/4kI/VX/A=; b=aUzHmZsnwPp2ADSOVw
-	VqvSMeURdpfL35FNgddwDUtI1QpB6VQssH71blS8m1+tP/rBI5CvdPGgvn8Hy+3t
-	xKXW8uuZXfkrAAcLCpB04lHswvMGrEP7OmFY8HR4ok5R6fETdNMxG+Ap0dkm5cqy
-	X31w/XMM54CsfFHV1k3FyFz18=
-Received: from rog (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDnD73x8zhradifSQ--.32794S2;
-	Sat, 02 Jan 2027 20:56:18 +0800 (CST)
-From: Wenpeng He <zeknes@163.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Antti Palosaari <crope@iki.fi>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+3790c7c4b737e5e277a5@syzkaller.appspotmail.com
-Subject: [PATCH] media: dvb-usb-v2: fix NULL frontend dereference in dvb_usb_start_feed()
-Date: Sat,  2 Jan 2027 20:56:10 +0800
-Message-ID: <20270102125610.2191767-1-zeknes@163.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tg7vaW14
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38ab327ff1bso5885087eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 04:58:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798894689; x=1799499489; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JLnwSpb59+66tWylQcCQCwD4Vaq7G+O6p3khJPqZoF4=;
+        b=tg7vaW1454pljf8PG5Pwr7LQkXdJGTzA0iEejKZ5Ho++mtDNqTbzSCyXikac3AJsRP
+         pFfwhEUFOfSSivsueMP3umSkRUvcxyX0X75YUDv+BDjtHuvSaGQ9XfjMPWk2TGI0onIC
+         NHWoyGzWFUJEJ4Rug1MC2Q1d2vB9a8JdlCcfc0VABzIOXm8JJ8G5nxdQCQVGL5KtM+br
+         bRik89jgED44bhxzTm8z+PTIGfiT3qT5Q9aSNzyXBgv2og39nU1Twbt9CeVD8orZFUx8
+         sXM8v2mtpD6bjG01Slt86wpF5mKMHeHIZn65XMf07mo0h3T1tdLYwwMiJTwc4ET72+4O
+         rtmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798894689; x=1799499489;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JLnwSpb59+66tWylQcCQCwD4Vaq7G+O6p3khJPqZoF4=;
+        b=xK6utmmKa+z3fQK8XsBbpkTLk8rEP8aNQ5268Fe5eqtoYgZbqJmsuKmZBSpVPI7qwo
+         pBswTmXhxTrtx6QlpjsHd1YscZrUYzp6G2H6Ok9QxrFGnz9yMpNsyKgYjiug/Xewaky4
+         oEt5Ke7b/k+cIp8jGGALhPyfY82444aue90MMFrObeafdmq2UY2Mh6cMGbPAksOCnZxY
+         OXtijj4OD4Phtl76IvNPzJ8gH30RXVFJZ4QcaV/WGLC+Diu/JBZulbeBCF7D4krne4tB
+         hi1DBu9IEs8DCc5RPGWEuG0R2MgSSCxPAfubWi3a/iyi0eooEawH4AO+tysgcX5GREi8
+         H2bw==
+X-Forwarded-Encrypted: i=1; AL+hErFGqQKSS5yy6U4FRMf17Li6A80NX6ZbnRH0J5cvQrmgLtiNUUAS9ppm6VflTMvL9LeqvDJFgveB/TEYC7s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZsbrcDyme3XNmOyP8rdCR8PjmNStssTHt6iDZtjBd3zxMu2Or
+	ionZzxb4WOPby0UtN6yftkmWsGGTfFZdrDqfTm3OpSVO09kgy+7WoUAc
+X-Gm-Gg: AZFdTZdao2TJfny/iPrJ4e9ILLPCR/fjxyxf/JK6K5OlTuU+LlWXBRQJX7OX1kjrIzM
+	6eISsfb7FjewjYT25+JNQ1u4jIaO12UyKLDt5AHNOQKy3Y1fFlk1yW1SyVSab4TDDa9y/cXGCto
+	acVF5xEL8bpm7xbYaCw53zf9N0lB/5+lu91rp6Sb6xSuXoKH3GuSSjCYu2pXMqQ7lJRlnQz9rVf
+	6iu93Uujb6fmUC/XaN0KbvujpKSyb0AMfTZsseulalQFeFUgWfpadsGqyziSbU49a/RVu+2Us8p
+	8LXE7XnPkpvqv0KbERErWkxx+w29fYk5QLfAOuxoQEShtJK8Bxhd2pesr7xrddrLhdcjbUmR6RC
+	IiMLqlvYrpB9n4JRgN68ii854niIjgeaojoCSAaNQh1DRhMj7bVsbGfZSRlkaVSUAKvv3hoAvCb
+	mHBJOiHJHLC9wjwaPbAwnjK46Yd/pm0N+OB85A9XHtwmSAtkqb8Vmu84klbszFN4Fi8bVFDa6KH
+	jNW9rxbBdpkERG3h3RCUV1WzZey4SHfidcrxsjh8Fao74UmYxI5fLgjzNbC0RyoGpvJyzLPNBsN
+	2LG+59KjrETUP8Hfx1yFauXIXATyLDpZnLE7nEMcvcYVgb3vy0IoxN9Arecf2++I82oLOakxvOy
+	uzYDFA7xPDiuhfkZOz3bExBHyUbWiLkf45imX/g==
+X-Received: by 2002:a05:7301:d185:b0:38d:e85:e413 with SMTP id 5a478bee46e88-38d0e85e6bamr36704175eec.3.1798894689110;
+        Sat, 02 Jan 2027 04:58:09 -0800 (PST)
+Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm84210694eec.7.2027.01.02.04.58.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 04:58:08 -0800 (PST)
+From: Utsav Balar <utsavbalar1231@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>,
+	Quentin Schulz <quentin.schulz@cherry.de>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Doug Anderson <dianders@chromium.org>,
+	linux-i2c@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] i2c: rk3x: Keep the interrupt enabled during system sleep
+Date: Sat,  2 Jan 2027 18:28:01 +0530
+Message-ID: <20270102125753.d41d7510c9c494d1@lapis-mainline>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,240 +103,99 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnD73x8zhradifSQ--.32794S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Gr4xWryfuw47tFWxZw4kXrb_yoWfGw1xpr
-	4q9F43tr4UX3Z7Xw4DJwn5Xr98K3Wkta4fKa47Gwn5uF1Sk34fu3WYkrWDtrsYkrWDArsx
-	Zw4UG3s8Cr4UGFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Ul385UUUUU=
-X-CM-SenderInfo: x2hn0vrv6rljoofrz/xtbC7hIinWs48-KbEQAA3b
 
-In dvb_usbv2_adapter_init(), dvb_usbv2_adapter_dvb_init() registers and
-exposes the demux device before dvb_usbv2_adapter_frontend_init() runs
-and sets adap->active_fe = -1. Because struct dvb_usb_device is
-zero-allocated, adap->active_fe is 0 during this window while adap->fe[0]
-is still NULL. If userspace opens the demux device and starts a feed in
-this window, dvb_usb_start_feed() sees adap->active_fe != -1 and passes
-NULL to d->props->get_stream_config() and d->props->streaming_ctrl(),
-causing a NULL pointer dereference (e.g. in
-mxl111sf_get_stream_config_mercury()).
+On resume, genpd powers domains on in the noirq phase, when the interrupt
+of this controller is still masked. If the supply of a domain is a
+regulator on I2C, the transfer that reads its state times out after one
+second, and the domain stays off. 16 RK3588 and RK3582 boards in the tree,
+the ROCK 5B for example, have the supply of the NPU domain on I2C and do
+not keep it always on.
 
-In addition, dvb_usb_start_feed() checks adap->active_fe without
-synchronizing against dvb_usb_fe_sleep(), which can set active_fe = -1
-before ADAP_STREAMING is set and cause an out-of-bounds adap->fe[-1]
-access, and dvb_usb_fe_init() leaves active_fe set on error.
+On a PamirAI Lapis One (RK3576) with the NPU idle, the log shows:
 
-Initialize adap->active_fe = -1 and a per-adapter spinlock fe_lock before
-registering the DVB adapter. Serialize active_fe, feed_count, and
-ADAP_INIT/ADAP_SLEEP/ADAP_STREAMING state transitions under fe_lock,
-validate active_fe and adap->fe[active_fe], snapshot the frontend pointer
-while holding fe_lock, and reset active_fe to -1 if dvb_usb_fe_init()
-fails.
+  vdd_npu_s0: is_enabled() failed: -ETIMEDOUT
+  rockchip-pm-domain [...]: error -ETIMEDOUT: Failed to enable supply
+  rockchip-pm-domain [...]: failed to get chain status 'nputop', target_on=1, val=0
 
-Fixes: e48b2a68617c ("[media] dvb_usb_v2: frontend switching changes")
-Reported-by: syzbot+3790c7c4b737e5e277a5@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=3790c7c4b737e5e277a5
-Signed-off-by: Wenpeng He <zeknes@163.com>
+The power domain driver then waits about 40 seconds for each of the three
+NPU domains. With next-20261229, 6 seconds of sleep and the resume took 130
+to 137 seconds in three cycles of s2idle and three of deep sleep. With this
+change each cycle took 10 seconds or less, without an error.
+
+Request the interrupt with IRQF_NO_SUSPEND, as i2c-imx, i2c-omap,
+i2c-tegra and others do. Also restore the clock dividers in the noirq
+phase, since deep sleep can lose them.
+
+The same flag was turned down in 2016, because a client should not start
+transfers that late [1]. Here the caller is genpd, which works in this
+phase by design. Jakob Unterwurzacher reported the problem for the RK3588
+Tiger in October [2].
+
+Link: https://lore.kernel.org/all/1737869.ycGphUXI8X@phil/ [1]
+Link: https://lore.kernel.org/all/20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de/ [2]
+Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
 ---
- drivers/media/usb/dvb-usb-v2/dvb_usb.h      |  3 +
- drivers/media/usb/dvb-usb-v2/dvb_usb_core.c | 64 ++++++++++++++++----
- 2 files changed, 55 insertions(+), 12 deletions(-)
+The test kernel had a few more patches, for the NPU and the USB PHY of the
+board. They were the same in both runs.
 
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb.h b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-index ecdc20d4513..27fbd07edb2 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-@@ -318,6 +318,7 @@ struct usb_data_stream {
-  * @max_feed_count: maimum feed count device can handle
-  * @active_fe: active frontend
-  * @state_bits: status bits
-+ * @fe_lock: protects active_fe, feed_count, and state_bits transitions
-  * @dvb_adap: adapter dvb_adapter
-  * @dmxdev: adapter dmxdev
-  * @demux: adapter software demuxer
-@@ -340,6 +341,8 @@ struct dvb_usb_adapter {
- #define ADAP_SLEEP               1
- #define ADAP_STREAMING           2
- 	unsigned long state_bits;
-+	/* protects active_fe, feed_count, and state_bits */
-+	spinlock_t fe_lock;
+Jakob, in your RK3588 Tiger series you kept the GPU and NPU supplies always
+on, because their regulators cannot be reached in the noirq phase. This is
+the I2C half of that. Regulators on SPI need the same in spi-rockchip,
+which I cannot test. Could you try this patch on the Tiger without
+regulator-always-on for the NPU supply?
+
+The 40 seconds per domain are a bug of their own in the power domain
+driver. I sent a fix for that today:
+https://lore.kernel.org/all/20270102121714.3e60f76134b803b2@lapis-mainline/
+
+ drivers/i2c/busses/i2c-rk3x.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
+index 6eeab2aa2fb8..d0b9faa70b8d 100644
+--- a/drivers/i2c/busses/i2c-rk3x.c
++++ b/drivers/i2c/busses/i2c-rk3x.c
+@@ -1144,7 +1144,7 @@ static int rk3x_i2c_xfer_polling(struct i2c_adapter *adap,
+ 	return rk3x_i2c_xfer_common(adap, msgs, num, true);
+ }
  
- 	/* dvb */
- 	struct dvb_adapter   dvb_adap;
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-index bd86d250433..ab3798d3d09 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-@@ -243,6 +243,8 @@ static int dvb_usb_start_feed(struct dvb_demux_feed *dvbdmxfeed)
+-static __maybe_unused int rk3x_i2c_resume(struct device *dev)
++static int rk3x_i2c_resume(struct device *dev)
  {
- 	struct dvb_usb_adapter *adap = dvbdmxfeed->demux->priv;
- 	struct dvb_usb_device *d = adap_to_d(adap);
-+	struct dvb_frontend *fe;
-+	bool start_streaming = false;
- 	int ret = 0;
- 	struct usb_data_stream_properties stream_props;
- 	dev_dbg(&d->udev->dev,
-@@ -254,22 +256,33 @@ static int dvb_usb_start_feed(struct dvb_demux_feed *dvbdmxfeed)
- 	/* wait init is done */
- 	wait_on_bit(&adap->state_bits, ADAP_INIT, TASK_UNINTERRUPTIBLE);
+ 	struct rk3x_i2c *i2c = dev_get_drvdata(dev);
  
--	if (adap->active_fe == -1)
-+	spin_lock(&adap->fe_lock);
-+	if (adap->active_fe < 0 || adap->active_fe >= MAX_NO_OF_FE_PER_ADAP ||
-+	    !adap->fe[adap->active_fe] ||
-+	    (adap->feed_count == 0 && test_bit(ADAP_SLEEP, &adap->state_bits))) {
-+		spin_unlock(&adap->fe_lock);
- 		return -EINVAL;
-+	}
-+
-+	fe = adap->fe[adap->active_fe];
+@@ -1311,8 +1311,9 @@ static int rk3x_i2c_probe(struct platform_device *pdev)
+ 	if (irq < 0)
+ 		return irq;
  
- 	/* skip feed setup if we are already feeding */
--	if (adap->feed_count++ > 0)
--		goto skip_feed_start;
-+	if (adap->feed_count++ == 0) {
-+		/* set 'streaming' status bit */
-+		set_bit(ADAP_STREAMING, &adap->state_bits);
-+		start_streaming = true;
-+	}
-+	spin_unlock(&adap->fe_lock);
++	/* See rk3x_i2c_pm_ops */
+ 	ret = devm_request_irq(&pdev->dev, irq, rk3x_i2c_irq,
+-			       0, dev_name(&pdev->dev), i2c);
++			       IRQF_NO_SUSPEND, dev_name(&pdev->dev), i2c);
+ 	if (ret < 0) {
+ 		dev_err(&pdev->dev, "cannot request IRQ\n");
+ 		return ret;
+@@ -1393,7 +1394,10 @@ static void rk3x_i2c_remove(struct platform_device *pdev)
+ 	clk_unprepare(i2c->clk);
+ }
  
--	/* set 'streaming' status bit */
--	set_bit(ADAP_STREAMING, &adap->state_bits);
-+	if (!start_streaming)
-+		goto skip_feed_start;
+-static SIMPLE_DEV_PM_OPS(rk3x_i2c_pm_ops, NULL, rk3x_i2c_resume);
++/* The noirq phase can need regulators on this bus, so restore the timing first. */
++static const struct dev_pm_ops rk3x_i2c_pm_ops = {
++	NOIRQ_SYSTEM_SLEEP_PM_OPS(NULL, rk3x_i2c_resume)
++};
  
- 	/* resolve input and output streaming parameters */
- 	if (d->props->get_stream_config) {
- 		memcpy(&stream_props, &adap->props->stream,
- 				sizeof(struct usb_data_stream_properties));
--		ret = d->props->get_stream_config(adap->fe[adap->active_fe],
--				&adap->ts_type, &stream_props);
-+		ret = d->props->get_stream_config(fe, &adap->ts_type,
-+				&stream_props);
- 		if (ret)
- 			dev_err(&d->udev->dev,
- 					"%s: get_stream_config() failed=%d\n",
-@@ -305,7 +318,7 @@ static int dvb_usb_start_feed(struct dvb_demux_feed *dvbdmxfeed)
+ static struct platform_driver rk3x_i2c_driver = {
+ 	.probe   = rk3x_i2c_probe,
+@@ -1401,7 +1405,7 @@ static struct platform_driver rk3x_i2c_driver = {
+ 	.driver  = {
+ 		.name  = "rk3x-i2c",
+ 		.of_match_table = rk3x_i2c_match,
+-		.pm = &rk3x_i2c_pm_ops,
++		.pm = pm_sleep_ptr(&rk3x_i2c_pm_ops),
+ 	},
+ };
  
- 	/* ask device to start streaming */
- 	if (d->props->streaming_ctrl) {
--		ret = d->props->streaming_ctrl(adap->fe[adap->active_fe], 1);
-+		ret = d->props->streaming_ctrl(fe, 1);
- 		if (ret)
- 			dev_err(&d->udev->dev,
- 					"%s: streaming_ctrl() failed=%d\n",
-@@ -331,6 +344,8 @@ static int dvb_usb_stop_feed(struct dvb_demux_feed *dvbdmxfeed)
- {
- 	struct dvb_usb_adapter *adap = dvbdmxfeed->demux->priv;
- 	struct dvb_usb_device *d = adap_to_d(adap);
-+	struct dvb_frontend *fe;
-+	bool stop_streaming = false;
- 	int ret = 0;
- 	dev_dbg(&d->udev->dev,
- 			"%s: adap=%d active_fe=%d feed_type=%d setting pid [%s]: %04x (%04d) at index %d\n",
-@@ -338,8 +353,14 @@ static int dvb_usb_stop_feed(struct dvb_demux_feed *dvbdmxfeed)
- 			adap->pid_filtering ? "yes" : "no", dvbdmxfeed->pid,
- 			dvbdmxfeed->pid, dvbdmxfeed->index);
- 
--	if (adap->active_fe == -1)
-+	spin_lock(&adap->fe_lock);
-+	if (adap->active_fe < 0 || adap->active_fe >= MAX_NO_OF_FE_PER_ADAP ||
-+	    !adap->fe[adap->active_fe] || !adap->feed_count) {
-+		spin_unlock(&adap->fe_lock);
- 		return -EINVAL;
-+	}
-+	fe = adap->fe[adap->active_fe];
-+	spin_unlock(&adap->fe_lock);
- 
- 	/* remove PID from device HW PID filter */
- 	if (adap->pid_filtering && adap->props->pid_filter) {
-@@ -351,12 +372,17 @@ static int dvb_usb_stop_feed(struct dvb_demux_feed *dvbdmxfeed)
- 	}
- 
- 	/* we cannot stop streaming until last PID is removed */
--	if (--adap->feed_count > 0)
-+	spin_lock(&adap->fe_lock);
-+	if (--adap->feed_count == 0)
-+		stop_streaming = true;
-+	spin_unlock(&adap->fe_lock);
-+
-+	if (!stop_streaming)
- 		goto skip_feed_stop;
- 
- 	/* ask device to stop streaming */
- 	if (d->props->streaming_ctrl) {
--		ret = d->props->streaming_ctrl(adap->fe[adap->active_fe], 0);
-+		ret = d->props->streaming_ctrl(fe, 0);
- 		if (ret)
- 			dev_err(&d->udev->dev,
- 					"%s: streaming_ctrl() failed=%d\n",
-@@ -376,8 +402,10 @@ static int dvb_usb_stop_feed(struct dvb_demux_feed *dvbdmxfeed)
- 	usb_urb_killv2(&adap->stream);
- 
- 	/* clear 'streaming' status bit */
-+	spin_lock(&adap->fe_lock);
- 	clear_bit(ADAP_STREAMING, &adap->state_bits);
- 	smp_mb__after_atomic();
-+	spin_unlock(&adap->fe_lock);
- 	wake_up_bit(&adap->state_bits, ADAP_STREAMING);
- skip_feed_stop:
- 
-@@ -560,8 +588,10 @@ static int dvb_usb_fe_init(struct dvb_frontend *fe)
- 			fe->id);
- 
- 	if (!adap->suspend_resume_active) {
--		adap->active_fe = fe->id;
-+		spin_lock(&adap->fe_lock);
- 		set_bit(ADAP_INIT, &adap->state_bits);
-+		adap->active_fe = fe->id;
-+		spin_unlock(&adap->fe_lock);
- 	}
- 
- 	ret = dvb_usbv2_device_power_ctrl(d, 1);
-@@ -581,8 +611,12 @@ static int dvb_usb_fe_init(struct dvb_frontend *fe)
- 	}
- err:
- 	if (!adap->suspend_resume_active) {
-+		spin_lock(&adap->fe_lock);
-+		if (ret < 0)
-+			adap->active_fe = -1;
- 		clear_bit(ADAP_INIT, &adap->state_bits);
- 		smp_mb__after_atomic();
-+		spin_unlock(&adap->fe_lock);
- 		wake_up_bit(&adap->state_bits, ADAP_INIT);
- 	}
- 
-@@ -599,7 +633,9 @@ static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
- 			fe->id);
- 
- 	if (!adap->suspend_resume_active) {
-+		spin_lock(&adap->fe_lock);
- 		set_bit(ADAP_SLEEP, &adap->state_bits);
-+		spin_unlock(&adap->fe_lock);
- 		wait_on_bit(&adap->state_bits, ADAP_STREAMING,
- 				TASK_UNINTERRUPTIBLE);
- 	}
-@@ -620,9 +656,11 @@ static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
- 
- err:
- 	if (!adap->suspend_resume_active) {
-+		spin_lock(&adap->fe_lock);
- 		adap->active_fe = -1;
- 		clear_bit(ADAP_SLEEP, &adap->state_bits);
- 		smp_mb__after_atomic();
-+		spin_unlock(&adap->fe_lock);
- 		wake_up_bit(&adap->state_bits, ADAP_SLEEP);
- 	}
- 
-@@ -760,6 +798,8 @@ static int dvb_usbv2_adapter_init(struct dvb_usb_device *d)
- 		adap = &d->adapter[i];
- 		adap->id = i;
- 		adap->props = &d->props->adapter[i];
-+		adap->active_fe = -1;
-+		spin_lock_init(&adap->fe_lock);
- 
- 		/* speed - when running at FULL speed we need a HW PID filter */
- 		if (d->udev->speed == USB_SPEED_FULL &&
 -- 
 2.98.0
 
