@@ -1,78 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798855863;
-	b=N6GFh4xfOrR37P0pr1IrD0q14sWvOc1z0ta2HHTibGgfGqDgSIY1oMbUFRA0SKCwZwoB
-	 SnpTjE3nQeJhpMsxSROWDA3U3u3Zp6v1jOrDSpoyKesUjMFQFppP1JarTLB3fdBeHFz8G
-	 a93lcBGN1+b+ybup1uhwcHXLVVBGMoN5+EqeWoJbA//DWF9SbgGMvi9A12Ax1ct6Ildcs
-	 7clkhoJ8d4hYbJx+Mk8u4J8/8qhmmLw9vWTV9ABEveVT63fFg6bshlefF2mCHofvzvj6f
-	 Pa7NbZakNUx/Jxkac0P7E5ysb3TjHVHuzK5dXMTEUMFgJa+SqSpYtat15nq4oE2Nluw==
+	t=1798856136;
+	b=UMgaB0pqA3CMNe53/zhmkwIxgDB6X8SMy+Qqd9Sr1gPZlP0fqdRLfRpVfRkvP/TZGIHT
+	 Yz0vvL0ct8vXpnzbGjAyuUh7p/luRqiGTr8OmFGAlDRKx65fZpV3NDOW+zOCGMUsATj5n
+	 EobUKm5J+r3rP83D187JVc+nMWbKWsM0Hne+RVhGDTY8OmoNwLMw0JvQ/yiCJshHpLjbx
+	 pVGUQtepl3IknuhHn5Pa/zt1B9S6SNfmVzwBxQFZMBF+v3D8DKMJH4k8+0nFfQHG7J+iL
+	 ulc+1gyNYvbMIQuhE4Dln9WQ+qh+/ixtZooi3aqz17vD5sv+3pw9Z4cwWFd2MZRPhbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798855863;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=gKrGtpFIJtXRLVq5o2JRb3NSBOOhDlpwr7K79b5e4iw=;
-	b=VqLTNWF4qvHvCbvSUQMkY24yLdWmvC8M1/udQAlv9bTdcXwgAGo3gFRy7t302TVYLhDa
-	 +KBKCXUnv9JvaEARN71biF/utAIsC3iQJ6rpARjy1EkxzUSkgi7SyZFUTO2pmOnDviv5X
-	 3YCXL/tNJZwPuK7ye18Ef8ZWVRAN9ZRLN8YpgfkAreFQCUYePU4l4+3+uWNNdxiTH1cXL
-	 3K0ycr4p51nXBaWcDHhfW/kUyRW38JIoGZz6IZXgsvMvsLSukNLdge/FNoIKRqgZmq/9W
-	 UkkSHlsRct/Z36uEhskpkmkjW1/zFODL8zLPJYBOa8v4YomRY3s3QQ1GwrNz3Tw/Pxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798856136;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aWR94msExeGlJdq1GMXUls1pBTEyojdll8mywWt1sT0=;
+	b=wIvtdUEPtcQPuoHc4d7eYYBetFpptiiiG5CWKwZfbOh2+UZ0E6JlXTsAVQZEvo5xnWvC
+	 B7sq/9a1I6c/KNw1Jc5mLnP6oYcUy8ZZ2KIT5uwZjyudfId8gmmrrO/3Bn8D+oIcK8wi1
+	 yGHYDL0/fehyx8hnpCDXS2kVU8UMsq8rFU4kEvb83xvCJDTEcD68LN4AXG4qR6Q/mHF9Y
+	 t0WIpAl7fPNyKI9VJ+SdpsEIniJ3xE8TUw5AkvJvjPxo8G0ykN+TpDivEwZcWtQ1LDV4h
+	 7pJZVN4s5LgmMkYO9N9EhhlTaCp8omZQ3RAqDMfVlwCupTDjCCEX3vuQ36glCzAIG0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=grFsKG8Y;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=Ev8J4swG;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACDC7606A683
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 02:11:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACDC7606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667D1606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 02:15:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667D1606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=grFsKG8Y
+	dkim=pass (1024-bit key, unprotected) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=Ev8J4swG
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ffcf1681so12142595c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 18:15:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798855862; x=1830391862;
-  h=date:from:to:cc:subject:message-id;
-  bh=gKrGtpFIJtXRLVq5o2JRb3NSBOOhDlpwr7K79b5e4iw=;
-  b=grFsKG8YKtNxwk1VZwYzQ02psuByHBRUeR/NVSTI61pJw8agBVg6RnpB
-   AYzwRUuHAlS5nx4ZpUK4UjQ1YGPFEdu/KYRmgJKQPS2Jifme20fUjNTCN
-   fCHsMm7qnCbkYDRz1hWNunVC1hOvGTaCSN5jbA3EPNeuoFrtGA6cZWW0b
-   bXhaXCWhYW7xmKO3xyAYNVfMkDGCXTeJYKpVWBfW0ViyEnIDwBDfcKafd
-   9PlYv9DWcqNC7U9EIjHvaDsak3OUfn66sFKapuWsyOUxeKwj1g4t7t+bP
-   dfkPHvSOKI2E813jY+8ckDBWJaXheHCCiU+ZOmoRIGmuq8DOr3s7VIy9s
-   g==;
-X-CSE-ConnectionGUID: aqx6W7+OQSi9TkMb9LkMUQ==
-X-CSE-MsgGUID: Hc5VYGMtToevPiW9qxWNWw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7737116"
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7737116"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 18:11:01 -0800
-X-CSE-ConnectionGUID: yXzulCNiQW6p2Gb+rsYkJw==
-X-CSE-MsgGUID: TnQmzNMnQrK4Yjkg981gpw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="21649232"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 01 Jan 2027 18:11:00 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjoa9-0000000016Z-1p7c;
-	Sat, 02 Jan 2027 02:10:57 +0000
-Date: Sat, 02 Jan 2027 03:10:45 +0100
-From: kernel test robot <lkp@intel.com>
-To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: drivers/iio/temperature/max30210.c:166:1-20:
- max30210_autoconv_get() asserts &st->lock is held but lacks
- __must_hold(&st->lock) or __must_hold_shared(&st->lock)
-Message-ID: <20270102030028.BYdtvKyO-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=0x0f.com; s=google; t=1798856134; x=1799460934; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aWR94msExeGlJdq1GMXUls1pBTEyojdll8mywWt1sT0=;
+        b=Ev8J4swG0l9r0X6zT+gEe1iwWo6xbvgDmZIdNUhooavgETSVRT4pqbNE8OdRAYamUn
+         78Tb/KJKM82B+SqzI8DGgR2oSQ1pMA4NbdrFa8PYsukgs02JuWdqplsNyF7zARXnFsfy
+         iJKtsXhHJJDrJa+CFy6O+fedZwpPe4GN4fxGw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798856134; x=1799460934;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aWR94msExeGlJdq1GMXUls1pBTEyojdll8mywWt1sT0=;
+        b=1mOCTpXOp02MraY6SUeAMv02HvqUQFvl6RxcWgMQ1haksGK+O2bStQoGtL4zG/85ni
+         h2cl1UfNElONgeykawzAz5CWHYwqNXgjrGwMwUGMnjhyTbquCXdcymqB+JhPsrwJKRgW
+         5qIbQYUtSf60B868ACAcejpri0AbcgoFJYqIUO3cUDdcdwTeceB0UUWh6Xa0RD4YJMDo
+         CNe0P06JZT1he90tYdPWJ+QZLb/U6zH8ShBcpLcYkmCAGPv9vRyvdqeLpiD57+jHANDp
+         3LAMtXXk4M/CCP7OEPhsR7QuKztK3QV+kx4/JZ/NCj3rJDNicNarGqT0bEnPXNqpLrgL
+         2W6w==
+X-Forwarded-Encrypted: i=1; AL+hErEf2rC9aeAV90T5lHBkXa3kgw4rTThHZ38zhUe/cWFebw8BKzLxDeH1tTa6huAiN6XzjvX/LcKdW5Wh4PI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9M3ejdpK4QT+VDcOAeZ9Nmcs+yiP7XhOuMSOA0mGpy/nWW2Kx
+	5DcetZOTYjzsF522vrUV1yMpCyG+UZIaKp/W4oxaQKRz6l1Yts+rorOzmZec9JYUAxo=
+X-Gm-Gg: AZFdTZcFwvRaLIRu9Xy8hFA/perggVU/w6RusBtqdbmGaLUsPFw1BHrDWDWuzTEnMnU
+	1FlNYY4QyyiEVJZGi6CH82tK3cPqe26ohHkaU8jwaMbGQk4FZ6qwhc3FY6u0Leh9uTHTNoJGOA/
+	6XlgErmirq/mEWMyVp4q4WDXUufZtcGzyM4KM20LrsiAmk9G+j7+9ktXhQ5afDYdDmgrOWPvEx/
+	zSFv37/SDJNmATQkF0QkVPWThFLRsfsNU8xkudvAExEUwgd/foe0KvATkXYru/PedLUmUNqfbRQ
+	v/3ITYQqGDFY7U3MjD9ziVUXrM7Ci7QdFOdm7e2vSFyvZC+kXMWRXWlDrWT8apHglbm40DGghLz
+	Y1xmQt+3pMkaLEDSVsK1tSxIkTNcQbjGDpWq/Er4Xdt5FHV2NBC2bacX8XX8dHlNioWadosCyL0
+	eIe5LEkbVW+JN1lUNgvC+9w99Pr4d5b7C64X20wPa5ng9ZQlRRkbVZG+jM4WW0byG/izcHEmf6a
+	Tlcw93B/7idqNqKSROKSHQEdvlcUt7mZ7buJhdvfKPxIUesjbmTfqcPFJYLRKT+OTMtKX9q0tgR
+	Xs1eRCyS6XJ01FWIftiLhwIailsjWxxiaklmnogygjg6Ss71tgoxTLYOnKNe
+X-Received: by 2002:a05:7022:e887:b0:1b0:430d:d81c with SMTP id a92af1059eb24-1c9b98bdc98mr42490320c88.25.1798856134224;
+        Fri, 01 Jan 2027 18:15:34 -0800 (PST)
+Received: from shiro ([2400:4162:2428:2ffe:3d51:7e1:6575:5f6])
+        by smtp.googlemail.com with ESMTPSA id a92af1059eb24-1c1601896besm116514787c88.12.2027.01.01.18.15.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 18:15:33 -0800 (PST)
+From: Daniel Palmer <daniel@0x0f.com>
+To: dsterba@suse.com
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Daniel Palmer <daniel@0x0f.com>
+Subject: [PATCH] affs: Allow splice to write to a file
+Date: Sat,  2 Jan 2027 11:15:29 +0900
+Message-ID: <20270102021529.1437843-1-daniel@0x0f.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,65 +91,33 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 748813403868b568b21f92591a47f24e704f1656 iio: temperature: add support for Analog Devices MAX30210
-date:   4 weeks ago
-config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102030028.BYdtvKyO-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+Currently using spice() or sendfile() on an affs filesystem fails.
+Use iter_file_splice_write() to allow that to work.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 748813403868 ("iio: temperature: add support for Analog Devices MAX30210")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102030028.BYdtvKyO-lkp@intel.com/
+Tested against real affs filesystems from AmigaOS 3.1.4 on an actual
+Amiga. My homebrew "cp" command that I use to copy kernels into my
+affs boot partition uses sendfile().
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/iio/temperature/max30210.c:166:1-20: max30210_autoconv_get() asserts &st->lock is held but lacks __must_hold(&st->lock) or __must_hold_shared(&st->lock)
->> drivers/iio/temperature/max30210.c:184:1-20: max30210_autoconv_put() asserts &st->lock is held but lacks __must_hold(&st->lock) or __must_hold_shared(&st->lock)
+Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+---
+ fs/affs/file.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-vim +166 drivers/iio/temperature/max30210.c
-
-   160	
-   161	/* Keeps the device sampling autonomously while buffer and/or events need it. */
-   162	static int max30210_autoconv_get(struct max30210_state *st)
-   163	{
-   164		int ret;
-   165	
- > 166		lockdep_assert_held(&st->lock);
-   167	
-   168		if (st->autoconv_users == 0) {
-   169			ret = regmap_write(st->regmap, MAX30210_TEMP_CONV_REG,
-   170					   MAX30210_TEMPCONV_AUTO | MAX30210_TEMPCONV_CONV_T);
-   171			if (ret)
-   172				return ret;
-   173		}
-   174	
-   175		st->autoconv_users++;
-   176	
-   177		return 0;
-   178	}
-   179	
-   180	static int max30210_autoconv_put(struct max30210_state *st)
-   181	{
-   182		int ret = 0;
-   183	
- > 184		lockdep_assert_held(&st->lock);
-   185	
-   186		/*
-   187		 * Drop the reference even if the write fails;
-   188		 * a later direct read clears AUTO anyway.
-   189		 */
-   190		if (st->autoconv_users == 1)
-   191			ret = regmap_write(st->regmap, MAX30210_TEMP_CONV_REG, 0);
-   192		if (st->autoconv_users)
-   193			st->autoconv_users--;
-   194	
-   195		return ret;
-   196	}
-   197	
-
+diff --git a/fs/affs/file.c b/fs/affs/file.c
+index 23e088a7ed4f..662d3a0b8482 100644
+--- a/fs/affs/file.c
++++ b/fs/affs/file.c
+@@ -1009,6 +1009,7 @@ const struct file_operations affs_file_operations = {
+ 	.release	= affs_file_release,
+ 	.fsync		= affs_file_fsync,
+ 	.splice_read	= filemap_splice_read,
++	.splice_write	= iter_file_splice_write,
+ 	.setlease	= generic_setlease,
+ };
+ 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.55.0
+
