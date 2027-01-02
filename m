@@ -1,82 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798856472;
-	b=V2GBqnc3YxXM1xelzyuXxKpmYd32wGFQEhuLTWf7ie9vVI5m4VFXp5ynriSwkas5cwBU
-	 HhFTx07zaqPDhMLYRh6YcEn3ehnz1tDA3yVJ6VyT8Mz0I6huftr37AwHlNRj5zwuc34Hs
-	 7MsAlGqbmQS591joY3zw7o31kXfOf8uXjWIOdm1Hx9B7xLTvauDqA4mC1T+PootYRHH4e
-	 PY5XtJZYIXHhIrInQTKMqRgf4ebc4ssXwN/hT1g24IWr9cjHGYZihg5vkj3dGqJfCd+AL
-	 yxjvV8ZfdOTVQA8hksDnv+JvUsiI4BpMSqZjK23/RTshJTe5VPOu6zk3Sm14WkwVvaw==
+	t=1798856661;
+	b=e5+3xQF3sxfPUwxt38ycKMEVj5dAcNSOCWL62Dt7Engk+vMXYXFHa9ADnkMxpVmvwYpl
+	 2/N5phrwfgbc4Mm1T1Au8UqdlA7nolQELX47KzQdSe0C6WjUgKom+6H8hDFzUDd+hxkZa
+	 nyf1c+kl4++kPc7HCQFlNa6SFyMFda6yqJosM590GwwjGuPmkJEWKH+/rd8EWMyvfn3ob
+	 R28a0NNVbF+7ZbisqlcTJ6hppo47seLDDsswp4TOPVJZ1YSCwLaQJrGZQDx2RiBf2EZjQ
+	 sa6HQNUZj5iexgzOyw+a6/KrzDEAh4rAQNyzfJfF+zgURFObSGbfWoWhMAXdxKsVdPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798856472;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4ZIE4IXybTR7G+os7BhLU+3wOBwDzzPezRdjf7UBWQY=;
-	b=rviEN+dvlpE5qBl6yCUEgznWpXF7cEOfliSvpcYqVrPe29b0naNfEDdAUjrdNUVNgDmO
-	 jmdRAGnLUtjlJzXDCJmRJx9NXG6iLJt0o2kj9uoLZ9hKR9MQTo+vklxv2rnJtkBOX13AF
-	 xKVJWbXr0D7SuHV9vSyQXN/LvZ/FcvP4ZbJp+8AVQm31gKSuTpz+KbsQZpXnsZhUu4dwN
-	 uEJjiMhC1Niz5Wgo9bOFoR6T0KHo9+b4lcHcb5xKvIAmgT09YInJqUfrFJK1INb+5w9hu
-	 ZSIfJ4EU5iXRfTfEjriM4NXUFS+6JqbzPK3hE3KW8nDTtf7r7M7KSZt9tSM2tMlHRrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798856661;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=YB6cLeQZbSYQB1W9SZIRYj/BMkL3HzlU3x8nX3rHeb0=;
+	b=IiWC7Ocs+ybS79asSMphCL7KtYO2tI7KeIsSTD+y1MKy9TVa0W2nzs3Y7lhrMoObRBBQ
+	 A66DKRF4Y0SxGMA/zyEG8FK1NuA14yMK7Xr68uwUalS40IRatYwJIJgFgZkI3MwKJgEi4
+	 dZT7lhmDwaMcV7w/Y4ZjPQbZQ0dHWDdb/V2JkU4oSmBKyRXMUBH0tG/tzfag6Ukkcmf/Z
+	 UGO+z3OVOEVadGF7lzivaqJ34P93QOHAy4BAgdMHAWrX8vuRwSD1fvfRqGYXqxMkSkxCR
+	 NeCFZsXE0iv98U/9DGR8rq/nOf7arWvQXkgarDoYB8WSRicrGKuk8NUUiCMBygO3vew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=hallyn.com;
+	spf=(null) smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=ZDuK4tYU;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590F2606A31F;
-	Sat,  2 Jan 2027 02:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 590F2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 23093ae2065311f29a56ed5b684f684d-20270102
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:f0c51a26-da98-4677-8088-a0095662d37f,IP:10,
-	URL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:-15
-X-CID-INFO: VERSION:1.3.19,REQID:f0c51a26-da98-4677-8088-a0095662d37f,IP:10,UR
-	L:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-15
-X-CID-META: VersionHash:7db8b62,CLOUDID:73b9eb086c45345ade6efef686d7d66e,BulkI
-	D:270102102058OJ8NY177,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|850|86
-	5|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:ni
-	l,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE
-	:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 23093ae2065311f29a56ed5b684f684d-20270102
-X-User: maguicai@kylinos.cn
-Received: from localhost.localdomain [(106.47.120.178)] by mailgw.kylinos.cn
-	(envelope-from <maguicai@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1518964934; Sat, 02 Jan 2027 10:20:54 +0800
-From: Guicai Ma <maguicai@kylinos.cn>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Stefano Garzarella <sgarzare@osdev.it>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	Allison Henderson <achender@kernel.org>,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: count pages per iovec for MSG_ZEROCOPY
-Date: Fri,  1 Jan 2027 21:20:51 -0500
-Message-ID: <20270102022051.1489499-1-maguicai@kylinos.cn>
-X-Mailer: git-send-email 2.47.3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3583E606A31F;
+	Sat,  2 Jan 2027 02:24:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3583E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=ZDuK4tYU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1798856650; bh=5pfdZSqyuhQOUm5TpYOw51DtFrz4dJqsvyx1/b8/S08=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ZDuK4tYUeqDUm51SEOEp5eGoMUSD9g9nJQuGC9yjRbDpOxTCnBuv/MLrA+ejb44gY
+	 JiViH6zstRGdmuD2AiB2vz3MNwf0BN0FjKfEGE4Df2axCUEdPS1Cid7fu+qDmo3fKG
+	 jSS8041hJU5xbcd9wJeIGrDnXDZtFUI1D4g3Ctmn6cvtQ5rdxegQCgCOHuI6XD0zQd
+	 GnSvE3BNqveFN0b55a1l7zh+R3ZEgmeQ1TFr5KQOui//DBd/h2wAW9QoIOeGPzZsJz
+	 oxBunZFwt23BTU47fygb3AxPIGuijh6StQ6u9C7FD62k2r5f10hSFbF9C7aET0PIF5
+	 oj257wMS8nFEQ==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id A456510B0; Fri,  1 Jan 2027 20:24:10 -0600 (CST)
+Date: Fri, 1 Jan 2027 20:24:10 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: John Johansen <john.johansen@canonical.com>
+Cc: "Dr. David Alan Gilbert" <linux@treblig.org>,
+	Danish Khateeb <danishkhateeb03@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	James Morris <jmorris@namei.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com, linux-fsdevel@vger.kernel.org,
+	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] Revert "userns: Let LSMs deny the CAP_SETFCAP
+ snapshot for mapping uid 0"
+Message-ID: <azhfyq3Xn6RrHeP2@hallyn.com>
+References: <20261231190023.147890-1-danishkhateeb03@gmail.com>
+ <20261231190023.147890-3-danishkhateeb03@gmail.com>
+ <8b597657-1547-4df4-a900-f82a18b4647a@canonical.com>
+ <azbz2NP8DM9r5wCs@gallifrey>
+ <cec5251c-e72b-4df7-9578-c2aa8470c403@canonical.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,230 +78,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cec5251c-e72b-4df7-9578-c2aa8470c403@canonical.com>
 
-mm_account_pinned_pages() estimates the charge from the byte count
-and adds two pages.  A send of 17 one-byte iovecs on separate pages
-is charged just two pages, while a page-aligned 64 KiB buffer is
-charged 18 pages with 4 KiB pages.
+On Fri, Jan 01, 2027 at 04:39:59AM -0800, John Johansen wrote:
+> On 12/31/26 16:31, Dr. David Alan Gilbert wrote:
+> > * John Johansen (john.johansen@canonical.com) wrote:
+> > > On 12/31/26 11:00, Danish Khateeb wrote:
+> > > > This reverts commit 2397c70f76451e3d6b8f85458229b8f93b1f5cb7.
+> > > > 
+> > > > That commit asks the LSMs for CAP_SETFCAP whenever a user namespace is
+> > > > created, and if they deny it, the namespace can't map uid 0. Existing
+> > > > policies never had to allow that. In Fedora, xdm_t can create user
+> > > > namespaces but lacks cap_userns { setfcap }, so bubblewrap, which nests
+> > > > two of them, fails there:
+> > > > 
+> > > >     bwrap: setting up uid map: Operation not permitted
+> > > > 
+> > > > GTK loads images in such a sandbox, so lightdm-gtk-greeter aborts and
+> > > > there is no login screen.
+> > > > 
+> > > > This reopens the gap that the commit closed. As in v7.4, a task can map
+> > > > uid 0 in a namespace it creates even if an LSM denies it CAP_SETFCAP.
+> > > > Fixing that needs a way that doesn't break existing policies.
+> > > > 
+> > > 
+> > > 1. There are valid reasons to deny it. Mapping uid 0 is a security sensitive
+> > >     operation, and it should be controlled.
+> > > 2. LSMs don't have to deny it. It is determined by the policy.
+> > > 
+> > > So why shouldn't this be done at the LSM policy level, which is possible,
+> > > instead of taking away the ability for the LSM to mediate the usage.
+> > > 
+> > > The argument for the revert could be applied to almost every LSM hook.
+> > 
+> > I think the argument for the revert is it's broken existing userspace
+> > and it takes some thinking to figure out a clean fix.
+> > 
+> I get that. The point I was making is security systems/policy do that
+> all the time. Some times the correct solution is to fix policy, some
+> times its fixing the kernel.
+> 
+> In this case I do think fixing the kernel is likely the better solution,
+> as the new CAP_SETFCAP check, conflates (at least from the LSMs pov) a
+> previously existing check with this new use case. So we already have
+> existing policy that doesn't want to allow CAP_SETFCAP and that is being
+> applied to this use case.
+> 
+> But I would like to hear from Serge on this. The specific patch being
+> reverted is a fix to db2e718a47984b9d71ed890eb2ea36ecf150de18. being a fix
+> I don't think a simple revert to just 2397c70f76451e3d6b8f85458229b8f93b1f5cb7
+> is necessarily the correct solution here.
 
-Pass the caller's iov_iter and count pages with iov_iter_npages_cap(),
-capped at one page past RLIMIT_MEMLOCK.  IP output paths fall back to
-the old estimate when getfrag is not ip_generic_getfrag.  CAP_IPC_LOCK
-and RLIM_INFINITY still skip accounting, and ITER_UBUF stays O(1).
-Per-segment counting can overcharge iovecs that share a page, even
-when their fragments can be merged: under a 64 KiB limit, sending 20
-one-byte iovecs in one page used to succeed and now fails with ENOBUFS.
+Well it's funny, because my reason for thinking that 2397c70f76 wasn't
+all that important was that noone was really doing that (mapping
+hostuid0 into a child userns), but as it turns out, it's being done
+precisely as a sandbox :)
 
-I found this while trying to reproduce another issue.  With a 64 KiB
-RLIMIT_MEMLOCK and SO_ZEROCOPY enabled on a TCP socket, I could send
-all 17 bytes as uid 1000 using sendmsg(MSG_ZEROCOPY).  This required
-no kernel changes or error injection.
+Ideally, bubblewrap (bwrap --dev) and its users (including glycin, the
+gtk sandboxed image loader which I gather is breaking in lightdm), could
+ideally be updated so as not to map uid 0.
 
-With the fix, that send fails with ENOBUFS and the aligned 64 KiB send
-succeeds.  The IPv4 and IPv6 TCP and UDP msg_zerocopy selftests passed
-on loopback, including the mixed-fragment UDP cork tests.
+If they really do need to map uid 0, then the "correct" fix is to add
+cap_setfcap to xdm_t: The point is that mapping uid 0 into the child
+namespace allows bypassing cap_setfcap, so if it wants to do that, then
+it is effectively getting the ability to get cap_setfcap.
 
-Fixes: a91dbff551a6 ("sock: ulimit on MSG_ZEROCOPY pages")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
----
-Tested on arm64 KVM with 4 KiB pages, KASAN, UBSAN, PROVE_LOCKING,
-and DEBUG_ATOMIC_SLEEP.  There were no kernel warnings.
-
-With the same 64 KiB limit, TCP also returned ENOBUFS for 64 and 1024
-one-byte iovecs on separate pages.  Before the fix, those calls sent
-64 and 646 bytes.  Sending 20 one-byte iovecs within a single page
-sent 20 bytes before and now fails with ENOBUFS.
-
-For both IPv4 and IPv6, UDP accepted 16 one-byte iovecs on separate
-pages and rejected 17 with ENOBUFS.  An aligned 60 KiB datagram
-succeeded.  Empty datagrams returned zero on both kernels.  With a
-zero limit, a one-byte TCP send failed with ENOBUFS on both.
-
-I ran msg_zerocopy with -z -Z 0 as root and uid 1000.  I ran the
-UDP cork tests (-c 4 -m) as root only.  The RDS test failed at both
-ends with EOPNOTSUPP: the receiver sets SO_REUSEPORT on a non-INET
-socket, and the sender uses the loopback transport while RDS zerocopy
-requires TCP.  The RDS and virtio-vsock changes were build-tested
-only.
-
- include/linux/skbuff.h                  |  6 ++++--
- net/core/skbuff.c                       | 24 +++++++++++++++++-------
- net/ipv4/ip_output.c                    |  2 ++
- net/ipv4/tcp.c                          |  1 +
- net/ipv6/ip6_output.c                   |  2 ++
- net/rds/message.c                       |  2 +-
- net/vmw_vsock/virtio_transport_common.c |  3 ++-
- 7 files changed, 29 insertions(+), 11 deletions(-)
-
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index c609cafc7a14e..4b9c1a1207d30 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -589,7 +589,8 @@ struct ubuf_info_msgzc {
- #define uarg_to_msgzc(ubuf_ptr)	container_of((ubuf_ptr), struct ubuf_info_msgzc, \
- 					     ubuf)
- 
--int mm_account_pinned_pages(struct mmpin *mmp, size_t size);
-+int mm_account_pinned_pages(struct mmpin *mmp, size_t size,
-+			    struct iov_iter *iter);
- void mm_unaccount_pinned_pages(struct mmpin *mmp);
- 
- /* Preserve some data across TX submission and completion.
-@@ -1770,7 +1771,8 @@ void net_zcopy_complete(struct sk_buff *skb, struct ubuf_info *uarg,
- 			bool zerocopy_success);
- 
- struct ubuf_info *msg_zerocopy_realloc(struct sock *sk, size_t size,
--				       struct ubuf_info *uarg, bool devmem);
-+				       struct ubuf_info *uarg,
-+				       struct iov_iter *iter, bool devmem);
- 
- void msg_zerocopy_put_abort(struct ubuf_info *uarg, bool have_uref);
- 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 31ed9d96c2683..809241e0a509a 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -1742,7 +1742,8 @@ struct sk_buff *skb_morph(struct sk_buff *dst, struct sk_buff *src)
- }
- EXPORT_SYMBOL_GPL(skb_morph);
- 
--int mm_account_pinned_pages(struct mmpin *mmp, size_t size)
-+int mm_account_pinned_pages(struct mmpin *mmp, size_t size,
-+			    struct iov_iter *iter)
- {
- 	unsigned long max_pg, num_pg, new_pg, old_pg, rlim;
- 	struct user_struct *user;
-@@ -1754,8 +1755,16 @@ int mm_account_pinned_pages(struct mmpin *mmp, size_t size)
- 	if (rlim == RLIM_INFINITY)
- 		return 0;
- 
--	num_pg = (size >> PAGE_SHIFT) + 2;	/* worst case */
- 	max_pg = rlim >> PAGE_SHIFT;
-+	if (iter) {
-+		int cap = min_t(unsigned long, max_pg + 1, INT_MAX);
-+
-+		num_pg = iov_iter_npages_cap(iter, cap, size);
-+		if (!num_pg)
-+			return 0;
-+	} else {
-+		num_pg = (size >> PAGE_SHIFT) + 2;	/* worst case */
-+	}
- 	user = mmp->user ? : current_user();
- 
- 	old_pg = atomic_long_read(&user->locked_vm);
-@@ -1786,7 +1795,7 @@ void mm_unaccount_pinned_pages(struct mmpin *mmp)
- EXPORT_SYMBOL_GPL(mm_unaccount_pinned_pages);
- 
- static struct ubuf_info *msg_zerocopy_alloc(struct sock *sk, size_t size,
--					    bool devmem)
-+					    struct iov_iter *iter, bool devmem)
- {
- 	struct ubuf_info_msgzc *uarg;
- 	struct sk_buff *skb;
-@@ -1801,7 +1810,7 @@ static struct ubuf_info *msg_zerocopy_alloc(struct sock *sk, size_t size,
- 	uarg = (void *)skb->cb;
- 	uarg->mmp.user = NULL;
- 
--	if (likely(!devmem) && mm_account_pinned_pages(&uarg->mmp, size)) {
-+	if (likely(!devmem) && mm_account_pinned_pages(&uarg->mmp, size, iter)) {
- 		kfree_skb(skb);
- 		return NULL;
- 	}
-@@ -1824,7 +1833,8 @@ static inline struct sk_buff *skb_from_uarg(struct ubuf_info_msgzc *uarg)
- }
- 
- struct ubuf_info *msg_zerocopy_realloc(struct sock *sk, size_t size,
--				       struct ubuf_info *uarg, bool devmem)
-+				       struct ubuf_info *uarg,
-+				       struct iov_iter *iter, bool devmem)
- {
- 	if (uarg) {
- 		struct ubuf_info_msgzc *uarg_zc;
-@@ -1855,7 +1865,7 @@ struct ubuf_info *msg_zerocopy_realloc(struct sock *sk, size_t size,
- 		next = (u32)atomic_read(&sk->sk_zckey);
- 		if ((u32)(uarg_zc->id + uarg_zc->len) == next) {
- 			if (likely(!devmem) &&
--			    mm_account_pinned_pages(&uarg_zc->mmp, size))
-+			    mm_account_pinned_pages(&uarg_zc->mmp, size, iter))
- 				return NULL;
- 			uarg_zc->len++;
- 			uarg_zc->bytelen = bytelen;
-@@ -1870,7 +1880,7 @@ struct ubuf_info *msg_zerocopy_realloc(struct sock *sk, size_t size,
- 	}
- 
- new_alloc:
--	return msg_zerocopy_alloc(sk, size, devmem);
-+	return msg_zerocopy_alloc(sk, size, iter, devmem);
- }
- EXPORT_SYMBOL_GPL(msg_zerocopy_realloc);
- 
-diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
-index cc192ced800a5..695a1df2c4722 100644
---- a/net/ipv4/ip_output.c
-+++ b/net/ipv4/ip_output.c
-@@ -1042,6 +1042,8 @@ static int __ip_append_data(struct sock *sk,
- 			}
- 		} else if (sock_flag(sk, SOCK_ZEROCOPY)) {
- 			uarg = msg_zerocopy_realloc(sk, length, skb_zcopy(skb),
-+						    getfrag == ip_generic_getfrag ?
-+						    &msg->msg_iter : NULL,
- 						    false);
- 			if (!uarg)
- 				return -ENOBUFS;
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 83a00a725ed93..9ab9dc5a5eda6 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -1151,6 +1151,7 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
- 		} else if (sock_flag(sk, SOCK_ZEROCOPY)) {
- 			skb = tcp_write_queue_tail(sk);
- 			uarg = msg_zerocopy_realloc(sk, size, skb_zcopy(skb),
-+						    &msg->msg_iter,
- 						    !sockc_err && sockc.dmabuf_id);
- 			if (!uarg) {
- 				err = -ENOBUFS;
-diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index 9efc336e3a0a9..216719145795a 100644
---- a/net/ipv6/ip6_output.c
-+++ b/net/ipv6/ip6_output.c
-@@ -1576,6 +1576,8 @@ static int __ip6_append_data(struct sock *sk,
- 			}
- 		} else if (sock_flag(sk, SOCK_ZEROCOPY)) {
- 			uarg = msg_zerocopy_realloc(sk, length, skb_zcopy(skb),
-+						    getfrag == ip_generic_getfrag ?
-+						    &msg->msg_iter : NULL,
- 						    false);
- 			if (!uarg)
- 				return -ENOBUFS;
-diff --git a/net/rds/message.c b/net/rds/message.c
-index cea48ad745ca7..12e25a6855d02 100644
---- a/net/rds/message.c
-+++ b/net/rds/message.c
-@@ -471,7 +471,7 @@ static int rds_message_zcopy_from_user(struct rds_message *rm, struct iov_iter *
- 	INIT_LIST_HEAD(&info->rs_zcookie_next);
- 	rm->data.op_mmp_znotifier = &info->znotif;
- 	if (mm_account_pinned_pages(&rm->data.op_mmp_znotifier->z_mmp,
--				    length)) {
-+				    length, from)) {
- 		ret = -ENOMEM;
- 		goto err;
- 	}
-diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index bd2d43ff12138..8b33bb6d529e7 100644
---- a/net/vmw_vsock/virtio_transport_common.c
-+++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -346,7 +346,8 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
- 			can_zcopy = virtio_transport_can_zcopy(t_ops, info, pkt_len);
- 		} else if (sock_flag(sk_vsock(vsk), SOCK_ZEROCOPY)) {
- 			uarg = msg_zerocopy_realloc(sk_vsock(vsk), pkt_len,
--						    NULL, false);
-+						    NULL, &info->msg->msg_iter,
-+						    false);
- 			if (!uarg) {
- 				virtio_transport_put_credit(vvs, pkt_len);
- 				return -ENOMEM;
--- 
-2.47.3
-
+> > > Now if the argument is lets not conflate CAP_SETFCAP, and add a new LSM
+> > > hook for this instead. That is something I can agree with.
+> > 
+> > I don't know the LSM detail; but generally if you're adding a new check
+> > you can't break existing (sane) userspace. This is of course a pain,
+> 
+> but it doesn't break systems that don't have an LSM enabled. That is the
+> case that can't break. An LSM should enforce its policy, and that can
+> cause failures.
+> 
+> Its easy to have an LSM fail new checks, and from a security pov failing
+> closed is the correct thing todo. We tend not to do that as it is painful
+> and breaks people (and annoys devs).
+> 
+> Breaking existing (sane) userspace is something LSMs do all the time. It
+> is just the nature of having a tighter security policy than the system an
+> application was developed on. As for what is "sane" that will often depend
+> on the use case.
+> 
+> > especially with multiple LSMs which interact in random ways.
+> > 
+> > Dave
+> > 
+> > > 
+> > > > Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
+> > > > Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
+> > > > Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
+> > > > Suggested-by: Paul Moore <paul@paul-moore.com>
+> > > > Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+> > > > ---
+> > > > 
+> > > > Notes:
+> > > >       Tested in VMs on 98540d5e5c12, with KASAN and lockdep:
+> > > >                                             before    after
+> > > >         Fedora 45, SELinux enforcing:
+> > > >           lightdm login screen              missing   shown
+> > > >           in xdm_t, as user lightdm:
+> > > >             bwrap --unshare-all --dev       EPERM     ok
+> > > >             unshare -r unshare -r           EPERM     ok
+> > > >           in xdm_t, as root:
+> > > >             unshare -r                      EPERM     ok
+> > > >         AppArmor, profile without setfcap:
+> > > >           bwrap --unshare-all --dev         EPERM     ok
+> > > >           unshare -r unshare -r             EPERM     ok
+> > > >         Landlock without CAP_SETFCAP:
+> > > >           mapping uid 0                     EPERM     ok
+> > > >       The root and Landlock lines are the gap that this reopens. The namespaces
+> > > >       setfcap_test selftest passes, and the results of Landlock's cap_test are
+> > > >       the same before and after.
+> > > >       An LLM was used to help with this patch.
+> > > > 
+> > > >    include/linux/user_namespace.h | 5 ++---
+> > > >    kernel/user_namespace.c        | 8 +-------
+> > > >    2 files changed, 3 insertions(+), 10 deletions(-)
+> > > > 
+> > > > diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+> > > > index 370961fde45f..91232053775d 100644
+> > > > --- a/include/linux/user_namespace.h
+> > > > +++ b/include/linux/user_namespace.h
+> > > > @@ -86,9 +86,8 @@ struct user_namespace {
+> > > >    	kgid_t			group;
+> > > >    	struct ns_common	ns;
+> > > >    	unsigned long		flags;
+> > > > -	/* parent_could_setfcap: true if the creator of this ns could use
+> > > > -	 * CAP_SETFCAP in the parent ns at the child ns creation time.
+> > > > -	 */
+> > > > +	/* parent_could_setfcap: true if the creator if this ns had CAP_SETFCAP
+> > > > +	 * in its effective capability set at the child ns creation time. */
+> > > >    	bool			parent_could_setfcap;
+> > > >    #ifdef CONFIG_KEYS
+> > > > diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+> > > > index 46e0ea2bcad0..7491dc4c05b2 100644
+> > > > --- a/kernel/user_namespace.c
+> > > > +++ b/kernel/user_namespace.c
+> > > > @@ -128,13 +128,7 @@ int create_user_ns(struct cred *new)
+> > > >    	if (!ns)
+> > > >    		goto fail_dec;
+> > > > -	/*
+> > > > -	 * verify_root_map() relies on this once the creator only has
+> > > > -	 * capabilities in the new namespace.  Let LSMs deny it, but do not
+> > > > -	 * audit: the creator may never map uid 0.
+> > > > -	 */
+> > > > -	ns->parent_could_setfcap =
+> > > > -		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
+> > > > +	ns->parent_could_setfcap = cap_raised(new->cap_effective, CAP_SETFCAP);
+> > > >    	ret = ns_common_init(ns);
+> > > >    	if (ret)
+> > > 
