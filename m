@@ -1,95 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890635;
-	b=SZch9h9/EsYRKDftnFNYZEHtlAWP7cEu7WE+CwVjC0WHSK2BLjtiuXw7Lo2WXNTu1X+T
-	 5nD9TsAfpJ6Z0lpWDf2HP7EzJFwKU8CEccLNt6Wh+P84BVz7GUt98Nel8qRUoSFb4TQ0X
-	 O1bI2rVzFIIi6bnW76tV+98dAMqHT9UmUgD041TpaBSJRYbJkT3EdpvXdAHQegUcRpdpR
-	 8RmYbEBeOMdBvUU6WG6dNNwWd2KsudabF1ZjpRhPK5RyhN1nzfmmy9fmIr+AkLlIVc5DL
-	 ZROBn/PpgehatB/YzcB4F0OnDwqpNIUDcws8Jwacbu2qvbTtJvxMt+uzQRDE1X0mT0w==
+	t=1798890777;
+	b=whZjQDfbO3+tKsnMifT7ZTIRaNpgPdtmiQo/WZ0cACJes0PEOi7AHEskSIEgalIEqg24
+	 5X3/2Lmql1WkSEnIhVSoRyhowrNAtv7VjF8reLmpoURnOoFOVJkIHyyqXOQNfNSF0K0P0
+	 3i8CsqkuYtrHAEpYJxU5lbLf+pfWwZj3XmddX5pbdiNwRJA5AFCfKUoiG4FIYsIWvs6oz
+	 OQSxf6k9h92KkO1P9wCsq1lP1/7IaD16USRnMUMuAoKRt9aFH4nUbTRuvLEjIu30J2fQA
+	 iY/hqK4G4Pd/wRiZX/iW2CjZccNXyv36sWTi+bCShcbr8pAakV5IvJ2RlEx1ZKdW2NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890635;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FNIWbBQIREygjR7pxSdXlQ7lu36QlYpP0YWwd+xBlvE=;
-	b=HcV2Nxp7WTi4TOpUiVoAHg0XYJQcUFkVRnPjlFCk1dPk5DL9X/zOKqrxixcirNbLNotI
-	 zNM1aG3ZqiY8v8B6OyF7mBp1zcLgLl8TsVe/9mq59TqWjnqS7OkpX0x01Zf/l2biGhfMN
-	 qXphSoQ3VXgBnE2OF2gEXmF8j5FRDx8fzHyoO1dC2O3+IHOpy6A2snO8hx0XBBgJJ+IPA
-	 3EVeZpDEa7OhKnP7d1yHcwEZSclRILsEmWo3rbGfyO3o08RRLKOoJDCKtMZXs396VgTL/
-	 /lYfSNQYicexeSqfVZdQdwZ6/KWJVL46ARSmd5r6t9V0L9Eq9y+LvHPKexAnc73PL0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798890777;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 DKIM-Signature;
+	bh=DHNHllbbObhdvMf46D/68iMqHD8suot7D6XRxSUeJm4=;
+	b=1zcT3wM6N2lWU+uL/a1vPhJHuJYFUODOvIqzYQ3K3USNm6vs5Ll4JUHU6L6CKxfLTqJ+
+	 zcJ4TxqhEzsJxSWNMUkO7O+PdgDSNTH2d8wREhTf/G/W7dpQ0tJwXZBvBK6RqIC6zhnQM
+	 qd96a/3/PDRX3sCK/SuOhC2FvKflHSP4UotyYyruMcNKAntIpAG0NZbiSz8egmwPBK6VV
+	 7xJLuwpD2fxhyC/AlEVlAS6xgmFpxgTv2qzi6lm4sassi0CG46gqyIELDwDtPkDqjHNz/
+	 GEiSz6H862n4aCoo/MNTJFaH6TAmv3BOdIHTamORA80kWxF87YsZ0HDwChRq5nJbAXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="n/93Cx3f";
-	arc=none smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=iW562mvT;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5237D606A684
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 11:50:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5237D606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB73606A31F;
+	Sat,  2 Jan 2027 11:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AB73606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n/93Cx3f
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-95157d59e0cso1016709985a.2
-        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 03:50:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798890634; x=1799495434; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FNIWbBQIREygjR7pxSdXlQ7lu36QlYpP0YWwd+xBlvE=;
-        b=n/93Cx3f5cOpfEvShCAMYJSNAmHK0R63vPCo30PtvbUjD1LwTsh5r/+d1voVcFJsL2
-         3YdTaimLstSY23+73owkh5vER4h+LGd3566cVCPfCfO7FcpT7jKUeraYUa2NYDe7Oxk9
-         fBRdTOHOZqMvmPLCINScmxsiHq8ylh3NzcgF+zGj4pMVub8avhHoL3O+Z8Z22ZME16lk
-         notO4G2E9vJyBDlspgEL068R0ukRHnTCO/Tg73jyz1znVMtwvvaRW6zwdF4F6t2kbfSw
-         q0GjsTsnuDdLK63k/tJJh4tAPn/TR/Yph5skoisP9/NPikxEB23hzEj1qwwaUFNnkA/a
-         zCDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798890634; x=1799495434;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FNIWbBQIREygjR7pxSdXlQ7lu36QlYpP0YWwd+xBlvE=;
-        b=JH2eFte3gH3Lp34E7WYamZXLuWEmXjJv8U0A/fGcsz8hrd/I1x+8/dmJDPy+6LLt8b
-         xy4eZNGu3iGzIraIwCpXEOxen5fQCmtfpZJ3YTWhV5BR0uYyxr6iwoe4uzb165Q9NT2R
-         1yfS+4YmiIYgjMrzN7A7OMaWB0NACzmyr64GnI8gUMDgGfR8RCYO9SzKPNeicQKq5DNS
-         FLqAaFimxYlk1sQ0zr4nOluLcv1ReX1ZFkCA43TDQmYczPWp8/Cs5kErnwuR9fIA0nTF
-         TZuU1M4nDtpg217GeTUWUUAmqpmBoaCSSf6ezeUcyeu0j6T1MEFB3RXcoUotsTg2BCow
-         PTfA==
-X-Forwarded-Encrypted: i=1; AL+hErGB7hv+p+o8QTJae19riU3rzpTu/ZHMunFHuQ6P4lpyGdsOHNEWAaaXeuL5+OaXO0yEa9SqYnBmVJtuQzI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGT530basz64pt24cNWg0kPaMYhsdzx+V8hey4oe2qDdnwg6jbm
-	ro9EI2ZSqtUAWGWWBCEvs1V2Dr6cbm5L6x1CoL1jb2mWcoqiqMFLtz+NYjD2KA==
-X-Gm-Gg: AZFdTZd/js88Bl6JJLcNbhC4A8Ycr3W+8JiN/NwhCTji9BdDK5X8htDf0EHjsTaZ9pz
-	meQLAkrzPaRzR3OI4BVHSfWmvsLG3YspSo8xmLyins4n/18udVhbgPE2WwsAHMwLhG8xtuLgvIT
-	3rHn+J4esqDQI6z8hJZ5c7GVIOTfFr+AsIzcSVsIzMxmcB0sfpBdth6JsrR3GtYEIvESOwAuIj0
-	e0aGsblCWB83SsIdhHGz++kzEsBhBoBSX56XMiigAEE8AQalDpyh52YcfOEminwe97DQveb4DJl
-	IoDBS7Z3zp/ckxT6gHYlBMYtOsCG1dnLVppIIHN0kWXFqk/9VpNTCZdeBNyncKjJADvO6+WzMOb
-	E7fG7E1exR1sxaJznwedZvkMzc3tkI/LyAv0YKH+CYLyJaI/2CFc3MimulcD3hVR5pKibrS/+sz
-	frmXTlNQH3JgNFJ7AQCZd7AbqZVZ8kivkoNZ1m7vEM4OCAjYAZYuuThesiR+LVNh85eX/k+cdEC
-	w50E9+Z6AhJyqzfIIMSH/HC7IvvMTfpQSA6qUjy4h7we9rnPpcSWnB+Egii1+uQ+UsFAhCYpzy2
-	rK+VrxhiD4n+5zANJP33Pn7GFXd2H/IPeagGFKGHVBTI+P/YzLZrooefKHfdPHytT+TgKdKo9M/
-	64CbSEMLTKk0M+ggt62gchZaDsQIY+z1fSeYrX5T6QNa/rPqnhMmZkEtYmImk7uZ9RU3r6mrWv/
-	Qgus5BoCKwdqYGc9l1ydEo79S+M+U=
-X-Received: by 2002:a05:620a:3908:b0:94c:b886:776c with SMTP id af79cd13be357-956248ca047mr6392659585a.0.1798890634145;
-        Sat, 02 Jan 2027 03:50:34 -0800 (PST)
-Received: from battlestation.varone.cloud (pool-100-38-106-31.nycmny.fios.verizon.net. [100.38.106.31])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9526c2bca86sm3200810885a.14.2027.01.02.03.50.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 03:50:33 -0800 (PST)
-From: Richard Varone <rich.varone271@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	liubaolin@kylinos.cn,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ntfs: do not lose the error of the base mft record
-Date: Sat,  2 Jan 2027 06:50:31 -0500
-Message-ID: <20270102115031.3683119-1-rich.varone271@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=iW562mvT
+Received: from abreu.speedport.ip (p5dc554f8.dip0.t-ipconnect.de [93.197.84.248])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 65CF04C4DE3C4F;
+	Sat, 02 Jan 2027 12:52:19 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Chaotian Jing <chaotian.jing@mediatek.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	linux-mmc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH v2 2/2] mmc: mtk-sd: Do not warn about expected timeouts of card detection
+Date: Sat,  2 Jan 2027 12:52:07 +0100
+Message-ID: <20270102115209.173009-2-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20270102115209.173009-1-pmenzel@molgen.mpg.de>
+References: <20270102115209.173009-1-pmenzel@molgen.mpg.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,57 +66,107 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798890739; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=DHNHllbbObhdvMf46D/68iMqHD8suot7D6XRxSUeJm4=; 
+	b=iW562mvTBcpMsQ6wLxjvUykyk5Xyx5B3QnX28PBc0BTDq5UKgSaf4K362ZUqEJenN8RKE8CswUs7
+	sbRApHwr4KEeBpLTYI+geYoFXxAhOGvmC8v0Zw7ekEO1rlE6ZzgUV7371furhSrB02OEQI4oneoA7g
+	cfuNo3Xbir6nO+bfNf1X92pAEBMfcvx0+T98CzYIU9eCamvwt1c3/qorE/skmaWYj/6FyNM4xdEE7l
+	RtQvhD4N7XLWfLNY7eLYiKNx6kN3f7zGI0aegT/obvxOfbntwIIkDclrkvTnj0z5oiyU6Ottrwcv2R
+	nEBl2YxOzuWBuibDwIHHE1zjEjf+XjTw==
 
-fsync() of a file that has extent mft records can return success although
-the disk refused the base mft record of the file.
+To find out if an SDIO, SD or (e)MMC card is present, the MMC core sends
+commands which only some of these types answer. The timeouts of the
+others are expected, and the core handles them. Since
+commit 9463571b29bf ("mmc: mtk-sd: Increase the verbosity of msdc_track_cmd_data")
+the driver warns about each of them, for example on the Acer Chromebook
+R13 (MT8173) with a working eMMC (11230000) and a working SDIO Wi-Fi
+card (11260000):
 
-__ntfs_write_inode() writes the base record and keeps the error in err.
-The loop that then looks up where the extent records are on disk assigns
-to the same variable, and a lookup that succeeds sets it to 0. The caller
-takes the record as written.
+    mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=52 arg=00000C00; host->error=0x00000002
+    mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=52 arg=80000C08; host->error=0x00000002
+    mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=8 arg=000001AA; host->error=0x00000002
+    mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=5 arg=00000000; host->error=0x00000002
+    mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=55 arg=00000000; host->error=0x00000002
+    mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=52 arg=00000C00; host->error=0x00000002
+    mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=52 arg=80000C08; host->error=0x00000002
+    mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=8 arg=000001AA; host->error=0x00000002
 
-Use a separate variable in the loop.
+Device tree properties like `no-sdio` cannot avoid all of them. A slot
+for SDIO cards needs the CMD52 reset, and mmc_sdio_pre_init() repeats it
+and CMD8 each time it powers up the card again.
 
-In a test the disk refused the base record of a file with 18 extent
-records. fsync() returned success and the old date was still on the disk.
-With this patch fsync() returns the error, as it already did for a file
-without extent records.
+So, do not warn if the only error is a command timeout (REQ_CMD_TMO),
+and the command is either a broadcast command with response
+(MMC_CMD_BCR), which no card has to answer, or the CMD52 of
+sdio_reset(). The type tells CMD5, CMD8 and CMD55 apart from
+MMC_SLEEP_AWAKE, MMC_SEND_EXT_CSD and the CMD55 to a selected card,
+which have the same opcodes. CRC errors, a busy controller, and timeouts
+of all other commands are still reported, and if no card can be
+initialized in the end, the MMC core says so. The debug message in
+msdc_cmd_done() still covers the expected timeouts.
 
-An AI assistant (Claude) found this by reading the code, and wrote the
-patch, the test and this text.
+Tested on the Acer Chromebook R13: The warnings above are gone, and eMMC
+(HS400) and Wi-Fi card (SDR104) work, also after suspend. An occasional
+timeout of another CMD52, which wakes the Wi-Fi chip, is still reported:
 
-Fixes: af0db57d4293 ("ntfs: update inode operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Richard Varone <rich.varone271@gmail.com>
+    mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=52 arg=90000002; host->error=0x00000002
+
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 ---
-Released kernels have this bug, too, and the patch can be taken alone. So
-it is not in my series "ntfs: lose fewer old files if the power fails
-while a folder grows". I can send the test script if you want it.
 
- fs/ntfs/inode.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Notes:
+    v2: Use macros for the argument of CMD52 (Roman Vivchar), drop the Fixes:
+        tag, as only the log changes
+    
+    Code and commit message were written by an LLM (Claude Opus 5.6 in Claude
+    Code), which also ran the tests. The tests on the Chromebook were done with
+    v1, on commit 4282ca8931bb8 with further fixes and an out-of-tree GPU driver.
+    v2 is build-tested, and its condition was compared with the one of v1 for all
+    2^32 arguments: They only differ if the RAW flag or the reserved bit 26 is
+    set, which sdio_reset() never does.
 
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 86c0dc22b70e..3a682be7b5d3 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -3099,9 +3099,11 @@ int __ntfs_write_inode(struct inode *vi, int sync)
- 		int i;
+ drivers/mmc/host/mtk-sd.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/drivers/mmc/host/mtk-sd.c b/drivers/mmc/host/mtk-sd.c
+index b7a45d56d897f..1fc43e6ae4a50 100644
+--- a/drivers/mmc/host/mtk-sd.c
++++ b/drivers/mmc/host/mtk-sd.c
+@@ -1345,8 +1345,32 @@ static void msdc_recheck_sdio_irq(struct msdc_host *host)
+ 	}
+ }
  
- 		for (i = 0; i < ni->nr_extents; i++) {
--			err = ntfs_get_block_mft_record(mft_ni,
--						   ni->ext.extent_ntfs_inos[i]);
--			if (err) {
-+			struct ntfs_inode *tni = ni->ext.extent_ntfs_inos[i];
-+			int ret = ntfs_get_block_mft_record(mft_ni, tni);
++/*
++ * To find out which type of card is present, the MMC core sends commands which
++ * only some types answer. No response to these is not an error.
++ */
++static bool msdc_cmd_is_probe(struct mmc_command *cmd)
++{
++	/* Broadcast, for example CMD5, CMD8, and CMD55 without a card address */
++	if (mmc_cmd_type(cmd) == MMC_CMD_BCR)
++		return true;
 +
-+			if (ret) {
-+				err = ret;
- 				mutex_unlock(&ni->extent_lock);
- 				up_read(&mft_ni->runlist.lock);
- 				mutex_unlock(&ni->mrec_lock);
-
-base-commit: 22555a08b7658197ef03882a1425aeb61142468b
++	if (cmd->opcode != SD_IO_RW_DIRECT)
++		return false;
++
++	/* sdio_reset() reads SDIO_CCCR_ABORT of function 0, and sets RES in it */
++	return FIELD_GET(SD_IO_RW_DIRECT_FUNC, cmd->arg) == 0 &&
++	       FIELD_GET(SD_IO_RW_DIRECT_ADDR, cmd->arg) == SDIO_CCCR_ABORT &&
++	       (!(cmd->arg & SD_IO_RW_DIRECT_WRITE) ||
++		(cmd->arg & SDIO_CCCR_ABORT_RES));
++}
++
+ static void msdc_track_cmd_data(struct msdc_host *host, struct mmc_command *cmd)
+ {
++	/* msdc_cmd_done() has a debug message for these */
++	if (host->error == REQ_CMD_TMO && msdc_cmd_is_probe(cmd))
++		return;
++
+ 	if (host->error &&
+ 	    ((!mmc_op_tuning(cmd->opcode) && !host->hs400_tuning) ||
+ 	     cmd->error == -ETIMEDOUT))
 -- 
 2.56.1
 
