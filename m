@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798896239;
-	b=gd23/GeiCmNjAeHrfYv4zxDazAm03NDvvrkgddUYoLf1+JC2rRNkssfEl7ap+GGPnbDQ
-	 yAV3zclMW3MW2vCbwlaUSEpV6Qrqciif0bcOKduo/WBc6VlJbMvxK1g108tsqtNVSgZpE
-	 1/43VIz3V7QhLiJsyOiUiAG6RIXW2XOA4vxiSP2Ka8/1dogLE2mZ9OgYZjjHKgSLLHMQ3
-	 oMixJx+Oi1lrvr03glu40bQNzxyPzK3E3odIa2BRS/F0BELxwND8EfUmptnoXCiyej/Ed
-	 Nqk1SKKjtB7FKpQTgZA0xsNXAuCjuC4unIWttmydJGcRCsRl8Pl6qwiXiFO7/5gpCTQ==
+	t=1798896243;
+	b=pOaxJ8IyvzAbDGFS6Akdn9xa8hSxATncEFcHlu3RAex1U+MCj6szDkvzbqUgwnlfcHk0
+	 LlZODNrjbfZC9F4FOiyIADgdBDba9oPekJzXanc6W0uAQWtXakhQhv5+6e/LwxbWLpTUd
+	 tIrAkntwSqmAzGn6hASLLAqcuf3fK115QNCUh50nA0eirQa0aZ0taQGUCgjLlRreCU5Y3
+	 Lm4IQwzWDIrAUDA4sZsbGGmLtbNk9LkOUC6DXT9mvjQrw9FYvSZMRK+QIqgbyiya660I0
+	 /cxD8TdHrw2PINP/aQe2cXAKf2t7Zx8CqQ4WWoItuMyO+pIfISme32JnRK0AaEwfuEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798896239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798896243;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=RGZWWeg9EhXaDKssSLdJwVBUHr7zV50SsDemrrEZJE0=;
-	b=JhfsTqrD8peMIHCMWrv66Yd7jfBvJSTE6FKnm4Uoo5aqfHvUTvWXxPFlv2sEaGoqyGdW
-	 npbvOnm0/m+SEnIlUFLzjRcVfD8aJxDocbeM5kY9MtZDdZ978Oi/ONUtFyVE2Sc4+ddWY
-	 rQvQXWvhluPo/N78Dbso43jgKCxi+yzB+iiGmMnGUujyR8qRh2B+c+96MGswkeP8GlU/2
-	 X/3qV8R8pTL7oGL/tjqzafGpsZRqPb7pdzSt3q7a8BR2rP91ae9dNnVnhSdMSeWnxl2m0
-	 Z0zKHkyYh/lb4/7Jn1xdddVv4sOy75H0QtQBX646hFKeaJNe8CRZxaoWwiv5rfpyM/Q==
+	bh=dF2Ab2Obw8i/bxELkrw1AMziTq6q7S99XCw22Lzggzc=;
+	b=CmqJUY3OnN/S5AJE+nNbMNx8c49Iubv+4ABuFWsu23Z1rlGGL9uOeFtssNkHV8l1wSjH
+	 BL7ttLBJOagGmyXMGdfVgQ4eVxbxISoZDrUJ5TudYr33lETFDTtLzhINtnFGWIeWKwcEX
+	 slw9FafOlaguoJ7QQKCkbeptD/UVMW9XujxJ2Ce0TVhihfZimZDuGoQLuZKClGE86Pe2C
+	 FueqRSHz0UGwfs15RJcBFsoLALYeIJAKqsv3vUSh1OHLTd84wSAVpbKrfEE6ABM495wN2
+	 6g6Q5pHG0kS7psPR6gY4nWIIkZevjC95NAZHy4QRJVGA9cICi1s6as1yVoaxzv9M/Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5Xktz9s;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KjliJZYu;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46BA3606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 13:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46BA3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE1DA606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 13:24:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE1DA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5Xktz9s
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so10003520b3a.0
-        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 05:23:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KjliJZYu
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b9c0600071so6226887a91.1
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 05:24:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798896238; x=1799501038; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798896242; x=1799501042; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RGZWWeg9EhXaDKssSLdJwVBUHr7zV50SsDemrrEZJE0=;
-        b=S5Xktz9sGjQrh+jx/LvE15+mlbFsMD5lXe0wyunOnLqqmtSzwSej7bIpO6DsMB/0/I
-         QWYcIm4nzc0nimRCTKgBRBCvEz0tBJVEV0Vw7sXlUDtH/2xRPFd+ia03aU9IAmO7/5as
-         Niov/VmHYCIEcS3akqTzmZmanKiVeW57XmewLvQlUzt3/v13e9SS24cQe2PdZqhNGmrk
-         UaVY9Y6z4aKHctVBTSiNLoLJJloX8dbm80QCWi3NhD6iWhNA2LpEuJ1wI1H9hiQNp7cO
-         YwV0P1ro4+IHiSd2DPNhiVAK5UKpVIdK/veqq7ZWjvNAlAARx0pP4lwhCQI/fRh/6Cep
-         xk0Q==
+        bh=dF2Ab2Obw8i/bxELkrw1AMziTq6q7S99XCw22Lzggzc=;
+        b=KjliJZYueSTS4k+XKU1YBn9oQhClHJwmkG5H8iCmfU3bkzQytV/90/MGGzi1qKgrUg
+         q8zbjw0OoaEPIWkaWDN2KqvRu7EGgpRECJsvQwVkky2tmvC7QV+hIzoEbXPsc1sv/x2O
+         kT7kc1sC7kfIW0qBdJqWAHPL+SkorkKgoDGKX/PiHmpaaZYm0d7aEkc55zKspqnxUlgn
+         /3tWLaqOpwQsWF+OPfFzc1GwWNXjdzMTE7G8iY0y/e10gTZEcyhkrKOidGYTDLLJ6DdU
+         jj9qFjYB9/O7o5RsNMoyboO+P9OKQfe3kcs9TCbkYxNdgysWXLQQJDnpbo8psS76V3R8
+         1OpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798896238; x=1799501038;
+        d=1e100.net; s=20260707; t=1798896242; x=1799501042;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RGZWWeg9EhXaDKssSLdJwVBUHr7zV50SsDemrrEZJE0=;
-        b=c+KRJT881PhLIVIpfSgNqX5Jhi/f0fcaScsmiRbDqVJO1VPlSTuHOmB9Ncf2cMH94n
-         euO1r/yFOWU2PDCrpbnTHT0onG+y9jmHWwvmM9tJdzD38Fdxk16bFpPphbGIf2/hK/6y
-         1dBp4r55NnCY63AOTbF23docLJDal7lKD+tSzd96zq0CkL34R10Vn18E9TtUc7vy09Fv
-         3fTDo8enQY/XMz93dJAPDdFqcu/oaMBKIoWXTVVhsfyowDwh0nCNZ5KPWxZq4evi5l2O
-         b8HDJGpuc5ATIAkW37l9mYdzvHj3EQrKztmwu/qBFn+FlEYD73MwsDzV3vHM2nbrzckg
-         ourQ==
-X-Forwarded-Encrypted: i=1; AL+hErEhs+9/qhB6cxsTboiNK7SIxz0M/JOxvcRY9l3ctnLyyGjjzpOcggJVvxyKyYqR+PCuNXt6tk7Zs9aR36U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWon77V09T8arXSN26i17j/VxQFpdv29jvCF2xHxGDhNITRoHz
-	sfRJ6XBRIvDLXgGa6/r3Wf9xC1vhDOwhLgLKdHx+9tdWOI5avife6WN+
-X-Gm-Gg: AZFdTZezS2qVu6y2eWCDsvAqF8JKKB3xnkkeR9zdwxzFUrwroLrE+62WcDyqqLE7Vdm
-	bdxIX82gwe7vLcIyTU0kyggTBKOcocaPs0Ve4fejZod6kO/K27PiN7mWgiZynHaPgr1Nsh5s4ay
-	TOfRYWrXcYpL7rOdhx4XRkCyR4pfJcT685RAVBiEYTfASAVZPqemVvOlg6rXG8r48LjfK6Hejll
-	MPOn9H8LaI3yDPflnkxzKHRd0L9+jQxUD0fzMGxHO/jnhI7eq9bYRgUonkyRgF4TLhl+g6nnxr6
-	2D41m1bOkV5UP85QY2qTueICjIbgLr7XE5pobYqBD0MfxGBZBMoWpJzdDufmWrvw9Iz94oj/Smj
-	65P5GkA41wBOGFRuHKM9RGPetJ1omSt3H12O10Gf/YRWJsT6Jf/MVimBnDxp+ntkBpOsOo4pEEn
-	8fnstzGKGCqawtsJllHDgGSx9ZiS4/MpwDdyXVF00B/F1RXDJvZJEs/bz3RIN4puNId89BJzPm5
-	hQnvi3C8Dz1PPbgzHzk85zE1QShMvN0m5C8XIlYfaDveOATljci0bTRdT7XGz7Uuhu8VNq3kz4H
-	ffxVAIE6HCfYwT84Nf8rHYZNenhtFEL5ciasIPQAKJFtvmc=
-X-Received: by 2002:a17:90b:3a43:b0:3bb:9f9d:e6af with SMTP id 98e67ed59e1d1-3bbbb4515f5mr26377468a91.19.1798896238143;
-        Sat, 02 Jan 2027 05:23:58 -0800 (PST)
+        bh=dF2Ab2Obw8i/bxELkrw1AMziTq6q7S99XCw22Lzggzc=;
+        b=cfY4MYQVKi+1OqVuyy0lCbhRlkHBpW1915AWbM/09ynAuiw5g6wa1Cosc88TJGiPsa
+         BHwX0/SOfREvwU9CKVJ+zFAr5uAgbw0TKM+MlvIXPUZjHhxu9GI7rSznFXk/g7aGkmO7
+         Uv5ipm4HSU8QP07SZ9i4HYYrgcoGBS4YlSkVXSvQAQwS9eMqHD7DEfGimz8zVbWW0x8r
+         A0j+xMvt5wEzKro11tQfaIqzBK0IwJUr1YuafAVt4aqaLGJuEDt+RHqwCPuFoXpXpsdN
+         90yHoQnXdftShZd+kBZUlpll/cYWxQ2zR25QMVjc60EkRzWN1iyspvbXyjXDqsOryNRf
+         aCSw==
+X-Forwarded-Encrypted: i=1; AL+hErH5ydODF4Gwcpan+aacf3OiyK95b/IfLYfTxVAB1lH+wNvrkXF/dfX5g6W1GGoZLV/lWZf4NK8Nxly4cBo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpmqy/pq9HLKMh37vxvBSVkiSCmWJ+Ad6fg+DEC1JmtyWzoLly
+	S1r6KFM2Qg0qQnftf8wudPIhI7RB+8hCF1mScGXCwPlgyh1sEQ27tkY3
+X-Gm-Gg: AZFdTZdLxvvdnCU3Evl3cD/g7aJ3+5Ji2CXArasEWvee7Tp5PNab0rLIYcKOiq0J0SG
+	dqOKTREwQCqAq+eAVxxafZljBjE5IONgnvkuPWD8dCLa/6Cy0CY9YWpS3TT2LizzkR9bt4XJV1u
+	mDG6tX1k+66fVQN7oAMcij/AYWJTU7GHyvJ7duFNS0U0k9afHg+38XuC2FrS1U08u14zjKFLlhF
+	ICboC5L3Iyz+z7xTUWzAFvqg35eUjU7NosdDzGlnCa2TYdQQ6VZVsHk9JH4B9EXuMAgriS9ZClt
+	NwqgeuLQ/F85xIYrwnSxR15TisOOaFWMCDUJkuQ7uOGs830ZXRc/JWS3/nw3MkvAefJxQZoOO4R
+	P2C2MY7zhkSWV8UjaAOalwOuvC/GWgugEC+DwpiXgOUSf/jDrY82mAiU2bCqZWHoN7HMygXEgqT
+	xyFX0EXGoS9AxwESC6qQA4pX7HPTCCcCUoxvd+6rHWOBtHygCAbV9czMMTB6a3RQp7GeWK4XL5v
+	q/2Xz2cLJPT02wT2QBsv294yPY+kG7FrRpndLJj7R/cUR5U+M5ib0XMtlMp3A3s3JJiVJIWZHZ5
+	wAGUQeb2Es9kMszzWBOv/LurFhBGNsZSiPg0KXcyvoJ+sZ8=
+X-Received: by 2002:a17:90b:58e3:b0:3bc:283f:f619 with SMTP id 98e67ed59e1d1-3bc283ff795mr19905682a91.19.1798896242151;
+        Sat, 02 Jan 2027 05:24:02 -0800 (PST)
 Received: from [127.0.1.1] ([121.125.115.175])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm68065061a91.5.2027.01.02.05.23.54
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm68065061a91.5.2027.01.02.05.23.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 05:23:57 -0800 (PST)
+        Sat, 02 Jan 2027 05:24:01 -0800 (PST)
 From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sat, 02 Jan 2027 22:23:01 +0900
-Subject: [PATCH 3/5] drm/sched: Remove leftover wake_up_all() from
- drm_sched_fini()
+Date: Sat, 02 Jan 2027 22:23:02 +0900
+Subject: [PATCH 4/5] drm/sched: Fix missed flush wakeup when the entity
+ changes scheduler
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-drm-sched-rq-v1-3-b38c5ba4db6c@gmail.com>
+Message-Id: <20270102-drm-sched-rq-v1-4-b38c5ba4db6c@gmail.com>
 References: <20270102-drm-sched-rq-v1-0-b38c5ba4db6c@gmail.com>
 In-Reply-To: <20270102-drm-sched-rq-v1-0-b38c5ba4db6c@gmail.com>
 To: Matthew Brost <matthew.brost@intel.com>, 
@@ -114,36 +114,171 @@ Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
  Gyeyoung Baek <gye976@gmail.com>
 X-Mailer: b4 0.15.1
 
-Commit 4827d6d83f07 ("drm/sched: Remove racy hack from drm_sched_fini()")
-removed the code that set entity->stopped. The wake_up_all() was paired
-with that code, but was left behind.
+If the entity moves to a different scheduler while
+drm_sched_entity_flush() is waiting, flush keeps waiting on a wait queue
+that no longer has anything to do with the entity.
 
-Entities must be torn down before the scheduler, so nobody should be
-waiting in drm_sched_entity_flush() at this point. (Even if a driver
-violates this, entity->stopped is not set, so the waiter goes back to
-sleep after being woken up.)
+The wait queue currently belongs to the scheduler.
 
-It no longer serves any purpose, so remove it.
+- Waiter: reads the scheduler from entity->rq once and sleeps on the wait
+  queue of that scheduler. Each time it is woken up, it checks whether the
+  entity's queue is empty.
+- Waker: wakes up its own wait queue every time it runs a job, no matter
+  which entity the job belongs to or whether the queue is empty.
 
+The problem is that the scheduler of an entity can change at runtime. When
+a new job is armed after all remaining jobs have finished, entity->rq can
+change. From then on the waker is the new scheduler, but the waiter still
+sleeps on the wait queue of the old one.
+(This was confirmed with a separate KUnit test written to reproduce it.
+While one thread waits in flush, another thread submits a new job as soon
+as the last job finishes. When this is repeated, flush misses the wakeup
+within a few dozen iterations.)
+
+However, all flush needs to know is whether the entity's queue is empty,
+which does not depend on the scheduler the entity belongs to. So let the
+entity own the wait queue instead of the scheduler.
+
+- Waiter: sleeps on the wait queue of the entity. It does not read
+  entity->rq, so it does not have to consider rq changing.
+- Waker: wakes up the waiter where the queue is drained, and only when it
+  is empty. This is drm_sched_entity_update_head() in drm-sched and
+  drm_sched_entity_queue_pop() in amdgpu.
+
+Fixes: df0ca30838ee ("drm/scheduler: move idle entities to scheduler with less load v2")
 Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
 ---
- drivers/gpu/drm/scheduler/sched_main.c | 3 ---
- 1 file changed, 3 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_job.c    |  2 ++
+ drivers/gpu/drm/scheduler/sched_entity.c   |  7 +++----
+ drivers/gpu/drm/scheduler/sched_internal.h |  4 ++++
+ drivers/gpu/drm/scheduler/sched_main.c     |  2 --
+ include/drm/gpu_scheduler.h                | 13 +++++++++----
+ 5 files changed, 18 insertions(+), 10 deletions(-)
 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
+index 4c755c0b36ce..e9d291622787 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
+@@ -478,6 +478,8 @@ drm_sched_entity_queue_pop(struct drm_sched_entity *entity)
+ 	next_job = list_first_entry_or_null(&entity->job_queue,
+ 					    typeof(*next_job), queue_link);
+ 	WRITE_ONCE(entity->job_credits, next_job ? next_job->credits : 0);
++	if (!next_job)
++		wake_up(&entity->flush_wait);
+ 
+ 	return sched_job;
+ }
+diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+index fc8c4dd654d9..9468577a3437 100644
+--- a/drivers/gpu/drm/scheduler/sched_entity.c
++++ b/drivers/gpu/drm/scheduler/sched_entity.c
+@@ -180,6 +180,7 @@ int drm_sched_entity_init(struct drm_sched_entity *entity,
+ 			      DRM_SCHED_PRIORITY_KERNEL : priority;
+ 	entity->rq = sched_list[0]->sched_rq[entity->rq_priority];
+ 
++	init_waitqueue_head(&entity->flush_wait);
+ 	init_completion(&entity->entity_idle);
+ 
+ 	/* We start in an idle state. */
+@@ -386,11 +387,9 @@ EXPORT_SYMBOL(drm_sched_entity_kill);
+  */
+ long drm_sched_entity_flush(struct drm_sched_entity *entity, long timeout)
+ {
+-	struct drm_gpu_scheduler *sched;
+ 	struct task_struct *last_user;
+ 	long ret = timeout;
+ 
+-	sched = entity->rq->sched;
+ 	/*
+ 	 * The client will not queue more jobs during this fini - consume
+ 	 * existing queued ones, or discard them on SIGKILL.
+@@ -398,11 +397,11 @@ long drm_sched_entity_flush(struct drm_sched_entity *entity, long timeout)
+ 	if (current->flags & PF_EXITING) {
+ 		if (timeout)
+ 			ret = wait_event_timeout(
+-					sched->job_scheduled,
++					entity->flush_wait,
+ 					drm_sched_entity_is_idle(entity),
+ 					timeout);
+ 	} else {
+-		wait_event_killable(sched->job_scheduled,
++		wait_event_killable(entity->flush_wait,
+ 				    drm_sched_entity_is_idle(entity));
+ 	}
+ 
+diff --git a/drivers/gpu/drm/scheduler/sched_internal.h b/drivers/gpu/drm/scheduler/sched_internal.h
+index 7bd98225cf3b..12c471d60843 100644
+--- a/drivers/gpu/drm/scheduler/sched_internal.h
++++ b/drivers/gpu/drm/scheduler/sched_internal.h
+@@ -76,6 +76,10 @@ drm_sched_entity_update_head(struct drm_sched_entity *entity,
+ 
+ 	/* Pairs with lockless READ_ONCE() in entity selection. */
+ 	WRITE_ONCE(entity->job_credits, job ? job->credits : 0);
++
++	/* No head means the queue is empty, so wake up the waiting flush. */
++	if (!job)
++		wake_up(&entity->flush_wait);
+ }
+ 
+ static inline void
 diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-index 4214df2bbbc4..93e90566ab03 100644
+index 93e90566ab03..4c823a25866d 100644
 --- a/drivers/gpu/drm/scheduler/sched_main.c
 +++ b/drivers/gpu/drm/scheduler/sched_main.c
-@@ -1187,9 +1187,6 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
+@@ -1049,7 +1049,6 @@ static void drm_sched_run_job_work(struct work_struct *w)
+ 				   PTR_ERR(fence) : 0);
+ 	}
  
- 	drm_sched_wqueue_stop(sched);
+-	wake_up(&sched->job_scheduled);
+ 	drm_sched_run_job_queue(sched);
+ }
  
--	/* Wakeup everyone stuck in drm_sched_entity_flush for this scheduler */
--	wake_up_all(&sched->job_scheduled);
--
- 	/* Confirm no work left behind accessing device structures */
- 	cancel_delayed_work_sync(&sched->work_tdr);
+@@ -1124,7 +1123,6 @@ int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_
+ 		drm_sched_rq_init(sched, sched->sched_rq[i]);
+ 	}
  
+-	init_waitqueue_head(&sched->job_scheduled);
+ 	INIT_LIST_HEAD(&sched->pending_list);
+ 	spin_lock_init(&sched->job_list_lock);
+ 	atomic_set(&sched->credit_count, 0);
+diff --git a/include/drm/gpu_scheduler.h b/include/drm/gpu_scheduler.h
+index ef16cf6042c9..ce9cc5de91fd 100644
+--- a/include/drm/gpu_scheduler.h
++++ b/include/drm/gpu_scheduler.h
+@@ -260,6 +260,15 @@ struct drm_sched_entity {
+ 	 */
+ 	struct completion		entity_idle;
+ 
++	/**
++	 * @flush_wait:
++	 *
++	 * Wait queue on which drm_sched_entity_flush() waits for @job_queue
++	 * to become empty. Woken up with @lock held by whoever empties the
++	 * queue.
++	 */
++	wait_queue_head_t		flush_wait;
++
+ 	/**
+ 	 * @oldest_job_waiting:
+ 	 *
+@@ -596,9 +605,6 @@ struct drm_sched_backend_ops {
+  *                priority, but could be less.
+  * @num_rqs: Equal to @num_user_rqs for FIFO and RR and 1 for the FAIR policy.
+  * @sched_rq: An allocated array of run-queues of size @num_rqs;
+- * @job_scheduled: once drm_sched_entity_flush() is called the scheduler
+- *                 waits on this wait queue until all the scheduled jobs are
+- *                 finished.
+  * @job_id_count: used to assign unique id to the each job.
+  * @submit_wq: workqueue used to queue @work_run_job and @work_free_job
+  * @timeout_wq: workqueue used to queue @work_tdr
+@@ -630,7 +636,6 @@ struct drm_gpu_scheduler {
+ 	u32                             num_rqs;
+ 	u32                             num_user_rqs;
+ 	struct drm_sched_rq             **sched_rq;
+-	wait_queue_head_t		job_scheduled;
+ 	atomic64_t			job_id_count;
+ 	struct workqueue_struct		*submit_wq;
+ 	struct workqueue_struct		*timeout_wq;
 
 -- 
 2.43.0
