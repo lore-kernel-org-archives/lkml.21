@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798850545;
-	b=VJ/Ir2ygJ/GSHpeBdmrsWYW2piloCrp2km/qM5Cys1f8t0qmvRQnX/+oH+3Ob2/K16z+
-	 q6kco53MzX+XRLQ6ACaWGvJkd3PcJNQ0/3S0FnMuap+gjFxFyeSx0Ksgj1J7BAR282lPG
-	 KoDRK5IXXEAUgxMQR3+vXvlhqOwYezR4kuOqHzHgi+edJlNi4vw0k85ERj8W5mHVGSPIB
-	 hAbEXs8VWUfZM+dzBG32VIZmm8IeZVeXj/D2qBm6Ix5MFx1WdGJnOMP5CO67p7TAReAm4
-	 YYKp/nEXO2PQTsi2km+ZMoEY1NI8CcrilP/fAVClSLEf0uJI1BE6TGjIWS8UOJ2PmQw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798850545;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=/BpLV0FTkf6IixG+xkX7cgZYrZq8vFTywhQrL7tl/ns=;
-	b=KAHbk4NQQovdULJadmbrBTN8+JxPU+ByNTkQIiwLAwQuO11axATj4VKvU9+yB6vBtFCg
-	 knq82bCwQsm8NnkGtv5vFD23UsvtqoWs7cJbl3vjUTOHspy5I6OTvoxFoKvC7KTIWuy0/
-	 bE/88Cjwp/Bklejy6d0l89qPq62htgKjkc0OgB/6bDroM9r/9p+KTGGWcd/HNuESWH0/I
-	 +EcwxmyXVIcz1VuuZKE+YKKgQHq8zDx8djJpIJjzYDU23SR87EJm7bVW9uHuKHA4L+WEM
-	 z+9PZP5UiqsWuvCjKOr7y8qUvVy0q02pSlihRRFIKr8FQGczsx8XllES/y/UzakJTLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Yqazd31X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.10
-Received: from sender6-op-o10.zoho.com (sender6-op-o10.zoho.com [165.173.180.10])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798851233;
+	b=dCQ1uge2jjDS0TtANxyeHs/bNwhKxNozKnZC4Rgm/HEK6eIp14f0wtu736rAJ6fGBIVr
+	 Mt3xIcID3k4ZnkXWdGUPQx/OU5O+LaiaeMS3Fi6JWwpML33cumd4YzNgu+PTzwTdgvXrw
+	 JJmXqaqSyfIVBE11bvhg7XFe8OiOXceMCOmIKSb1pkRj15Dy9Tve1LPLCMXH9SRc5RftC
+	 PL4WOyvjQl9fZ4kmyHgk7XQQslVDmwgULCSpZ1MvdBP/fnvWEzMYwmX+ku6yYx/R3dSzR
+	 aFA6hUPRo6LDNh0cLvJtLeGCIqSdiRxxpefxQCgFSOZKJQHT2XpOgk1QPzaHtuncX8Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798851233;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=utPogxq8vJe1RYM1Oibm9l5PSFcCSE3eFcs0SygMdpU=;
+	b=Q2HPEDDdQKXdjkXmueX51826ZXMoe2l6DzuCrKZXNOZOUY68awStyAhptctiSm/jMtrU
+	 3SpmF/FGHQXu5gAscd2pppi8SFh4qZTd7og7fOQlU0vgaiW3ZGvO/CwrgiKIkQbJM5fz5
+	 CyybzmNZ+uoYr4daA/Axfu9I+MvTrxMvIFBgKqCmuAM8UTT4wmxtyVOTm9CkheT3MM2WT
+	 o+FiZS+pqjo9UEITr5Jp7UcRHhnH7+qzqa1fuEjS23Pc5l+bAAwKAOK1MQqoHBDWPe1od
+	 7jqAVFuvUIB2IATGLGJ/XVrWI1bNT1CV0NKUvPT+e/3THdMx9kfac1z+DETYgDP84Eg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=TBiAezGW;
+	arc=none smtp.remote-ip=185.70.43.25
+Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16D3606A31F;
-	Sat,  2 Jan 2027 00:42:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B16D3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99044606A31F;
+	Sat,  2 Jan 2027 00:53:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99044606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Yqazd31X
-ARC-Seal: i=1; a=rsa-sha256; t=1798850504; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=GIfyiYnMJF3DAaNvX3dMH626bA1mUPdJMD8aqN/Mbo7JAMTi6nAbRPe3AgX7nIagzMPcH2FUDRMYP3XV4Y3wxlSbrycX/8aySOhMuhNJ6ASQ0Z+sWI/RGsQxJvM//lhxOWDs80gVXaAZShdSfJRRBU1INut2Lc/NJb1l06hv30Y=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798850504; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/BpLV0FTkf6IixG+xkX7cgZYrZq8vFTywhQrL7tl/ns=; 
-	b=gYI1+WyfcsVDQVQkaILUeS0m7QPBK/AAlkEdU19gCtGqYRCaSoqIqEJxSU6djkpCf/CCmvERUX3Ow3JHooFySlBzG03JFLuGVnBDlA9szweHCB0qKLcQq3yVdHcmISIA44/JUVwHn7fS2xK7dUIGtYzrKJEqhKQTKzdhecMJ920=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=Yqazd31XCeIyQfX23mQq1kSH0tZoPF8hjZlr7KLYfAm+yGsgsO1Ydto+PLm5jHxCGQquplxoC2YuvsZmOw2P2lSP057oWMO1567uChGaEHYtVf0D29agkbYo4KMlCYJKiusmaRwV3MIAv0zFKUanaqtPC4IMBnVq094Nbn4a35U=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=/BpLV0FTkf6IixG+xkX7cgZYrZq8vFTywhQrL7tl/ns=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798850502175639.5082549913736;
-	Fri, 1 Jan 2027 16:41:42 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 602ABDBA35A; Sat, 02 Jan 2027 01:41:37 +0100 (CET)
-Date: Sat, 2 Jan 2027 01:41:37 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Cole Munz <Munzzyy1@proton.me>
-Cc: Sandy Huang <hjc@rock-chips.com>, 
-	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding <damon.ding@rock-chips.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, alchark <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
-	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] drm/rockchip: vop2: Clear stale sync polarity on RK3576
-Message-ID: <azhFPU90RrXSZd-G@saturn>
-References: <c76243af0047b8ae88158890309230145d0730e0.1798512978.git.Munzzyy1@proton.me>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=TBiAezGW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798851228; x=1799110428;
+	bh=utPogxq8vJe1RYM1Oibm9l5PSFcCSE3eFcs0SygMdpU=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=TBiAezGWVWvY4/G/Wq6ThSRhgRTbypdTtGSgrnPKvGrV6g7ixoyR7WlPJ6PcpyRt0
+	 VGn7p81zQt2O+DtWG31yQVXiHhfgRsJgBEmCDQVjiw6jvrDwnum1a7IgaG9QD2XtqZ
+	 vbetgRU01ivxm11w+Df5mtMWrJI6W/0aAKyaXUzA7/CMvFSvwD7jda9fU7ArOGBBng
+	 vrdCe/uA2Lmv9yvCD4A/7bD0VpZYIoAdJ3qxHTRByG2DAXRtbacCQn9v48FhAZKeei
+	 9XV2xK0HFLQ00q8BqKRSjee7DECT6R3h7is9L+UfbA61hvmWQ/oRuHQUlDN18/BIZh
+	 sfwwHJDJj2ZRg==
+Date: Sat, 02 Jan 2027 00:53:45 +0000
+To: "nathan@kernel.org" <nathan@kernel.org>, "nsc@kernel.org" <nsc@kernel.org>
+From: Severin Ludwig <severinludwig@proton.me>
+Cc: "rdunlap@infradead.org" <rdunlap@infradead.org>, "masahiroy@kernel.org" <masahiroy@kernel.org>, "julianbraha@gmail.com" <julianbraha@gmail.com>, "linux-kbuild@vger.kernel.org" <linux-kbuild@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH] kconfig: qconf: fix duplicate submenu entries in split view
+Message-ID: <HNWmiDvGeRYoBC77JieQp-8pg3EHTFGbe7YhpgL4Y3aObs-1KCCh7NBEZHYcJdP-UN9j0f_dxRxvwQY99cIjta35yIzswLvsdoPZskofGy0=@proton.me>
+Feedback-ID: 237399685:user:proton
+X-Pm-Message-ID: 732af47bd2985313dfcfaffbdbe876b5ef4950ac
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,113 +61,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5un4tvx5maxzpltx"
-Content-Disposition: inline
-In-Reply-To: <c76243af0047b8ae88158890309230145d0730e0.1798512978.git.Munzzyy1@proton.me>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/298.844.21
-X-ZohoMailClient: External
-
-
---5un4tvx5maxzpltx
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] drm/rockchip: vop2: Clear stale sync polarity on RK3576
-MIME-Version: 1.0
 
-Hi,
+In split view, each change to a joystick setting adds another copy
+of the submenu to the right pane. The older copies still show the
+previous values.
 
-On Tue, Dec 29, 2026 at 02:56:31AM +0000, Cole Munz wrote:
-> rk3576_set_intf_mux() reads the interface control register back, clears
-> the fields it is about to program and ORs in the new values. It never
-> clears RK3576_DSP_IF_PIN_POL, so the sync polarity bits can be set but
-> not cleared again. After a mode with positive sync has run, a later mode
-> with negative hsync or vsync keeps the old positive polarity.
->=20
-> This matches a report on an RK3576 board where every switch from a +h+v
-> mode to one with a negative sync sends the monitor to standby, while
-> booting straight into the same mode works.
->=20
-> Clear the field first, as rk3568_set_intf_mux() already does.
->=20
-> I don't have RK3576 hardware, so this is not tested on a board. It is
-> build tested for arm64. I also ran the function in a userspace harness
-> over six boot and mode switch sequences: two ended with the wrong
-> polarity bits before the change, none after it.
->=20
-> An LLM coding assistant found the bug from the report and wrote the fix,
-> the harness and this changelog.
->=20
-> Link: https://github.com/flipperdevices/flipperone-linux-build-scripts/is=
-sues/198
-> Fixes: 944757a4cba6 ("drm/rockchip: vop2: Add support for rk3576")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Cole Munz <Munzzyy1@proton.me>
-> ---
+To reproduce this, open Joysticks/Gamepads and change Classic PC
+analog joysticks and gamepads.
 
-I can confirm this on RK3576 based Sige5 with USB-C DP AltMode
-(patches for that are pending on the mailing list). When switching
-the mode to a lower resolution offered by the display, the display
-failed to detect a signal in some cases. After this patch the
-problem is gone:
+ConfigList::updateList() looks for the submenu root immediately
+after the goParent item. Since split view no longer has a goParent
+item, last is null and the lookup always returns nullptr. This
+causes qconf to create a new root on every refresh.
 
-Tested-by: Sebastian Reichel <sebastian.reichel@collabora.com> # Sige5
+When there is no goParent item, look for the root at the start of
+the list so that subsequent updates reuse it.
 
-Unfortunately the patch context is slightly too small and one has to
-look at the file, but the code change itself is quite obvious when
-looking at the whole block updating the control register:
+Fixes: 76567f93b345 ("kconfig: qconf: do not show goParent button in split =
+view")
+Reported-by: Randy Dunlap <rdunlap@infradead.org>
+Closes: https://lore.kernel.org/r/fabfda76-612f-4572-8871-931619a56ea1@infr=
+adead.org
+Assisted-by: Codex:gpt-6.3-astra
+Signed-off-by: Severin Ludwig <severinludwig@proton.me>
+---
+I reproduced this with Qt 6.12.1 using the offscreen platform.
+After four changes, the right pane showed five copies of the
+submenu before the fix and one afterwards. Single and full view
+showed one copy throughout the same test.
 
-Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+diff --git a/scripts/kconfig/qconf.cc b/scripts/kconfig/qconf.cc
+index 8f51dc55226d..2fa5e86f85c0 100644
+--- a/scripts/kconfig/qconf.cc
++++ b/scripts/kconfig/qconf.cc
+@@ -455,7 +455,7 @@ void ConfigList::updateList()
+ =09}
+ =09if ((mode =3D=3D singleMode || (mode =3D=3D symbolMode && !(rootEntry->=
+flags & MENU_ROOT))) &&
+ =09    rootEntry->sym && rootEntry->prompt) {
+-=09=09item =3D last ? last->nextSibling() : nullptr;
++=09=09item =3D last ? last->nextSibling() : (ConfigItem *)topLevelItem(0);
+ =09=09if (!item)
+ =09=09=09item =3D new ConfigItem(this, last, rootEntry);
+ =09=09else
 
-Greetings,
-
--- Sebastian
-
->  drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 1 +
->  1 file changed, 1 insertion(+)
->=20
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/d=
-rm/rockchip/rockchip_vop2_reg.c
-> index c44648e1bc0d..ecf1b36e9d13 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-> @@ -1526,6 +1526,7 @@ static unsigned long rk3576_set_intf_mux(struct vop=
-2_video_port *vp, int id, u32
->  	ctrl &=3D ~RK3576_DSP_IF_DCLK_SEL_OUT;
->  	ctrl &=3D ~RK3576_DSP_IF_PCLK_DIV;
->  	ctrl &=3D ~RK3576_DSP_IF_MUX;
-> +	ctrl &=3D ~RK3576_DSP_IF_PIN_POL;
->  	ctrl |=3D RK3576_DSP_IF_CFG_DONE_IMD;
->  	ctrl |=3D if_dclk_sel | if_pixclk_div;
->  	ctrl |=3D RK3576_DSP_IF_CLK_OUT_EN | RK3576_DSP_IF_EN;
->=20
-> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-> --=20
-> 2.56.1
->=20
->=20
->=20
-
---5un4tvx5maxzpltx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAms4R70ACgkQ2O7X88g7
-+ppB4Q//cgDPM8v9cArMyTU7L1Xh4go9oErbxYOdvrtHkmQAF+qCyTfs1kxajvts
-y+A082wJ6b9mDfym4HS75d7+5CZpX9Ntp+YRwfVphHROTycl5y2PtLDIu6hLnjc6
-96LbbDf0fqWeqvHHmfPusdvsPijTKJphTRkErSzemM1DAooCQ6PZe6cObsUkmg7j
-r/5scyKg99kAQfWbXYAscCo+1wYNMo7eA9mXG2x5efR7iLiXZdy7vnkoYyIZFgdS
-ezExzNNkUPZG1eC6FcubljCrg4g/sP+2ItIed2XsxbBcHCLwnUhjNDV/EjRe5pEF
-33Y5eR+E6is50X0/L/v05hw3juNOgrRrENEl+QolP3bhfiSLi+ihKSk2GCqX//Ae
-agekDPHbs+d0PWZntLfIFaKcGWBp09fkVnhTrpHHoOCCPcIqf5+tsK86CCU6VofE
-Cc3aUZvxZKQdx9Cu1zr2w098uBknIgttbHWT5vua1YWZzNUb3qToCw7VOEYaiSG8
-9zfW8/EKjyREZG1Nc64N0q2ME4wHy+5iUg/hdaNgxvIBsOuGpOp8eJBtQx5u3fYp
-oB0RLw2hxfcbQrJtQBe0pPf2mTf3YmRY0V/NFrq9YEGLbk+2r7BRKWXA5ca6RdNr
-IB+EVxyIO8WWSnpsAbeQACeuIeVOvqhYQIa3f2CE5iQPCBc9BJQ=
-=biLx
------END PGP SIGNATURE-----
-
---5un4tvx5maxzpltx--
