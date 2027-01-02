@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798890325;
-	b=gVv1NaDSvTiUymEhhqqNmYstOYWWQVkRqEYm8v2/sYRuNYTryDmm9lcYdY59WJx4JDPY
-	 VW9TN9CDc0woCIT+j35b1YWHk/YhJBrQJxgIj+xpdjL9MumY/Qfr0D/v8iM3vJH4cQArN
-	 Z86TNSPMVwYeLeqyGJOOd+w7HOntymTvHt8HYpY7HXF8caasKgVMTsfNHHEcRncC8IgAU
-	 mHlfCMQhfu0hZpJVhP804BVqBFb0Yx0XtzQPjn5UUy2a5xc44C8jxcgOQRpnWHoCZo8t2
-	 fFJyLPzhxxTFF6d319/PX/w+hWXpAFJEH2Mp4KdRA6WkfASzIHZlOWHHHNOiw8ipvEQ==
+	b=InMfLpibjG7B4DIAXjCnvch86p7UjFwJ3Y8vvq6moKQPEM5t1ek6FiUElRi6txFteyRt
+	 setYKdckml2Oyx8SfXJAURD72DLMU5h6noE62dFQqspmq5rIoR4NAiRoPpmR4RukvGXrE
+	 uiNYCrla20kfwkfSVEGs/m+mejUlBqWAp3RJWXG4707rJJbraGaRHJnMiZzlEJ5NwFewr
+	 eFwD/AOEFNn+w5opM5lUG0lYMwtUlMCmnkAix6wheTh3abliaIqVjo8BC+Gq+Ggbe6xzt
+	 AAdbA1EBVYMQnppnm4RCWfehCjBIZ2EVQ+sKJSzxFZ8jGUyfzSpMParT1SI5bC2P2yQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798890325;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=HiB0d1KSm6kZYxmkrRQBJ/EiAu/ckC2ePXAia2wnRZQ=;
-	b=CmrklLHeBla3yc0gl+Gpwp72V34Ype4M4Cav8JvfudFUbqEBzFRBjaGJv270BbwdS32Z
-	 vJU6OFGXKliS3tu+MaGdlPvXf9I+zCc6ka6Llsou9FwRJJlQ63Yvl7Rz1YmzYM0wisn05
-	 DWLiFwfaqmRRXpAfz1193HkgJDgGC072jcF089wsxx/HeuJ1g2I/zamUXu+RgWVLWnAqL
-	 7lHwWPxYKL59Rxx/ipy4oZgpawaRZ7kfpW5YN7N96g5IGV8ISdjcE/1OC7QuPfUsejEwH
-	 dZY2psYpKcW0aMfF3P6gq8YV2DJ0VHr9b9tYgMgFNwai5cgA79ZuM9HdcnrpOsTwZtw==
+	bh=SswIasFaxIvBtyqF0nxGI1AsCW3cZRj2j8Ps+yGrqYE=;
+	b=dW6zCp/INjgiuBi2qRsarw+9D+RVje6Qt2D+Tb85Etk1X7oZ+HxvMrI/K4Tt/NtfR0FG
+	 g/bhZ+m+cNgKB//mUkimm/czCSkzbXs1EdwmB91Qj/YWBnyWV01xR3V3Ps/DAX3VOIY2d
+	 EGQq4lXjZx+zaaB+XwNjgJ2dqJfRuSfh+KqH3SxWgjPHOjzKvDRitxmlGhrKhtNASWypp
+	 CpIVOsu1ReKK/aooyb3DsgkKNjKJrK0RCbUQtrVbMtev2iNo3aLwU2AVl1dfbnpiX1G8P
+	 pLC+bofrqVhFYqWl2yfs1KoFt02iJaV6KPbNCNquXveQfO8cuEk1zvwrwfxEfgGjahA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWwjBLcO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3KIM6Tt;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF491606A31F;
-	Sat,  2 Jan 2027 11:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43E6606A68D;
+	Sat,  2 Jan 2027 11:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWwjBLcO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3KIM6Tt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798890324;
-	b=jtiPwSc2sQPv9OJbH/XDPlYk12e/Tx60rnlr71SBa47cCHmpBs17rk5c9Z0lO+korDLx
-	 /tHgUV1JG64Rm2K33g0ErHiT097Tbht2jdEu9VBBtbf+9pMdsQzQCgM3uBXnhufKZLE9a
-	 YFFxJmn3KSIA4hTH5h+7c8V+1Z5+DBkQl6Vn1Aqgou1mwC5d8lfVGEeqaqRRl48JkO80e
-	 bwwB8+U5ev/Dv9b69GQcyHIjD3IFrMD2PMfkjl1jh8DLQIumSmB3jwgcM8C4VOCVR78Nn
-	 Yy/r4XKCa+6nrgR3Y92PHOLxqCBE359dlcK08ZK7RuN6tPQvERutD1ybLPg4F1f5Z4g==
+	t=1798890325;
+	b=VTpCIGwEJPWOlgFG/d3hWHucDAbd+T+lEfFDXHN1rXxtrTJZd6STCvETZTPoBS4GCVJC
+	 ArvQS52G2PL29Z4z20EQt+18Ur36tLMgTMt2AY4lXVOHj3xq4qAppd8P8Zrl80VsiR8hs
+	 hHau9hbntl+90e1q8k6IpV3KZLMyC2JQUJ3M2BD2MgsZI6A2L9WF69ThABdai3gI/UWCv
+	 w4LXN/SNuBjYcH98SQeSKKtfhI9MVDHlmMVnTCYkbkP9UMAl0+p7qcMKe9PV1Q3nPk00P
+	 3A0u2N/swbpH7UodSVtGRQMAKLt1aaRtyhivMsyZUdQfeaysA2Yw3elBnkXaJqwhTVg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798890324;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	c=relaxed/relaxed; t=1798890325;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=HiB0d1KSm6kZYxmkrRQBJ/EiAu/ckC2ePXAia2wnRZQ=;
-	b=IyPR21Ifg+SVr6t8GnerJCasU8xObUxoTtC8NAIUME6VjTvyTktD0uLH5vdOBOirVvKj
-	 FYG/9DOYCoWYY40ceOYS14mxtgKm03L5ozrpYVb4DwOu0GxY4IMtfgKnYWQZwgB2++MD4
-	 szhb2K8deXTJjS42P//Kasx0t7a1xaEtKJk3Kdeg8m3edKU/uF3lYkwsxpTX/hbpKA9K5
-	 vJg91SIHPiapkewdlOPwjdyXxij8QMQRUGWzqUAEx47T2/2oYFC/2xHhiI6x3GysOce0z
-	 EDc9oin17i+nD2nKxJuSGNsK0iqCVEKGGQO0Y4QivdwFT9j/NKDKPHX33iuAgrLJVnw==
+	bh=SswIasFaxIvBtyqF0nxGI1AsCW3cZRj2j8Ps+yGrqYE=;
+	b=bJW96qp9NmdyShimPWiX7Z0nTO89Ewv0PhY9OX5MF0RRNQbXfOL9t/12xaUYmBVqAL33
+	 O0N/CidYjgjy3FG7aLRJtqjQOdtxC46qoV+IOu2JHI0CklHFZV82mEQoG7jCLU7aofKS6
+	 SmfrYofHawK+uq+S52s+TjMpYsA7RiwBnLcOezZHDBnbLTg3khGwwUv8PocLLb9ds3uk/
+	 KrT1lacXs+1Sg6Y0jdV0dopV78OleUEMDJWQq5cRpA92p4lC/hdP96Ax5e9PWs/5lGYCz
+	 yR5Ie9Ak5Pbi85X9WbUjOphRyy/jMcMkMZG65T6z3YaVT6f2/bJEapfRHjbJ2fnLmMg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 32EA51F000E0;
-	Sat,  2 Jan 2027 11:45:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 27FF41F000D0;
+	Sat,  2 Jan 2027 11:45:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798890324;
-	bh=HiB0d1KSm6kZYxmkrRQBJ/EiAu/ckC2ePXAia2wnRZQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=PWwjBLcOhclwFQRsGPnjphIq01uRY6prmM50FW9PyGzEWb9pBclSj0zjFLkA+dI3U
-	 b4K2X468O7qOypSftf+ohsaJF60BON2DSFJS7V3Q/u29QgBx1AUuR1Gx+sg7ypwkta
-	 VSlvRBg4L6EpmUGK6vFOIEU3sfxQ4VJHZNZ4UYky9oe1UKoP+V+m76Ml5hOLpzxRrV
-	 g+92zeMdIdFKxVOaBg2PN0N9FBlmTnPU+khf2uuCDoYo0xpxKetygwFuA2yOE0AP/V
-	 ljxq/UAN3OlRFzaB8ncTlSawuDsUvHQdltMcDNNyp1Q9xEoV6gfVtRTiWHJjzZ4je+
-	 ZwJJ2B6WpoY4A==
+	s=k20260515; t=1798890325;
+	bh=SswIasFaxIvBtyqF0nxGI1AsCW3cZRj2j8Ps+yGrqYE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=E3KIM6TtJyQxXh9Km4Xe+B+UvBq3EI1cwAxzfAF9FkjUy339B+ZxWbdS3kF9HjmeX
+	 BhKUiPAws7VmbGfQ2Z6p/Y3Q5fBmmnL1ijHK/DC7vQ4m/nC53SSGX0WPVqQKlLUL50
+	 NQMaWLgfYIm1yEONMBWhqh2gG5Lu0cRmKgWV1BmIKHkyG+E8OxYm3aOtMqEB/aPma4
+	 ojCf6AgXcjaT8m8P3LGNiApld9Se9xvya8wcs81pnflMITQmLsCBE5IROUBGETAp/1
+	 cc9VvCUdJ15I5XMWxzROrWfX5qPxHrBPs5EqJZzKQgpiEqgN3h1U8rZjV5EzLNBrBl
+	 sjsFxlk1zqk4Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8D0F859553;
-	Sat,  2 Jan 2027 11:45:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id AE83059562;
+	Sat,  2 Jan 2027 11:45:24 +0000 (UTC)
 From: Emir Faruk Topal via B4 Relay <devnull+topalemirfaruk1.gmail.com@kernel.org>
-Subject: [PATCH v2 0/2] insert-sys-cert: fix certificate comparison and
- System.map lookup
-Date: Sat, 02 Jan 2027 14:45:22 +0300
-Message-Id: <20270102-insert-sys-cert-fixes-v2-0-7dde0f044c1e@gmail.com>
+Date: Sat, 02 Jan 2027 14:45:24 +0300
+Subject: [PATCH v2 2/2] insert-sys-cert: match System.map symbol names
+ exactly
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,19 +85,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFLjOGsC/4WNSw6CQBBEr0J6bZv5kICuvIdhMYwNtJFPppFIC
- Hd3Bg/grl+6XtUGQoFJ4JptEGhh4XGIYE4Z+M4NLSE/IoNRplBaGeQhGjPKKujT0fCHBG1ZXKi
- 2hvJGQ3SnQMcjqvfqx/Kun+TnVJYSHcs8hvUYXnTK/dtYNCq0tXE2V85Tmd/a3vHr7Mceqn3fv
- wzav97MAAAA
-X-Change-ID: 20270102-insert-sys-cert-fixes-3879eb32e4f1
+Message-Id: <20270102-insert-sys-cert-fixes-v2-2-7dde0f044c1e@gmail.com>
+References: <20270102-insert-sys-cert-fixes-v2-0-7dde0f044c1e@gmail.com>
+In-Reply-To: <20270102-insert-sys-cert-fixes-v2-0-7dde0f044c1e@gmail.com>
 To: zohar@linux.ibm.com, dhowells@redhat.com, jarkko@kernel.org
 Cc: linux-kernel@vger.kernel.org, keyrings@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798890323; l=924;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798890323; l=1459;
  i=topalemirfaruk1@gmail.com; s=20270102; h=from:subject:message-id;
- bh=OCrEjFZGezdsaJ0tadYvwhmwRZpccstPoWYol/PkoZQ=;
- b=VFnk7DZglqNOqOi0mk6xTIVqey0FC6vNK5ODAFHKJGWTz0vugPkz6xTL9eJZS5Gj2YVJtxn4t
- 0w5SIWGHx6gAxxczETBUEIeoaQQwfkxmRlBMuAgZdK6MXXpzqS40+jU
+ bh=R43g6vaJXG3DFv835JOJpBWLft8EAeKkwGSRsdEjewY=;
+ b=TOlqWr0rC8Xb2jl7Kf5NCC2h5C7Qml6qbFJkaIwUy/wrhxEcrAoDcn5CZwe+5B26A8m0/GJmY
+ hjhTBJHEDXbCwx0Molt3FFb35n6cX1o/P1VR5qQ/PWDELyhNjEyEjNC
 X-Developer-Key: i=topalemirfaruk1@gmail.com; a=ed25519;
  pk=sJyGqxY2+7IhwfepHMbk+wkQRiIqWUk3jbsPfB4XWlc=
 X-Endpoint-Received: by B4 Relay for topalemirfaruk1@gmail.com/20270102
@@ -106,31 +103,48 @@ X-Endpoint-Received: by B4 Relay for topalemirfaruk1@gmail.com/20270102
 X-Original-From: Emir Faruk Topal <topalemirfaruk1@gmail.com>
 Reply-To: topalemirfaruk1@gmail.com
 
-Two fixes for scripts/insert-sys-cert.c:
+From: Emir Faruk Topal <linuxgundem@protonmail.com>
 
-- Compare stored and new certificates with memcmp() instead of strncmp(),
-  so DER data containing NUL bytes is compared in full.
-- Match System.map symbol names exactly instead of with strstr(), so
-  system_extra_cert is not confused with system_extra_cert_used.
+When the ELF symbol table is missing, get_symbol_from_map() finds a
+symbol by searching each System.map line with strstr().  strstr()
+matches a substring, so the name "system_extra_cert" also matches the
+line for "system_extra_cert_used".
 
+If "system_extra_cert_used" appears first, the certificate symbol is
+resolved to that other symbol.  The reserved size is then computed as
+zero, and insertion fails with "Certificate is larger than the reserved
+area!" even though the certificate fits.
+
+Compare the symbol name at the end of the line instead.  Terminate the
+line at the newline, take the text after the last space, and require an
+exact match.
+
+Fixes: c4c361059585 ("KEYS: Reserve an extra certificate symbol for inserting without recompiling")
+Signed-off-by: Emir Faruk Topal <linuxgundem@protonmail.com>
 ---
-Changes in v2:
-- Update author and Signed-off-by email address; no code changes.
-v1: https://lore.kernel.org/all/20270102-insert-sys-cert-fixes-v1-0-3b2a340ace84@gmail.com/
+ scripts/insert-sys-cert.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-Emir Faruk Topal (2):
-      insert-sys-cert: compare certificates with memcmp()
-      insert-sys-cert: match System.map symbol names exactly
+diff --git a/scripts/insert-sys-cert.c b/scripts/insert-sys-cert.c
+index 46c8b9b8d8..ebc4ca8f9c 100644
+--- a/scripts/insert-sys-cert.c
++++ b/scripts/insert-sys-cert.c
+@@ -109,9 +109,11 @@ static void get_symbol_from_map(Elf_Ehdr *hdr, FILE *f, char *name,
+ 			err("Missing line ending.\n");
+ 			return;
+ 		}
+-		n = strstr(l, name);
+-		if (n)
++		*p = '\0';
++		n = strrchr(l, ' ');
++		if (n && strcmp(n + 1, name) == 0)
+ 			break;
++		n = NULL;
+ 	}
+ 	if (!n) {
+ 		err("Unable to find symbol: %s\n", name);
 
- scripts/insert-sys-cert.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
----
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
-change-id: 20270102-insert-sys-cert-fixes-3879eb32e4f1
-
-Best regards,
---  
-Emir Faruk Topal <topalemirfaruk1@gmail.com>
+-- 
+2.47.3
 
 
