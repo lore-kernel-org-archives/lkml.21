@@ -1,89 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798880675;
-	b=Kz+DuKvcjTUFm/EphhtFBc+D2QUnw70Dsafrl142FlYBU2hY4ig9A0Hj8zZWb+0KFWiD
-	 3X3PdBabI8BFxtHE9rbdvdCaJANfUbvxug9XhJcs0fOMANXacutnVZk6dWA/h6g+7e+Xk
-	 V4w/vR+8GwsKQyv7IH5wMcEY0GUTEdWiAFoyrGZOXCzCJWN4BGtsYI/FVqsihMR8uCdPr
-	 1Tct+PwmkxwuQdVCMX4JdcaYnwBw+y4A65xMsZu0PJZZJ/qGZfM5uQon/Nd2Pvl2nRZkz
-	 XQsjETIwX9ojm6y0EXM1On5mtDc4kH8IctzolVpRsm6CayvBHIOrJNZfrbHpeBW/SrA==
+	t=1798880764;
+	b=mN+sSqPmmQxMwqu4S9rUK9OBWJX7f/mD7hSEZFZjxR/8D9hhSiM2wHIDw938LJR0PgHO
+	 PegWwdSfE3fW0rTwLnl4fXZC328k5rO+GVPbIb9GIjkmjBMs3MRXrb1z20/dYJ5fGE3xN
+	 iGWYoSxiGfD7t8hzDOWubamtLDkvC3CRXRbAcB6ss4H1ImJ1rYLAb6TVq3RUMvk0AK3Fv
+	 bTkXoJNC9WGUnKFjBnmx1S0o742yoLdfpzlivevNYnWXGdmDmMuB/W7/49WXTie6In6Q2
+	 1FBSj6/wzLzD9zy9dWfqIp8otrpM+MJvGvkkEnWwOnjJUlaNcYjioTnNuG/NnBoKvNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798880675;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880764;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Uo/Oq7aVezGP+wA8zo3eF/roYCGByMVvIE8r14kSZ+c=;
-	b=hbFzhssQHBY8AmonVhyUEjY5TaVb9tDQ35/MwaSNiuy6UKoIUufoUab/kBKlx0wuv4Lj
-	 6Vs/AkpJUngwnLkxN/8bGI3zCfvmbpTH+dBawd+cZ8EgpJ5kd/Co0VsmgtUwWnilsIljv
-	 isuzmrxHDIf1lUeTbzmfnUGu7UzKvK80TBETFQCv+vBL55qCUiDZL93vrXlFNx3HDX6am
-	 fnsLOpCdajPcfAP8J3EQzYCzOOH+87hCIeotPxuZwXP2wY7KXBy3CNCt5NNVKI7fiWOkT
-	 VT0GZQXyHyzejOd4bRYIe8LHk7OOjHcJwD3X4rsOTK/sKqHQZECM3I0liPq6A6A4MAQ==
+	bh=05aU7Tj0kF22W8cxSuvT89x5eHukuF7BmaJOZYsoQr8=;
+	b=u27wKXnbUHe1QBA24JRV3ptX14hwt+nRf9NZf07rhDHOI4rJ5r8fXMhyVLS0IKfrAcuX
+	 BI2wz2OWJhGrOLgBrqk40FH3sM+5ISSKpQRDUZBPai6KD64nDMKnQ98oUA5bZtu6GjHYJ
+	 MEcm8R9jxkqJ1STKW8fXb9VBFCjye6qQtLZWlMWYFbEEodUX4G5VvR4+bTEsxpPCD0g9z
+	 pshJlCnQH9HMRGIWfNUHv24TM0bh5Cae0xNfwIuhAHg2loz7MNfyZHOn2MvLlBCnMkUnV
+	 fZIGTxbS+7xSZH0xiptbAQBt2k7n42HFYRlGhhvv3VDBf0aTLGY1nNDy/sLu0DX4IQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=L6EX3co9;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xWABlpby;
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E880606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 09:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E880606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C7C606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 09:06:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13C7C606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=L6EX3co9
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f157907a7dso3795462f8f.2
-        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 01:04:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798880672; x=1799485472; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Uo/Oq7aVezGP+wA8zo3eF/roYCGByMVvIE8r14kSZ+c=;
-        b=L6EX3co9M0AVIrYSk1FmHPzrCXyVHYuFxXCIIdh5UqL9Cp6AIhBd7C3cORDwX8kb7x
-         NF7uAeuncT6Vmap4AcRPtARhBhrIp8sFqa2Tro9+yjRLJPAd2PQxevGpr/PaKbmLyOv+
-         AR3cp3JMVLdyEzl6eyJ/ZrewqJjs0dFq8PU4YB+5SNfMYuCUClzbk3XAqhDWSKsSgzHV
-         DEOJrfXtSxQBwzleK2Ru/cQcS2RGap2Z3cuFcKpG+pgHNfilP2B8BBixIU9p03DogKdl
-         K58rFBy/0JDFWOyhT7DOiS9RBEGt+9iEjVVsuU43j1/RF0qW2Fo3gxtIC5a3nXCoAYb7
-         OlRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798880672; x=1799485472;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Uo/Oq7aVezGP+wA8zo3eF/roYCGByMVvIE8r14kSZ+c=;
-        b=zEtva/XeA7Dd+g0M8cww49zA0eduDgvy2ViYSBb6CJ+jnpGhj/G5CLk7UGurq9KpCJ
-         qI+pFfOWMNjGQxHkfad09gUPCszTONLXUPYOc9znHOMs+6Vnuwbcqdrkd/huoJr0qQ0H
-         kpALFCsvokRJcrrbrXi9WugliRzpj9dYXuS5YK8RyURQLS2CrCeI2YWiUMKKnOJWe38F
-         UsxX7gdbrSf7PvHUAGIEqQ1l0Uve6q/UDIm5bD4KeLUNndoNTcvLBGDwpBwGEpsH9Wuh
-         2se51eA/PXAVjFQ5wPTRxcfIiwmW4JwD9iFeoFISBP4Nre/mZrrwBNXpuYecQl4t5K8K
-         OIHQ==
-X-Forwarded-Encrypted: i=1; AL+hErHGqW8731VBNG21jGHe5U7M+VCJfUVZUX6SiZFGqQdyn6s8qcJkZ7S0v3NP6QS4+DZGp2ySy1bVG1wx3aQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRKLoeOqp08T+xD4FRwpNd9gOhoQYaVyUsdjAQy9tTldLHvyAq
-	ptg/uarKlQ1cJunc9exMPvnRK/4yckckQxf9BCqrCZ7tike7WMWsYMQrQxBIvDbz99c=
-X-Gm-Gg: AZFdTZdHq9pvEnUSZebwrw+r+vrurNFPugjFDetvoVyHztMzlIoTHUGkGyGTbfekXq/
-	vCDBkLGeiqzLnX+V1NE+eIkub6GeWA6/o6Y8bONMbk/Vfix6YcXckTTxn1AnwvaBNHrdOXyNOvK
-	gZglhBMDhIKkzfrACzoNm+lGhj63NM8USoIy/9cqjrzgu4LazuJta8blPshqaxV53VbN9FTnNqD
-	S2Cmb9vmJ0P4oKqy1B4UI0Wbj9GSESkN8A/jGcRdW/jvT9hW+VUYLhEq2u4md/SNPAkpbXc31c1
-	NN1D8m5JUarOMYy5Mt/C2vn96Ly8qsqisSf6eACCpzHlPqUegIFa4Ki3Lj+tVwyohejj0sJVZTh
-	C4O40WJpRT7WSh5EAke96KLlf4miJlLxYo21NGrvp4s+F8o116oWbs9XLeiwN2kYXFw/6BaCcLd
-	YTtELz8ABGIU9LyogbVkrtUChJF+zO5G1f1+1uwdDt+Cchd2xbHvvhPePyDAXv4vQ+ZHU1Fntz7
-	Q+AEHT0QO62Y9iwU93j2pL9w/0JkbU4vrU/lC4JGdSzXA2I1l/5M/r/DzOLu3i0CkZUixNHX4eo
-	ng5PS25ksc+YeBdZJ3GpGonT+MdUyLnHwKIoYD/wn+ZHwjHlXMN3Ksks2rky5AOsAiM2eq9eQp3
-	P9Ic12f5ZUZloRaey0ggY8QNj8Q==
-X-Received: by 2002:a05:6000:18a3:b0:4f1:5b80:8264 with SMTP id ffacd0b85a97d-4f15b808429mr36721591f8f.27.1798880672326;
-        Sat, 02 Jan 2027 01:04:32 -0800 (PST)
-Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm84301827f8f.50.2027.01.02.01.04.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 02 Jan 2027 01:04:31 -0800 (PST)
-Message-ID: <a0b72fd8-2fed-4255-bf98-73e98dc8597a@clyso.com>
-Date: Sat, 2 Jan 2027 10:04:23 +0100
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xWABlpby
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798880755; bh=05aU7Tj0kF22W8cxSuvT89x5eHukuF7BmaJOZYsoQr8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=xWABlpbyVzSzw6/6OhFBeusJaTwcKmCiWII86IdH2GOYZVPwTnn5vKleR5Df+nrtO
+	 lOSlpDmQP16D/8W/0dqMVbO90bDZ1HOl3HI9RzV3Z1a1+5FwBsyZTeRi0TRPD2xwBH
+	 bj2CqjnHyhxPU0v+6bSKujHJa88eNjTdwZfXmeJw=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 174AC690; Sat, 02 Jan 2027 17:05:52 +0800
+X-QQ-mid: xmsmtpt1798880752tdiau6mdn
+Message-ID: <tencent_9A48E7B2E4CB5737D1E0EA88154D20B8FF0A@qq.com>
+X-QQ-XMAILINFO: MRMtjO3A6C9XjIvm2fA25/WGbuqz/wQ+7X9lerGWeF6gTB/pQI3m0MV4rWUUuT
+	 dhFp4WEWQfrbfUbRBsSJKrxsDa3gxue9Ox+zjtAF1KMILryBvuS8nqxgVLozAJtB3R/u72txM+3N
+	 V5+PAu37ooVF5Ewl6aRMwrxv6cNRO5KkZ2+ccK7oU01F+oV1My+pNzm5DK4209i6JI87Y4whhEzg
+	 wCnd+AsJdOnI11lEJIK0mS4zeqp+G7BS8zAOo7cUN1w5Y7bnduTIToEO/wU34XK3tiYQt6UEXUM6
+	 xDddRhdTIz7UT58FdtjBg/U5jxbfCLBbG0zEw+yikqvxNv7SWpcv8b02XmVcUzXQ+6Xw9QL9jjuT
+	 2k+ZqQIThQnl8kIlkEB5GC0Gpv6h3jj33ubVeVPAGZILwLJIf5sjD8DftFi8TCMaELMol06EOQtb
+	 jtPdg0KtRBSsUXR4dH24OwWZXYd64glcY8drZj8mTkepRA2NwvTrs2qMZNODKUwSRFy4eaitjtWc
+	 RjzB4MUD/d7YrCwQQAm2OGNkpIAI/9fJLdE14oETobtx0kTphR9eW1pD0WKjbkAYI05XD+1ETRFV
+	 6pMBAhVyn0rGG1pb4NCdKMeHHc4tJVyPJQEpPgARPblQxtq3LyUJaFbsLLEgm2wYQutmAoWBIlI1
+	 mH2vxhl/R5PnppayocaMAuCvrx/CkdH63v7oQ4io5TzWdB42ZMQ4eE9t8cYMkfi0G84sfbn8vACj
+	 Hut32WIS1HVxKMl0YWSlGRNsApItk6rw6icMZoIQdhG2i7dBKFKpmAX6BBW8rIc3RKZG6UhbZBWY
+	 dtkQ3IUzbXe7VcAZomR2R3lnlmqywnsxOhEwJ8Vm4hpPf4MjIiz1Z1UMnCgHWNYPi9tZmJ2QBrbC
+	 lGS+xPrcEvC+8izlxglOXO5IAARkD+WGkigdW/bOwMDbi4c9vRp2bXGkf+6rVPZXNSCK0pZ1FMP8
+	 dt58aVNgFkRzL7EQergPnysisoit0G/dthFcsFZoPfru3lXkRfXWbsFlf5LXZsSvjV2fkEE+55Xg
+	 uDYikBWUirSELUt5bVggpD8TGhsCC2dGrztwtJ2Tf8SO6dHJ2It/Of5+uY5DrcPl2057iPnvN5lF
+	 QNtI07
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Shuai Liu <847807867@qq.com>
+To: linux-kernel@vger.kernel.org
+Cc: jfs-discussion@lists.sourceforge.net,
+	shaggy@kernel.org,
+	syzbot+a611fee16e627d7bf101@syzkaller.appspotmail.com
+Subject: [PATCH] jfs: zero-initialize log record descriptors
+Date: Sat,  2 Jan 2027 17:05:52 +0800
+X-OQ-MSGID: <20270102090552.27684-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <6b389d4e.6a70fc7c.20349.00b4.GAE@google.com>
+References: <6b389d4e.6a70fc7c.20349.00b4.GAE@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,73 +81,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ceph: zero the holes that a partial write to an encrypted
- file reads
-To: Zong Cao <zong.carry@gmail.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20270102-ceph-fscrypt-rmw-hole-v1-1-2b4dcb7ba25d@clyso.com>
- <20270102082503.3931785-1-zong.carry@gmail.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20270102082503.3931785-1-zong.carry@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Zong,
+struct lrd is 36 bytes and lmWriteRecord() copies the whole descriptor
+into the log page.  Several callers leave parts of the descriptor
+uninitialized: lmLogInit(), lmLogSync() and lmLogShutdown() only fill
+in the type independent fields and the syncpt member, and logMOUNT()
+does not initialize the union at all.  The uninitialized stack bytes
+are written to the log and can later be read back from the page cache,
+which KMSAN reports as an uninit-value in sw842_compress() when the
+page is compressed by zswap.
 
-Thanks for the review and the testing.  Both notes are right, I could
-reproduce them on testing (bdf85c3de6e2) with Ceph main.
+Zero-initialize the log record descriptor at all these sites as well
+as the commit descriptor used by txCommit().
 
- > 1. Just above this hunk, when first && last, the second sparse-read op
- >    is initialized with the file offset last_pos and raw ci->i_truncate_size
- >    instead of object-relative values:
-[...]
- >    (0/19 failures when combined with this patch).  I can send that as a
- >    separate follow-up patch if that works for you.
+Reported-by: syzbot+a611fee16e627d7bf101@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=a611fee16e627d7bf101
+Signed-off-by: Shuai Liu <847807867@qq.com>
+---
+ fs/jfs/jfs_logmgr.c | 6 +++---
+ fs/jfs/jfs_mount.c  | 2 +-
+ fs/jfs/jfs_txnmgr.c | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-Yes, please send it, with
+diff --git a/fs/jfs/jfs_logmgr.c b/fs/jfs/jfs_logmgr.c
+index ae3bd0cd8547..a0e7c9cd569c 100644
+--- a/fs/jfs/jfs_logmgr.c
++++ b/fs/jfs/jfs_logmgr.c
+@@ -923,7 +923,7 @@ static int lmLogSync(struct jfs_log * log, int hard_sync)
+ 	int free;		/* free space left available */
+ 	int delta;		/* additional delta to write normally */
+ 	int more;		/* additional write granted */
+-	struct lrd lrd;
++	struct lrd lrd = {};
+ 	int lsn;
+ 	struct logsyncblk *lp;
+ 	unsigned long flags;
+@@ -1237,7 +1237,7 @@ static int open_dummy_log(struct super_block *sb)
+ int lmLogInit(struct jfs_log * log)
+ {
+ 	int rc = 0;
+-	struct lrd lrd;
++	struct lrd lrd = {};
+ 	struct logsuper *logsuper;
+ 	struct lbuf *bpsuper;
+ 	struct lbuf *bp;
+@@ -1628,7 +1628,7 @@ void jfs_flush_journal(struct jfs_log *log, int wait)
+ int lmLogShutdown(struct jfs_log * log)
+ {
+ 	int rc;
+-	struct lrd lrd;
++	struct lrd lrd = {};
+ 	int lsn;
+ 	struct logsuper *logsuper;
+ 	struct lbuf *bpsuper;
+diff --git a/fs/jfs/jfs_mount.c b/fs/jfs/jfs_mount.c
+index dac822f15070..9a2ee6ba2280 100644
+--- a/fs/jfs/jfs_mount.c
++++ b/fs/jfs/jfs_mount.c
+@@ -489,7 +489,7 @@ int readSuper(struct super_block *sb, struct buffer_head **bpp)
+ static int logMOUNT(struct super_block *sb)
+ {
+ 	struct jfs_log *log = JFS_SBI(sb)->log;
+-	struct lrd lrd;
++	struct lrd lrd = {};
+ 
+ 	lrd.logtid = 0;
+ 	lrd.backchain = 0;
+diff --git a/fs/jfs/jfs_txnmgr.c b/fs/jfs/jfs_txnmgr.c
+index 85192dd4461a..d2964610e6ae 100644
+--- a/fs/jfs/jfs_txnmgr.c
++++ b/fs/jfs/jfs_txnmgr.c
+@@ -1132,7 +1132,7 @@ int txCommit(tid_t tid,		/* transaction identifier */
+ 	     int flag)
+ {
+ 	int rc = 0;
+-	struct commit cd;
++	struct commit cd = {};
+ 	struct jfs_log *log;
+ 	struct tblock *tblk;
+ 	struct lrd *lrd;
+-- 
+2.43.0
 
-Fixes: 33a5f1709a44 ("ceph: add read/modify/write to ceph_sync_write")
-Cc: stable@vger.kernel.org
-
-It is worth its own patch: without either patch, a write over two blocks
-that both have data already destroys the rest of the last block in every
-object but the first.  Your change alone fixes that case, so the two
-patches can go in independently.
-
-I tested your two expressions, 20 tries each with a second client that has
-the file open, and 20 with O_DIRECT.  Number of tries with wrong data, for
-3000 bytes over two blocks that have data:
-
-                                    my patch   and your change
-   first object                          0           0
-   second object, at 6M                 40           0
-   third object, at 10M                 40           0
-   stripe_unit=64K stripe_count=2,
-     first object, at 128K              40           0
-     second object, at 192K             40           0
-
-So with a striped layout (inherited from a directory that is not encrypted)
-it also happens in the first object.  That may be worth a line in the
-commit message.
-
-The truncate_size half is needed too.  I put the old content of an object
-back after a truncate, so that the OSD had not seen the truncate yet, and
-wrote over two blocks beyond that point.  With only the offset fixed, the
-stale data came back in the last block, 8 of 8 tries in the second and in
-the third object.  With both it is 0 of 8.
-
- > 2. Minor optional nit in ceph_fscrypt_rmw_block(): checking
- >    op->extent.sparse_ext[0].off != op->extent.offset ||
- >    op->extent.sparse_ext[0].len != CEPH_FSCRYPT_BLOCK_SIZE (rather than
-
-Agreed, v2 will have it.  With an object that has only the last 100 bytes
-of a block, v1 accepts the write and turns the block into garbage that
-then reads without an error.  With your check the write fails with -EIO,
-as a read of that block does.
-
-Thanks,
-Xiubo
