@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798854901;
-	b=VF3dn3VOiY/ft9AQpAJKZTVynFzvgLokQWmdibPuk0iRLrOp3bE2w58HhmQSFt6TU1+L
-	 U9vriwAnAnO1vaFiIDweNC+bAwOaOqaJwOZ1lPcRr8qioNo4yPNiqWfGKgN5znR3PxEWz
-	 GIJBOB0o8Sbu2URh9XOXDTj+YOcecY1IiZYgJiZwbEwjAxM5v/XFqWYkCDNdjPhNBNicg
-	 1HR8vWuTM+11R9TO10zvOc4TjKTIu3w9kICu9R04Ed00j01moiKTCAYGG+kr2T6Xc8TwS
-	 bA1MyG6HVyi0p8dFA3Sr/NyEv+7H9tEgldnI25tEjj2Rc37W1DDJBnTpRyqtQvtIRSg==
+	t=1798855065;
+	b=KhDRyxm0x5BWSwIbnV79iKkPlAPFrv7gJbx3JErxGdKiUg2zSPFOxwco5rpRE6hvLOLr
+	 6AsP9SsGJ5zViYkHadUaUwY5wHo5eevXdYLYtRpsqNVAOEJ0SjjRt9Gi/E/5XS5/7UbHY
+	 HnvhO5vytoqiKJkAOvP+pxlUe4yd8qlXkfL0QFadRXX1nFJMSjjz4Zm8aIvVjpkJiLKf0
+	 kyQDsvBombi4NC77Z+qpDCu4wCemXqEH4E92kVXUkSjobLGf7iv+CBIKqVM8MK/dLa9sS
+	 HUnKv6p8t7xzClRN7g33u9MvEv3SSKGAn89xtZL0e7/duN8F2dvDnImGIdNJXew57DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798854901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798855065;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ExR/S6p838tbjByMTbVfpkzXzr8g3g1XcgGua5gdJ8g=;
-	b=EPhTzNW+g+CWW9MMoVgLDGBqUoQ7obSwStYDU1F/1UBZUij19gEb9TyrkVt2/V6GIXPJ
-	 ngQ4wraQrOiAJ10bqTHfsLPTq+DIdoNJHDiNxQBi+LU5kj0iPbmCVODUp58bJpLClov3Y
-	 nMTbwH7y/qcmpBRQRXtpZMMCaSTAzatm7jkmObMzVnA4kUfFkS29aYN035b0xV7+IGcby
-	 nCmH3tkcS/dmMRgCR805kIbCwwzaSKF3EP2YHn7YK8q1RLpHIo4xSjPZS6mJ08LwQaRBm
-	 EXSbYRfoW83dUWaCSHU9CCxNst/pu6f4aZil7kAw1bIj7C0PhZU4OtxVjOqgYfwbyEw==
+	 Date:From:To:Cc:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject;
+	bh=8WZQtttJnBgr5V8V4LQ4P9zL+ugtCU4/ztMRshYIWgA=;
+	b=r0FeIO4/8Ls/s+bE9Wj4SS1YpYMZQp/s5aMxIBvXm8r6A8vmtpBohv1OZ9YsmtpjTJyH
+	 A/91orSsEK1irmlTUFkcrwROO38/FY+v7kO78PMrWdx4SGffpSa1og5xjOB/IUlrI3aoG
+	 WnvF5Pm3TmVHwvo2XP1NuyAvogesMRJ5Rdj2nTNMtdVjA/rQxAX6PiB8awEJC9L7EDo5U
+	 V6oftaBABcSRQYkUeQTRek4HBt1me09teUVIy46SCBzhlDFqvNKdUzkgf4i6P9qDw0r5e
+	 DEkx7tPUs9CPMKQ9eOeo4ZelI2szWRv0hrGC0jLnfz9cV/O8E5bQ3kWaL8tP5eTjitg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Er3UofRj;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HgHcGZbV;
+	arc=none smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF3F606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 01:55:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AF3F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F752606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 01:57:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F752606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Er3UofRj
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso36418235e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 17:55:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HgHcGZbV
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-5606ff21b94so143897071cf.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 17:57:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798854899; x=1799459699; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ExR/S6p838tbjByMTbVfpkzXzr8g3g1XcgGua5gdJ8g=;
-        b=Er3UofRj9HL56a1Yj8kamKz5+arv3Ssm7lERdkbloV6c4pC6T2KziOy2QpIMVJvBiu
-         ameJHeF/ehEoN3u3DA/hUB0vMfcIjJUXgZR88z/QN+QH0C9IScsIGFq3ef0DQfuaRvh4
-         zZgE32M9D0NGZYxF+XXVhvzC8062IWcyEr3ex5XfX9hvsMXQlZhMVLwIu3q3xjdBYD0I
-         pcVvkHzSm3BrhD30HLCVfJBhNPkGUlqvNLvebZ7HSb+oL3jCBjSwnOfF4L0r0ggo4H/S
-         vr/C8TEGUO4gU4o1mW7SRuFfaMOx4gdydRCcj39XRt0eXlGoc2R+4WJNjBp6Fs0b3qZF
-         HLWA==
+        d=gmail.com; s=20260707; t=1798855064; x=1799459864; darn=vger.kernel.org;
+        h=subject:content-transfer-encoding:content-type:mime-version
+         :message-id:cc:to:from:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8WZQtttJnBgr5V8V4LQ4P9zL+ugtCU4/ztMRshYIWgA=;
+        b=HgHcGZbVwTbAAFeju+PCKf19Rx5+jeGRKZI4gewl8jRG+REYn2Il+sWszpyt6Eu5+L
+         jGVwlbYG/a8G+NllBlo8e8Pl8gKPM5nh9hedgxZSo0SMoDt5q/st5K8dqJiW08KEkOEa
+         4B0CVnA0TumPPNJXkXmmDLfhxcZEbOM2hKial9iq/QwBITopemQyBgP4Js7Ayerq7Hp1
+         fiuEwbQVlXdhj2ufKP+6Sut+woVtKO3Tdbxt8Q4tcUz9n1ehT2NljYgoyqH2ku9UDz0I
+         oikHfbwN1ZeauAeLCMz4EN2qV+stLqE9JyeLpAoe2V1pBvbgZvko2gvdycw/ZzEqSy7i
+         ydXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798854899; x=1799459699;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ExR/S6p838tbjByMTbVfpkzXzr8g3g1XcgGua5gdJ8g=;
-        b=BmF7tfFj2ZklfXoOeFFRo8pftx/+1V+0NxDzaXQ3n99O/8gg1PdHea7SHTbjvwtsaU
-         GkDPtuPVRduaXZ+Ud+cM7j67+s1BKYUrRQtobRY90GbqIxHRpXSWywW6A0l8JULzWXZG
-         9kFZRNbHrNz5HpR1ucCjsYcEbBtYP+0aeq1dg8cr1KP363jzT4D2X+Y+dMZUUpxnxe6k
-         LkUoKs1ijmT+GWLONJZfTlB4zudFHdAA8NFtAGi50GQGifyD9UUL4BNEl9ywkv2hyvcN
-         /oO6u1lflwUDHuzSmXF4e2J5fdEoWiabw+4sIs11PLenhiEduKghDUSXIPrSv6LMo4tu
-         qZTQ==
-X-Forwarded-Encrypted: i=1; AL+hErHK+9XG4hXreReYzF46WGgo7n9JWw2i4f71rXgYGqeS8eDcveykYsCXek3nNy+c0pETMEzCdANdcAaK3Rk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXkZ5SpYPsyYoOaVhQzY7Ig0T6EOEBVzTGuRfEADKg2vyXH/ue
-	S4TYCmjyfOCPR6wTWa+GhF/oPYjj5oV2UzXg/Iliqw15hZCzRXvM4e5BiaZ5MZ8fNCo=
-X-Gm-Gg: AZFdTZeyuhJmDs+r2jmJ7jGToQOpeHYO5i6hagqL82UyNqgdzc06qkFRzlKdo44TuAD
-	Kuac/DSfvl6zqacmTMojUV1zwbI33yMlivf9rdKboYrIb7Bta/yBnhIiYTojn9zf6u538fl2eEc
-	GzyMNeTRU3gssMTqHXGB9zZkxle7coa8xW3BSPNPLFGefKiL0mPLAHv39mZ9LoiaPqU+kOfydLy
-	QxmSUvfEcVozStfPmddZ/kTOdW9mle7B+hYZlcUzYEAtyCpE5BNwpHUFJeuJJBKei9bQ1gO8q4c
-	sEyp1Z1ddTrLsOGn7X1+OgqIr35YapPO07QVL559TazSEVFcColxEDfXjl2+w4sf+ybAA7h6URj
-	9rXEAvdXEopSeWKhFg5MyhD6yXLQqN6dUOZrIsX/kIJJMTmxiQoyiMCWUtVhHjqn85ndbdBubCF
-	NeGuUTe34eG2VUgIpPri7K8ypK8I3+wxiv+fSl8BkLpDzsuM8Z5XNgBD1Rjhg4+oDYnjfKmpkpj
-	QwhWM0ezm11nTtIwmC35XWpZ8gAz3PaZchTtvkWoC3NlkOxJzeKzekYm+vuCKBgkIpExJkoe3y0
-	EcbLxZ65u5IJLuo3+73pkg/55QAar1sIZxq+32T6Up28MNOlmQpkHeFIl9nco1Pq76tgfcEprKT
-	xc/9zPw==
-X-Received: by 2002:a05:600d:82d1:b0:4bd:bcf1:8f7f with SMTP id 5b1f17b1804b1-4bdcf8d60cbmr542872365e9.19.1798854898951;
-        Fri, 01 Jan 2027 17:54:58 -0800 (PST)
-Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm62153934f8f.45.2027.01.01.17.54.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 01 Jan 2027 17:54:58 -0800 (PST)
-Message-ID: <047a0672-cb1e-4a96-80be-e04f2450ccc5@clyso.com>
-Date: Sat, 2 Jan 2027 02:54:52 +0100
+        d=1e100.net; s=20260707; t=1798855064; x=1799459864;
+        h=subject:content-transfer-encoding:content-type:mime-version
+         :message-id:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8WZQtttJnBgr5V8V4LQ4P9zL+ugtCU4/ztMRshYIWgA=;
+        b=doGLrXzGJ4dH2WwJZRcJJEfEv0kUgx17bYrt7Gy0bSRwknKeww67FeujugWOpjvwv1
+         RouS3FMspw+lDKE5WUnI1hm6WuLfLcFrL6CrODMsJOsaQb7i1eRDPyuy2VfEjz1jCr2F
+         gUKlx/90KEkjj/J9tBab33BE22BzCzVPV/lavv8oAq48cSzdgXlgMptJizqBYO2Mgpuj
+         2byZRC5bLGw0zbZYFfCcpB46sQfy8Mpwc0us9yAwwq5qy2NGTGwAd6dWTeCO9yJQZFsr
+         cR32aD72A8QT1662HaodUKKNpB9gIy+RpvncsANtY+8r4EWfLaFZ87nnhay3zakZbKt2
+         q2Og==
+X-Forwarded-Encrypted: i=1; AL+hErHh17yGs/VJOPw2k89GXtzHelZYz2nTVW2IBfbV4wenm+zwMaLCRTTmO0JeswysAcMZJspP0c4GMuGcW7E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2A0gm/kVQiXs6purpCchw72ppzt2ld/2dYrpNOnU4wCzp+l+o
+	uOVKzFhoFQXb9eO9OVsNPz85eLdsitNLQmCBf/SqpzFTqdZOTBBJ6/AJed5OlCnus/w=
+X-Gm-Gg: AZFdTZdWlZ6skTcMAJkN/Dci5Sm0oQr90tw4FiI4fFFlfUHBT9MG7wucsvurwujtwLx
+	RAPPE4mU3Bnhs/691oqn9tDabzARHkI/dpC24JM9DAc/mUF8wkeD8WKLPsfYukpm2z1VgTCoPhQ
+	efww89krgcGUjA5lnweljLCvBczOTRuMibp8U5ffTCV7Pv+FPyb3BrN0obIkeGkp7zcu/7Tyfy2
+	z1g/QgiHV9KxfsjsXHv6ssZ2cx6YUp6qouv9mgULBoWK0PWbx6ld1qSa8W3mjfg8KiKt3xB03y8
+	CE+/Mj5ngiosQQgT9l01d5HeD9fRCYfqhMFe0Dq4+LdqJvX6z7Ej09GCWb6umvu06DYBBXu5FxW
+	PNJC2xYOgfCJFP7LwR8hVPQvR01I/3ray2h6qFCuSqaUXwFTTyQ3O0s/9zRuzA60ce/ueFNZ+oh
+	VAfnibJzeIaFTfbw8eRCPTRnq2Li8xkoovUOxgJSB9sXmQS5ryJcVnl30UvkdUNgJR+SQ2sx/I2
+	BWFplLqUUcE738xFOFdHu6CuUXBikf64RQFEyCnExfS6Y2KGqmP9yp+Zv02jDTUQPgICRHt3Iv+
+	i0hKM0JVHzytQZsodKi5L6GwcRvjM56+DEzE8RsAWQ==
+X-Received: by 2002:ac8:5fc5:0:b0:562:2990:1408 with SMTP id d75a77b69052e-5622990179cmr380338961cf.31.1798855064153;
+        Fri, 01 Jan 2027 17:57:44 -0800 (PST)
+Received: from fedora ([74.72.148.79])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5621e9a9b39sm189423731cf.12.2027.01.01.17.57.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 17:57:43 -0800 (PST)
+Date: Fri, 01 Jan 2027 20:57:32 -0500
+From: Chase Fiore <chasefiore@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-ID: <20270101205639-aloop-period-9a6685ce811f-0@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,68 +92,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/6] libceph: support CRUSH MSR rules
-To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
- Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Alejandro Pacheco <ale@alepacheco.dev>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20270101-libceph-crush-msr-v1-0-6ac953081b7b@uk.ibm.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20270101-libceph-crush-msr-v1-0-6ac953081b7b@uk.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Subject: [PATCH 0/2] ALSA: aloop: Offer only the period a global timer can run
 
-On Fri, Jan 01, 2027 at 11:40:24 PM +0000, Alex Ainscow wrote:
- >  - Against main, the mappings differed after the tunables change,
- >    because of a Ceph bug, not in this series: main's monitors send
- >    libceph re-encoded maps, as libceph lacks SERVER_VAMPIRE
-[...]
- >    Squid,
- >    Tentacle and Umbrella send libceph the maps as they are.
+snd-aloop can take its clock from a sound timer, and since 6.12 that can be
+a userspace-driven one. I want to use that for network audio, where the
+loopback has to run at the rate of a PTP clock. Two things get in the way.
 
-Hi Alex,
+Each tick of the timer moves one period, so the period time has to be
+exactly the resolution of the timer. The driver checks that at the first
+tick and stops the stream with an xrun if it is not so, but hw_params
+offers any period. With a 1 ms timer at 48000 Hz, aplay and arecord choose
+6000 frames where only 48 can work, and get xruns until they are stopped.
+Patch 2 constrains the period when the cable is opened.
 
-The mapper works well here, but this part is not limited to main.  On an
-unmodified Tentacle cluster (20.2.5) a client that connects after the
-tunables change gets a full map, and that has no MSR tunables either, as
-your tracker 84096 says.  Only a client that was already connected gets
-them, from the incremental.
+The formula for the resolution in utimers.rst also truncates before it
+multiplies, so following it gives 999984 ns instead of 1000000 ns and the
+same xruns. Patch 1 corrects it.
 
-With this whole series, msr_descents 1, one OSD out, and an EC 4+2 pool
-on an msr_indep rule created after the change (so no pg_temp), 256 objects
-written through krbd with osd_request_timeout=10:
+Behaviour that changes with patch 2, for global timers only: a program that
+insists on a period that does not match now gets -EINVAL from hw_params
+instead of xruns. PCM timers are left alone, because their resolution
+follows a stream that may still be reconfigured. If you would like them
+constrained too, I can look into that.
 
-                                     decoded     failed writes
-   connected before the change       1 / 100          0
-   connected after the change      100 / 100         13
+Testing, on 7.4 (x86_64, KVM), patched against unpatched:
+- aplay into arecord with numbered frames, timers of 1, 10 and 21.3 ms, 6
+  setups: unpatched only the one with --period-size=48 works, patched all
+  6 deliver every frame in order without an xrun.
+- 18 rates from 8 to 768 kHz by 31 period sizes, each with its matching
+  timer, on both ends: all 1116 are accepted before and after. Of the
+  periods one frame off, 2196 were accepted before and none after.
+- With pcm_notify=1 and a 10 ms timer, playback going from 44.1 to 96 kHz
+  under a running capture: xruns before, none after, and the capture is
+  stopped as intended.
+- A PCM timer of snd-dummy as the source behaves as before.
+- aloop-test and utimer-test pass.
+- 40 seconds of opening, starting and closing both ends while the timer is
+  replaced under them, with KASAN, lockdep and DEBUG_ATOMIC_SLEEP: no
+  reports.
+Not tested: real hardware, PipeWire. 32-bit x86 is only compiled.
 
-The 13 objects are all in the 3 PGs (of 64) whose acting primary differs
-between the full map and the cluster.
+Known limits: a resolution that is off by less than 1 us, as from the old
+formula, still passes hw_params and is caught at the first tick. With the
+period fixed and the rate left open, hw_params can still pick a rate just
+below the matching one.
 
-libceph can't fix that, but could you correct the cover letter, and the
-changelogs of 2/6 and 5/6, which say that a client with CRUSH_MSR gets
-the tunables?
+The series applies to for-next as of 2027-01-01. It touches the same file
+as "ALSA: aloop: Fix format mismatch bypass via paused/suspended capture"
+by Bin Luo. I have not tried the two together, and can rebase if needed.
 
-I have comments on 3/6 and 5/6 too.
+I have a reproducer in C that needs no alsa-lib, and can post it or turn it
+into a test for aloop-test.c.
 
-What I tested, on a KASAN and lockdep kernel, 16 OSDs in 4 racks:
+AI disclosure: I used Claude Code (Claude Opus 5.6) for this. It found the
+cause from the driver source, wrote the reproducer, both patches and their
+changelogs, ran the tests, and drafted this letter. I reviewed the patches,
+and both carry an Assisted-by tag.
 
-- Your mapper against Ceph main's in userspace: about 710,000 mappings on
-   random straw2 maps, with weight sets, with out and partly weighted
-   devices, and with several EMIT blocks: no difference, apart from the
-   43,000 where Ceph's asserts on an empty bucket.
-- 6 million mappings of malformed rules and maps under ASAN and UBSAN: no
-   report.
-- Every PG of 3 EC and 2 replicated pools on MSR rules against osdmaptool
-   in 11 states of a Tentacle cluster (OSDs and a rack out, OSDs down,
-   reweights, primary affinity, a compat weight set): no difference.
-- fio with verify on three krbd images on MSR pools while OSDs and a rack
-   went out and in and OSDs were marked down: no error and no report.
-- Ceph main: set-require-min-compat-client goes up to umbrella with the
-   client connected.
-- A kernel without the series is refused once the map has MSR rules.
+Chase Fiore (2):
+  ALSA: docs: Fix the resolution formula for snd-aloop utimers
+  ALSA: aloop: Constrain the period to the tick of a global timer
 
-Thanks,
-Xiubo
+ Documentation/sound/utimers.rst |  4 +++-
+ sound/drivers/aloop.c           | 36 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 39 insertions(+), 1 deletion(-)
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
