@@ -1,77 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798872066;
-	b=MOrKVT9KmySPUkDcucODU9/8hkrpfCXSdz9U0UkOCOJdCZOCRJz2TC008XAlu6h31VfJ
-	 Uu/x9DHttuPYWEb2UQoJFyilJm+KbjS8l/6KNF+2iQU/CbVa+gcWfq040lCqKsauIO0k/
-	 PL1y8b2/SWK/weL2o05CUFJhLfgMv2sgLbAN/CzQPZE9pvtYczQE6XxPceo3tvEi88YVd
-	 7cD1bpu9re0FxJQIusrmQHyAuE3yVnSCrhniJdFGYPF7eQOLTNsF5dO8Xt2eKwQ1+s4/i
-	 9fdlC5lnAm6+QiiUUQFLzEVvvB1cJGDui5IA8NSaXNiJczGceIc0U/HV9Ab+5BBIgpg==
+	t=1798872308;
+	b=uAsnCgfjsqoOe5p+Oz/XnZDKP94TEvJZGEPzhRDnelzeUD4smMwfMnRaB5V3dD+gTTQV
+	 G+hkuUItGcF47KtVU3JndsKAm1/FlD/MGCWhvDRmuPbBLjpg/EXRtCrIBEfatrKxoHvzx
+	 9dbtudWJ/YTj24ANUwoCIr9wAx9M+HC42DWEa64IBqG1piXpa4R4DovcU8ayjuQSMe8pd
+	 AYDvIYE8QmMHEHGEyDh32Z5zkPOccVeSW/+MDdxKAd6OQ3t7cdrvrIdGgabY1FwaHxpT1
+	 +WJ1OhSBEIgIQ7cdEtpH1RZm7g/g7z4xyk/6+mM/Xv+L62wpk8+kDIHVq/RylhA0Xyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798872066;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=IfCQngivK2SWOLkDRtits5f3M4yR6BBMTjvu7E1JXl4=;
-	b=SSVjlK1KEcu861EcHWePal50BOVaAh+graoCTPYqiJE+uvxYoyYez+xa+wqrBh9gIvW/
-	 kz6OHySf3Vqpz6gDmdTHMwK3GnqHnlHm0Dvjmu/7C+BJXAOKvFEG3/X2944EX8/NQOnNl
-	 O5UueXAnlV0a9dm8YCdBw6NtVe+DLa3X8OqUjOKnKxJ3zsCcoXf1jxn1SQnCF65eXYHFS
-	 dZPYbYLFmYTzLt2vJoeaq2+hpF3Z/hwJsfr33WFRE5ks3Xkf8N4zbVz7dhvZjGWQsK9F8
-	 AJ5NgVqvj5pb6vF6gQ44Oa4e5I4V0r+jB/oQ+zYixtfcdBABZrcHx8RJJxTfPAwGf8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798872308;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=BpcRcUBfF0iCl1yEkCfH6Ew26eT3Ek319vgKNP0idpM=;
+	b=16LV41bD0cclIPmA2xehMpPpwl/4S5xsUO86hMVmjDKLhP/aVS1hQYHNBcNf70DKYb01
+	 V2/AD4S1mviV/DJrLEeYwl1gGxX7Id5OWfpvTGhEathqmiUXE1CsIbFezL2GQU4PAXPzv
+	 ySFkEV66z2Ak++n1LPOOiD15oKLZtFkim+siFGq2XUWqrz4pd6jJbVDBOM52rj1/1RbzS
+	 7o13L1XSVJBpa3eOUCGQNpGqBTkarTWzoWLRhchwvTaz4QMyA7/GTjJEPOm/5Dem+4ora
+	 WX5Rb0DZnirycPpBFJHhNIutVw4+HZ6jtAEW0ZPrR0E+Z75meaEtJO8WEDfrQhFhGdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=frdKHE+C;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=vinculumcloud.com;
+	spf=pass smtp.mailfrom=vinculumcloud.com;
+	dkim=pass header.d=vinculumcloud.com header.i=@vinculumcloud.com header.a=rsa-sha256 header.s=fm3 header.b=Z+D0PkgW;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CKAL8gmO;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF772606A683
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 06:41:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF772606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 006E0606A684
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 06:45:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 006E0606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=vinculumcloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vinculumcloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=frdKHE+C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798872066; x=1830408066;
-  h=date:from:to:cc:subject:message-id;
-  bh=GRAMjToRPpo+fN8WcIL8StUvrSFfWmkPvYX5SVdVDEA=;
-  b=frdKHE+C0cdFbKI+tl0fKth/1xomPcd+PK+LVREKz6TvzeLE1wZgdNpo
-   K6qGIoeIOAHkzqWBnq7oNVflrjXc355bK8LDcfxvQHZMc9qIQkxFVzTB2
-   blus8cvh1S2rOensHI/XtEsJla2axh3eYukD9br0IvEb6gPTa7TJoWQyc
-   h/OCRsCAfzq7UuoGNGFqPtCSdQClh+st6LxHgcJQR1kXxQJbdHrIPB87+
-   f24CjwZ6TX6AYXWTYovRXyGL3wGTHlHDEA/hhd7wJoVlW7c4a47HRm5nB
-   hcWea52JMuWuEZ9OfCx5cpkDjsrTCQKlFtlHhIPeMpQ4LT3P263/qN+ka
-   A==;
-X-CSE-ConnectionGUID: VvSQwfkfRROmX08QWFeCYw==
-X-CSE-MsgGUID: splzApB/TpW8yPwduPUkvA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="426759"
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="426759"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 22:41:05 -0800
-X-CSE-ConnectionGUID: VM/3efupTmC3BnDenkTieQ==
-X-CSE-MsgGUID: zjhEhv6AS1eUndzVdlGSJw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="21035795"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 01 Jan 2027 22:41:04 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjsnV-000000001AJ-3Rpe;
-	Sat, 02 Jan 2027 06:41:01 +0000
-Date: Sat, 02 Jan 2027 07:40:45 +0100
-From: kernel test robot <lkp@intel.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: drivers/input/misc/uinput.c:81:1-20: uinput_dev_event()
- asserts &dev->event_lock is held but lacks __must_hold(&dev->event_lock) or
- __must_hold_shared(&dev->event_lock)
-Message-ID: <20270102073418.VUHImZ6K-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=vinculumcloud.com header.i=@vinculumcloud.com header.a=rsa-sha256 header.s=fm3 header.b=Z+D0PkgW;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CKAL8gmO
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 27E61140026D
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 01:45:07 -0500 (EST)
+Received: from phl-imap-06 ([10.202.2.83])
+  by phl-compute-06.internal (MEProxy); Sat, 02 Jan 2027 01:45:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	vinculumcloud.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1798872307; x=1798958707; bh=BpcRcUBfF0
+	iCl1yEkCfH6Ew26eT3Ek319vgKNP0idpM=; b=Z+D0PkgWaC6gOEwq539k1BJo64
+	nAboo0TBIHTfd/xoalwNK+EfL2rXMVswmPx3e+cBDsKvLIpwcn66PIMcBe+rKa2A
+	xhYZV+e4LZsWATdK+kltWOaLJBuR8aLiAqCMJ955Zm8J+o6eovc5r4tvfW59Lezg
+	zhZXURH+nJ7jYaijehG1fQTKWqLoQEJeAmAFRr9pFoifHQQi0BsG1hWBDHhj5fNb
+	oGHtNqqc9o+YogGTvIBQ8iwz0w5c62K6Wh/tgANTerGaFYG5h2ZTpNOMLPvz4a24
+	L6sZ4BjqsxFZNvhTsC6fiNhmLbkiP7FTrWSp4GQdHPbSL2L+cW0kXo0VJAew==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798872307; x=
+	1798958707; bh=BpcRcUBfF0iCl1yEkCfH6Ew26eT3Ek319vgKNP0idpM=; b=C
+	KAL8gmO13RR2wI37CB8n2gmYVqG7iXuBjRNU1mMdgU+cldNiOXKERMrrhVhVf+t7
+	C7ylzrjNM7tqO8WalSDxKojGfzxr4J+r/hhYF7WjzsPNF1pOUJX6Hg0sHEI/l6Ll
+	btMZTW5zsdwShaYAvGlnaGV9i2Hacv4YY/qdl8NO8IslfvOs5etIrnUBAj4dpfqP
+	0/9bBkaMW6GrlQIEnOAWNuUGfcIHySF+QlVS11JnfcyRfuthl0tg2+2VoQd806af
+	3mNangW2v5S9HN55PV2SOkhqdB3ur5+GUz+eYmkYLs6FTxH4kSJ2bj061P5xL4zf
+	3o7WYzEl6sKDUp9eCchcQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=vinculumcloud.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798872307; d=vinculumcloud.com;
+	mf=PGFyZGVudHN5bmFwc2VAdmluY3VsdW1jbG91ZC5jb20+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Da9MiD1cmCHSMGW/0NeHCnRRp5NAgn5K7SNcw4dgH2LWBme
+	HC+XkVPJjsZSu5XsBeC7vwywpqMFrSMx/sk5flAGyfbMvyhtQVTVO/D5g+X+mUUR
+	VzgOF8aJM3fCu8pnuWEWFTMnfFv9WFEIsbG80KE8RHVMQQiq8Vcl2w7ti1kmxeMj
+	rZav45ibCYvxfjXv8/nsM/TCLR4GaYUGMLwkpkeVeXNpWnhOZBE2p/oDmC3gdXv9
+	xbYyh19zl8GAjXgkY9v/pc7C3lhecpANixO+1lvixSwk67cRBMwIAzX4U3XqxtO8
+	LQtBjCzj/Hj33v4FPpCFC01RHvR3a6gd8eaI+xA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:4jrJJ31DNxOyPt6VMcXr5wVcOy6Ii0iklGGZ3jxPwEo=:a3hpomfCK0wmWvDXGutorXEBXzKXxGTmhaSS9zvSOo8=;
+X-ME-Sender: <xms:8pw4a0kriAouaPEjyIiWd5U8ojJwvdTDUbJ4-BLofFURvwx2WtJD7w>
+    <xme:8pw4a-rXuOMIniEPXHXxT6aqve96VvGLE-1CC_PA0o3Uam4V5txxTE_mSg1ioJAyB
+    RicspdBfY2QKOVySUalYpYO5GSLmlneq8YxUu5j4_fsyziIsCS5jFE>
+X-ME-Proxy-Cause: dmFkZTEBq87C6m6ztmUcw5s97AyKO+ip3lfiGLRYheUyTe9HPnvDNXMWSgCZ35ZC4nNz6l
+    hDMg3ofX1747TeB92czNi5hCnO4Qcl93cfAoFrVIzVjhkfvZIiAhBbuXQTgriWxHP2KaIp
+    D09Fuk3Luezski4q6ccaZvUCPqs6m76+Gs54YjGuQnpvAP9YnYdKVweLnYxmHbQ1tkXHji
+    Q+8lGdUZaIk5RjGHryGjJ2YnvXabk+1wrU7z13IuQsvKq+ULtSZHOBoovza6KboBFMjlU1
+    bKa23TmsTz4+j1GcENpo7Cpr6IM3fNlkt8LfQnch+AFecata7GzDJk1DQzMc/LwwRYgmN2
+    OGRK1jxzPSsnpfqOsKl3jDfwUNQU9rfn1T58jF611ZL5bQqzG+ByYq0FDAVioPXXXNhPt3
+    ivqbS+ZlZi3ckomORu+Kfwl3QFZwn1gtD4Bdo7ew6n8WJnkS5jlNMQyiV8hzpfoIRtj6uo
+    nex13UUiVymVVwVEDRpxlJE0LADI1yzqLyBScpKmonY0ya3oy79Wdyu5WqBt0i0iMO5tsi
+    3DBzkCpvATEZPHif9+y+0tFubfD0cNF+zWQGpYv3K3cYCFwZ1/I8hFaP998aSuCTgtMkr2
+    beM1R7o1GT0OhhyMBcUsF9jlmqVmz7BSkWrcRIexruUwNG6jiWixlPCRgQ8Q
+X-ME-Proxy: <xmx:8pw4awKnjST-yxAH1hV_cqvQGtv1P_gyTviaG0E_4R0wJKZUi68pJA>
+    <xmx:8pw4axsl4rjaFXfOcrLvB3L8KCY-2m88WR9WESxkUfCSDmcHP968QQ>
+    <xmx:8pw4a_-kDssEX0X51h9qvkxXi9zFxHOw9huuIJThqELqtpXl3fttmg>
+    <xmx:8pw4az0sjAUTklh8xTLdz9VVZRVbO_WnCojn23rcLVMdKSao_NGGOg>
+    <xmx:85w4a2wmDL4sNLEL9g6PsnH8c45D0QU7MX2XIJW5DtW4LI26HAuUTtN7>
+Feedback-ID: if74e4a91:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 77EB42400098; Sat,  2 Jan 2027 01:45:06 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,52 +114,96 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-ThreadId: ALdB7peliSfN
+Date: Sat, 02 Jan 2027 00:44:46 -0600
+From: "Tyler Ross" <ardentsynapse@vinculumcloud.com>
+To: "Helge Deller" <deller@kernel.org>
+Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@kernel.org>, "Helge Deller" <deller@gmx.de>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Antonino Daplas" <adaplas@pol.net>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, linux-serial@vger.kernel.org,
+ linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <cf235c76-6478-4ba2-b019-c52e9659db30@app.fastmail.com>
+In-Reply-To: <aziIpQXvSy-dWdmk@carbonx1>
+References: 
+ <20270101-hidden-console-cursor-v1-0-d30c9bbfb709@vinculumcloud.com>
+ <20270101-hidden-console-cursor-v1-1-d30c9bbfb709@vinculumcloud.com>
+ <aziIpQXvSy-dWdmk@carbonx1>
+Subject: Re: [PATCH 1/2] vt: don't draw cursor on a hidden console on font changes
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: ff14dafde15c11403fac61367a34fea08926e9ee Input: uinput - take event lock when submitting FF request "event"
-date:   9 months ago
-config: arm64-randconfig-r2102-20261230 (https://download.01.org/0day-ci/archive/20270102/20270102073418.VUHImZ6K-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+On Sat, 02 Jan 2027 06:18:29 +0100, Helge Deller wrote:
+> Instead of adding a new function, doesn't this patch has the same effect: ?
+>
+> diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
+> index 58ccb27d7ea2..0094f8d31c3a 100644
+> --- a/drivers/tty/vt/vt.c
+> +++ b/drivers/tty/vt/vt.c
+> @@ -994,8 +994,10 @@ static void hide_cursor(struct vc_data *vc)
+>  	if (vc_is_sel(vc))
+>  		clear_selection();
+>  
+> -	vc->vc_sw->con_cursor(vc, false);
+> -	hide_softcursor(vc);
+> +	if (con_is_visible(vc)) {
+> +		vc->vc_sw->con_cursor(vc, false);
+> +		hide_softcursor(vc);
+> +	}
+>  }
+>  
+>  static void set_cursor(struct vc_data *vc)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: ff14dafde15c ("Input: uinput - take event lock when submitting FF request "event"")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102073418.VUHImZ6K-lkp@intel.com/
+Yes, that's a simpler choice, it also covers the 2nd patch because
+putconsxy() calls hide_cursor(). I tried exactly that at first, however
+it breaks a single case: redraw_screen() changes vc_display_fg before it
+calls hide_cursor(old_vc). The old console already counts as hidden and
+its soft cursor will stay in the text.
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/input/misc/uinput.c:81:1-20: uinput_dev_event() asserts &dev->event_lock is held but lacks __must_hold(&dev->event_lock) or __must_hold_shared(&dev->event_lock)
+Here's what the LLM says:
+How it shows with your diff: soft cursor on, and a VT_PROCESS program that
+prints before VT_RELDISP. Afterwards the highlighted cell stays on the old
+console, and its character overwrites one on the new console. Mainline
+handles this case correctly.
 
-vim +81 drivers/input/misc/uinput.c
+Hiding the old cursor before the switch fixes it. Diff below.
 
-    74	
-    75	static int uinput_dev_event(struct input_dev *dev,
-    76				    unsigned int type, unsigned int code, int value)
-    77	{
-    78		struct uinput_device	*udev = input_get_drvdata(dev);
-    79		struct timespec64	ts;
-    80	
-  > 81		lockdep_assert_held(&dev->event_lock);
-    82	
-    83		ktime_get_ts64(&ts);
-    84	
-    85		udev->buff[udev->head] = (struct input_event) {
-    86			.input_event_sec = ts.tv_sec,
-    87			.input_event_usec = ts.tv_nsec / NSEC_PER_USEC,
-    88			.type = type,
-    89			.code = code,
-    90			.value = value,
-    91		};
-    92	
-    93		udev->head = (udev->head + 1) % UINPUT_BUFFER_SIZE;
-    94	
-    95		wake_up_interruptible(&udev->waitq);
-    96	
-    97		return 0;
-    98	}
-    99	
+What was tested: in QEMU only, font change, /dev/vcsa, normal switch and
+VT_PROCESS switch. The LLM wrote the tests and helped with the analysis
+and this diff.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Would you be fine with the moved call, as a single v2 patch?
+If so, I'll add you to the Suggested-by.
+
+diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
+index e949c84..1bc100c 100644
+--- a/drivers/tty/vt/vt.c
++++ b/drivers/tty/vt/vt.c
+@@ -997,8 +997,10 @@ static void hide_cursor(struct vc_data *vc)
+ 	if (vc_is_sel(vc))
+ 		clear_selection();
+ 
+-	vc->vc_sw->con_cursor(vc, false);
+-	hide_softcursor(vc);
++	if (con_is_visible(vc)) {
++		vc->vc_sw->con_cursor(vc, false);
++		hide_softcursor(vc);
++	}
+ }
+ 
+ static void set_cursor(struct vc_data *vc)
+@@ -1089,9 +1091,10 @@ void redraw_screen(struct vc_data *vc, int is_switch)
+ 			return;
+ 		if (!con_is_visible(vc))
+ 			redraw = 1;
++		/* hide_cursor() skips a console that is no longer visible. */
++		hide_cursor(old_vc);
+ 		*vc->vc_display_fg = vc;
+ 		fg_console = vc->vc_num;
+-		hide_cursor(old_vc);
+ 		if (!con_is_visible(old_vc)) {
+ 			save_screen(old_vc);
+ 			set_origin(old_vc);
