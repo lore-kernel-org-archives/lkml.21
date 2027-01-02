@@ -1,78 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798852006;
-	b=NpbOSIWNda1iluToVJ7e2IpMc3Ldrp5jW1MObECm2R4xNp6PdJ3EIkWd+37Ti/tfaKF3
-	 LqgpJYW36IoNDbEGX84DXamuL6x/T47Oz22oMmVRYhjq99UjnWWkm4YrsG7R29qw/Zp//
-	 VDhoJOxZAHpCIpe41CcgWI9rxTD/qHeyzVNl68mbZP59KmsI1ZPLyB22MMTYnt3gFRAGN
-	 yho5THFm+saA6QTrwSRJJn2h3o5F9bmMfVBcCx0YzzqTlkjRP1dV/DtYyGeo4PJ7/Wr06
-	 F57R+H/os3W4UD+NNWCK1fGEoXfrci8qCCbJrUj2n4ag8rmsGBz/hO6MBo8Bg82Xafg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798852006;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QDpeZMwKa45q/5p5B3p+LP4IKjQ42sYRNUUzDzvGXwc=;
-	b=ABxZbAt75oVgYIWXs0FTuPcL21uqu1bv0AyVa9tSuQKQwOFJ0Ao18JIWONeHq27JStv5
-	 oS87BGR8iHcSInw4PcGNkexkjmfP1Ne6ejA4BmYq+8yVqNPDj98OQ6dOYXEV/9QoGQ3r4
-	 e/ccOk7lBBYTNXvbaCLKAWPSkAa0wnTNaOqnhRGobPsU1XZdLVdMd59xU4uT79UA+anKI
-	 G5GkoGGebe2RVoqoBSXuQHJdkrfvNkfN46d7jYvPXET0EBqEqtNynLIQr1gYZt5Hs3HkV
-	 3Mfa9pgB45cEARAevzcZg/WhmU2QgNcATCkuBMxX8loClFZ8HpRAQsPhqB3AblPrtfQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkhBX6er;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 092C8606A31F;
-	Sat,  2 Jan 2027 01:06:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkhBX6er
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798852005;
-	b=J08IA+XmkFL/2KjXCsnvaS6tP8bQ/yxwPdveN6PDPBI9nWuKIazrqxG1qUp8zIwfY5I2
-	 2EIC8f/pVgxKkZg8Mt7at7JeI3AMxfpM3zVsAlUEBVcd3lg4W+asToXtMfRTzKIsNzmgw
-	 51wt6H1MV9Hkt/cqnrg5yOwgSxMiAYM9pUjYBIt7sm/Qon8YJGb6xHTjFGE+T4dFbzmdb
-	 05YawSJzbUKnw5rnrpAmOmFjLb3W6ro3BoVgKYqB8qXH4jzW09O0ExyZHPQi3HUkd3fLu
-	 OylmzBrKCG8h6VxGU2o5lW/Y8GMcCnA2rKuxca8T7r4aB/EzngiGgXxfIM+FlwzmhhQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798852005;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QDpeZMwKa45q/5p5B3p+LP4IKjQ42sYRNUUzDzvGXwc=;
-	b=fgonIzGJr1yceNR7p11XfImHEypzc0zvWdjBnN8miZPpvjEpYclywPaS4N7eLcpdjlie
-	 rPWVkKgAdv7c+bFwriBKH4dbQBdQ1SsYuYHA9r9YmfUpe4zhxrvDN6Og2nieGxG03wBHr
-	 HMP4CcAygF67fyK1IogDSDCvj6ASVzMDI6BcAPNEolP1du+SKtp52RG3ZlTlzfTR/aZdy
-	 u4U+QYRRO0Thgy5VI1NYDuPRVTygVDgHAlwsbsnxUm/WxUBwkV+RAYk6l1pdVeSRut3Fh
-	 4y8UpoHkqo9f9KXU6TpmsRJzdGBvxyoZrW4R8KfgMzOSeHnExP8CJVqrgFlHyKixlSQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798852248;
+	b=EJUaXOCcNcd8YYWzOACFAawpuewFgFVFEzEyA4qXDsDVfPbq2QTOMbzLWArR5CINCIpN
+	 g3sqZkSWpd5xw0v4s77faddn+sqehrCJZKfGxMbrmOVDxIzG+Rgn1fIZnMUDKvsjFqqxa
+	 cD213yUV615Vx9SHX0/zU6HoZA6emU/rCwFGqP9FNR0oZc+jHnaO6nUvnt7MeG6+h7/n9
+	 GcGiKbtlz6679LTTXaHLxRWgyw4vP/gpbes0urBBJ4zNi/qEcbig8lLYGGYnmiGPBgDSe
+	 ukBHq2ymM9TuVTB6oDm5N0r8gmSNaHOSR0L1OhwLZ44xFYuWimXFjcqoJcIsk33ovvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798852248;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FC2JtehnwD7AHs8RA+KFA4b30R6l25Hk7AtJSgqs38o=;
+	b=pIsoEqswbYhig4EFUnZDGd0qcmdcWEf9IBHmYY0C27vtYH35vZ/LQqsxsYdOZyWsTfJV
+	 bEJmAcbihgUV/mAxWwvEhZEojoBcSNpqyfq2vkYATxLLkv0jcn90h0JeTcNovzc2nIsBP
+	 0T+nwPyJi09A5EQtqopsZ/LYf6n0qHhBlrCwhwOTBtqevZvssKdeJcjAuf0kynT08zXOO
+	 5/s+H0q+jXtT4dnk1jKJ+j0x8rDF1+ZEqTqE9TICp9krWW6k4Ktwf8u4Lde4lQVUAkMsS
+	 lklBmLpeNbjvW3c/2xImVyyiP+U12I6qYbcU2j057cWJD780+YDKET7TNw0aJVySQGA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=furiosa.ai;
+	spf=pass smtp.mailfrom=furiosa.ai;
+	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=bQVSW5Wn;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3A8581F000CA;
-	Sat,  2 Jan 2027 01:06:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798852005;
-	bh=QDpeZMwKa45q/5p5B3p+LP4IKjQ42sYRNUUzDzvGXwc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=MkhBX6erO8YKAzMFY5IXBf1n5PpaGvuLf+MfAvuhg6XKUHvjJosZnx664REmNpzME
-	 D4qwc/fg1u1ncwyLNaYfZ2RyYkGFM+MvNprsFkiZueC9qw4ExiZ5T7GhMwelytlewq
-	 OQciwwDyC04XiVi55f0zML7WY4t2XfDQqrz0plK2h0ylI0kpVzgUFx2SWkDlt/b83E
-	 7FLTnU8BaeXfBexyBQFs/7HoktLiQkvfQWf7RknKIs3eBQNvW1H4wXvKJEH01Q6NAx
-	 WlUvF8DhfHAgWtoIKIL7hYA1ykkT2yPRo1noyxDQ7h0PFMpupu6Q5hovbXiR1MXOyI
-	 NAZFznahsk5jA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7F313593BF;
-	Sat,  2 Jan 2027 01:06:44 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Sat, 02 Jan 2027 02:06:38 +0100
-Subject: [PATCH] ceph: don't decrypt a sync read that found no object
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C4C606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 01:10:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05C4C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=furiosa.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=furiosa.ai
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=bQVSW5Wn
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bed610fb3bso276869a91.2
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 17:10:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=furiosa.ai; s=google; t=1798852247; x=1799457047; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FC2JtehnwD7AHs8RA+KFA4b30R6l25Hk7AtJSgqs38o=;
+        b=bQVSW5WngjxnP2T5DA7wbwESfCWEZcWherDrRhhcMElnrlkT43Ps/QW4pgcGdps3AM
+         PKbRrheidbEL0PuNPCBRdGiUhqDB28ijczg0qsvSr2jBIuPC7wprCepWMGX2MnnmDfgJ
+         ved4/wFGgKHp6aZBFg0SvtBA6j4dzwfLQhzWY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798852247; x=1799457047;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FC2JtehnwD7AHs8RA+KFA4b30R6l25Hk7AtJSgqs38o=;
+        b=LNuHqPG6sM6r9kLtqNpVh6VUZ41qSpyiRfOORII6v0JQ5yv2uw67VeYU+RAz0lT2p3
+         9Hc/B1pm20+/UKdNxsJwfJD9CEOrY7xoSXMtMtK2e8o5GFYylEcqXAVhWhgNPRI3OWUa
+         F08+h2TFHcuPkWKO9cPQpbnlDKJCL8bDlyijyH4Zrj2XZpKLi93HYwg1vpwLteZDI4Mr
+         b0iURYnnGQDdm65WRxFAT7bnPJU/1mI1lbWQ5nXAqRgycIs1ixdlmIEQppmXoDaPQ2I2
+         7LA/7v2FuNgmrV7LSjE5Ml3JAFQCPTtsYQREt6FMz7a9v04MH+fOo4cQkNmIntltaWEW
+         3aCg==
+X-Forwarded-Encrypted: i=1; AL+hErFsKPiftcloIHIR3wgD3VZ1KriKu/wwVgpFM6848DwRP+Xwn15xh6EH97i5fnpEXr5U2zbranA3KmNsudw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEecQM4yxPZsE9S1FNStxH6RwVM04zluGwhdGUTO/lBsTe6822O
+	likNYigohOeKw76HZlrh6wWk1uxvoL2CzBO0A5KKdTuNx2kxd3jy3Kv9/nm/jtItdM4=
+X-Gm-Gg: AZFdTZdQyCSi14TwgoEYL2W3B9828w11NmbRggx+LDC5Cu8sNmlD3dLKBlyppftwADO
+	LBjCokF7lSNFwWl5HZAF4qj922RH5ZTjoGYeAdD290isSZzk0OhD4uc9kcVakLay6IGddPBJef5
+	Do/hKA91IfHdGiMDnjh+xJm+wf8LuwuTLPwIknf69WEigKqR4e+R2P87LkfmSi11+JjNhSH0Y2w
+	GeZyztcjHyCBKetT3qyDAjnij9THBaA1Zho3V2msPCuVasT0MYKVzi3PpJLRd+/9qX8TEWBlGko
+	0QM+4TFOEh7h3GiJfRQlBpMoNtZJrk0UV0/5gAG9/fhGhuaRudFYr5LS/AnmK5kpa4zQtQ0RXb+
+	kCLoFwgwF0X8t7n18zLEiBRtgMi7nK0z+1KiDMBu+nfdcFe9dQFQo0+6aAiKDlUVUqxmUT51SN4
+	cHvjlSTdl5C/JF+s+a5p0i7QKsYL3QorC/M+phMA4dWm3Xz9//LE6B/9nh1D7uzFevjfpWRVUWA
+	57vv++bsp6H107D8oNFaV8cHlglU6lY8jTfP1eIO8DXT2smB3ODIkXZme1sqEjQn04y8vbeDvCf
+	6PHMUT1jR9MoeXyP9YxhWIFfPP4ngz/XIPUOmX9h3G32GidDbpJp7oXxd1gdhdnhpTuWzLL12ru
+	g+gc+i4TI+WOZaB0aYDAbs/O5ZbFu6z6pfQ==
+X-Received: by 2002:a17:90b:380c:b0:3bb:c759:200b with SMTP id 98e67ed59e1d1-3bbc7592293mr30114293a91.13.1798852247314;
+        Fri, 01 Jan 2027 17:10:47 -0800 (PST)
+Received: from rock-5b-plus ([61.83.209.48])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc919094a3sm29220274a91.2.2027.01.01.17.10.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 17:10:46 -0800 (PST)
+From: Sidong Yang <sidong.yang@furiosa.ai>
+To: Utsav Balar <utsavbalar1231@gmail.com>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	Robert Foss <rfoss@kernel.org>,
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	Gyeyoung Baek <gye976@gmail.com>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] accel/rocket: Fix the removal of the NPU cores
+Date: Sat,  2 Jan 2027 10:10:31 +0900
+Message-ID: <20270102011031.594107-1-sidong.yang@furiosa.ai>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20270101152618.1e69f08d28578c16@lapis-mainline>
+References: <20270101152618.1e69f08d28578c16@lapis-mainline>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,105 +106,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-ceph-fscrypt-sync-read-enoent-v1-1-652d87bf2c8f@clyso.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBAF0KuQWTtJ26RivIpxUYaP1EVpOpVIC
- He36vJt3k6KEqF07XYqWKPGJTXYU0cyh/QAx7GZnHG9scaxIM88qZQtV9YtCReEkZEWpMre4zJ
- 4K33wZ2pHLpji+/ff7n/ra3hC6jel4/gAMHr7F4EAAAA=
-X-Change-ID: 20270102-ceph-fscrypt-sync-read-enoent-55e8b51c7a56
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798852002; l=3098;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=cFPgT2a5IOvlLWmSaOy9aiXuxGwwuirod5WaViPBog0=;
- b=9oyBBpbdmJJ5okpe5gk9kdixaNfhI/EyW4cRaRkZruLmiyQ/xaCu1AeiRgBN4kX5pN680n/5+
- kg1SqQNvOPjAheETme8uc4lq58jQozjaW5TdFDtuJuFQKAq6B/Vma38
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+On Fri, Jan 01, 2027 at 08:56:24PM +0530, Utsav Balar wrote:
+> I have no RK3588.
 
-__ceph_sync_read() of an encrypted inode allocates the extent map of the
-sparse read with kmalloc() and sets sparse_ext_cnt to the number of
-entries allocated; the reply then fills in both.  If the object does not
-exist, the OSD returns -ENOENT and no map.  The error is turned into a
-read of 0 bytes, but the pages still go to
-ceph_fscrypt_decrypt_extents(), with the uninitialised map.
+Tested on a ROCK 5B+ (RK3588, three cores), backported to 7.2, without
+KASAN or lockdep: module reload, unbind and bind of all cores one by one
+and all at once, unbind against rmmod, and failed and deferred probes.
+No warning, and inference is correct afterwards. With a test-only print,
+the devres of every core were released before the array each time.
 
-With init_on_alloc the entry is zero and nothing happens.  Without it the
-offset and length are whatever was in the slab: mostly the read fails
-with -EIO ("bad encrypted sparse extent"), and if both look aligned,
-pages far outside of the page array are decrypted:
+For the series:
 
-  Oops: general protection fault, probably for non-canonical address
-  RIP: 0010:aes_xts_decrypt_aesni_avx+0x71/0x380
-   fscrypt_decrypt_block_inplace+0x38/0x50
-   ceph_fscrypt_decrypt_pages+0x8d/0xe0 [ceph]
-   ceph_fscrypt_decrypt_extents+0x179/0x2a0 [ceph]
-   __ceph_sync_read+0x764/0x930 [ceph]
-   fill_fscrypt_truncate.constprop.0+0x20a/0x540 [ceph]
-   __ceph_setattr+0x4bb/0x1130 [ceph]
+Reviewed-by: Sidong Yang <sidong.yang@furiosa.ai>
+Tested-by: Sidong Yang <sidong.yang@furiosa.ai> # RK3588, ROCK 5B+
 
-The decryption used to be skipped unless ret > 0.  The commit below
-dropped that check when it made errors bail out earlier, but a missing
-object gets here with ret == 0.  Only decrypt if there is data, as before.
-
-Tested on testing with a script that, in a directory of a
-test_dummy_encryption mount, truncates a sparse file to a size within a
-hole and then reads that hole and the data before it with sync reads,
-while a second mount has the file open for writing.  One run of 25 s each,
-init_on_alloc=0:
-
-                       without this patch       with it
-  release kernel
-    truncates failed   5094 of 5094 (EIO)       0 of 2256
-    reads failed       10188 of 20376 (EIO)     0 of 9024
-  KASAN kernel         use-after-free in        0 of 141 truncates,
-                       decrypt_pages(), Oops    0 of 564 reads failed
-
-fsx in such a directory fails with -EIO in a truncate without this patch
-and completes its 3000 operations with it.
-
-Fixes: 9abee475803f ("ceph: improve error handling and short/overflow-read logic in __ceph_sync_read()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
-A sync read of an encrypted file decrypts with an uninitialised extent map
-if the object does not exist.  That mostly fails with -EIO, and sometimes
-crashes the kernel.
----
- fs/ceph/file.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index 09993acee60a..1e26f2422c58 100644
---- a/fs/ceph/file.c
-+++ b/fs/ceph/file.c
-@@ -1289,7 +1289,8 @@ ssize_t __ceph_sync_read(struct inode *inode, loff_t *ki_pos,
- 			break;
- 		}
- 
--		if (IS_ENCRYPTED(inode)) {
-+		/* on -ENOENT the extent map was never filled in */
-+		if (IS_ENCRYPTED(inode) && ret > 0) {
- 			int fret;
- 
- 			fret = ceph_fscrypt_decrypt_extents(inode, pages,
-
----
-base-commit: 5f079b892c317c89c2dbc0d0135e55b33d11a9dc
-change-id: 20270102-ceph-fscrypt-sync-read-enoent-55e8b51c7a56
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
-
-
+Thanks,
+Sidong
