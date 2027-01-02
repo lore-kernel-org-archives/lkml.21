@@ -1,98 +1,95 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894690;
-	b=tSyjhCc1BFIPgxImOqF1eD7IMfcjhFiDqYhLTcervHewBkEWJjhABV7qImbQeZd9aZI9
-	 TORMDU2oqdmbrf0X8ILHuF5HW4OMFNpGISfBysnXwmzRqTY5wTenS6OfaXdq0Aj86UO6w
-	 qpAr5omWcSfnTTy/Q8LRQO3w+QW3O5nTg6xSmBXJgKhwGXK3iP5oG03IeNBqa1FnHBIah
-	 Urmft1Nq3u4lZg0xN2UntkLztlQlTr4lTKOsBwUwRrA9Q+iJajg9TMctN6PuS9UY4RDb8
-	 QAYqVK3+bvzwYuYJOQKyynIZCrzbOUdnGahGn8Jc9OZS5aBpQxwx3HATvgwss+6gfoA==
+	t=1798894865;
+	b=cAoJGrXieaHd+xwZo2rnMe8ZWM17Mt3MYkZgj9JUiEO9O7HVtmjv4Mfe1tqU2Nv1qtqm
+	 WsjQy2S3Ttc1AJnbFOE4WUV6BVSPfEG9yRBamz+9mQOqz+1CSEqykvYwtvibxoY2CxPcK
+	 qEdAGh0v7fdVHzkP20nFG7HcNShj7jA4Q18E+f4p6pwlDL/viC/NCFvB2phyN0Zwuwqz2
+	 5bidHNhXwx4xWG67MMOPEzQ1Hu1kPdX/eLRIRZx3+dIjoN5enr3XIpm/WB0L6i9uajV7T
+	 X4Ff+Yg+S3aluXULrdEqPMCGbX/oa6MvLE3HCc77PfpODmH7xR9+lkXJ8MVhUCAJU9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894865;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=JLnwSpb59+66tWylQcCQCwD4Vaq7G+O6p3khJPqZoF4=;
-	b=voFe/m/XHimy7lySvt+W+gBHGuQ7aGJT+DGwHoUKxggdGJbWceZbd4iziog5X1emMKFw
-	 3+hXiIW9uvHO2Jct3NYYQrcFKTgD41d6TF3c0JiJaIHKAcBW1c8Na/mD1jy/uzAoP0D++
-	 hR59GQJU8MNrdSXqJArX45kQVV3b6fXgEmtHmi7VyuD2dj4yJGUPqm4S2wMM1dwAsVsMS
-	 YMtGHplfwBJczCOGr5UdZ1Sb9Fo6qRGKWYSq977tBRlqzwYSd90wZvUDhcDsacjV2Pu/w
-	 3qIu1b25XMy7oUpDdsUMwmOqdINfx2duQ0UiD8ZqghTqoOFBKsv+P9agxxLV7jRxIUw==
+	bh=1Fbtf/JnmZpS6C/bCa7KqpVRvEFd/eFqYsO89Q1gwVQ=;
+	b=sk+Nksi0F4+I2HsVVeah+EgIR3elaPtlmIsD2SzsqbsT7i1DleOVIXB/mwwQyk0Y7/PX
+	 cFtoouhkEF3k0T4oyMkETT17Qgssj6avMQBVBw5UkOHpIWh+a1qPXBM5ERb8lkKxka58I
+	 5Of3VgIFWZb3cPlBZkZ2SzF4FmOwmNhIAfaH4cdEHl3/RemuLarA5jh+2m+Qv7UL6aFVj
+	 3g5wPt2sPAdh6/zBtcBwDup410F9PsjYBV9rDroppL/Aca8pZzvcFIBhl5MZ0SkZywUiP
+	 dcUdtkdxy/m/ziBjU6X6pEhSrTWcSv6xJBCzWmrBZ0Zm6yMHGn7k+6Emm4LiLWDDu1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tg7vaW14;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cj6vs4ex;
 	arc=none smtp.remote-ip=74.125.82.170
 Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B5F606A683
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 12:58:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20B5F606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2CF4606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 13:01:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2CF4606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tg7vaW14
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38ab327ff1bso5885087eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 04:58:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cj6vs4ex
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38abd922fc3so15041895eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 05:01:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798894689; x=1799499489; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798894864; x=1799499664; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JLnwSpb59+66tWylQcCQCwD4Vaq7G+O6p3khJPqZoF4=;
-        b=tg7vaW1454pljf8PG5Pwr7LQkXdJGTzA0iEejKZ5Ho++mtDNqTbzSCyXikac3AJsRP
-         pFfwhEUFOfSSivsueMP3umSkRUvcxyX0X75YUDv+BDjtHuvSaGQ9XfjMPWk2TGI0onIC
-         NHWoyGzWFUJEJ4Rug1MC2Q1d2vB9a8JdlCcfc0VABzIOXm8JJ8G5nxdQCQVGL5KtM+br
-         bRik89jgED44bhxzTm8z+PTIGfiT3qT5Q9aSNzyXBgv2og39nU1Twbt9CeVD8orZFUx8
-         sXM8v2mtpD6bjG01Slt86wpF5mKMHeHIZn65XMf07mo0h3T1tdLYwwMiJTwc4ET72+4O
-         rtmw==
+        bh=1Fbtf/JnmZpS6C/bCa7KqpVRvEFd/eFqYsO89Q1gwVQ=;
+        b=cj6vs4exrlvblHYvBVObNaOM8T6KnKeElZtjgQkqBh+GDOZb2UzZmQQUI4v8tM2AIJ
+         0ww5PvAXSfmybpkzSM0shnebYHpbL2ENakYs+4vr1xaIEx5x6T6iPdaa669sTkMv7a/C
+         Cd6TVsV0llXhyy8nvGsw10XHP4cilHIkEAMRgtwHYcFp83ARJjnJiR6nlbU/HEm0WUgq
+         2UzQqmBiP8r5xwHAruB+GfdVsHMX73pPsp3TGgv/siWha4UBCnxv6d5BT+T3QpIu0aBU
+         TUqEq6gZyYQiJYGXQc2mPqauCHvGy5DBE5/AR8AZCrtBdWzoHzcBbGH+0DNU0porOkM/
+         GRvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798894689; x=1799499489;
+        d=1e100.net; s=20260707; t=1798894864; x=1799499664;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JLnwSpb59+66tWylQcCQCwD4Vaq7G+O6p3khJPqZoF4=;
-        b=xK6utmmKa+z3fQK8XsBbpkTLk8rEP8aNQ5268Fe5eqtoYgZbqJmsuKmZBSpVPI7qwo
-         pBswTmXhxTrtx6QlpjsHd1YscZrUYzp6G2H6Ok9QxrFGnz9yMpNsyKgYjiug/Xewaky4
-         oEt5Ke7b/k+cIp8jGGALhPyfY82444aue90MMFrObeafdmq2UY2Mh6cMGbPAksOCnZxY
-         OXtijj4OD4Phtl76IvNPzJ8gH30RXVFJZ4QcaV/WGLC+Diu/JBZulbeBCF7D4krne4tB
-         hi1DBu9IEs8DCc5RPGWEuG0R2MgSSCxPAfubWi3a/iyi0eooEawH4AO+tysgcX5GREi8
-         H2bw==
-X-Forwarded-Encrypted: i=1; AL+hErFGqQKSS5yy6U4FRMf17Li6A80NX6ZbnRH0J5cvQrmgLtiNUUAS9ppm6VflTMvL9LeqvDJFgveB/TEYC7s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZsbrcDyme3XNmOyP8rdCR8PjmNStssTHt6iDZtjBd3zxMu2Or
-	ionZzxb4WOPby0UtN6yftkmWsGGTfFZdrDqfTm3OpSVO09kgy+7WoUAc
-X-Gm-Gg: AZFdTZdao2TJfny/iPrJ4e9ILLPCR/fjxyxf/JK6K5OlTuU+LlWXBRQJX7OX1kjrIzM
-	6eISsfb7FjewjYT25+JNQ1u4jIaO12UyKLDt5AHNOQKy3Y1fFlk1yW1SyVSab4TDDa9y/cXGCto
-	acVF5xEL8bpm7xbYaCw53zf9N0lB/5+lu91rp6Sb6xSuXoKH3GuSSjCYu2pXMqQ7lJRlnQz9rVf
-	6iu93Uujb6fmUC/XaN0KbvujpKSyb0AMfTZsseulalQFeFUgWfpadsGqyziSbU49a/RVu+2Us8p
-	8LXE7XnPkpvqv0KbERErWkxx+w29fYk5QLfAOuxoQEShtJK8Bxhd2pesr7xrddrLhdcjbUmR6RC
-	IiMLqlvYrpB9n4JRgN68ii854niIjgeaojoCSAaNQh1DRhMj7bVsbGfZSRlkaVSUAKvv3hoAvCb
-	mHBJOiHJHLC9wjwaPbAwnjK46Yd/pm0N+OB85A9XHtwmSAtkqb8Vmu84klbszFN4Fi8bVFDa6KH
-	jNW9rxbBdpkERG3h3RCUV1WzZey4SHfidcrxsjh8Fao74UmYxI5fLgjzNbC0RyoGpvJyzLPNBsN
-	2LG+59KjrETUP8Hfx1yFauXIXATyLDpZnLE7nEMcvcYVgb3vy0IoxN9Arecf2++I82oLOakxvOy
-	uzYDFA7xPDiuhfkZOz3bExBHyUbWiLkf45imX/g==
-X-Received: by 2002:a05:7301:d185:b0:38d:e85:e413 with SMTP id 5a478bee46e88-38d0e85e6bamr36704175eec.3.1798894689110;
-        Sat, 02 Jan 2027 04:58:09 -0800 (PST)
+        bh=1Fbtf/JnmZpS6C/bCa7KqpVRvEFd/eFqYsO89Q1gwVQ=;
+        b=DpOwvGlYgRYAthmb7bYjlHvHF77HB4GPtsWZWXw74ygJWERtyXf6VXcRXdWL9aKRym
+         2XCI4UGcSwE6Cn9roQKFiJzfqFMSizawmVWQuIPrj+lNtWc76Nx/Vz2bUShNGrwooDfn
+         DKap9Qr2tkpno5am12vOUoxncCdasw1CvtHJJzPPIXK66BcsICnBgSkonOiogNlBT4DG
+         8Ek2/0U9YjUJB0CVWd2N/RhTTrKGL9DiJR96nAHbw3ds89oYhRk5Pww5OpY/1cqJNznz
+         Fqyjtx6JkfdH71lRLmeHX3sagpo6eYFVfjUoal3gxcZvL7HoZDhAO4XGiYQd/5IVkZeC
+         J5TQ==
+X-Forwarded-Encrypted: i=1; AL+hErHnaRNzcmTBQZQFR70mvswIzqd2l4ih3br/02DnVCoi1Eg8kf5GMhGh6Z/UAv14KzJbml504EgBX6v9Mg8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnX4Sq8Bg1b/f5CCLt4gLsVJxQmBySIcqIr+cInlj7W6w8CxfY
+	SJPltgPIGah0VPRzQnFaVzUr7NEBrONVa7DHUT1/sXX6rYE7PEasuTgH
+X-Gm-Gg: AZFdTZdO6n/zApHgNBb6XhzxOY+Q3j1yPXtubzAeQnm/JGAngJYllBGMYufoiB6ZQIh
+	voy5aMobSuseLvcGz9zcqLgyvIQ4Pyp/Ixlv4YNY43OpNFlma8RMBH5iDJ1ivCfuQ0Q6AlpPTw3
+	zPjmYnx0zpTtd62esvd3MCh1xOio5PtLuvm3KveRParot7vCufvS9eJpJ4wn46sS4ZUTWxek39m
+	3aW4nwCoCvsENXbjaxgCcAfih9kBsUnOvKsPLB7SnPItlQ1llnrtcfi9umTxfGXe6Xi1oZHoAT7
+	QfaOh69DBW2l62Vm5t6Zkoal5uROE+7ph+i6LO7nSzcUAq7NXmAE9G61bzOrLcSRHC2wnAoYRoD
+	PsSpStYRD3qzpPdo1mu5J0MYLPLuVzZ025QGOsUjdzIILxJz5nPUJ4VDQnEAf5WcE1jI1yLbUmK
+	1BJ1MTQTcU2j8inKji/aL/A1NF7YWPv+5/vLe4Z9f0CnXP1V77DQ0IN+h0uk2sjooM5VCv30y+R
+	GnXzseCzekOdiTMomVMfUt7HSL/ZiBssGElx/4xyolJ7E0rUNLff3Nf5YHm84aaLTUyYIn3li92
+	mGB5dJl/f+KoeI/z4kgpG2EtLLmvZ4P876shZkICnE7yxBTg01gHeQXhpzX2UQeeVaZDCrdMooP
+	j/VEwaCvnJUMEU0xz
+X-Received: by 2002:a05:693c:23c9:b0:38d:74:dba3 with SMTP id 5a478bee46e88-38d0074dde9mr52102551eec.14.1798894863755;
+        Sat, 02 Jan 2027 05:01:03 -0800 (PST)
 Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm84210694eec.7.2027.01.02.04.58.04
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm92602035eec.8.2027.01.02.05.01.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 04:58:08 -0800 (PST)
+        Sat, 02 Jan 2027 05:01:03 -0800 (PST)
 From: Utsav Balar <utsavbalar1231@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>,
-	Quentin Schulz <quentin.schulz@cherry.de>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Doug Anderson <dianders@chromium.org>,
-	linux-i2c@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-pm@vger.kernel.org,
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Matthias Kaehlcke <mka@chromium.org>
+Cc: Javier Carrasco <javier.carrasco.cruz@gmail.com>,
+	James Clark <jjc@jclark.com>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-usb@vger.kernel.org,
+	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] i2c: rk3x: Keep the interrupt enabled during system sleep
-Date: Sat,  2 Jan 2027 18:28:01 +0530
-Message-ID: <20270102125753.d41d7510c9c494d1@lapis-mainline>
+Subject: [PATCH] usb: misc: onboard_usb_dev: Do not use the driver data of the USB device
+Date: Sat,  2 Jan 2027 18:30:57 +0530
+Message-ID: <20270102130049.1fdac24fed350561@lapis-mainline>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,98 +101,185 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On resume, genpd powers domains on in the noirq phase, when the interrupt
-of this controller is still masked. If the supply of a domain is a
-regulator on I2C, the transfer that reads its state times out after one
-second, and the domain stays off. 16 RK3588 and RK3582 boards in the tree,
-the ROCK 5B for example, have the supply of the NPU domain on I2C and do
-not keep it always on.
+onboard_usb_dev binds to the XMOS XVF3500 voice processor as a USB device
+and stores its struct onboard_dev as the driver data of the usb_device.
+snd-usb-audio binds to the audio interfaces of the same chip, and
+usb_audio_probe() stores its struct snd_usb_audio in the driver data of
+the usb_device as well. Whoever probes last overwrites the pointer of the
+other driver, which then uses it as its own type.
 
-On a PamirAI Lapis One (RK3576) with the NPU idle, the log shows:
+At boot, snd-usb-audio is usually loaded after the chip was found, so it
+probes last. When the chip disconnects, snd-usb-audio frees its structure,
+then onboard_dev_usbdev_disconnect() reads the freed memory and crashes:
 
-  vdd_npu_s0: is_enabled() failed: -ETIMEDOUT
-  rockchip-pm-domain [...]: error -ETIMEDOUT: Failed to enable supply
-  rockchip-pm-domain [...]: failed to get chain status 'nputop', target_on=1, val=0
+  BUG: KASAN: slab-use-after-free in onboard_dev_usbdev_disconnect+0x2ec/0x3a0 [onboard_usb_dev]
+  Unable to handle kernel paging request at virtual address dfff800000000006
+  pc : sysfs_remove_link+0x30/0xb8
+  lr : onboard_dev_usbdev_disconnect+0x104/0x3a0 [onboard_usb_dev]
 
-The power domain driver then waits about 40 seconds for each of the three
-NPU domains. With next-20261229, 6 seconds of sleep and the resume took 130
-to 137 seconds in three cycles of s2idle and three of deep sleep. With this
-change each cycle took 10 seconds or less, without an error.
+If snd-usb-audio is already loaded when the chip connects, its interfaces
+are probed first, because usb_probe_device() calls the generic driver
+before onboard_dev_usbdev_probe(). Then snd_usb_ctl_msg_quirk() takes the
+mutex in struct onboard_dev for the quirk_flags of the sound device. With
+lock debugging, the offset is behind the end of struct onboard_dev, and
+KASAN reports that too.
 
-Request the interrupt with IRQF_NO_SUSPEND, as i2c-imx, i2c-omap,
-i2c-tegra and others do. Also restore the clock dividers in the noirq
-phase, since deep sleep can lose them.
+snd-usb-audio uses this pointer for every USB audio device, so change
+onboard_usb_dev. Keep the struct onboard_dev in the usbdev_node that the
+driver allocates for each USB device, and remove that node with a devm
+action instead of the disconnect callback. The action runs before
+device_release_driver() returns, which onboard_dev_remove() depends on.
 
-The same flag was turned down in 2016, because a client should not start
-transfers that late [1]. Here the caller is genpd, which works in this
-phase by design. Jakob Unterwurzacher reported the problem for the RK3588
-Tiger in October [2].
-
-Link: https://lore.kernel.org/all/1737869.ycGphUXI8X@phil/ [1]
-Link: https://lore.kernel.org/all/20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de/ [2]
+Fixes: ef83531c8e4a ("usb: misc: onboard_dev: add support for XMOS XVF3500")
+Cc: stable@vger.kernel.org
 Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
 ---
-The test kernel had a few more patches, for the NPU and the USB PHY of the
-board. They were the same in both runs.
+Tested on a PamirAI Lapis One (RK3576) with next-20261229 and KASAN. The
+board has an XMOS XU316, which is another audio device from XMOS. I added
+its ID to the table of this driver for the test. No board in the tree uses
+the XVF3500.
 
-Jakob, in your RK3588 Tiger series you kept the GPU and NPU supplies always
-on, because their regulators cannot be reached in the noirq phase. This is
-the I2C half of that. Regulators on SPI need the same in spi-rockchip,
-which I cannot test. Could you try this patch on the Tiger without
-regulator-always-on for the NPU supply?
+The report above is from there, the first disconnect crashed the kernel
+in two of two tries. With this patch the device came back 20 of 20 times
+with working sound, ten times in each order, and unbinding and binding the
+driver ten times gave no report.
 
-The 40 seconds per domain are a bug of their own in the power domain
-driver. I sent a fix for that today:
-https://lore.kernel.org/all/20270102121714.3e60f76134b803b2@lapis-mainline/
+The report for the second order comes from QEMU with lock debugging, a
+gadget that has the ID of the XVF3500 and the same kernel version. There,
+too, ten disconnects in each order are clean with this patch.
 
- drivers/i2c/busses/i2c-rk3x.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+This conflicts with James Clark's "don't defer probing after the device
+is configured" (v5) in onboard_dev_usbdev_probe(). I can rebase if that
+goes in first.
 
-diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
-index 6eeab2aa2fb8..d0b9faa70b8d 100644
---- a/drivers/i2c/busses/i2c-rk3x.c
-+++ b/drivers/i2c/busses/i2c-rk3x.c
-@@ -1144,7 +1144,7 @@ static int rk3x_i2c_xfer_polling(struct i2c_adapter *adap,
- 	return rk3x_i2c_xfer_common(adap, msgs, num, true);
- }
+ drivers/usb/misc/onboard_usb_dev.c | 67 ++++++++++++------------------
+ 1 file changed, 26 insertions(+), 41 deletions(-)
+
+diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
+index e264dd2c184b..9cb44ae66596 100644
+--- a/drivers/usb/misc/onboard_usb_dev.c
++++ b/drivers/usb/misc/onboard_usb_dev.c
+@@ -51,6 +51,7 @@ static DECLARE_WORK(attach_usb_driver_work, onboard_dev_attach_usb_driver);
  
--static __maybe_unused int rk3x_i2c_resume(struct device *dev)
-+static int rk3x_i2c_resume(struct device *dev)
- {
- 	struct rk3x_i2c *i2c = dev_get_drvdata(dev);
- 
-@@ -1311,8 +1311,9 @@ static int rk3x_i2c_probe(struct platform_device *pdev)
- 	if (irq < 0)
- 		return irq;
- 
-+	/* See rk3x_i2c_pm_ops */
- 	ret = devm_request_irq(&pdev->dev, irq, rk3x_i2c_irq,
--			       0, dev_name(&pdev->dev), i2c);
-+			       IRQF_NO_SUSPEND, dev_name(&pdev->dev), i2c);
- 	if (ret < 0) {
- 		dev_err(&pdev->dev, "cannot request IRQ\n");
- 		return ret;
-@@ -1393,7 +1394,10 @@ static void rk3x_i2c_remove(struct platform_device *pdev)
- 	clk_unprepare(i2c->clk);
- }
- 
--static SIMPLE_DEV_PM_OPS(rk3x_i2c_pm_ops, NULL, rk3x_i2c_resume);
-+/* The noirq phase can need regulators on this bus, so restore the timing first. */
-+static const struct dev_pm_ops rk3x_i2c_pm_ops = {
-+	NOIRQ_SYSTEM_SLEEP_PM_OPS(NULL, rk3x_i2c_resume)
-+};
- 
- static struct platform_driver rk3x_i2c_driver = {
- 	.probe   = rk3x_i2c_probe,
-@@ -1401,7 +1405,7 @@ static struct platform_driver rk3x_i2c_driver = {
- 	.driver  = {
- 		.name  = "rk3x-i2c",
- 		.of_match_table = rk3x_i2c_match,
--		.pm = &rk3x_i2c_pm_ops,
-+		.pm = pm_sleep_ptr(&rk3x_i2c_pm_ops),
- 	},
+ struct usbdev_node {
+ 	struct usb_device *udev;
++	struct onboard_dev *onboard_dev;
+ 	struct list_head list;
  };
  
+@@ -188,6 +189,22 @@ static inline void get_udev_link_name(const struct usb_device *udev, char *buf,
+ 	snprintf(buf, size, "usb_dev.%s", dev_name(&udev->dev));
+ }
+ 
++static void onboard_dev_remove_usbdev(void *data)
++{
++	struct usbdev_node *node = data;
++	struct onboard_dev *onboard_dev = node->onboard_dev;
++	char link_name[64];
++
++	get_udev_link_name(node->udev, link_name, sizeof(link_name));
++	sysfs_remove_link(&onboard_dev->dev->kobj, link_name);
++
++	mutex_lock(&onboard_dev->lock);
++	list_del(&node->list);
++	mutex_unlock(&onboard_dev->lock);
++
++	kfree(node);
++}
++
+ static int onboard_dev_add_usbdev(struct onboard_dev *onboard_dev,
+ 				  struct usb_device *udev)
+ {
+@@ -209,6 +226,7 @@ static int onboard_dev_add_usbdev(struct onboard_dev *onboard_dev,
+ 	}
+ 
+ 	node->udev = udev;
++	node->onboard_dev = onboard_dev;
+ 
+ 	list_add(&node->list, &onboard_dev->udev_list);
+ 
+@@ -218,7 +236,12 @@ static int onboard_dev_add_usbdev(struct onboard_dev *onboard_dev,
+ 	WARN_ON(sysfs_create_link(&onboard_dev->dev->kobj, &udev->dev.kobj,
+ 				  link_name));
+ 
+-	return 0;
++	/*
++	 * Do not keep the pointer in the driver data of the USB device:
++	 * snd-usb-audio, which binds to the interfaces, stores its own there.
++	 */
++	return devm_add_action_or_reset(&udev->dev, onboard_dev_remove_usbdev,
++					node);
+ 
+ error:
+ 	mutex_unlock(&onboard_dev->lock);
+@@ -226,28 +249,6 @@ static int onboard_dev_add_usbdev(struct onboard_dev *onboard_dev,
+ 	return err;
+ }
+ 
+-static void onboard_dev_remove_usbdev(struct onboard_dev *onboard_dev,
+-				      const struct usb_device *udev)
+-{
+-	struct usbdev_node *node;
+-	char link_name[64];
+-
+-	get_udev_link_name(udev, link_name, sizeof(link_name));
+-	sysfs_remove_link(&onboard_dev->dev->kobj, link_name);
+-
+-	mutex_lock(&onboard_dev->lock);
+-
+-	list_for_each_entry(node, &onboard_dev->udev_list, list) {
+-		if (node->udev == udev) {
+-			list_del(&node->list);
+-			kfree(node);
+-			break;
+-		}
+-	}
+-
+-	mutex_unlock(&onboard_dev->lock);
+-}
+-
+ static ssize_t always_powered_in_suspend_show(struct device *dev,
+ 					      struct device_attribute *attr,
+ 					      char *buf)
+@@ -644,28 +645,13 @@ static bool onboard_dev_usbdev_match(struct usb_device *udev)
+ 
+ static int onboard_dev_usbdev_probe(struct usb_device *udev)
+ {
+-	struct device *dev = &udev->dev;
+ 	struct onboard_dev *onboard_dev;
+-	int err;
+ 
+-	onboard_dev = _find_onboard_dev(dev);
++	onboard_dev = _find_onboard_dev(&udev->dev);
+ 	if (IS_ERR(onboard_dev))
+ 		return PTR_ERR(onboard_dev);
+ 
+-	dev_set_drvdata(dev, onboard_dev);
+-
+-	err = onboard_dev_add_usbdev(onboard_dev, udev);
+-	if (err)
+-		return err;
+-
+-	return 0;
+-}
+-
+-static void onboard_dev_usbdev_disconnect(struct usb_device *udev)
+-{
+-	struct onboard_dev *onboard_dev = dev_get_drvdata(&udev->dev);
+-
+-	onboard_dev_remove_usbdev(onboard_dev, udev);
++	return onboard_dev_add_usbdev(onboard_dev, udev);
+ }
+ 
+ static const struct usb_device_id onboard_dev_id_table[] = {
+@@ -730,7 +716,6 @@ static struct usb_device_driver onboard_dev_usbdev_driver = {
+ 	.name = "onboard-usb-dev",
+ 	.match = onboard_dev_usbdev_match,
+ 	.probe = onboard_dev_usbdev_probe,
+-	.disconnect = onboard_dev_usbdev_disconnect,
+ 	.generic_subclass = 1,
+ 	.supports_autosuspend =	1,
+ 	.id_table = onboard_dev_id_table,
 -- 
 2.98.0
 
