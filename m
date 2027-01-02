@@ -1,98 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798851940;
-	b=CFtD43NqWimo/Z9v/V+OHxcRWtgDXRc6wYbfb6b3EkjgdM0H0uVDet1Rv0lkdqEEI2LH
-	 l1ovZsRDWl+nJmBXuYdBSLY3vnXJZPsuF5dE816exH+g4a1tclGfoYDfR/SqshJcEmGrN
-	 dLNyI+yhWyMyB8kohSLLkp4A6YkOhz6bN2FgaMwCta6al57YRykWluIY311fhw+7XMAAC
-	 TlRcFIZcRPyy6EPtDOdpN1eyGNjgtuVLtSyHq6sqeUBsixag9mX4cKmHkxXnDci5DlH3L
-	 RpGNM56TbMfxtpSThIlKrNojYqvUJDQVtaBjolhYTxzqXjIqCk8kTsXAaw4AnnSddnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798851940;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9EilvCFTbSztlJD3wieRXPsKfesbzWbGzae+3nE1xEY=;
-	b=UClgkb/wqs31zcJtTrndE73BNPuINWDceg4ij6N3pQEjKZrjfs6bcfvKe4oz12PTKuJ5
-	 LTYAOVfGBooky6u977+yK5x2/d7coHKYUarSqt4pgSTdlVERe9bkkfToh8uUm9Ub6zoiX
-	 sdgy9jCrfreVzSCGP/0a/MGGfWM36XsGHfDn8U9RWiDHCMXK75hTco3G8A1in6be9TmBb
-	 Nz5gqNNq+SZxZCyFYwztiaysfx3XIE+pcW8f2ysRCSSvyLWzp7I0zfOUilLFVEMyUHlQr
-	 DZ20ReX2jkrDkYa+TfDiGWMFF0z4P5uEweQBBzxpMdKnbtKHwRkTmSDzKy+agRw1HUg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVYtwewM;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798852006;
+	b=NpbOSIWNda1iluToVJ7e2IpMc3Ldrp5jW1MObECm2R4xNp6PdJ3EIkWd+37Ti/tfaKF3
+	 LqgpJYW36IoNDbEGX84DXamuL6x/T47Oz22oMmVRYhjq99UjnWWkm4YrsG7R29qw/Zp//
+	 VDhoJOxZAHpCIpe41CcgWI9rxTD/qHeyzVNl68mbZP59KmsI1ZPLyB22MMTYnt3gFRAGN
+	 yho5THFm+saA6QTrwSRJJn2h3o5F9bmMfVBcCx0YzzqTlkjRP1dV/DtYyGeo4PJ7/Wr06
+	 F57R+H/os3W4UD+NNWCK1fGEoXfrci8qCCbJrUj2n4ag8rmsGBz/hO6MBo8Bg82Xafg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798852006;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QDpeZMwKa45q/5p5B3p+LP4IKjQ42sYRNUUzDzvGXwc=;
+	b=ABxZbAt75oVgYIWXs0FTuPcL21uqu1bv0AyVa9tSuQKQwOFJ0Ao18JIWONeHq27JStv5
+	 oS87BGR8iHcSInw4PcGNkexkjmfP1Ne6ejA4BmYq+8yVqNPDj98OQ6dOYXEV/9QoGQ3r4
+	 e/ccOk7lBBYTNXvbaCLKAWPSkAa0wnTNaOqnhRGobPsU1XZdLVdMd59xU4uT79UA+anKI
+	 G5GkoGGebe2RVoqoBSXuQHJdkrfvNkfN46d7jYvPXET0EBqEqtNynLIQr1gYZt5Hs3HkV
+	 3Mfa9pgB45cEARAevzcZg/WhmU2QgNcATCkuBMxX8loClFZ8HpRAQsPhqB3AblPrtfQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkhBX6er;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 092C8606A31F;
+	Sat,  2 Jan 2027 01:06:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkhBX6er
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798852005;
+	b=J08IA+XmkFL/2KjXCsnvaS6tP8bQ/yxwPdveN6PDPBI9nWuKIazrqxG1qUp8zIwfY5I2
+	 2EIC8f/pVgxKkZg8Mt7at7JeI3AMxfpM3zVsAlUEBVcd3lg4W+asToXtMfRTzKIsNzmgw
+	 51wt6H1MV9Hkt/cqnrg5yOwgSxMiAYM9pUjYBIt7sm/Qon8YJGb6xHTjFGE+T4dFbzmdb
+	 05YawSJzbUKnw5rnrpAmOmFjLb3W6ro3BoVgKYqB8qXH4jzW09O0ExyZHPQi3HUkd3fLu
+	 OylmzBrKCG8h6VxGU2o5lW/Y8GMcCnA2rKuxca8T7r4aB/EzngiGgXxfIM+FlwzmhhQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798852005;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QDpeZMwKa45q/5p5B3p+LP4IKjQ42sYRNUUzDzvGXwc=;
+	b=fgonIzGJr1yceNR7p11XfImHEypzc0zvWdjBnN8miZPpvjEpYclywPaS4N7eLcpdjlie
+	 rPWVkKgAdv7c+bFwriBKH4dbQBdQ1SsYuYHA9r9YmfUpe4zhxrvDN6Og2nieGxG03wBHr
+	 HMP4CcAygF67fyK1IogDSDCvj6ASVzMDI6BcAPNEolP1du+SKtp52RG3ZlTlzfTR/aZdy
+	 u4U+QYRRO0Thgy5VI1NYDuPRVTygVDgHAlwsbsnxUm/WxUBwkV+RAYk6l1pdVeSRut3Fh
+	 4y8UpoHkqo9f9KXU6TpmsRJzdGBvxyoZrW4R8KfgMzOSeHnExP8CJVqrgFlHyKixlSQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D619F606A684
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 01:05:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D619F606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVYtwewM
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1c00498b978so5266510c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 17:05:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798851939; x=1799456739; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9EilvCFTbSztlJD3wieRXPsKfesbzWbGzae+3nE1xEY=;
-        b=hVYtwewM1LX9AGh5XXr7ZH60qiY0ahvKbntGtnQiv9IJYMzTwkTFWExNyWb2QQcfRb
-         CBba07qxEVmn/nWlacgWPHlJ2hXyEaszzEfH/3cjksWChIW5G4SWUiMBnktSXxSm0X/3
-         hZqxuxsuwJkgIhduwN6i05x/YyYfI+n4Na4010vDnYKjLsPNjRpHaTgGZJHMB4zFHRyi
-         hZNEAiwfDRFZ5xTpvuHEtUhQ14jYJ0JyXANMO3A+w8liG5RHlwXLqihGryc5vSn8NyhU
-         3dBrFu8sydKN5wzd5Tuak8t0KtitxF7D0tGGvpZlXHQ2GODovwdbDsxX1RUGgKjvnFW9
-         ojPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798851939; x=1799456739;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9EilvCFTbSztlJD3wieRXPsKfesbzWbGzae+3nE1xEY=;
-        b=r7RKsI/7D90PgpmkKz+pDxDhD0STRJtnz2B64eIBuZ64K9VOIPFjc2NoT5r/6moSMH
-         DxTiuZxZJ13r9fKGaUFBFd8KZ0yQ7tdCezVll8Mc2OFI9xjHZbt4U3NS724iJORfaxT2
-         JReUzizB449x7YfMuZNdQv1yEeGj0KZs99gbvjUfTaMxR7BXO3AFbt5Np5qITvysu/Ch
-         ySbckBVydsBnXLKPdPTUsf0pWQAQtZfcGwIJPyGoajLRiNMRUIaJTojqildZLbf85tPP
-         gaccbdKwIS44AT4wyb35fViv/oZGRGBs4QiCsG50cOJcbdoqRvwq2dt1FX0KTLRdTlzd
-         Yplg==
-X-Forwarded-Encrypted: i=1; AL+hErFFKezvX2OnJNMyQtHcYkS65kvJQ02hqW0NtVPm7HLLsAYqskIsuFDhhoApDyG00FDSB4LSwbOmLAlI2lA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGcKfiHyYdtMF37KJlVzWl+Xxh1bBR9UWDlViJxameiT0NmCDY
-	1PAAr226hP2jzlFNQf8pRsTP8XCvqp+tPFPRW5oowa0J/HZLaNcyI5A/
-X-Gm-Gg: AZFdTZfkxlxk0YsBXmUD3aL/y6MuwTmbMrsmp8kh8yuWm0qupXXDcq3nOtKp/MbW13d
-	o9Zs8eaMGYNdtLdYScGg882jXq9QAIZBCFG4mEYkJhFh3zWXy99iBmYYi8y69qZA4XdMab94yT7
-	D2KMtnK12tFwiSEUzaQpLtieRf/LadhjUV9AHpGURp8NDH/A6GB0WznUiZPoHuRwf+fZ5YYkya5
-	Lr2qDZDqrzJ9j7MFxTNyh6zBE0ZuwQO2hknshS5HCr7MlELq6oY7m2IApBWCsh3PQcJCgWFFwDR
-	Wap0UmXYsKno3hGt/HJMEYiejjA78OCAB55rcFV9s1HMipn5bRc/K6wNsQBESc6HGgCphVw6H/4
-	7NwRCDp+Y9gELYAs1k94xlar+3HCY0eMLY7wwyjn4+6vmQPPsKC/mn25ouVOktaZmJJWBETgpbs
-	qeBiMovo8s5F/j9BEwa2sfdA/4aeRGohODFmSbcb4JOZcOeL4uU3zOrWlnFH89/I+1eicO+v0p6
-	8TV8XYjbUkm87OkA3i5QW5K26jF1RDmm9WYF8imT6LIxvHhQt9HGjKsFW1fFwJyKaWugFRdPAHM
-	BAKrL7KGvxgaFbcYvZHIvB9f5kzeafP9yqZz5q2G0u5QLtabzwSELHpDe/YexAzFCTZaUTPUIDv
-	LbRIzlqEQSrNOfcs/WN0wdGDoFptcQDbiaFqecgInQHdfytKmyw46CdZCLOQZIo7mKFKAEnoDY8
-	cBvsUkL+udiwDu3cor2geIwlbEnm0ozunj+NkJSIlcS2EIQoHvKRn+Vj2+xCIlu2PSKJing3HQj
-	0sn2RaHM/JUDAwsEZCRQ5RniEBxxtLgGZGLxau447dBGAcIODpYZPJRp66SoXHS0MoFUbtZcZO8
-	OqbnFR6z1nzYiXiKpguS177I+Q==
-X-Received: by 2002:a05:7022:b149:20b0:1c2:a14d:7ea6 with SMTP id a92af1059eb24-1c8b5f01f37mr35213208c88.6.1798851938775;
-        Fri, 01 Jan 2027 17:05:38 -0800 (PST)
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm118108199c88.13.2027.01.01.17.05.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 17:05:38 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: shuah@kernel.org,
-	skhan@linuxfoundation.org,
-	brauner@kernel.org
-Cc: linux-kselftest@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] selftests/coredump: add settings file with a longer timeout
-Date: Fri,  1 Jan 2027 17:05:36 -0800
-Message-ID: <20270102010536.3919683-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.98.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 3A8581F000CA;
+	Sat,  2 Jan 2027 01:06:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798852005;
+	bh=QDpeZMwKa45q/5p5B3p+LP4IKjQ42sYRNUUzDzvGXwc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MkhBX6erO8YKAzMFY5IXBf1n5PpaGvuLf+MfAvuhg6XKUHvjJosZnx664REmNpzME
+	 D4qwc/fg1u1ncwyLNaYfZ2RyYkGFM+MvNprsFkiZueC9qw4ExiZ5T7GhMwelytlewq
+	 OQciwwDyC04XiVi55f0zML7WY4t2XfDQqrz0plK2h0ylI0kpVzgUFx2SWkDlt/b83E
+	 7FLTnU8BaeXfBexyBQFs/7HoktLiQkvfQWf7RknKIs3eBQNvW1H4wXvKJEH01Q6NAx
+	 WlUvF8DhfHAgWtoIKIL7hYA1ykkT2yPRo1noyxDQ7h0PFMpupu6Q5hovbXiR1MXOyI
+	 NAZFznahsk5jA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7F313593BF;
+	Sat,  2 Jan 2027 01:06:44 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Sat, 02 Jan 2027 02:06:38 +0100
+Subject: [PATCH] ceph: don't decrypt a sync read that found no object
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,39 +82,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-ceph-fscrypt-sync-read-enoent-v1-1-652d87bf2c8f@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBAF0KuQWTtJ26RivIpxUYaP1EVpOpVIC
+ He36vJt3k6KEqF07XYqWKPGJTXYU0cyh/QAx7GZnHG9scaxIM88qZQtV9YtCReEkZEWpMre4zJ
+ 4K33wZ2pHLpji+/ff7n/ra3hC6jel4/gAMHr7F4EAAAA=
+X-Change-ID: 20270102-ceph-fscrypt-sync-read-enoent-55e8b51c7a56
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798852002; l=3098;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=cFPgT2a5IOvlLWmSaOy9aiXuxGwwuirod5WaViPBog0=;
+ b=9oyBBpbdmJJ5okpe5gk9kdixaNfhI/EyW4cRaRkZruLmiyQ/xaCu1AeiRgBN4kX5pN680n/5+
+ kg1SqQNvOPjAheETme8uc4lq58jQozjaW5TdFDtuJuFQKAq6B/Vma38
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-The coredump selftests have no settings file, so the kselftest runner
-stops each of them after its default of 45 seconds. That is plenty on an
-idle machine, but coredump_socket_test and coredump_socket_protocol_test
-stream the core of a process with 128 threads several times, and are
-stopped while they still make progress when CPU time is scarce:
+From: Xiubo Li <xiubo.li@clyso.com>
 
-  not ok 1 selftests: coredump: coredump_socket_protocol_test # TIMEOUT 45 seconds
+__ceph_sync_read() of an encrypted inode allocates the extent map of the
+sparse read with kmalloc() and sets sparse_ext_cnt to the number of
+entries allocated; the reply then fills in both.  If the object does not
+exist, the OSD returns -ENOENT and no map.  The error is turned into a
+read of 0 bytes, but the pages still go to
+ceph_fscrypt_decrypt_extents(), with the uninitialised map.
 
-Run times in a 4 CPU x86_64 KVM guest, with busy loops on the host
-competing for the same CPUs:
+With init_on_alloc the entry is zero and nothing happens.  Without it the
+offset and length are whatever was in the slab: mostly the read fails
+with -EIO ("bad encrypted sparse extent"), and if both look aligned,
+pages far outside of the page array are decrypted:
 
-  busy loops per CPU    socket_test    socket_protocol_test
-                   0             3s                      8s
-                   2             9s                     31s
-                   8            28s                    102s
-                  16            49s                    181s
+  Oops: general protection fault, probably for non-canonical address
+  RIP: 0010:aes_xts_decrypt_aesni_avx+0x71/0x380
+   fscrypt_decrypt_block_inplace+0x38/0x50
+   ceph_fscrypt_decrypt_pages+0x8d/0xe0 [ceph]
+   ceph_fscrypt_decrypt_extents+0x179/0x2a0 [ceph]
+   __ceph_sync_read+0x764/0x930 [ceph]
+   fill_fscrypt_truncate.constprop.0+0x20a/0x540 [ceph]
+   __ceph_setattr+0x4bb/0x1130 [ceph]
 
-All test cases pass when they are given enough time. Raise the timeout
-to 300 seconds.
+The decryption used to be skipped unless ret > 0.  The commit below
+dropped that check when it made errors bail out earlier, but a missing
+object gets here with ret == 0.  Only decrypt if there is data, as before.
 
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+Tested on testing with a script that, in a directory of a
+test_dummy_encryption mount, truncates a sparse file to a size within a
+hole and then reads that hole and the data before it with sync reads,
+while a second mount has the file open for writing.  One run of 25 s each,
+init_on_alloc=0:
+
+                       without this patch       with it
+  release kernel
+    truncates failed   5094 of 5094 (EIO)       0 of 2256
+    reads failed       10188 of 20376 (EIO)     0 of 9024
+  KASAN kernel         use-after-free in        0 of 141 truncates,
+                       decrypt_pages(), Oops    0 of 564 reads failed
+
+fsx in such a directory fails with -EIO in a truncate without this patch
+and completes its 3000 operations with it.
+
+Fixes: 9abee475803f ("ceph: improve error handling and short/overflow-read logic in __ceph_sync_read()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- tools/testing/selftests/coredump/settings | 1 +
- 1 file changed, 1 insertion(+)
- create mode 100644 tools/testing/selftests/coredump/settings
+A sync read of an encrypted file decrypts with an uninitialised extent map
+if the object does not exist.  That mostly fails with -EIO, and sometimes
+crashes the kernel.
+---
+ fs/ceph/file.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/coredump/settings b/tools/testing/selftests/coredump/settings
-new file mode 100644
-index 0000000..694d707
---- /dev/null
-+++ b/tools/testing/selftests/coredump/settings
-@@ -0,0 +1 @@
-+timeout=300
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index 09993acee60a..1e26f2422c58 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -1289,7 +1289,8 @@ ssize_t __ceph_sync_read(struct inode *inode, loff_t *ki_pos,
+ 			break;
+ 		}
+ 
+-		if (IS_ENCRYPTED(inode)) {
++		/* on -ENOENT the extent map was never filled in */
++		if (IS_ENCRYPTED(inode) && ret > 0) {
+ 			int fret;
+ 
+ 			fret = ceph_fscrypt_decrypt_extents(inode, pages,
+
+---
+base-commit: 5f079b892c317c89c2dbc0d0135e55b33d11a9dc
+change-id: 20270102-ceph-fscrypt-sync-read-enoent-55e8b51c7a56
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
+
