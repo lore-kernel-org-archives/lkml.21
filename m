@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894865;
-	b=cAoJGrXieaHd+xwZo2rnMe8ZWM17Mt3MYkZgj9JUiEO9O7HVtmjv4Mfe1tqU2Nv1qtqm
-	 WsjQy2S3Ttc1AJnbFOE4WUV6BVSPfEG9yRBamz+9mQOqz+1CSEqykvYwtvibxoY2CxPcK
-	 qEdAGh0v7fdVHzkP20nFG7HcNShj7jA4Q18E+f4p6pwlDL/viC/NCFvB2phyN0Zwuwqz2
-	 5bidHNhXwx4xWG67MMOPEzQ1Hu1kPdX/eLRIRZx3+dIjoN5enr3XIpm/WB0L6i9uajV7T
-	 X4Ff+Yg+S3aluXULrdEqPMCGbX/oa6MvLE3HCc77PfpODmH7xR9+lkXJ8MVhUCAJU9g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894865;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798894896;
+	b=B5f5JUcUI7X9vBlerjfUCSMFOUDHI4TcyZCrlkuZgqjs7QYCJ1myoLHJN4jDWqtc6Xic
+	 EjweLbHTe1u+2daiT7HpjzH2s1qqOuifFesglcePvDAPMgRwuA2W5paVSlmfvkNIkZqt9
+	 osu5SYVdZr1y6bH9mz2Zw7bQZ2h4miP2tft5dE0CSBXauUkPSRJ53relFKtwQHsy9GJTx
+	 p0esspoVmy+w0wdixRdTSh63B8Br5NvcMyuSMBuX11sQ//m3jyLsnxh2HoGXDjKDcA1K2
+	 LKje6fGamSuzQ+G5WlwtGxMWyIRQsTJje1k4Z1PFnU9EUu3sZsBlC5PYSOfd7cJ5XZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894896;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2Zv1tMr7bgfEc2kvk5GKb8ZykQI13gIXU1Pl5mOR8ec=;
+	b=ASA/6VJPCw3woRFMfeNFZrTdWJJYIYjh+u4gIyMYa/Kku17ExBYwgkPWbDJvxVoiiJFj
+	 bxVCEIB2V7VaC+aZ1bLGds/4TjoHKzO3IEEDJKfb4r5K88PilypT2UM9IYdyBIrO87pC/
+	 Nlrcv3XBw7NghmKGwubC9CjkK3iV6gSeKawmLOGjW4NUo0pWWaGZWq2lKNZrJL3azqBYm
+	 AxevyQdL7j1KJiIypXHaxGGs8ETozjrMbIk+8hR3Il3SWhZQ+CcW9UnVWGTZT4+53oOBX
+	 FAajJC8MX2CgfxwiSqma0JVQ5RG8kQ6vzpJnblX1CuWs7c32ZoM8N77xt74vZMpxaVg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGmdJHHn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B21606A31F;
+	Sat,  2 Jan 2027 13:01:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGmdJHHn
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798894896;
+	b=FD9fX1mM/CXd2/FSQ1OR5qOJpj03CZEjc5AwQbxP1ySSF9HfA/OLmvOpOS25yTkogVfb
+	 y0EkNnAzLOp2pG9ShK6axzd1/kYOcDxmJh+D56wrDWnG1+T2ZjYOw/iYigxP5geD/86QC
+	 1xT+qqa24UaKon7vao3m0irQdbTvJSyTMEOwWxn7masj83nVrsjKM3ZdDwLlxv+C4Xe+u
+	 Fo7oLn/FcJsc4FdIOnY3vZNnOz7+TvMabvkZXcmvAehwHF63Uq7i8aKhV+Ctode180v99
+	 MDVAJc+w+kSmMDfWnqVk2Oyd2LmgnrKW6583nZm3sg4RwEMhRFtbd5+3MDTFCCYIYRQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798894896;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=1Fbtf/JnmZpS6C/bCa7KqpVRvEFd/eFqYsO89Q1gwVQ=;
-	b=sk+Nksi0F4+I2HsVVeah+EgIR3elaPtlmIsD2SzsqbsT7i1DleOVIXB/mwwQyk0Y7/PX
-	 cFtoouhkEF3k0T4oyMkETT17Qgssj6avMQBVBw5UkOHpIWh+a1qPXBM5ERb8lkKxka58I
-	 5Of3VgIFWZb3cPlBZkZ2SzF4FmOwmNhIAfaH4cdEHl3/RemuLarA5jh+2m+Qv7UL6aFVj
-	 3g5wPt2sPAdh6/zBtcBwDup410F9PsjYBV9rDroppL/Aca8pZzvcFIBhl5MZ0SkZywUiP
-	 dcUdtkdxy/m/ziBjU6X6pEhSrTWcSv6xJBCzWmrBZ0Zm6yMHGn7k+6Emm4LiLWDDu1w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cj6vs4ex;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	bh=2Zv1tMr7bgfEc2kvk5GKb8ZykQI13gIXU1Pl5mOR8ec=;
+	b=f0g49/UYDeWQYqwPbl+4bHoSYsGoMHymqlz8khI7fLUC1M0ogj0vpiz3apqDBRZ+d/qe
+	 JJvHPAQjQo93t59t/eXFWq35rrAiOaeQSEBkAKdR6rQDFz/KHfUxZ9EPP0cCXp/aQnIJr
+	 HF+tnAL2rQsrKH5+9dAzQQ3zXrlirRYZ/yjWsBz7MloWCKkw442lajbe1WoeTPSiFlg8p
+	 ktmlyg/c3XW40KNzxx9bitCuGoLDrTnh3WxJekz2080x6GjLf+9f9EXL1+GdBXRDKmFlF
+	 r24eVEI+cAIykD7Q5gMGZbA0qiA20cX8fw6iLCh/AB8LPZ5stOaeDWqKNp0UWuEqNmA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2CF4606A683
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 13:01:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2CF4606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cj6vs4ex
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38abd922fc3so15041895eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 05:01:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798894864; x=1799499664; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1Fbtf/JnmZpS6C/bCa7KqpVRvEFd/eFqYsO89Q1gwVQ=;
-        b=cj6vs4exrlvblHYvBVObNaOM8T6KnKeElZtjgQkqBh+GDOZb2UzZmQQUI4v8tM2AIJ
-         0ww5PvAXSfmybpkzSM0shnebYHpbL2ENakYs+4vr1xaIEx5x6T6iPdaa669sTkMv7a/C
-         Cd6TVsV0llXhyy8nvGsw10XHP4cilHIkEAMRgtwHYcFp83ARJjnJiR6nlbU/HEm0WUgq
-         2UzQqmBiP8r5xwHAruB+GfdVsHMX73pPsp3TGgv/siWha4UBCnxv6d5BT+T3QpIu0aBU
-         TUqEq6gZyYQiJYGXQc2mPqauCHvGy5DBE5/AR8AZCrtBdWzoHzcBbGH+0DNU0porOkM/
-         GRvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798894864; x=1799499664;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1Fbtf/JnmZpS6C/bCa7KqpVRvEFd/eFqYsO89Q1gwVQ=;
-        b=DpOwvGlYgRYAthmb7bYjlHvHF77HB4GPtsWZWXw74ygJWERtyXf6VXcRXdWL9aKRym
-         2XCI4UGcSwE6Cn9roQKFiJzfqFMSizawmVWQuIPrj+lNtWc76Nx/Vz2bUShNGrwooDfn
-         DKap9Qr2tkpno5am12vOUoxncCdasw1CvtHJJzPPIXK66BcsICnBgSkonOiogNlBT4DG
-         8Ek2/0U9YjUJB0CVWd2N/RhTTrKGL9DiJR96nAHbw3ds89oYhRk5Pww5OpY/1cqJNznz
-         Fqyjtx6JkfdH71lRLmeHX3sagpo6eYFVfjUoal3gxcZvL7HoZDhAO4XGiYQd/5IVkZeC
-         J5TQ==
-X-Forwarded-Encrypted: i=1; AL+hErHnaRNzcmTBQZQFR70mvswIzqd2l4ih3br/02DnVCoi1Eg8kf5GMhGh6Z/UAv14KzJbml504EgBX6v9Mg8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnX4Sq8Bg1b/f5CCLt4gLsVJxQmBySIcqIr+cInlj7W6w8CxfY
-	SJPltgPIGah0VPRzQnFaVzUr7NEBrONVa7DHUT1/sXX6rYE7PEasuTgH
-X-Gm-Gg: AZFdTZdO6n/zApHgNBb6XhzxOY+Q3j1yPXtubzAeQnm/JGAngJYllBGMYufoiB6ZQIh
-	voy5aMobSuseLvcGz9zcqLgyvIQ4Pyp/Ixlv4YNY43OpNFlma8RMBH5iDJ1ivCfuQ0Q6AlpPTw3
-	zPjmYnx0zpTtd62esvd3MCh1xOio5PtLuvm3KveRParot7vCufvS9eJpJ4wn46sS4ZUTWxek39m
-	3aW4nwCoCvsENXbjaxgCcAfih9kBsUnOvKsPLB7SnPItlQ1llnrtcfi9umTxfGXe6Xi1oZHoAT7
-	QfaOh69DBW2l62Vm5t6Zkoal5uROE+7ph+i6LO7nSzcUAq7NXmAE9G61bzOrLcSRHC2wnAoYRoD
-	PsSpStYRD3qzpPdo1mu5J0MYLPLuVzZ025QGOsUjdzIILxJz5nPUJ4VDQnEAf5WcE1jI1yLbUmK
-	1BJ1MTQTcU2j8inKji/aL/A1NF7YWPv+5/vLe4Z9f0CnXP1V77DQ0IN+h0uk2sjooM5VCv30y+R
-	GnXzseCzekOdiTMomVMfUt7HSL/ZiBssGElx/4xyolJ7E0rUNLff3Nf5YHm84aaLTUyYIn3li92
-	mGB5dJl/f+KoeI/z4kgpG2EtLLmvZ4P876shZkICnE7yxBTg01gHeQXhpzX2UQeeVaZDCrdMooP
-	j/VEwaCvnJUMEU0xz
-X-Received: by 2002:a05:693c:23c9:b0:38d:74:dba3 with SMTP id 5a478bee46e88-38d0074dde9mr52102551eec.14.1798894863755;
-        Sat, 02 Jan 2027 05:01:03 -0800 (PST)
-Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm92602035eec.8.2027.01.02.05.01.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 05:01:03 -0800 (PST)
-From: Utsav Balar <utsavbalar1231@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Matthias Kaehlcke <mka@chromium.org>
-Cc: Javier Carrasco <javier.carrasco.cruz@gmail.com>,
-	James Clark <jjc@jclark.com>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-usb@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] usb: misc: onboard_usb_dev: Do not use the driver data of the USB device
-Date: Sat,  2 Jan 2027 18:30:57 +0530
-Message-ID: <20270102130049.1fdac24fed350561@lapis-mainline>
+	by smtp.kernel.org (Postfix) with ESMTPS id A420E1F000C4;
+	Sat,  2 Jan 2027 13:01:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798894896;
+	bh=2Zv1tMr7bgfEc2kvk5GKb8ZykQI13gIXU1Pl5mOR8ec=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=FGmdJHHnvgJrdyAohjw0F0L+ToAPnSxoahYKySZdn8uG5g0incfXDq8E5w8kpDPYk
+	 cV3GxUzWI5auBo2YLv8b7ESCXQ720GUfaSkgCHurGbW6ZiCQtseRX9SJJ829B7itJY
+	 eKecKLL72q18dsiFGcl5a/LznzJ7dL8PCLH5uBmBvX9AaZ1n9O1FRPhtCMfelkTXtp
+	 Oo1A+PsOJhTBbmS3sMeFvZWm16scGKSQ/YEIEg+oqbPSrxFQsu4DSO6jNuxSztb0gF
+	 2AW2Y5VWj76RTBk3Tsg3+MAbeK6lumFYaFU1oS+9/KXtfe6hfG3f94dB7bcK4nQxcZ
+	 PVilMTVMsIAFg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EB70659591;
+	Sat,  2 Jan 2027 13:01:34 +0000 (UTC)
+From: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>
+Date: Sat, 02 Jan 2027 07:01:35 -0600
+Subject: [PATCH v2] sched_ext: avoid non-atomic full-mask writes to
+ idle_smts
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,187 +83,182 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-scx-idle-smt-atomic-v2-1-6607ce06a0d6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAC71OGsC/32NQQqDMBBFryKz7pRkSo3tqvcoLjSOOmCMJBIs4
+ t2beoAu34P//g6Rg3CEZ7FD4CRR/JyBLgXYsZkHRukyAykySivCaLesJsboVmxW78SiZiqNepD
+ h9g55uQTuZTur7zrzKHH14XOeJP2z/3tJo8auKqvWUmf76vYaXCPT1XoH9XEcX98zezm2AAAA
+To: tj@kernel.org, changwoo@igalia.com, void@manifault.com, 
+ arighi@nvidia.com
+Cc: mingo@redhat.com, sched-ext@lists.linux.dev, peterz@infradead.org, 
+ linux-kernel@vger.kernel.org, Fedor Truntsev <ftruncev@gmail.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798894894; l=5821;
+ i=ftruncev@gmail.com; s=20270101; h=from:subject:message-id;
+ bh=2gbXLaIQUAn+cx6RbE9Hlq3i+I0RLjNH3Lte+dYxVwo=;
+ b=DgyG2k+vAz8tUZubDcO9Xd4eqb1USkVTIQ7S/PynZogsFCvxGu+K3gqQjyAuGkWFjuZULU1Tc
+ ze+DuqSBKYNA7cgTaPNx0Qd9UKUcBQwzw05lACMLlN8USBKlwFXa3iT
+X-Developer-Key: i=ftruncev@gmail.com; a=ed25519;
+ pk=gOiF6ZDBg7UvEnd2gP8u7/MWbBAQrRWPdd7GOrA51t4=
+X-Endpoint-Received: by B4 Relay for ftruncev@gmail.com/20270101 with
+ auth_id=2089
+X-Original-From: Fedor Truntsev <ftruncev@gmail.com>
+Reply-To: ftruncev@gmail.com
+Content-Transfer-Encoding: 7bit
 
-onboard_usb_dev binds to the XMOS XVF3500 voice processor as a USB device
-and stores its struct onboard_dev as the driver data of the usb_device.
-snd-usb-audio binds to the audio interfaces of the same chip, and
-usb_audio_probe() stores its struct snd_usb_audio in the driver data of
-the usb_device as well. Whoever probes last overwrites the pointer of the
-other driver, which then uses it as its own type.
+From: Fedor Truntsev <ftruncev@gmail.com>
 
-At boot, snd-usb-audio is usually loaded after the chip was found, so it
-probes last. When the chip disconnects, snd-usb-audio frees its structure,
-then onboard_dev_usbdev_disconnect() reads the freed memory and crashes:
+Both update_builtin_idle() and scx_idle_test_and_clear_cpu() update the
+shared per-node idle_smts cpumask using non-atomic cpumask_or(),
+cpumask_andnot(), and __cpumask_clear_cpu() without holding any lock.
 
-  BUG: KASAN: slab-use-after-free in onboard_dev_usbdev_disconnect+0x2ec/0x3a0 [onboard_usb_dev]
-  Unable to handle kernel paging request at virtual address dfff800000000006
-  pc : sysfs_remove_link+0x30/0xb8
-  lr : onboard_dev_usbdev_disconnect+0x104/0x3a0 [onboard_usb_dev]
+Because cpumask_or() and cpumask_andnot() run non-atomic
+read-modify-write loops across all BITS_TO_LONGS(nr_cpumask_bits) words
+of idle_smts -- including words where cpu_smt_mask(cpu) has no bits
+set -- this causes two issues on SMT systems:
 
-If snd-usb-audio is already loaded when the chip connects, its interfaces
-are probed first, because usb_probe_device() calls the generic driver
-before onboard_dev_usbdev_probe(). Then snd_usb_ctl_msg_quirk() takes the
-mutex in struct onboard_dev for the quirk_flags of the sound device. With
-lock debugging, the offset is behind the end of struct onboard_dev, and
-KASAN reports that too.
+1. Concurrent updates from unrelated physical cores race non-atomically
+   on shared words (and across words where smt[k] == 0), allowing one
+   CPU's non-atomic writeback of old | 0 or old & ~0 to silently lose
+   an unrelated core's idle_smts update and triggering KCSAN races.
+2. Every idle/busy transition dirties every cacheline of idle_smts
+   regardless of nr_cpu_ids, and update_builtin_idle(cpu, false)
+   rewrites the entire mask even when the first sibling already cleared
+   the core's bits.
 
-snd-usb-audio uses this pointer for every USB audio device, so change
-onboard_usb_dev. Keep the struct onboard_dev in the usbdev_node that the
-driver allocates for each USB device, and remove that node with a devm
-action instead of the disconnect callback. The action runs before
-device_release_driver() returns, which onboard_dev_remove() depends on.
+Replace the non-atomic full-mask operations with word-coalesced
+test-before-write atomic_long_or() / atomic_long_andnot() helpers that
+touch only non-zero words of cpu_smt_mask(cpu) (plus @cpu's own bit in
+scx_idle_clear_smt() for the offline sibling case). Each core updates
+all of its siblings in a word with at most one atomic RMW, unrelated
+cores' words and cachelines are never written, lost updates across
+independent cores are eliminated, and waking a second SMT sibling
+becomes a read-only cache hit.
 
-Fixes: ef83531c8e4a ("usb: misc: onboard_dev: add support for XMOS XVF3500")
-Cc: stable@vger.kernel.org
-Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
+Compiled with W=1 (0 new warnings) on Linux 7.4.0 x86_64 with both
+CONFIG_SCHED_SMT=y and CONFIG_SCHED_SMT=n.
+
+Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
 ---
-Tested on a PamirAI Lapis One (RK3576) with next-20261229 and KASAN. The
-board has an XMOS XU316, which is another audio device from XMOS. I added
-its ID to the table of this driver for the test. No board in the tree uses
-the XVF3500.
+Changes in v2:
+- Coalesce sibling bit updates per non-zero word using READ_ONCE() +
+  atomic_long_or() / atomic_long_andnot() instead of per-bit
+  for_each_cpu() loops, avoiding repeated atomics and find_next_bit()
+  scans on SMT2/SMT8 (suggested by Sashiko AI review).
+- Add Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible
+  scheduler class").
+- Link to v1: https://lore.kernel.org/r/20270102-scx-idle-smt-atomic-v1-1-d868bc2dcf83@gmail.com
+---
+ kernel/sched/ext/idle.c | 70 ++++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 49 insertions(+), 21 deletions(-)
 
-The report above is from there, the first disconnect crashed the kernel
-in two of two tries. With this patch the device came back 20 of 20 times
-with working sound, ten times in each order, and unbinding and binding the
-driver ten times gave no report.
-
-The report for the second order comes from QEMU with lock debugging, a
-gadget that has the ID of the XVF3500 and the same kernel version. There,
-too, ten disconnects in each order are clean with this patch.
-
-This conflicts with James Clark's "don't defer probing after the device
-is configured" (v5) in onboard_dev_usbdev_probe(). I can rebase if that
-goes in first.
-
- drivers/usb/misc/onboard_usb_dev.c | 67 ++++++++++++------------------
- 1 file changed, 26 insertions(+), 41 deletions(-)
-
-diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
-index e264dd2c184b..9cb44ae66596 100644
---- a/drivers/usb/misc/onboard_usb_dev.c
-+++ b/drivers/usb/misc/onboard_usb_dev.c
-@@ -51,6 +51,7 @@ static DECLARE_WORK(attach_usb_driver_work, onboard_dev_attach_usb_driver);
- 
- struct usbdev_node {
- 	struct usb_device *udev;
-+	struct onboard_dev *onboard_dev;
- 	struct list_head list;
- };
- 
-@@ -188,6 +189,22 @@ static inline void get_udev_link_name(const struct usb_device *udev, char *buf,
- 	snprintf(buf, size, "usb_dev.%s", dev_name(&udev->dev));
+diff --git a/kernel/sched/ext/idle.c b/kernel/sched/ext/idle.c
+index 1e7b26869..4b3213803 100644
+--- a/kernel/sched/ext/idle.c
++++ b/kernel/sched/ext/idle.c
+@@ -77,35 +77,63 @@ static int scx_cpu_node_if_enabled(int cpu)
+ 	return cpu_to_node(cpu);
  }
  
-+static void onboard_dev_remove_usbdev(void *data)
-+{
-+	struct usbdev_node *node = data;
-+	struct onboard_dev *onboard_dev = node->onboard_dev;
-+	char link_name[64];
+-static bool scx_idle_test_and_clear_cpu(int cpu)
++static void scx_idle_set_smt(struct cpumask *idle_smts,
++			     const struct cpumask *smt)
+ {
+-	int node = scx_cpu_node_if_enabled(cpu);
+-	struct cpumask *idle_cpus = idle_cpumask(node)->cpu;
++	unsigned long *dst = cpumask_bits(idle_smts);
++	const unsigned long *src = cpumask_bits(smt);
++	unsigned int i, words = BITS_TO_LONGS(small_cpumask_bits);
+ 
+-	/*
+-	 * SMT mask should be cleared whether we can claim @cpu or not. The SMT
+-	 * cluster is not wholly idle either way. This also prevents
+-	 * scx_pick_idle_cpu() from getting caught in an infinite loop.
+-	 */
+-	if (sched_smt_active()) {
+-		const struct cpumask *smt = cpu_smt_mask(cpu);
+-		struct cpumask *idle_smts = idle_cpumask(node)->smt;
++	for (i = 0; i < words; i++) {
++		unsigned long mask = src[i];
 +
-+	get_udev_link_name(node->udev, link_name, sizeof(link_name));
-+	sysfs_remove_link(&onboard_dev->dev->kobj, link_name);
-+
-+	mutex_lock(&onboard_dev->lock);
-+	list_del(&node->list);
-+	mutex_unlock(&onboard_dev->lock);
-+
-+	kfree(node);
++		if (!mask)
++			continue;
++		if ((READ_ONCE(dst[i]) & mask) != mask)
++			atomic_long_or(mask, (atomic_long_t *)&dst[i]);
++	}
 +}
 +
- static int onboard_dev_add_usbdev(struct onboard_dev *onboard_dev,
- 				  struct usb_device *udev)
- {
-@@ -209,6 +226,7 @@ static int onboard_dev_add_usbdev(struct onboard_dev *onboard_dev,
++static void scx_idle_clear_smt(struct cpumask *idle_smts,
++			       const struct cpumask *smt, int cpu)
++{
++	unsigned long *dst = cpumask_bits(idle_smts);
++	const unsigned long *src = cpumask_bits(smt);
++	unsigned int i, words = BITS_TO_LONGS(small_cpumask_bits);
++	unsigned int cpu_word = BIT_WORD(cpu);
++	unsigned long cpu_bit = BIT_MASK(cpu);
++
++	for (i = 0; i < words; i++) {
++		unsigned long mask = src[i];
+ 
+ 		/*
+ 		 * If offline, @cpu is not its own sibling and
+ 		 * scx_pick_idle_cpu() can get caught in an infinite loop as
+ 		 * @cpu is never cleared from the idle SMT mask. Ensure that
+ 		 * @cpu is eventually cleared.
+-		 *
+-		 * NOTE: Use cpumask_intersects() and cpumask_test_cpu() to
+-		 * reduce memory writes, which may help alleviate cache
+-		 * coherence pressure.
+ 		 */
+-		if (cpumask_intersects(smt, idle_smts))
+-			cpumask_andnot(idle_smts, idle_smts, smt);
+-		else if (cpumask_test_cpu(cpu, idle_smts))
+-			__cpumask_clear_cpu(cpu, idle_smts);
++		if (i == cpu_word)
++			mask |= cpu_bit;
++		if (!mask)
++			continue;
++		if (READ_ONCE(dst[i]) & mask)
++			atomic_long_andnot(mask, (atomic_long_t *)&dst[i]);
  	}
- 
- 	node->udev = udev;
-+	node->onboard_dev = onboard_dev;
- 
- 	list_add(&node->list, &onboard_dev->udev_list);
- 
-@@ -218,7 +236,12 @@ static int onboard_dev_add_usbdev(struct onboard_dev *onboard_dev,
- 	WARN_ON(sysfs_create_link(&onboard_dev->dev->kobj, &udev->dev.kobj,
- 				  link_name));
- 
--	return 0;
++}
++
++static bool scx_idle_test_and_clear_cpu(int cpu)
++{
++	int node = scx_cpu_node_if_enabled(cpu);
++	struct cpumask *idle_cpus = idle_cpumask(node)->cpu;
++
 +	/*
-+	 * Do not keep the pointer in the driver data of the USB device:
-+	 * snd-usb-audio, which binds to the interfaces, stores its own there.
++	 * SMT mask should be cleared whether we can claim @cpu or not. The SMT
++	 * cluster is not wholly idle either way. This also prevents
++	 * scx_pick_idle_cpu() from getting caught in an infinite loop.
 +	 */
-+	return devm_add_action_or_reset(&udev->dev, onboard_dev_remove_usbdev,
-+					node);
++	if (sched_smt_active())
++		scx_idle_clear_smt(idle_cpumask(node)->smt,
++				   cpu_smt_mask(cpu), cpu);
  
- error:
- 	mutex_unlock(&onboard_dev->lock);
-@@ -226,28 +249,6 @@ static int onboard_dev_add_usbdev(struct onboard_dev *onboard_dev,
- 	return err;
+ 	return cpumask_test_and_clear_cpu(cpu, idle_cpus);
  }
- 
--static void onboard_dev_remove_usbdev(struct onboard_dev *onboard_dev,
--				      const struct usb_device *udev)
--{
--	struct usbdev_node *node;
--	char link_name[64];
--
--	get_udev_link_name(udev, link_name, sizeof(link_name));
--	sysfs_remove_link(&onboard_dev->dev->kobj, link_name);
--
--	mutex_lock(&onboard_dev->lock);
--
--	list_for_each_entry(node, &onboard_dev->udev_list, list) {
--		if (node->udev == udev) {
--			list_del(&node->list);
--			kfree(node);
--			break;
--		}
--	}
--
--	mutex_unlock(&onboard_dev->lock);
--}
--
- static ssize_t always_powered_in_suspend_show(struct device *dev,
- 					      struct device_attribute *attr,
- 					      char *buf)
-@@ -644,28 +645,13 @@ static bool onboard_dev_usbdev_match(struct usb_device *udev)
- 
- static int onboard_dev_usbdev_probe(struct usb_device *udev)
- {
--	struct device *dev = &udev->dev;
- 	struct onboard_dev *onboard_dev;
--	int err;
- 
--	onboard_dev = _find_onboard_dev(dev);
-+	onboard_dev = _find_onboard_dev(&udev->dev);
- 	if (IS_ERR(onboard_dev))
- 		return PTR_ERR(onboard_dev);
- 
--	dev_set_drvdata(dev, onboard_dev);
--
--	err = onboard_dev_add_usbdev(onboard_dev, udev);
--	if (err)
--		return err;
--
--	return 0;
--}
--
--static void onboard_dev_usbdev_disconnect(struct usb_device *udev)
--{
--	struct onboard_dev *onboard_dev = dev_get_drvdata(&udev->dev);
--
--	onboard_dev_remove_usbdev(onboard_dev, udev);
-+	return onboard_dev_add_usbdev(onboard_dev, udev);
+@@ -736,9 +764,9 @@ static void update_builtin_idle(int cpu, bool idle)
+ 			 */
+ 			if (!cpumask_subset(smt, idle_cpus))
+ 				return;
+-			cpumask_or(idle_smts, idle_smts, smt);
++			scx_idle_set_smt(idle_smts, smt);
+ 		} else {
+-			cpumask_andnot(idle_smts, idle_smts, smt);
++			scx_idle_clear_smt(idle_smts, smt, cpu);
+ 		}
+ 	}
  }
- 
- static const struct usb_device_id onboard_dev_id_table[] = {
-@@ -730,7 +716,6 @@ static struct usb_device_driver onboard_dev_usbdev_driver = {
- 	.name = "onboard-usb-dev",
- 	.match = onboard_dev_usbdev_match,
- 	.probe = onboard_dev_usbdev_probe,
--	.disconnect = onboard_dev_usbdev_disconnect,
- 	.generic_subclass = 1,
- 	.supports_autosuspend =	1,
- 	.id_table = onboard_dev_id_table,
+
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270102-scx-idle-smt-atomic-1e2670927eb5
+
+Best regards,
 -- 
-2.98.0
+Fedor Truntsev <ftruncev@gmail.com>
+
 
