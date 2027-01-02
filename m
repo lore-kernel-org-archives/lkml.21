@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798880764;
-	b=eQ6GXns+bbO+KR10+pM41jrhNhpB27S7Dqnh6KNgFN1fzsklDbB9p0/xmWMh7DmuX0j3
-	 C9fepA6dGfor8gzTFHt+F0btJtJ4yJdPeYHjEdLNj+5fjx8W5/BvrwwYDeelgU0xZ4Nsn
-	 k4+1V70ocYJbD2m0gYHP94y45Bt2Goud9XmMgr5zs/yKM8qpRBoxDcwajKxsOCY6GeVpc
-	 zMMhgobUECEd4Xpey2PeXPxAMH0iJpt3lVAd8Vpb6UtTSiWYLCztTwLtSLAm80AdQlHAg
-	 d+rRRIWvv2dtlc7P/0cTH8pvrcZQmwCb+ET+B+V82ufKikbOgKsbFyyt6Wvdz8HljwA==
+	t=1798880960;
+	b=TRYUfLKbTBdPp3D/mS74hCQ94k10tOewDplnrmj/PkuizyJkNtTMI4nA7wF5PHFoz7PR
+	 Gkn4Hv7NI3ZqfI40HQg9skErl/G5NPNz+tdcCSsVSZIwv4mPfq5Y+3kHkPQij1MnpjqM7
+	 0d0atr640BUhVEYFflCxV81f9iOo5N2m93sgalayzeZVI33HW9E499Ip09P234d+Tu9vc
+	 nm0VXdUMyhFyfLGrfk4fR+59DLBSD+1flJT69SZSI+qNji5TZUuERwWUQhRRfl3VtlxO6
+	 elH+MxznbDGs3jn9YDPPfUWTtR0jp8W4t0R/BDqgd15Je9cVWf/wo8d+XSpb/TPBPsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798880764;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=lubz9sO2WbEoRjyC32+0+wOvUky9L9zs7Q30TBI+Wag=;
-	b=DaPqnqFp1P/lf0QowDKBoXerpZUF44HYPyT7aOPiI58AVgc+nH9/M9dFRc7Mm+SsDv+N
-	 wHayh/2q/RX63SatPuNSBUefuKHWJ1Kb0878D8xw/+rDh9bmgxczi6KyqOIya0sLop/JC
-	 rwTW/VRT14QmbXFLflAd2Mc3TePFZ4A3GwQju4+ERhDamKDVA9J3nqHcsYZAs0zVlzaC9
-	 ogT//Dd6YqHcR+fiWN5+hwclvCMa8jt3/wFngUAnNz9bGnv1L/uhAEaGM2nCn7TzPuiHW
-	 7mW6MSnhZlaQ516X9T7jcx2jRwwOx09/w/cHWZMH8MopFxChnXYFrHIdDXh/XL2P/Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880960;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+nsgxakc/0SiLfrW+HMb7N/n0lxz4+a2YQxZbWnbta8=;
+	b=rRMOSR8WMrea6bYC+huaxJP/lRTkLZfz+SDhbs9Tm7cqfbX8CyjzZGFseuv5a1aV8wVB
+	 JLaTohX83wbBO2Ud8k6FDPl1m70C/zBObQOjDgVQQCYxmN6AAo+Sls2pbzQnL+BPcU1rD
+	 YbL4MfDXM4n8liS+F+cnAvBqmTg6LKI9dcTA3pWO0xkdsqWQ1+Kklrpw6msNBiuRd3Nd4
+	 h3jtSXmsP32QSFPZriXLHl/MIFjOig7M3Ft+01evk+9Hn/mEWj3QcWHclIma5JbJ2a2eX
+	 rtnPGwbtGzQ5X4QWqROJf2fDy0L1Wv2vuU7mx2acpzwPHJ+I3prVhv2FgTmVzlQBs7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Cieoz9Y6;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZlcOUd2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF2E606A31F;
-	Sat,  2 Jan 2027 09:05:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FF2E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0524E606A31F;
+	Sat,  2 Jan 2027 09:09:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Cieoz9Y6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=lu
-	bz9sO2WbEoRjyC32+0+wOvUky9L9zs7Q30TBI+Wag=; b=Cieoz9Y6rbwN85dUdj
-	Xi3BgtysZ34E5T1B6sm5DfEWUDI/NsFXvW1oj1Dn9lcdWIwROM/+5n93fzgGi1Mo
-	6JtyTJ7MrM6G/Sm+gIc7zGmKvNDIzBxx4DsGS95+RnSSm/clZmWp/RDWZeX5hIDS
-	XdEvBZz80yrlDH1ami6bckRw8=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgBXHdnxvThrxub8Ng--.42894S2;
-	Sat, 02 Jan 2027 17:05:54 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: jkoolstra@xs4all.nl
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] vboxsf: call setattr_prepare() after revalidating inode
-Date: Sat,  2 Jan 2027 17:05:53 +0800
-Message-ID: <20270102090553.3266762-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZlcOUd2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EBB21F000CA;
+	Sat,  2 Jan 2027 09:09:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798880959;
+	bh=+nsgxakc/0SiLfrW+HMb7N/n0lxz4+a2YQxZbWnbta8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gZlcOUd2s3peLKMdOwfPDgz95WNtTKIua5FofIpTtm6ftZDcLVVdwFljP+cDVt1wt
+	 mgO9TbkaZj8a9okR6OIh7D0L5JVa3AueOJwPeknR/fvrCLaqL7qbt6dhxKCvC3oStN
+	 csR7cAxWS4Ai3aYCnLal9s32oqll0xjCjAtIzEl9ZmPv8+o391aZupn9J7/WeNQHRX
+	 HlGsbGZoFBxs5K9V70mSp5ncuLtlCCbi7eNPS4q/Gsp8xigg2aPtmYjbfBwX0zNv+1
+	 v9gdW3NZiPeNJBfr2UFs9Lh+JL5SxtmKdOiQGvjOlh6yNEfkfZ5VN4cc0wYYTR55gN
+	 I6CuoUxtwsqwg==
+Date: Sat, 2 Jan 2027 10:09:15 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, 
+	Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Balakrishna Godavarthi <quic_bgodavar@quicinc.com>, 
+	Rocky Liao <quic_rjliao@quicinc.com>, linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 1/2] Bluetooth: dt-bindings: add qcom,qca6595-bt
+Message-ID: <20270102-industrious-amphibian-jaguar-af21b7@quoll>
+References: <20261225-qca6595-bt-support-v6-0-873611105267@oss.qualcomm.com>
+ <20261225-qca6595-bt-support-v6-1-873611105267@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,117 +61,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgBXHdnxvThrxub8Ng--.42894S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWr1fJw4DJF15GFWfGw4UArb_yoWrXryrpF
-	WxK3W3KrZ5KF42grn5Ar4kXa4S9r1xW3y3JFZ3W3srAFnFqr18GF42g34jvr13GFyrGr1I
-	qF4qqFs8GFsrZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UID7-UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RKU5Gs4vfLsnwAA3g
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261225-qca6595-bt-support-v6-1-873611105267@oss.qualcomm.com>
 
-vboxsf_setattr() skips setattr_prepare() and applies changes directly
-on the host. Because chmod_common(), explicit timestamps in vfs_utimes(),
-vfs_truncate(), and do_ftruncate() rely on ->setattr calling
-setattr_prepare(), an unprivileged guest user on a root-owned mount
-can chmod or update timestamps without ownership, and any writer can
-extend a file past RLIMIT_FSIZE.
+On Fri, Dec 25, 2026 at 11:16:20PM +0800, Junlin Zhang wrote:
+> Add device tree binding documentation for the Qualcomm QCA6595
+> (Genoa) Bluetooth controller. QCA6595 is a UART-based Bluetooth
+> controller in M.2 Key-E form factor. When the PCIe device
+> (0x17CB:0x1102) is enumerated, the pwrseq-pcie-m2 driver
 
-setattr_prepare() reads cached i_size, i_uid, and i_gid. After
-a host-side shrink or a remount that changes uid/gid, cached values on
-open descriptors can be stale. Setting unlocked sf_i->force_restat
-before revalidation would race with concurrent vboxsf_getattr() or
-vboxsf_dentry_revalidate() clearing force_restat.
+How 0x17CB:0x1102 is relevant here? What's that?
 
-Factor out __vboxsf_inode_revalidate(dentry, bool force), update the
-dentry timestamp and clear force_restat only after vboxsf_init_inode()
-succeeds, and call __vboxsf_inode_revalidate(dentry, true) and
-setattr_prepare() before opening the host file. setattr_prepare() also
-rejects unauthorized ATTR_UID/ATTR_GID requests with -EPERM, while
-host uid/gid updates remain ignored as before.
+> automatically creates a serdev child node; no regulator supplies
+> or enable GPIOs are needed in the Device Tree.
 
-Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64 against v7.4-rc3; rebased cleanly
-onto mainline. Not tested on real VirtualBox hardware.
+Not entirely true and you received feedback on this already. Devices
+need power. They do have other pins (like reset or enable) as well.
 
-Fixes: 0fd169576648 ("fs: Add VirtualBox guest shared folder (vboxsf) support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- fs/vboxsf/utils.c | 27 +++++++++++++++++++++++----
- 1 file changed, 23 insertions(+), 4 deletions(-)
+Unless, you add it for a fully discoverable PCI device with no
+representation in DTS. Post DTS to disprove it. Otherwise why do we add
+discoverable devices to the bindings?
 
-diff --git a/fs/vboxsf/utils.c b/fs/vboxsf/utils.c
-index a254031ea9dd..aa9c30fb8463 100644
---- a/fs/vboxsf/utils.c
-+++ b/fs/vboxsf/utils.c
-@@ -190,7 +190,7 @@ int vboxsf_stat_dentry(struct dentry *dentry, struct shfl_fsobjinfo *info)
- 	return err;
- }
- 
--int vboxsf_inode_revalidate(struct dentry *dentry)
-+static int __vboxsf_inode_revalidate(struct dentry *dentry, bool force)
- {
- 	struct vboxsf_sbi *sbi;
- 	struct vboxsf_inode *sf_i;
-@@ -206,7 +206,7 @@ int vboxsf_inode_revalidate(struct dentry *dentry)
- 	prev_mtime = inode_get_mtime(inode);
- 	sf_i = VBOXSF_I(inode);
- 	sbi = VBOXSF_SBI(dentry->d_sb);
--	if (!sf_i->force_restat) {
-+	if (!force && !sf_i->force_restat) {
- 		if (time_before(jiffies,
- 				vboxsf_dentry_time(dentry) + sbi->o.ttl))
- 			return 0;
-@@ -216,12 +216,13 @@ int vboxsf_inode_revalidate(struct dentry *dentry)
- 	if (err)
- 		return err;
- 
--	vboxsf_dentry_set_time(dentry, jiffies);
--	sf_i->force_restat = 0;
- 	err = vboxsf_init_inode(sbi, inode, &info, true);
- 	if (err)
- 		return err;
- 
-+	vboxsf_dentry_set_time(dentry, jiffies);
-+	sf_i->force_restat = 0;
-+
- 	/*
- 	 * If the file was changed on the host side we need to invalidate the
- 	 * page-cache for it.  Note this also gets triggered by our own writes,
-@@ -234,6 +235,11 @@ int vboxsf_inode_revalidate(struct dentry *dentry)
- 	return 0;
- }
- 
-+int vboxsf_inode_revalidate(struct dentry *dentry)
-+{
-+	return __vboxsf_inode_revalidate(dentry, false);
-+}
-+
- int vboxsf_getattr(const struct mnt_idmap *idmap, const struct path *path,
- 		   struct kstat *kstat, u32 request_mask, unsigned int flags)
- {
-@@ -269,6 +275,19 @@ int vboxsf_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	u32 buf_len;
- 	int err;
- 
-+	/*
-+	 * setattr_prepare() checks cached i_size/i_uid/i_gid.
-+	 * Unconditionally restat from the host first so neither ttl nor a
-+	 * concurrent lockless revalidation clearing force_restat can skip it.
-+	 */
-+	err = __vboxsf_inode_revalidate(dentry, true);
-+	if (err)
-+		return err;
-+
-+	err = setattr_prepare(idmap, dentry, iattr);
-+	if (err)
-+		return err;
-+
- 	params.handle = SHFL_HANDLE_NIL;
- 	params.create_flags = SHFL_CF_ACT_OPEN_IF_EXISTS |
- 			      SHFL_CF_ACT_FAIL_IF_NEW |
-
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
--- 
-2.54.0 (Apple Git-157)
+Best regards,
+Krzysztof
 
