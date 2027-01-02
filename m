@@ -1,79 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798855595;
-	b=WkU1Vkbto1cwhNMblkelLphCU0RzDHzwy3kjLyiF7V9+HnThupIhCIhrQwxPlGI+aFdU
-	 YilqZt7bh/Y2CPV6KCVDD07K7nB2mUiMwXCm1EEwg69WvIq4R0K5E4gy71SJMAYIfZkuL
-	 B+FQB74hDrz37PUTFiFyekOsmd1JStebg3KxEgy8E5xFS08qQGTIcI4hkPcymkgHS+1LS
-	 XvJVR/yxYBG+T4avw1whQNwwhaznHG7hAbyTGT1tBrrWeqspdTLXZhTKfsYD6ZeQ4wPdS
-	 igJukpdhBxc5LbqlbWedEblxcKlOz7l/l+8XFNjn9CIsBuvGh74UmIi/mq2aP6JiEqw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798855595;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HupR9Ck2Wd672xxEDHSIEpnyYgQj4Ct02M/ADAYwKQQ=;
-	b=f0zPcudzS/IVisu4pVy/Xnv3Q2g7ahwCQ7voQSsFrBlHxMRsn3sXdQS7MgaJdZVQaIkD
-	 50gTh9c1pYYDrkNbS+zFMdT26QFkKZQ+ws7xYnvz2NTr3aH4sBBo0C6b5jiSqvwGIIYQC
-	 ndYx8KCYTrkyD/VtWpdSAzEQPKO0XZ8v9ksgnMY0SGDYTeoyDX+3BpestbuX0BKMEjL+m
-	 bl2ZVRBZ29HqzgTJpVe+BH6zGIDuHGmhrM9QGvLxZGWvI9chkcBQVjetLmedZNvVpAbs1
-	 dAiKicvx65Im0rpT7jRU7WAUBQrIoO/WkEQlMTKie0jrFLXexHWh/Yc+l0VTqHVu9Dw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dK9uIQI1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CA3606A68D;
-	Sat,  2 Jan 2027 02:06:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dK9uIQI1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798855595;
-	b=mDxXDzWWrVTDx4khFvmQaeoffEke89cmiFVlQ9oq1npkYQ02L9Loc4CK8A0qvYO7exPY
-	 Ebu+Seiv86CqzOFbFZyy649pMc6yoUA2x6+/oyLsNSU72CH4wMWntvNiHNd1x9+QwzYnq
-	 XBTJnzpjXPQPiPAAWFHXxA8HILzYOeF+BnQw/027pnATH0MLaKZ3mHAorAG0GLNOqKMZr
-	 O2YS2zGuELGcQxauNiEWy81+HHr22cHwkvoNcbDEKq6M251eBX7GzK8ssghfG91Sk0LK7
-	 gagY0RqXi/5nIZljOk3hEjhx9L0OR+6GqZ3M+TNNgyuSqTxph2h6wGC1R4OYduP4ojg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798855595;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HupR9Ck2Wd672xxEDHSIEpnyYgQj4Ct02M/ADAYwKQQ=;
-	b=w7aoc8/yGX2irSJR8xU4friHP0ViRr+Vmz/UKlRRluzwUyTjD9bLaeUKbGDmGYxUNRtQ
-	 3C8Nfp7vzmL4GY+/FRkZTQoWRDECy17AJUl3dNcIXDGu6ekKPetZdoLrlAgkGgMmq7csw
-	 2Qczao+PR1yKAe1JLhVl60O62GO4QUIaMSgJxT1x7PdVD3CppOnK5o8lHQB/MIibyJn82
-	 dTGZfeOG6QFnskSe8xn1eSgG3c/ygllkjdFcwlrWVjp1+qekGtixiZMCCrxFZmjE/w6Lb
-	 EL7RlHW618WigWTuIqMKMqQVByVMfnreiHHM/5sl0XMKQTH4Pm4p6Yij86g7IObuX4A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798855746;
+	b=ryiozyKWGiKADKbi2LkltaPB9245lut8rptcAtEeVoSzQ/Y6/Au0R+/iVCrs3b0+m3jm
+	 OzXHZo3c3grkR1iZbVt4PnSL/4gsRVDIVc16grGfJ6NYYG83rekxLPWKGVdTAI1NY1GOF
+	 40ZnNTrIgL/uDKxEPZ+26m6bfa34Fhj8aD830oUoso/gkhpTgC1/iHmx7OAvjaTBrSaYu
+	 cegaAE/ucB9Sn8Xj2Qp7dS+8LDaQS/dXPn/V9UWYD9nMG4JneWxYbKPplLwApbRojxNk7
+	 akRK6HSbYgTVr+muVBAZ/KWohnHHl1f6NhxHVe09EvKMRk5uNHdAiKR7dIenHIF8uIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798855746;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=Cy3jLFuLOJaJMpBzKTecQh80j+co4m6jq7n5AID9Wbs=;
+	b=rWMerPsoXRRT/1mavy/5a/yzU5Egg3I5VgqpUEfbJNE7j8SNsU/tFNW+diyv9F8GChoY
+	 tBmj3crJ1OqXWZT8Kd33QBhSm58WULSSPlNUbYFWmKJ5/p+Lfdfd2OWdnH9pqYLBTqPnj
+	 ntl6s9mzNLmU3Iz6Zoi9C/m8wN2guThxnAUYyS3t+qnTBuQvkVa7aOKb0NK7Jc0VRQgR1
+	 5Tnan3W7bnxJrXwACQRTug9QNXqlP3yqd7Ud07Ije8KiFvrS60MDAD1udH4FOpaAlP6ap
+	 vSZUVZjLsicYgpuBfl+oh57VxxzitWRbyc1l2g3t/MZuB6Nb1BOKCwheE8OrD+mE4Jg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AQRhhWYN;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CAC781F000CA;
-	Sat,  2 Jan 2027 02:06:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798855595;
-	bh=HupR9Ck2Wd672xxEDHSIEpnyYgQj4Ct02M/ADAYwKQQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dK9uIQI1Cacz1jdnkavXHPolnK+Kqgt3WFYZnTDTMRdN8QegpciYHrV0Rto53rOVF
-	 NhewJmXfN8VqxJ71ZpYDSLEN/uU+Sed3XqrN/xhUp4wMu1UZ1fhSaJS+2TBdQ/FBe4
-	 TH0jiatJ2IwGqjogr38QLNfKi1tZuMUG2SMU8o4gQVkB2DPSOw52QFXClpCxY+nGIR
-	 u1KDYYyMYgCMUJisKhNlFGgDa8rFZrtrCvEAdqeXE/vSpnjINToLD2c6LjA/ywnGHD
-	 32QiwgyNgpQcqWS2v4KmHtpqxKFeCxjFq8Xweh7LcxSdOtvDBgRR8CfqZTt60T63HS
-	 Ab0a/BebG6RGw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 57EC3593C5;
-	Sat,  2 Jan 2027 02:06:34 +0000 (UTC)
-From: Liu Yufei via B4 Relay <devnull+lyf98405.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 10:06:32 +0800
-Subject: [PATCH 1/4] dt-bindings: arm: hisilicon: Document Hi3516CV610 SoC
- and DEMB board
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205DC606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 02:09:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 205DC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AQRhhWYN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=Cy3jLFuLOJaJMpBzKTecQh80j+co4m6jq7n5AID9Wbs=;
+	b=AQRhhWYN4MBowHRkgnMIuxIJDzpZep2+xhU+eWPkffNwO2UYJMrFSH72SexjKP
+	ZeZxu/djpVANc+BRX1UBjuwOnYZ2INBvY2oKqfDmf+RC3iIE0wXaRpDZ83p56Rja
+	Hydd0UOnSCnr+Cv/2BNnCPUdFeivIFDJMzXoXabtHQnqA=
+Received: from [IPV6:2409:8900:1fd7:d05e:9270:2749:f491:97da] (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDnr4QsXDhr4uvaTA--.807S2;
+	Sat, 02 Jan 2027 10:08:44 +0800 (CST)
+Message-ID: <20ff92cc-256c-4f33-9903-bf1c515652fc@163.com>
+Date: Sat, 2 Jan 2027 10:08:44 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,60 +54,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-b4-hi3516cv610-soc-v1-1-266fddf12163@gmail.com>
-References: <20270102-b4-hi3516cv610-soc-v1-0-266fddf12163@gmail.com>
-In-Reply-To: <20270102-b4-hi3516cv610-soc-v1-0-266fddf12163@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Wei Xu <xuwei5@hisilicon.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Liu Yufei <lyf98405@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798855591; l=921;
- i=lyf98405@gmail.com; s=20261028; h=from:subject:message-id;
- bh=idf5kZdoL3SalD9dCApReOQzZEnBCc+XykyyWPtLuAw=;
- b=jSNmTO7TmT0bZKktuCVWAqXv4C51/i0oziGzKYRgphY5ZTYqIRqI++ZWePeHSmJTCqE2gmnDY
- l9cf0Q3H/tmCVsVMBEIpgJ0fGXB36QGbC2GpHRJheQoVGILai1pSplV
-X-Developer-Key: i=lyf98405@gmail.com; a=ed25519;
- pk=lc+pS6pGKgsSIrWd9Plh5gs4dnZRQT6qkyv+hvAy7hs=
-X-Endpoint-Received: by B4 Relay for lyf98405@gmail.com/20261028 with
- auth_id=1873
-X-Original-From: Liu Yufei <lyf98405@gmail.com>
-Reply-To: lyf98405@gmail.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: reject "." and ".." as base names in
+ ntfs_stream_path_parse()
+To: Yihuai Zhang <ptilopsis@cuc.edu.cn>, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Baolin Liu <liubaolin@kylinos.cn>, ntfs@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20270101155015.1075266-1-ptilopsis@cuc.edu.cn>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20270101155015.1075266-1-ptilopsis@cuc.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnr4QsXDhr4uvaTA--.807S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAFy8Kw17ZFW8WFy3XryDAwb_yoW5Ar43pr
+	ZrJrn3Kr1xJFyrtwnFka1rtFyrCrZ7Gw4DtFn8K34Ikw4FqFyagF1F9F18X3WvkFy8ZF1D
+	JF4Yq3Z8u34UAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2iiDUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6g0L1Ws4XC3m9QAA3I
 
-From: Liu Yufei <lyf98405@gmail.com>
 
-Document the HiSilicon Hi3516CV610 SoC and Hi3516CV610 DEMB evaluation
-board compatibles.
 
-Signed-off-by: Liu Yufei <lyf98405@gmail.com>
----
- Documentation/devicetree/bindings/arm/hisilicon/hisilicon.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+在 2027/1/1 23:50, Yihuai Zhang 写道:
+> With streams_interface=windows, pathname components such as ".:stream"
+> and "..:stream" are not handled as "." or ".." by the VFS because the
+> final component includes the ":stream" suffix. ntfs_stream_path_parse()
+> currently splits them into a "." or ".." base name and a stream name,
+> leaving lookup or creation to fail later in directory lookup with
+> -ENOENT as if a regular file were missing.
+> 
+> Windows also refuses "." and ".." as named-stream base names as invalid
+> syntax. Reject "." and ".." base names directly in
+> ntfs_stream_path_parse() with -EINVAL using name_is_dot_dotdot(),
+> consistent with other malformed stream path components.
+> 
+> Fixes: 3f11c48d4f94 ("ntfs: add pathname access for named streams")
+> Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
+> ---
+> Split out from the earlier patch per Baolin Liu's suggestion and rebased
+> onto ntfs-next (8f2594c03330):
+> - Prior discussion: https://lore.kernel.org/r/f9410958-427f-4ca9-af61-90d31bc17f45@163.com
+> - Replaced the open-coded dot/dotdot comparison with the VFS helper
+>    name_is_dot_dotdot() before populating @path, and updated the function
+>    comment accordingly.
+> 
+> An LLM assistant was used to help draft the patch and changelog; all
+> changes were manually reviewed and verified by the author.
+> 
+>   fs/ntfs/named_stream.c | 5 ++++-
+>   1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/ntfs/named_stream.c b/fs/ntfs/named_stream.c
+> index 5b2998f81909..0aae8c692da8 100644
+> --- a/fs/ntfs/named_stream.c
+> +++ b/fs/ntfs/named_stream.c
+> @@ -185,7 +185,8 @@ bool ntfs_stream_unlinked(struct ntfs_inode *base_ni,
+>    * @path: receives slices of @qname on success
+>    *
+>    * Parse the ``file:stream`` form when the Windows pathname interface is
+> - * enabled. This does not convert or validate the component names.
+> + * enabled. Reject "." and ".." as base names; this does not otherwise
+> + * convert or validate the component names.
+>    *
+>    * Return: 1 if stream syntax was parsed, 0 if streams are disabled or no
+>    * stream separator is present, or -EINVAL for malformed syntax.
+> @@ -203,6 +204,8 @@ int ntfs_stream_path_parse(struct ntfs_volume *vol,
+>   		return 0;
+>   	if (colon == qname->name || colon + 1 == qname->name + qname->len)
+>   		return -EINVAL;
+> +	if (name_is_dot_dotdot((const char *)qname->name, colon - qname->name))
+> +		return -EINVAL;
+>   	if (memchr(colon + 1, ':', qname->name + qname->len - colon - 1))
+>   		return -EINVAL;
+>   
 
-diff --git a/Documentation/devicetree/bindings/arm/hisilicon/hisilicon.yaml b/Documentation/devicetree/bindings/arm/hisilicon/hisilicon.yaml
-index 540876322..d1c7e236d 100644
---- a/Documentation/devicetree/bindings/arm/hisilicon/hisilicon.yaml
-+++ b/Documentation/devicetree/bindings/arm/hisilicon/hisilicon.yaml
-@@ -15,6 +15,11 @@ properties:
- 
-   compatible:
-     oneOf:
-+      - description: Hi3516CV610 based boards.
-+        items:
-+          - const: hisilicon,hi3516cv610-demb
-+          - const: hisilicon,hi3516cv610
-+
-       - description: Hi3660 based boards.
-         items:
-           - const: hisilicon,hi3660-hikey960
+Looks good to me, thanks.
 
--- 
-2.53.0
+Tested on ntfs-next 9687ef0d60ef with streams_interface=windows: 
+open("d/.:s", O_CREAT), open("d/..:s"), open(".:s") and open("..:s") now 
+fail with -EINVAL where they failed with -ENOENT, and streams on "f", 
+".h", "..." and "..x" are still created.
 
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
 
