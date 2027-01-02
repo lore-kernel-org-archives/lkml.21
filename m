@@ -1,92 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798857753;
-	b=29AVtzJTk0U++noeNt+/wgDS4wogzCy5NdOwYmATdgvl5gXQ1qFj7D+XtySOuo2bwr+J
-	 N69mKO7o6YSUmFluxWrHDY7PUlksGC+DOBI6eGz9nKdhwsuQP5PMasXRgv+CQmT5hrPN3
-	 WOjfkKaVPAln5gJHFemb5zym2MtgX3Rd4kpHRJjt4tjD1sWtYawFRDFRQ7ck4eR3hTic8
-	 7fgCJDbmyrp1h94bibOYDC30ZOzH+3qtU03ftqbHP60EXlYI4vsJJjejsB/aK/OiOzOQP
-	 Pu59Ea9pVL/W4vuTZyog/iJLXZgPRKmBEeAk82WAmwY1qzo03ROY4orpPuXo+XbrMUg==
+	t=1798857865;
+	b=LpC8lMEb/ygSj3PaOZ2MCO1IxrIFqiw3c81/0wyGGZfJPmBGyGFaaRz+maSq0Djx1BmO
+	 0fK3SU8Ul6V7QFAS9/132k+d5aWKld6tuqrvHI3PPz3qJxCDp6AUzrmYEn3wjHORge6ds
+	 PlGjVsKg2CqeY1d23fK4Uj273dFiAfRvDMqu0Y5FHdox2hp1xnBUg+Q3Wt4rdrKv24Xbc
+	 6bt+7FvsgXv/w2d9TsyPa/VT5DEKJfbuUg8F1VT7eZ8Lzw/mRaJuk/5NjV1q2Nn81tFYO
+	 tOq+gzOlvyulI6k3ZLlomE69BatFQmmyU4ug8ZtxP+fK3jQ4om+V/bG/di3jjiuPNoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798857753;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ki1w49ZupLuQHbVP0X15q93YbERN0M+7bNPTWB0qAjY=;
-	b=sp+bg1EB1DtK1Fc0w9gQQcm1GPIx9I+MoP6fkXyH/P/h2jmdidnIY2nrTj93VA91REKh
-	 X00tql2lRQKga+AMsTNv+coPCJLCghxFGHMVfTLE4//6iHnYr2+KlsOYENh7ME2dP8G9n
-	 MYWNIFn+M/Do5E0B4CysWRFtW9cmUBvhl2RbQbxgjidXPlbugBri3Ot1/nIsM3dNh0Iyv
-	 Jc/oTvm1JCBQXIhipGkSJt0ujv07gugub1q57dON9pV/OeN5vmCdsQl+1CW4H134hak4j
-	 9YGCILcetXK8JIT8Wzn/gRQkQs/G3qIQewRaW/XF4fDftpmCTLSscgiPVH1GdrrtbjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798857865;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=xt5dqmAipXqBqrMvY2wTYHZq0E1xHrvGKBVQAmaWyI8=;
+	b=iBjVR1abqU3Oc2kBRQxPBZeWvIHDytsYO1WFKZnhOgZdDd9xXQM4p99Xd3ZbeOnqx0wh
+	 8b+8hWmCTLN/WWlYhIveD1OiqQ0Nvf/oatbevTLoUDTizxmQ663139N8ihFQCAqNBAitq
+	 T5H3UGo4TGerBYNk2S1NbqncodANezhkNr/u66tSmqzJj1AnxoPnty5KZoPmkIg/wIa0s
+	 PKqcAMtGGgRaaO0sa3ISy2CQSostCMKh6r6P131LWJDObgxnqQ0Vt5bbd4Y4pnXpNJa13
+	 jQxtAGO+/1BG7w/2NVFziFuajbnurXAIOcAf7RyzZS3myQF459FqqfQx1eWBAFhuTgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QzXOc8Xf;
-	arc=none smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=hallyn.com;
+	spf=(null) smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=224QfrAt;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6189C606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 02:42:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6189C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4C9606A31F;
+	Sat,  2 Jan 2027 02:44:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D4C9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QzXOc8Xf
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-926a49d1ac6so16682286d6.3
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 18:42:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798857752; x=1799462552; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ki1w49ZupLuQHbVP0X15q93YbERN0M+7bNPTWB0qAjY=;
-        b=QzXOc8Xf5tCgKcUxpU9gHoO15qt3hk62wYwZihI1J6JwKo7vNQf51uGTVVNE2zVQ0j
-         LJNpq0L3dyOAAWV0XKDg6W7ZnqkWl7uiDn94sU1P+nRz9iKpgO8Fdr7BHG5r4KkMHqhi
-         pYVDNLPhKAzR38iIFgUHdGdDC495zzzJEoSuovUbDTKF4llgfjbs7C2+1rp8bthW60Xq
-         ckuxrlDtOB85rLez6FPLic6s97yGeafBb8APYGe/ao3++PJ/zBRuXtMHe7RXxyioBGAq
-         69LHq4ZnV8epMQz/r1mj3wnZKmvlT31yv8x/S8YRoFCFkoHSRgPpd4PhMNMwzlkcfOgc
-         OgVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798857752; x=1799462552;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ki1w49ZupLuQHbVP0X15q93YbERN0M+7bNPTWB0qAjY=;
-        b=bzD66ERmJR+nPt2CuMdCd/aq2Ja5png4tYh5e3h7XWntcv0aYGeGfqBOn1O6MbTWiR
-         OLxwEUbIo8uMkOQPIsZpQmrzswDLbY1o+nUXkc7mw03uozAgFmAxQrpstFPMa6XmWDgo
-         AdaLxtdxHra/xG5l78aUcffe/Gy/tV0N9skp3707Z+taSlMHn8HoccP/8aubM35c6o6t
-         1uswzu9gxPhpKuy8aF54+wr579hRn1ssAfdrliJJyA6JH149piSyorPs2xIobR9ABUYL
-         ibYOHzKOvLK76ZuIL/pyfBVy3G8SeHt5bmI+poHC9qNPqlXI2HhyBn4b6bQp6zAg9zro
-         T+9w==
-X-Forwarded-Encrypted: i=1; AL+hErEWKt5xE2s5TyxBhlMlPBt6Z9C35XrVCE3YdYV1a4vym6tI0C4mnBwg2O2T0ypnRG7Q3rHcAYcmdBPHyes=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmdIGaPao4Xj7bqkj1b5R1CazETR+RUM7U4rd7QSglYzwzYayA
-	Y/Qg/xxjWOnoadjdQTFAt5uLBs0sn0L9ETAxAhJACL5JHMmOofYPKdeja+/3Vg/onwU=
-X-Gm-Gg: AZFdTZcdXuh0I/o+cQ0ng+hmd6YOZe1zn/HH/3v++tEDYCdnP33UTLgloZrZP0fsR3R
-	1WsHky9rsDW1WQk4Mm+OVUMYBCIQIzFowR7jWQbvou5FS1VMYE0TP9gzlrRs7Zt116z47YsQ+Zk
-	4f0A/uqghxmD7ybIwqDxAJVW30LcICElNiAm4JtyPyoXkh3EYJyde/7dxJDH3Pg2cyow7Gh+uXA
-	2B/yas61OKV/2tbi+9KakU07VL3Wsn7B86Smflg47i9NL59a6pB7d97ELk4SqyaS+tKVzlRimzZ
-	UnIx0KHK0Wiy6dgvm1eE1ORsa/wb4n8ddysD+0L9MR96M24UmcL8c0aELE4klU33YLuQUBMUBDf
-	FNdC9OVpOjNDFwVhnUSYbSe0SfWSaaVM//UQGtWyhdGyu58ubj33EJDhOewPkvDRxpFXJ0KgbJ6
-	3ymoq/wlQskzwvSzpk7hxy1p/zcC7V7kvwWITTRTlr9PEU0bPBXU5cclWnYb/Sr8D8uZzy+VjTG
-	LNP5E04V/qGRMvPXs6EebEwcZK02mRZJxk9jlUcQ0H3pOLuiWtnnvSIFheCk3oKG6aHC/7ea9HJ
-	7lrlPpcbvG+pU4cpV1JHpHBGZrRjVhhp+lvYr2gLLQ==
-X-Received: by 2002:a05:6214:440d:b0:924:8508:be86 with SMTP id 6a1803df08f44-9249fc2d445mr564789576d6.6.1798857752271;
-        Fri, 01 Jan 2027 18:42:32 -0800 (PST)
-Received: from fedora ([74.72.148.79])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef4706csm340847196d6.42.2027.01.01.18.42.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 18:42:31 -0800 (PST)
-Message-ID: <6b386417.1800fd7e.2efff7.7dff@mx.google.com>
-Date: Fri, 01 Jan 2027 21:42:20 -0500
-From: Chase Fiore <chasefiore@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] ALSA: aloop: Constrain the period to the tick of a global timer
-In-Reply-To: <sashiko-outbox-295133@kernel.org>
-References: <20270101205639-aloop-period-9a6685ce811f-0@mail.gmail.com> <20270101205639-aloop-period-9a6685ce811f-2@mail.gmail.com> <sashiko-outbox-295133@kernel.org>
+	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=224QfrAt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1798857861; bh=nuy959k+cGhkzvaPuOSY1vfPW88IvlDlAxM8Xpb645w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=224QfrAtdgfrMm0m9sXjCsO70RxgVd48KJK24BIlfEnbuRuVejbvkHjuKj9LXwYNS
+	 lKZUjCXMExMrAYYg2fj6g64W/yvrdgSHXiJKzhw+8r+erHWoLeMT2oleUrhHKR7B02
+	 KoWumhV7Wh73L8cdCyKh2B+1E5EWLY4tewpKajPqNnUlxvl6r7ZS+zbtsVEcoTn+A2
+	 Z0Qifj0G2kjtHk+FxQILiAvbmkDMVf/S83FS+Zov/V0oZNLukEtcXS7tlOS5uaCxzk
+	 9nvkEiVJerOJ91OM0fmtd0BZLWBmsF8k7fdUFXap8Wy9qOTjLi2RvBd40F7Yt1rX92
+	 QGzSIpuh/TQ8g==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id 190F4519; Fri,  1 Jan 2027 20:44:21 -0600 (CST)
+Date: Fri, 1 Jan 2027 20:44:20 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Danish Khateeb <danishkhateeb03@gmail.com>
+Cc: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Christian Brauner <brauner@kernel.org>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	"Dr . David Alan Gilbert" <linux@treblig.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	selinux@vger.kernel.org, apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org, regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] selinux: don't check setfcap when creating a user
+ namespace
+Message-ID: <azhkhN1K9lxKNysL@hallyn.com>
+References: <azbI4ydIgHV3WwhX@hallyn.com>
+ <20261231222045.157917-1-danishkhateeb03@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,34 +74,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231222045.157917-1-danishkhateeb03@gmail.com>
 
-> Can this [usecs, usecs + 1] period-time window reject previously working
-> configurations on 32-bit kernels?
+On Thu, Dec 31, 2026 at 04:20:45PM -0600, Danish Khateeb wrote:
+> On Thu, Dec 31, 2026 at 03:28:03PM -0600, Serge E. Hallyn wrote:
+> > I'm curious, what is the goal of this mapping?  Is there a reason why it
+> > can't use a different uid than 0 for the nested mapping out uid?
+> 
+> It's only there to mount devpts, which needed uid 0 mapped before v4.9.
 
-Yes. I ran your example on i386 kernels under KVM, 65536 frames at exactly
-44100 Hz:
+Did you say 4.9?  As in v4.9, Oct 6 2016?  Is that actually the latest
+kernel under which bwrap needs to map uid 0?
 
-  timer resolution   unpatched   this series   with the 64-bit change
-  1486057984 ns      works       -EINVAL       -EINVAL
-  1486077097 ns      xruns       xruns         works
+> bwrap --dev still works here without it, so no new API is needed. That uid 0
+> is just the user's own uid on the host, not host root.
+> 
+> Existing bwrap versions still do this, so the revert is needed either way.
 
-The cause is the rounding in snd_pcm_timer_resolution_change() that you
-found in patch 1. The last column has the patch for it that I announced
-there, which calculates the period time in 64 bits. The exact value then
-works, and v2 will have that patch in front of this one.
+But this will only be a problem for bwrap being executed in a domain which
+denies cap_setfcap, like xdm_t.  (right?)  Now the point of cap_setfcap is
+to prevent you writing file capabilities.  That's all it gates.  And if you
+map host uid 0 into a new user namespace, where you get cap_setfcap, then
+you regain that capability.
 
-I have to correct my answer on patch 1, though. I wrote that the case of a
-program passing the low 32-bit value is gone with 64-bit arithmetic. It is
-not: such a program works today and stops working, as the first row shows.
-That also goes for common periods, such as 512 frames at 44100 Hz, where
-it gets xruns. I don't know of a program that does this, and the value it
-would have to pass is a rounding error, so I would still fix the
-arithmetic.
+If mapping host uid 0 without cap_setfcap really were needed, then we
+would unfortunately need to use a more invasive version of Josef Backi's
+patch series that included
+     711bc24f1d: userns: don't let setns() lend CAP_SETFCAP
 
-Takashi, Jaroslav, if you would rather not change that value on 32-bit,
-snd-aloop could accept a small difference instead. I will wait for your
-comments before I send v2.
-
-Chase
+-serge
