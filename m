@@ -1,47 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798888875;
-	b=MHnAlnk6Uf1uHefhYK0fpNWIepE7dnbqX0N6T1TFIS0RmEjAz+pTZj8jGMt6tTuyPof3
-	 8RSUCYGgZahXEzrBShZrWzAg9onWUNEz1kndLOR+wAWDfVzQTZLqxK0AP5Y6Eh+9I7xVX
-	 oC0eEOYPCyf0+Wr2tE04lPYsB3lsNqdUXr79/dhLEjUA/eGjoIG2FGGGy5L8cE5wFjxnw
-	 8cvYH7eo9KOHNaUu55IFJruLBQ8c3zr35iLqhNKvZ5UkNHQ6HWmAKs4HQh4iDJ1m8GA0w
-	 1fs+mSXx/DVLC1HNSr7vAvkYTMyGQ9sQH3UT3CuFqUdyO7oLfPES94OCyD7+/PdrjLg==
+	t=1798888956;
+	b=Szre8mkvtpoXvzp7HJVJh5Z04Z6VjhajDVgjm+eIEx4q6lgjzDEEdpMEB4dCbAhn3X0P
+	 wLQuJ38Snf3m3E0PN08GzrWDVFXCF0aGUF8QilaQD9MtJ9yZFcdX8i+5SF4V2gYxE5V0L
+	 dHA/AMv58nang046r8h1nZ1Gn8cSikys0qlAayFLR0kY/3qiu/aPBxYPxF+Tu00LaYRPS
+	 FftpehHR8maGaCON8162pDbUFLMQcedtqlmbYpEX1LxtQySWwDuKmGTMyDQg1N3PpxzJC
+	 nCKE89y7033m1+VcJEJsqYgfs4jgOg7kK57gVaHMZdOj+Hon2O0f5Q1ZQfJKUsdundA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798888875;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
-	bh=qCY7SrbeCL3qw4Im/YBKeAJ6kP3hxKIokKPiNQvw7mA=;
-	b=NubeniOgNIS0TFdksHH0AiXg4o3QVIvuID6et066oZ78oigFfZKAZowLNcL4hjr2pBCk
-	 2ckkiCXQ9jr+KSyAydjev41N/dhxkA2YU/SEpGB5mZP/uSSqF1GOOvj6o+BtnV9q1nBsH
-	 /vnpian1jfDI2lpvGhbZuna1KSGLjjZWQGaaTfcCY8Uh5spkVsXRpa6EEuYWtr9ELfELa
-	 LGHH0QWrzGcpIS8JKvTpVKmeuG8y1spN5O7XDWtUPcp2cEmzMKZfcsNnt+ZijboYTwkqA
-	 NpHc5GlyNjy2ONE1XL33nrLp+A1jFvh7wwdb7A0HFn/QhCXCLglpPemGdmmumFQsUDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798888956;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=y5u1F5Pga+n8MU3tPrfOufdYIDVxsji1Mz+HmrSyCTM=;
+	b=gPcZcHL0FdljuH4HVFwr0lPRXWrTxSATD4WBdDFumSyHKzdaQ8J0deRNomsExP1n4TaM
+	 /Ta/uS5ueiKr08JOJo9y7lCQBKhAYD3Xh7VPmrKnlQt12bKw4cKw3WEKDrwO/+dtb1mqT
+	 S5dXABGFLwB3xtyPSA5J9TVIwcv3DZhl9JJEis6zbNQfkljDZgQYOXoLQk88fhde2bYMD
+	 nPF/1tRip/ribDbVErXZGd42NCBY1UoQnAw3W4OgiFPFW93GnBTnlTNLc1LihOMhyptQF
+	 reDlUeY3uLtHeloJfzhJ3CxOOd/K3w2p4pfReDxnyMt9ollYK7kKH40mus0fNpoSWmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=gH5LvVFr;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVkEERbi;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 473EC606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 11:21:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 473EC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9006606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 11:22:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9006606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=gH5LvVFr
-Received: from [192.168.2.221] (p5dc554f8.dip0.t-ipconnect.de [93.197.84.248])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id A58B04C0E00F26;
-	Sat, 02 Jan 2027 12:20:50 +0100 (CET)
-Message-ID: <1ec04e80-31f9-4692-9a80-7d0e20e991cf@molgen.mpg.de>
-Date: Sat, 2 Jan 2027 12:20:49 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVkEERbi
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bf48982fa0so12592955e9.0
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 03:22:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798888954; x=1799493754; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=y5u1F5Pga+n8MU3tPrfOufdYIDVxsji1Mz+HmrSyCTM=;
+        b=rVkEERbiNRlVPxU1FyqGrpzxzManlDu0eWLTsOZKQIH+2xMTJxGnz8d07NnWAMefl4
+         +/TVpSUndGgEVdP60b3yp3LUstcHrRKZNeqdNC2ieO1iibYHlTw/Wuc63EEgP6e6pFlZ
+         ZauonTtPI0ZGQtqlF9/4Mmrt2q1FfN7xylCo0Zv97ygeJ/qRIAylwvzS1lJHKy9DGa39
+         lFXGU+lU0HGexPfnXsMVIMrMv29sSYIqp2lzoc2DqQkSp8n9+vAOjjr+I4xfGICET8SU
+         IF0pLVckHdfENbr31CC/suWTzAZnOK8G8loVbYZo3TJa66ajZS1kChlFfJwOxumDKZt6
+         3NSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798888954; x=1799493754;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y5u1F5Pga+n8MU3tPrfOufdYIDVxsji1Mz+HmrSyCTM=;
+        b=ngEW/QWia4ccM6KqXccUx6NraODLbFt9L3mn2rxlf2IvwYwKHG2TNBeIhlfQV3Ys1M
+         kYocdjhm/IwE9YmTcHXag+GAd3pbNde5ELaySIUKR0Ju1yJXID64GcadaMJpCiKOxm3V
+         J9uBa6q/cwoBNuPvIrxOwOsxZ49XtfJPoNB20xHUvDXd+lIhUC9KW65DowBPMr5WTPxg
+         Fxu+3fJwlyBbAoDIB+xesA1/dZrYd8yyUclX5n60JH6Irmu/VfOKV7AeL2rmXj3wdTgQ
+         fzvNYJAwy3VFQrcY4HHGJsyG+8x3RTSywCYMVDYTutbiCga9sR04SvSuHVcJVzrgnYfD
+         VD0w==
+X-Forwarded-Encrypted: i=1; AL+hErE8kZc692Bnu8eC5x2/loPs4DoiHeH/6yP+7o1mAVM3R+jDzX/9WhQQYA6Iv2G9yNDhnIjTS9wyOktaZzM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFilePenlg19hK0tJG79eC4HAKgEEM0qT67b9wk/aycA9fp5ZFM
+	QbzjV7pqHGJMx0j4QidppbqU3RCDk9zHbMgIyJXvlBo1HPw039j0lmLT
+X-Gm-Gg: AZFdTZd2K4PL568eFf/Nv1UiRQfoJIYI0I/21SF79qP+Zu5GWXiuj9o+vED088UpC4r
+	J+dQ4WbpEWv4NDkBJvNgZfzUJfz5aeKkitOqGz2kwUhvX78IfK0GJ+I/wq330M++md3ScUIes96
+	L6BbVq5GIht9mUolm6JXe3KBmnrHS+IeYrGR982wK+E6yDmWd2V8KkKQo/VE71whlQSXnaJV9qY
+	43oXRoVholO5MVSuRpmpyQFzPi9wvZ3gLigcNJcIIp/PF/CozmBeUwwhbVlMfEV6evpganVjOMR
+	b1MC70NRIxTNytTg36O4m5sxn+ySyh435ZvW3K5UqDGNkrbXsVyVjtRJTRfbQ6i0ELRAlPi6OQG
+	4Qa4kcYamTbNEMoyNmChEh574d+aPnFZGkJAUQBVdAjd9KmxtN/4MpmHfrW4VkMoz4FAh0MPsdd
+	EUmcHSU4MyZeR0WyOZ3ylzPkSMfTylGoHNATmnIrn9Nw4gKFBnuJK2zacD1MFsQZ9363cVpDr5k
+	aKdODLrSDsoLGt+nbg08lJJuGA1CqabTnEoeigyjo7Uum18szzIPOPdmZGn8EMECjtrX6gFb6ce
+	JWAG7N4UOg2VBfvsAf3cOCeWKRNNQdXHeDIWEAvxvhM6
+X-Received: by 2002:a05:600c:3e0b:b0:4bd:d16d:70c0 with SMTP id 5b1f17b1804b1-4bdd16d74d2mr551319135e9.1.1798888954109;
+        Sat, 02 Jan 2027 03:22:34 -0800 (PST)
+Received: from pipa ([109.166.136.56])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1350394675e9.2.2027.01.02.03.22.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 03:22:33 -0800 (PST)
+From: Illia Novikov <illania22@gmail.com>
+To: Junjie Cao <junjie.cao@linux.dev>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Abel Vesa <abelvesa@kernel.org>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] Add Xiaomi Pad 6 display panel support
+Date: Sat,  2 Jan 2027 11:22:18 +0000
+Message-ID: <20270102112221.5509-1-illania22@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,69 +109,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] 9p/trans_virtio: set up the channel before finding the
- virtqueue
-To: Yuho Choi <oss.patchbox@gmail.com>
-Cc: Eric Van Hensbergen <ericvh@kernel.org>,
- Latchesar Ionkov <lucho@ionkov.net>,
- Dominique Martinet <asmadeus@codewreck.org>,
- Christian Schoenebeck <linux_oss@crudebyte.com>, v9fs@lists.linux.dev,
- virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261215182251.3099912-1-oss.patchbox@gmail.com>
-Content-Language: en-US
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-In-Reply-To: <20261215182251.3099912-1-oss.patchbox@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798888851; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=qCY7SrbeCL3qw4Im/YBKeAJ6kP3hxKIokKPiNQvw7mA=; 
-	b=gH5LvVFrCoYMwEpyPe0PxyvzZwC/beLj+IMKA6AZhGWoazmxNtdabUjIY1uxe57ArYkoFxWcUS4W
-	wgVb3aSeOmPwyNNGvpBC8hobCBfX46yp5ro+PKeOuEXD8ucNbKboXOk/mT8AZZpKai8ZlEklFUnP3L
-	FJ8BTnpv8idg3k9m9x/P+x+zbPgl7/uYFxDRlFa5dXpJNVaNqShN/AH7AEWwH43hfezECzOvTpi27/
-	k2Jy3KFbrEoAukPgNz0gGTmV4CQMSDliLQyFBneIEadfyFzHieAwnHhdZIQTDMZXqLZRvlZqBWgC2h
-	ENdmp28xotRvXukAPuaK14h10y5xK9OA==
+Content-Transfer-Encoding: 8bit
 
-Dear Yuho,
+Enable the Xiaomi Pad 6 (sm8250-xiaomi-pipa) display panel.
 
+Patch 1 adds the xiaomi,pipa-nt36532 panel binding. Patch 2 adds support
+for the Xiaomi Pad 6 panel to the existing Novatek NT36532 driver,
+including its 120 Hz, 90 Hz and 60 Hz display modes. Patch 3 enables the
+Pipa display nodes and describes the panel supplies, pinctrl and DSI
+links.
 
-Thank you for your patch. I ran into the same window while working on 
-suspend support for this driver [1].
+Pipa uses the existing SM8250 dual-DSI path, with DSI1 clocked from the
+DSI0 PHY PLLs via assigned-clock-parents.
 
-I tested your patch on top of 4282ca8931bb (master) in a QEMU 11.2.0 
-guest (KVM, 2 vCPUs), with the channel on virtio-pci (q35) and on 
-virtio-mmio (microvm). To emulate the early notification, a test-only 
-change calls `req_done()` in `p9_virtio_probe()` right after the 
-virtqueue is found, and before `chan->vq` is assigned. Three runs for 
-each combination, with x86_64_defconfig plus kvm_guest.config, and again 
-with KASAN and PROVE_LOCKING:
+Based on earlier downstream Pipa display work by Luka Panio and Armandas
+Kvietkus (rmux).
 
-                                     virtio-pci     virtio-mmio
-   early call,    without patch      6/6 oops       6/6 oops
-   early call,    with patch         6/6 mount ok   6/6 mount ok
-   no early call, with patch         6/6 mount ok   6/6 mount ok
+Illia Novikov (3):
+  dt-bindings: display: panel: novatek,nt36532: Add Xiaomi Pad 6 panel
+  drm/panel: novatek-nt36532: Add support for Xiaomi Pad 6 panel
+  arm64: dts: qcom: sm8250-xiaomi-pipa: enable display
 
-Without your patch:
-
-     BUG: kernel NULL pointer dereference, address: 0000000000000004
-     RIP: 0010:_raw_spin_lock_irqsave+0x17/0x40
-      req_done+0x3c/0xd0
-      p9_virtio_probe+0x27b/0x3d0
-
-With it, there are no warnings.
-
-Tested-by: Paul Menzel <pmenzel@molgen.mpg.de>
+ .../display/panel/novatek,nt36532.yaml        |  16 +
+ .../boot/dts/qcom/sm8250-xiaomi-pipa.dts      | 122 +++++
+ drivers/gpu/drm/panel/panel-novatek-nt36532.c | 468 +++++++++++++++++-
+ 3 files changed, 587 insertions(+), 19 deletions(-)
 
 
-Kind regards,
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+-- 
+2.98.0
 
-Paul
-
-
-PS: Assisted by claude-opus-5.6.
-
-
-[1]: 
-https://lore.kernel.org/all/20270101101024.133121-2-pmenzel@molgen.mpg.de/
