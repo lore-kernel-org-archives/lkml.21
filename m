@@ -1,91 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.63
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798891271;
-	b=sgo0/RSVl7toEz87WNmKH76jNkN+9uppzn1gcOK9iBeq6fO+RcQ6csd21+G3p2S+kemK
-	 zSRnU4CyDM0FamLYdMeY/AQp/haS4J0lgylj3bzIm6b/APJBjvyMHGtc1nvgqpRyikotq
-	 xxeyP6OQEJiB1KrsiRPkOvscvx3zo9Mqa5lid2pSzc4sH90IfvNwTWrDKhSiRwpQO+RXT
-	 DvFMDjCfiqf5Q/OiIjWLpZHHS5XECYOst2f23HyyhmY+gOV05hRdhIf8IXPlOmICKIGvr
-	 8SIxZUTKQ+iDU3zXZKhIiJRKU+Z2hBfTCy9TELxKImmPJdEcaaJt3ASrY1QABvEV9vg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798891271;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=8ltbMBWzDAeArifl0c63YBrBhEyMiJpz6gxXb6TYyrc=;
-	b=jXbGHRxIUGDVTqfG0De6YNbFXnJKPIwDQqqe0Xrg3BDIZg9a538bdZg0O4X/gHFnHltp
-	 uvMSuM5TLQwDGw0hMImKE6uhTB6s7xhW7BNTkinSxT31EdmvmE4hzmr6K5pzoBBOHZWRk
-	 XZq7HL5vPgBHepcRUT0oC9XqMdkiifdxEd+s+Mcb878r3UJhAfHnG6q+K/bujRgsTSipv
-	 rngQ+EapSqt94dqbq3JRWfuVvBvkgvdrvwEvwM/aR95GhMzKCkuU7hZ6JKXYoFiMnTsES
-	 mx8PfMdUidRbC9zB7WhMHl1MBE03Mbr/oAHmGtWqMGenxCVM37XmsYwsw3dkQdJ5t8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="FKOXBS/v";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.63
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013063.outbound.protection.outlook.com [40.107.159.63])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.151
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798891333;
+	b=x7JG6Lkf4mKDminYQK7HbYlvbr5ojYR1VtX7fGo6S41Zs9Kg6oMGy2ng/MdtRayuME55
+	 RRJ6oq9MMXiywI4ehXR3gWwEwK2AuIj8zDTuOgE5JnQr/QvRcG/yHPZ4GnqZzSvwFxDKL
+	 lw/wWA0FfAbNQVm0Uqvo2IdoImeNSbC2wQ+hwHRsF7DmzRpxWsvDasbpr9oYIfHDAws0r
+	 x7Og9Ze3ey/B9sLIKCZ8ML7t7im4GSWzZYr9lgEZWee4QYalIMb6teZ0isvGXk1PrpTgl
+	 Oa0R7AFxoJGz1guxM0bhuEqiwCPYD6JEk7WjrASTWORxpdxzOOsqWI02dXuvBbfwZ0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798891333;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=IMuyLiZ6CmDkHf+w5AWJ2bU0JH350owINJI9NdV2yjc=;
+	b=uXooWt2mgo39CGrEItDpYWdx/wsj+4lxUcag6F2rVZVfOPt8yVMRHVRO+R+8eNcvbfGQ
+	 tG5BBqUdPT/70NHM0rQWR4Yff5x/1OYHyl8E/j0WiJK6Pw3zMb95iGaujhcxe0ZNt5ZtZ
+	 GixYQpY8Kt8PngvJQs4wJQosxVDHuk3MTV96N1wZO741LSMEY4l6zSWlnBrECpHhbvkqB
+	 OXlkv0AxFOaApQhZaaHtp4JpA1VT6/EUyjJjx7eD1fIM27/+/73m2hkfsIlVTWWpaNBoG
+	 S30EjhqQusQxwrkd7vozrY8D3zbnQZTsYD0e4EzcMUHv1xGFS/9pKjhe/+2uHdL362Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MnaVyFtC;
+	arc=none smtp.remote-ip=156.224.83.151
+Received: from mail-m83151.xmail.ntesmail.com (mail-m83151.xmail.ntesmail.com [156.224.83.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 324C5606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 12:01:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 324C5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF253606A683;
+	Sat,  2 Jan 2027 12:02:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF253606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=FKOXBS/v
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nzbpW73CsOtOWiGWyEUxAMy5Rz9tz0e+a3U72WRAqKuiLPf1a6qGnFtCHir51164B94EHZgwcdYQkaLdQOCNLvBKNT/PhRwFnsGugv0uuxTAZrUW0OPu4Mol2OxIS4k5QMKxWlm7ofv9CdVciWJF2HJPW896arZklWSYHF7s9I6+LCFeLdntcGVuiCSSQAd1ZizzSYiez49KSsHGiRd5rH5mmBT1wLTUEZziPsgwj3y7sA5JY6+OhajRvyWHyrAKa/qPyJCFJp7u2cBuE573hm/S51d2d7T4yV5QExYd2w6OYVc7wkguEJ58xHD2V4YunApzJZwo8/OxrtEA2wiLkg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8ltbMBWzDAeArifl0c63YBrBhEyMiJpz6gxXb6TYyrc=;
- b=V+1qdIt7qxSut3lXsiya+Jqndat8fJwXt6Uh4flPpCf8hKDw3xFKIB8c0yHyxkzFoK1mkD3LudC/2ppcGnVrbnPW4ZFFEpCwQyEVavuFm7UN2fcDJfrBpAdkSQs8cHfUoS3JGigfvc3+dNAU76l4FkpOR6vlFmQBjrnKcEBg61SKmjDDd/Y15djOxToad1Ecs1CUs9Oy/7kqiFEnmTdEiF4dKrEiZaADoFkR5lsZHhLqD2arpo0WHNK88TmtHuZ8MRQOeJDs+5ZTuwswll9tW7mwLKAjb1cotJ/jMY0SEAmQpHKfm3h9m9sXTQG+p60jryzi9dzMtzHXWTDWYHixgw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8ltbMBWzDAeArifl0c63YBrBhEyMiJpz6gxXb6TYyrc=;
- b=FKOXBS/vud9OMFkpl4hVbGRk1xAlBVp3pcDsfqEAGElbB9PSsRWMEmCAzkSQHZlWxQ6vIvhwvUULLowxML+ahJYHd0HTwIzqnaIZBdq2GSvkZkBchfWNWugxRhia0tSF/sTJA6lGBi11/3ELpGO8uuZgKXOvyvZqKBJp9sPzZ0yQQ5l8AqhypA2nSwGiPlskcfLnXQH/w2NekIbWA2BIPWYJhHjntNqx5NHscXZHiZFaixGNRx8EGtZGhNQtldmmN0sOtAsyjHU7xhYZYz90fYz8BtI0h9ceQT8Fran5MUYoAAO1AE1tdqxtzvudycsSW/UuDOeMQUS16XJgTjkNnw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by DU7PR04MB11185.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 2 Jan
- 2027 12:01:03 +0000
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0779.012; Sat, 2 Jan 2027
- 12:01:03 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-Date: Sat, 02 Jan 2027 19:55:54 +0800
-Subject: [PATCH v3 4/4] MAINTAINERS: add myself as a regmap reviewer
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-regmap-misc-v3-4-4fcd07bf7cb6@nxp.com>
-References: <20270102-regmap-misc-v3-0-4fcd07bf7cb6@nxp.com>
-In-Reply-To: <20270102-regmap-misc-v3-0-4fcd07bf7cb6@nxp.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
- Peng Fan <peng.fan@nxp.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: SI3PR03CA0010.apcprd03.prod.outlook.com
- (2603:1096:4:297::7) To AM8PR04MB7874.eurprd04.prod.outlook.com
- (2603:10a6:20b:24d::9)
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MnaVyFtC
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7300d1743;
+	Sat, 2 Jan 2027 20:01:59 +0800 (GMT+08:00)
+Message-ID: <0a2e78c1-f6ae-4c15-8890-f217461f09f2@rock-chips.com>
+Date: Sat, 2 Jan 2027 20:01:59 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,98 +48,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|DU7PR04MB11185:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 62bf0e69-d3ef-4c4f-b08c-bcd1840418fa
-request-id: cdc5fcf9-554d-4c8d-0b18-08df68c81354
-X-MS-Office365-Filtering-Correlation-Id: cdc5fcf9-554d-4c8d-0b18-08df68c81354
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|261223233116899003|23010399003|366016|1800799024|376014|11063799006|56012099006|261009223027099003|6133799003|22082099003|18002099003|261026140227099003|261102123227099003|261022105027099003|261028144727099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	3oUz6hkudwILrpsAZFR4kuoZ0KuF4q6OXNjZ3yVe70RSPSpNMlEaxzzHdXMmbumxuHCude2tc6c0SsKYhvCfLEozaj5l+pE8erkfSd2FwQb75UMbbLLbEzRT/tLCFXeZXz5lOuZfXKQdRNjlX+5c6VHNZBxfHmpPUeBJbP9ysVYZfXo9tB15BKL+wso3NbHxFgUnchC/FSzonCFXnSP8O7FFxkck+fJLQDa9kGUppWYSxP8ICysr4YOGMyTfnl3UxtJmc+N+sy6iN3juAO+8f2xuPBwdyE9tWZtEwqZuMlXjT8I+shJcPteGwrDgIx8BIKvfiq5qfRb4PJid7JanPY78LXBjT3oFpm6khXIm1nSgf63OzVU9dySq4dFVEFuDvg8oogWwxMQbgsFtJD3mjPrg+ospMEewBgJRucpOlrF282nFqv6HrEyPxjfXTFhuSeuSxEPXWlgWfs52uR2exluDGOxBuvtTiWFg3tkkUn0bGf/VmD5EAQY0FHrH9qGzxrjTNP8n+WSXaXKDvMw8BAhCbOtXvI/PadE2H0K4YKyHqS3C2oUheFSBLgv5illCH6bUt4hop2o3kMLPvYP6qj1OydTirNSUt+rsuUX7tq4QqM4Nl9mmR1AtxKsnNwa0gx3Jp1KhyexOvy6r37GV6HA4ozzhYJcpTPGeLJXKv/k=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(261223233116899003)(23010399003)(366016)(1800799024)(376014)(11063799006)(56012099006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261026140227099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MXdpN2tKNGhsUk1DVmJRSjA5ZnV4YjAyVnU3cXIwMWVUdllFbkJuY1lRUmk0?=
- =?utf-8?B?b29hdTZhaXpWREdoOTlSc3Jta29FUExMTTFNU2VFdDgwVC9adGpTNEF0TlNj?=
- =?utf-8?B?cGpsWEJSZ1kxTFJzRDIxc2dhdHBKeTZmd1hmWG1qbVM3OEUwVlRRN1ZFS3pa?=
- =?utf-8?B?Yit5Y1VwWGZmYnQ5ZWVsWW9VdU5sZTRkeFJ0ajVGWFdxeE9tTTgxN2FoN0k1?=
- =?utf-8?B?NjlRRkhjd1FjOEhBR1dqdU9FMzV4bkFCZ0Z4SWlFanA2NWMyeldyd1ZRVTVk?=
- =?utf-8?B?RU1HY1pyWk5ZaVgzREF5Nkg0STg1eStBZHp2Tk1TK2VWbGtjcHpLVzYxSnBj?=
- =?utf-8?B?NW5ZOUs4VlhzTk02dm5NT28xaUZscDlFR0UwdE1rSVRMTklYZ3lRNzJsbFI0?=
- =?utf-8?B?WVNoejR1cldFU2hmRGdUeE96OW9hRmYySmgvMW9UTWZ4ZEVXeVd4VVJEY2Yr?=
- =?utf-8?B?RFljL3NsRnZxQmxleXU4M0thZ1J5Sm1kbHF4bmtsUzVDcE5UY2RkSExOUFoy?=
- =?utf-8?B?c2VzSkkrQXR0aGJ6V2l1RHpyWmhMbmFVOVhTV3dMcFdyOXBXRGdZOTBwd09k?=
- =?utf-8?B?cW01MkNnRUtKTVgwNzF2NXZSTm5JK3l5SmJxU0dpWmlIYWJJbUlrQzZDWTdi?=
- =?utf-8?B?SWRwalZ1SC92SzNzME1vYnJuZEZkbmkrR1d2NEFPa0Jmd3E4MWxxNEFva2po?=
- =?utf-8?B?cmd5Z0QwS0RrbjZlME9NL0ZKOG1oVG5JeWNGYmJ0MjR3U01IKzUzb0svcE90?=
- =?utf-8?B?cDVCZnNUNUFVMW1MbHZPN2o2WCtRUFJsbGVsbXlPWkZmZmM1Qk85d0paUWhs?=
- =?utf-8?B?ekE2Ulo5cEdnYW10WWQxcnl5N2ZPSG0zS3NWdFNOYk1NT3BEREFqaE4wbytY?=
- =?utf-8?B?S3ZYL2x4eEw3MTZpRWRmWFFYRFlKNUpoS0ljVEdGZTYrNzYvSm1CdlFESklF?=
- =?utf-8?B?VEtWMGZsS0E0dGU5elZFUngyOXN4RTB0ak8vS0Nkb2oranJ2eVhWUEVOcDJj?=
- =?utf-8?B?R3pjQi8rWjI4bkxOc3EyamdsdkVsZkxFOXI1UEt3MFRZcmV4MXZvUTFFdVRB?=
- =?utf-8?B?Y04vNkJ4dEFkemgrYzlHUlZMZkhjYUdYbFFiYUx3blowRXNGRllnbzRoNVU5?=
- =?utf-8?B?MTk0M1hneWZVYTMyZlFseWc3ZTlKeURhQzZxMFl3M3lNT2tEbHpPOVdDbEZr?=
- =?utf-8?B?d1VTV0RuMGRVOFA2VGJSRGFRbVZrcGpPUHJEUmEzMklKUXFybXlFdXVOaVZm?=
- =?utf-8?B?enR3K2tnY0dzN1hPYUpwVit4cVk1L0kxTWgzYXVhUjdkQzAzUVVNN0R0ckVH?=
- =?utf-8?B?UnBmbTZqQ2RVQ0ROR21RMi9jaGdxZWZWWHQzb1YzMEUyem1aY25BK2dBSXRs?=
- =?utf-8?B?MWdNRHBYdG1iaWFQTWY0bW1tMlZlOVFwYnNQdmdiOFViSW5CR3VxOWlnRTE1?=
- =?utf-8?B?blQyVzl1YU45K2ZtTFkyVlhhWkFabk1UVy9FNjU0Lzd6K0hObUZ0UFVaZ21u?=
- =?utf-8?B?MjZiS2RyU3lKaTRVREdzK3A1QjVFRVFTaWlZTHBxb1ZlcFBxMkx0TUJhenBU?=
- =?utf-8?B?b3BuNnlCTXFGdEphUDR0U3NEUVVscG8waTY2Mld3aHNhTVdRNTFLTFZUSVBx?=
- =?utf-8?B?R1E2dlFVN0kyZ0Q2bUUrU3BaNE8xSlNRL0F0T3V0c0hORlk5MkRSSU9kdDlN?=
- =?utf-8?B?VENkeFdzSWFGdWRZbE9aQzJTM2JacG9uREZpRVI0aytKcHNrTEhHQUpZeFpa?=
- =?utf-8?B?cGFqNUpIaWRCcmJzd1ZOL2F1bGNLYnc2VzZxaVpZdUIrcFdZOW1HQVRLRzlW?=
- =?utf-8?B?cUtRNW5SL0xoOWFsVytuL2orTmdpOFVMUksrRnFyM3hBNXNGZ0IyNndzTG54?=
- =?utf-8?B?Wjg5MzdrYjc2VHV3Y3YxdGNMYk5udDI0VHFsSFFFOE1Jcm5hVVdNTWtZWGtJ?=
- =?utf-8?B?U0FnTVhRNGhsd1VOV0Z3WHovUVhoVmhjczBkQXdoNXdtYU5pVTZ3STFWNncw?=
- =?utf-8?B?VWt6R2FOaklIemZweDNUT3hNLzB4VVdLbXZMcWF1L09Da3hxV0prVXlvQzl0?=
- =?utf-8?B?QzdodkpKL25ZQnJadUdybUlvOTVZVFJYaWxLWXZLcEdPekFmM1lJa2ZDemNx?=
- =?utf-8?B?UnVxSkY5TmNtQnZqVXFEd29qZENwL0tSSWh3Y05ZOEtHRVJXdFBWSzZyZVhM?=
- =?utf-8?B?YURIbFUwcUtpa1JMZWZjUW1GUUdiUllGZmh4cGxoWWRMTFVxYUM2MnhWMzdL?=
- =?utf-8?B?SGsxTCtBb1BCYjBLNGFrMSs5bHROVjZtOGtmeE50R2xRZTF2ZXM1QnJsQjJw?=
- =?utf-8?B?Q1QrR1BHclpsTUhkU3FoM05qU2RBOUtPOFdTcGViU3JGOS8zcFFuOWV4aEdV?=
- =?utf-8?Q?QpZ0MdXDD+Izz/ptGbufdqKQg8woQA8ghhDtK?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cdc5fcf9-554d-4c8d-0b18-08df68c81354
-X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Jan 2027 12:01:03.8205
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PY7c+0dmUExxQ27sLtQuLDk8y7pE+ThFEiANuuc3VhejE/v0V+WVGUzhpCFLRfGCpl91WMZtaP8xVkhcXkJ+FHS6KK0q1A2eQ/8orhK1lTyhh+/5IsiuA7CUInaE/R7/
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU7PR04MB11185
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] dt-bindings: phy: rockchip: usbdp: Reference
+ common PHY polarity properties
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Vinod Koul <vkoul@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, Sandy Huang <hjc@rock-chips.com>,
+ Zhang Yubing <yubing.zhang@rock-chips.com>,
+ Frank Wang <frank.wang@rock-chips.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20270102022628.832120-1-damon.ding@rock-chips.com>
+ <20270102022628.832120-2-damon.ding@rock-chips.com>
+ <20270102-rare-agile-mosquito-e3fe3d@quoll>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <20270102-rare-agile-mosquito-e3fe3d@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa2d64730ba03a8kunmd7a0aefd2049c9
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSB5IVh4YGR8dGhpKHxlOGVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5KVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=MnaVyFtCXoN9GlhSudCenVTKN7rmbalibDjnQ1T0mh9iYRKznRhcu21keVelXqJEvYNBHBr/Mpf3CGnSvTZm21f6Ft/RFAjwAwAJJOmYo3o2EQFWHnnKG6weL4uhBYumUDJAczCzcNUilG1dWbIkxzyTQvdul4FjbLl48biQCJY=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=IMuyLiZ6CmDkHf+w5AWJ2bU0JH350owINJI9NdV2yjc=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Peng Fan <peng.fan@nxp.com>
+Hi Krzysztof,
 
-Add Peng Fan as a regmap reviewer.
-I have contributed some cleanup patches and fixes for regcache
-reinitialization and I2C transfer limits, added KUnit coverage for bus
-initialization limits, and reviewed changes.
+On 1/2/2027 5:56 PM, Krzysztof Kozlowski wrote:
+> On Sat, Jan 02, 2027 at 10:26:27AM +0800, Damon Ding wrote:
+>> Reference phy-common-props.yaml so boards can describe DisplayPort TX
+>> lane polarity using the generic tx-polarity and tx-polarity-names
+>> properties.
+> 
+> But why? What exactly in the hardware are you describing? Does your
+> hardware simply change the lanes instead?
+> 
 
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
----
- MAINTAINERS | 1 +
- 1 file changed, 1 insertion(+)
+On this custom board, the routing from SoC TX to full-size DP connector
+is:
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 263f186ebe60..18862683ba9e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -24202,6 +24202,7 @@ F:	kernel/relay.c
- 
- REGISTER MAP ABSTRACTION
- M:	Mark Brown <broonie@kernel.org>
-+R:	Peng Fan <peng.fan@nxp.com>
- L:	linux-kernel@vger.kernel.org
- S:	Supported
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/broonie/regmap.git
+SoC PHY TX       Full-size DP Connector
+Lane0 TX+   ->   Lane1 RX-
+Lane0 TX-   ->   Lane1 RX+
+Lane1 TX+   ->   Lane0 RX-
+Lane1 TX-   ->   Lane0 RX+
 
--- 
-2.51.0
+This design intentionally combines lane swap and P/N inversion to
+validate both features at the same time.
+
+>>
+>> Use unevaluatedProperties: false so properties from the referenced
+>> schema are accepted while unknown properties remain rejected, and
+>> update the example accordingly.
+> 
+> Don't paste LLM reasoning here.
+> 
+
+Will drop in v3.
+
+>>
+>> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+>>
+>> ---
+>>
+>> Changes in v2:
+>> - Replace the vendor-specific rockchip,dp-lane-polarity-inverse
+>>    property with the generic tx-polarity/tx-polarity-names properties
+>>    by referencing phy-common-props.yaml. (Sashiko)
+>> - Switch additionalProperties to unevaluatedProperties so properties
+>>    provided by the referenced schema are allowed while unknown
+>>    properties are still rejected.
+>> - Update the example to include phy.h and use
+>>    tx-polarity/tx-polarity-names.
+>> ---
+>>   .../devicetree/bindings/phy/phy-rockchip-usbdp.yaml       | 8 +++++++-
+>>   1 file changed, 7 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+>> index 89efaf005a7b..5595582b43b6 100644
+>> --- a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+>> +++ b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+>> @@ -10,6 +10,9 @@ maintainers:
+>>     - Frank Wang <frank.wang@rock-chips.com>
+>>     - Zhang Yubing <yubing.zhang@rock-chips.com>
+>>   
+>> +allOf:
+>> +  - $ref: /schemas/phy/phy-common-props.yaml#
+>> +
+>>   properties:
+>>     compatible:
+>>       enum:
+>> @@ -147,11 +150,12 @@ required:
+>>     - reset-names
+>>     - "#phy-cells"
+>>   
+>> -additionalProperties: false
+>> +unevaluatedProperties: false
+> 
+> Your device does not allow rx polarity, so this should stay as was and
+> list only applicable properties with :true.
+> 
+
+Yes, will fix in the next version.
+
+>>   
+>>   examples:
+>>     - |
+>>       #include <dt-bindings/clock/rockchip,rk3588-cru.h>
+>> +    #include <dt-bindings/phy/phy.h>
+>>       #include <dt-bindings/reset/rockchip,rk3588-cru.h>
+>>   
+>>       usbdp_phy0: phy@fed80000 {
+>> @@ -173,4 +177,6 @@ examples:
+>>         rockchip,usb-grf = <&usb_grf>;
+>>         rockchip,usbdpphy-grf = <&usbdpphy0_grf>;
+>>         rockchip,vo-grf = <&vo0_grf>;
+>> +      tx-polarity = <PHY_POL_INVERT>;
+>> +      tx-polarity-names = "dp";
+>>       };
+>> -- 
+>> 2.34.1
+>>
+> 
+> 
+
+Best regards,
+Damon
 
