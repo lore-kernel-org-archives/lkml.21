@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798871066;
-	b=AnQnPiwe6HH2OTJr3u/z/XveRANfKkwzhz37KRB4ASMIVaq+EazK9xoRgxXEqo8epQuz
-	 sBCPf3xSn/onK6Yl5kBFXDw2E0yZuRmXosKa9SyHP9mjZl0vPleGOiIqOr2oxkFX59j+5
-	 kPAqNOyuVSFtA6Ey+nwu67udmWpoawuwvoCt5Nnkudr0CeTsY6qpZ77Efh6dmbmdvqgAf
-	 fhNztXfKxxHbfvilJidNS+n2VZ8UWRqIMUTLRQ4skw0Do7XPgqQoRUI0hY3FgBkM5Hi+f
-	 /nWdDOzTDeV634iCTjIDfAyeKokHUqKe35mPuCf8J4ecdA1PNz8FYdluIvMrpL8LS9Q==
+	t=1798871073;
+	b=APEj/4VF3u3GDYzT9xkBAy0oQTEHfNZRjCgd6V9QX3a12Zp9Dj9yCx1wbB3IyLBglkhp
+	 xflY0bBjiQ5MXqvxDhJn0CG0FkXDfNIBbEneZjq0/qC/oqZTVm5vUqfpfwjqVSVX29dLB
+	 rRYfs6//e/ZkDkqNxaJ/S+AAAW8rjo61Dh+SSCDtRR1SBD1oh9JtfoXbl3IRS8XSPcULC
+	 7MBcornMRF30HIeokxfDYkhNF2omiKDbPb31YydJ91hUjTv0GaMzlWKm9BAms0GwkJDwG
+	 LSCGtPnLiiNuHzeMxpl47k0JAX662+wfqk3hr++xFrNW6dx6DTcMuEWVkz5EmG/L/Ng==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798871066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798871073;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/nDeYf1zvFqItoiWDGMokSK7Q0JNrcbuI8Bj96e/pZE=;
-	b=GBr/BZrxhPC1VOG0lETiMw5YXH76u/Smml3y55We1NONuIg8nAhLt16iO0JGMAulv4Va
-	 RfR8HpgQAWmdlmZ9waASDhb6to071XUi5XBtazhpyq8luPe5ruxZ6lS2exj8RbxC5enRq
-	 qrDqgdYwh8+KCfcYXpcATwrcWSoX/dCEDbVyIwlESLeruttErymPZuvSfeNOtYUXRAqOG
-	 dQoQqtkP+F5pguqmyZePPrs89Ahel09Gip1GTyjMUAm7OvH96ofT2OKVpgJWvBhnxczff
-	 3Fe3DVjQAKA45C5HhbtNZCuWE9g2Gf2zV2Z0vcxDSCfksCcVnCAWQlIsvglVikOBObw==
+	bh=TR/azMWe/82B8dTvvxM+1lNx4kBsAGz2GXmOWQYvqgI=;
+	b=COTj4P8eb0FnMgiVXSHxNyEuinQ7H7mlD2oPXq0cTe0/cPzyazVZxeEFqGlLymjM1rjg
+	 L0R3RxMLK+9275Zer8TjNAdIVb9q0DOKRKlS/ASn+udMG80aZMHLwEX7MgunBC/RgIVaZ
+	 VWXJ8c0bv2c2BmaL+rRAplI9ZtDuE/yP0gqiJf6ENJiYaLnBF70/skUdVvqGSgtwG20vc
+	 Md0NuGsHoE8yscGF2FqkMHyn7GeroYY3FYpTbRI3euGZ1RK98eosgUe6xycffNXpYjzGm
+	 4p3SkMC/QJZnZpCkKpR3FpLD/vV4HOglWSn/oMTLqu/UG0wloMNyjgUCqGGCIYqrW0Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNkLs5Nn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmY3oJiA;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DC0606A688
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 06:24:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E19606A31F;
+	Sat,  2 Jan 2027 06:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNkLs5Nn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmY3oJiA
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798871066;
-	b=3bGr4tJHdTnrf2/9GhNfiSNPNHSUAuFGoeh5fuzaQzQj/XVm3yaXBG+dhauBBKiTkQ3X
-	 VV2nY1cCYvNoYLvKeJ6G0iwesllHshAzrx5xAtbemZsJAqT5Jtinz/Sl72oHa+kzl3cvp
-	 ho62tjkFI77aQCe/dEYMrbT3IWWRXO51nPIbF8w4gkvSeHrhMcz5ADgwk/PGU3i8p52Si
-	 elyAcTw+f16gLiBLaIk5oF57pbmX5my4vQek3p79pi0yXW6vMlI2oLhFYrOO9ZjlxIYcj
-	 6WVpZAo2O4a6zXAcAKJo99y2E+CoY4n0Py+ubfUPtJQzUU/GwK7VOhKSSpl1Im7oLSQ==
+	t=1798871073;
+	b=o/txXe3B6A4vVZonn8JbTXE3fV9uIBSSf+B2q7NwCqXmFTHK5tSgkCWgGxqg8MG1ie67
+	 rZfMZCJmmGg1/AXJzSg8QR1NGeqearUDHJ29AShR+A3i5Kfq8MNT7pBp2BMfPXqNaoLKb
+	 sWThW+LsizZv6Uthsl++Av7XtwV9x65DUgaZPIemmER06EuY3FAE3Lajoohns7OqkSOWc
+	 Eq9LxUVwQmVT5k/bqFruB0fKkS4Sc3tuQOm6idO/H1mgybFUy7ql4QFTcBB8Xsb/oDnef
+	 NjVlo8ag7Pel2uIoooRTB2bq9Q6uj2kSOlpopV9vtyaje0Zu7Z7+E2KfTSVHglnTKJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798871066;
+	c=relaxed/relaxed; t=1798871073;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=/nDeYf1zvFqItoiWDGMokSK7Q0JNrcbuI8Bj96e/pZE=;
-	b=GgJ1meU5cdTKZTmmo/oQKH+vYdUrO36okBqQllPEeFdlMM9RCLXPPyU85DPt5YZMZaOr
-	 NAXm4DavxVVxsSD5Aoe3/fdBktYifLkBMVUqqTWqFDxAXWQy+XSd0bstcWudXqRHwDBEA
-	 LK2EBcUtlQbgNPZRvR3ZFgmYScfZayXuq2teyLK1WpQPq0nr039jStwpBgnN12izdxulI
-	 ikKtoO0jiIcDXhVxWPrxVb/Wm4CeMeM5RgwokYpWS8BXO/S40s7ioIiN6eLXPMmZGvkkm
-	 rDXUCSYTAO7y8H0qUqNiUifUo8P3WlZMP0cZg+Z8Me8MM1qboqmc7gvu1YA/txTTRfw==
+	bh=TR/azMWe/82B8dTvvxM+1lNx4kBsAGz2GXmOWQYvqgI=;
+	b=pcNew8x0vW5P0t71Fzbjr6O5Ca28Ga5yLh/VjO930laK3nfT+LPHKs6gwxAiZma8GckV
+	 cmENOTdVIjRbomZ5Jmay7kU0I6VBBF6f6Rj4YGZG1fK3uL5qdN4WpJPrv9xezq8BIkcvt
+	 fRKFAqhYYyjLtPmoMAynIFcRXWWa16BnS+HKQd2ooq4kw7QWSLzkUcW/BEAYcoJYbp9m5
+	 vzS0QKFSoK7PUYR1+zZ0+ZY0FXEtYZkXOTCTwqiMsHS+0JCvt8/P6lhVX3eTXzK+Zy2wk
+	 Lzpqs/tM/73272hpm9l+yQ2QLSHFhsRPdpKR746lx6tF1KNJZYA4msAvaCM3MKa4bNQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C3AFC1F000D2;
-	Sat,  2 Jan 2027 06:24:25 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A599B1F000CA;
+	Sat,  2 Jan 2027 06:24:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798871066;
-	bh=/nDeYf1zvFqItoiWDGMokSK7Q0JNrcbuI8Bj96e/pZE=;
+	s=k20260515; t=1798871073;
+	bh=TR/azMWe/82B8dTvvxM+1lNx4kBsAGz2GXmOWQYvqgI=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=SNkLs5NnsutwW+XDbJkxl+C00+Khu/WrS509k6vGvrpdrrTAXAQ5G41hY4PICbPwZ
-	 c5WtbZohYLL4X9YRM70yW+a8MR+gxxadvNjD0eAzxC1k2Vd70YjaPgcWjQL9XEmhsx
-	 p+I4xyOivi2dRGTxj/9ZIFc+9DdXJI0EtnwGDLntxIjMs1fQlGFJp21PuBHBNLrTKA
-	 jrGP7899BbYKneiXaOz3MzX4xoO8Nuhi6/EfxVis9Bxsvs00m10GQXaC/5UpyA6/7z
-	 LqO5IuRujR1Maiw9hmI9oikzHq058Igp63zvxGGcN6oW23CBe8zR6PtGHqV7Zl+/ga
-	 3uEGlnBsLR2gg==
+	b=mmY3oJiALq9pJpL7/dCtRPyeMxFjYg8FE0mXNSgyp1v+6cgCnqjNR0jH0lqRQ/mm6
+	 IShM9VvZVj7FlIlCe3gA4hLFA2vaG/Cp+kbwm2XrfzYMO9HRAayXH/psb4Ck0yjrCY
+	 NTAfsqc0W/ZlwpWJPiVSCpURh2SlN7yjNvphh/MvTAd68hQX0OUD94FnMrEKVEvPmC
+	 EhA4+uGSomt/13yd9X7RblabnTRlEvA8dig+TeNll3kWYPFILSmeyHTlzg6hl/qVxA
+	 YsBkhj/wgf53+GrqrLlz281GlfEQLYKFBtBif2g5L5l4Kx1JgzvcLZBmpu0BDw1qpH
+	 ASJ7mmiZaf8iQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5357459499;
-	Sat,  2 Jan 2027 06:24:25 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 363D959499;
+	Sat,  2 Jan 2027 06:24:32 +0000 (UTC)
 From: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 00:24:25 -0600
-Subject: [PATCH] sched/cache: short-circuit account_mm_sched() when
- unassigned
+Date: Sat, 02 Jan 2027 00:24:32 -0600
+Subject: [PATCH] fs/fdtable: align fd_array to avoid file_lock false
+ sharing
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,20 +84,18 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-sched-cache-unassigned-fastpath-v1-1-d7c2af5d83f3@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABiYOGsC/x2NywqDQAxFf0WybmAeaIu/UrpIx4yTzSgTKwXx3
- w2uDucs7j1AuQkrjN0BjXdRWaqJf3SQCtWZUSZzCC48nXcBNRWeMJEBf5VUZa4WMum20lZw6Ik
- 4+vx9RQZbWRtn+d8P7895XvoHGIhxAAAA
-To: peterz@infradead.org, mingo@redhat.com
-Cc: yu.c.chen@intel.com, kprateek.nayak@amd.com, juri.lelli@redhat.com, 
- tim.c.chen@linux.intel.com, linux-kernel@vger.kernel.org, 
- vincent.guittot@linaro.org
+Message-Id: <20270102-fdtable-align-fd-array-v1-1-ed48ebf75f25@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAB+YOGsC/x3MwQqDMAyA4VeRnBeIVRnsVYaH2KZdQLqRylCK7
+ 27x+B3+v0IRUynw6iqY/LXoNzf0jw78h3MS1NAMjtyTenIYw8bLKsirptyEbMYHEoU4TsEPbvT
+ Q4p9J1P0ev+fzvADhJ6F7aAAAAA==
+To: viro@zeniv.linux.org.uk, jack@suse.cz, brauner@kernel.org
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798871064; l=1815;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798871071; l=1808;
  i=ftruncev@gmail.com; s=20270101; h=from:subject:message-id;
- bh=iNNfszAcY7Zykzt9VCaaNT7Fb/CrK+tORAe1aTlHJZc=;
- b=iojnttDeYaZHKy/klS1jtaUHmK6xP7nyjoA6TTjWTOKL3W9gCiaZL7dfKE14MiYoXncWnWGJu
- DrmWjh2OYhIAG04SM3tf9NWdF38S3lMWskRQw7V9wTzo500BTUSAR+N
+ bh=DLSq36estO4ryZxyvdZ5LbD8uVYLl0HEXxY8GE3tOck=;
+ b=yTrzQAdiOM683TCQszN58mD+vsGut1BvoAiQL31VWTBJ/p6yv91EOwLxYcHJrZQ2Ju9K1ax8c
+ bIj1WYQUM3CBas8NfsKt2S11iT3oBjzon+F/aPb6PFIwPQsOyf1PmGb
 X-Developer-Key: i=ftruncev@gmail.com; a=ed25519;
  pk=gOiF6ZDBg7UvEnd2gP8u7/MWbBAQrRWPdd7GOrA51t4=
 X-Endpoint-Received: by B4 Relay for ftruncev@gmail.com/20270101 with
@@ -108,49 +106,49 @@ Content-Transfer-Encoding: 7bit
 
 From: Fedor Truntsev <ftruncev@gmail.com>
 
-On every update_se() / update_curr(), account_mm_sched() currently
-evaluates invalid_llc_nr() and exceed_llc_capacity() (which enters RCU
-and reads cpu_rq(cpu)->sd->llc_bytes and grp->footprint) before checking
-if (READ_ONCE(grp->cpu) != -1).
+In struct files_struct, file_lock (____cacheline_aligned_in_smp) and the
+adjacent next_fd / close_on_exec_init / open_fds_init /
+full_fds_bits_init fields occupy 32 bytes. Consequently, fd_array[0..3]
+on 64-byte cacheline architectures (and fd_array[0..11] on 128-byte
+cacheline architectures) share the same cacheline as file_lock and
+open_fds_init.
 
-When grp->cpu is already -1 (the common state for single-threaded
-processes and groups not assigned a preferred LLC), the entire
-invalidation condition is a no-op. Check READ_ONCE(grp->cpu) != -1 first
-to skip the epoch, thread-count, and LLC-capacity checks on the hot path.
+Every open(), close(), socket(), accept(), pipe(), or dup() acquires
+file_lock and mutates next_fd/open_fds_init, bouncing fd_array[0..3]
+out of L1/L2 of threads performing lockless fdget() on low file
+descriptors.
+
+Because struct files_struct is already L1-cacheline aligned via
+file_lock and sizeof(fd_array) is 512 bytes (a multiple of both 64 and
+128 bytes), adding ____cacheline_aligned_in_smp to fd_array simply
+relocates existing tail padding before fd_array with 0 bytes of struct
+size growth (704B -> 704B on 64B cachelines; 768B -> 768B on 128B
+cachelines).
 
 Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
 ---
-sched/cache: short-circuit account_mm_sched() when grp->cpu == -1
+fs/fdtable: align fd_array to avoid false sharing with file_lock
 ---
- kernel/sched/fair.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ include/linux/fdtable.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 580df9545..9d821d380 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -1920,12 +1920,11 @@ void account_mm_sched(struct rq *rq, struct task_struct *p, s64 delta_exec)
- 	 * If this process hasn't hit task_cache_work() for a while invalidate
- 	 * its preferred state.
- 	 */
--	if ((long)(epoch - READ_ONCE(grp->epoch)) > llc_epoch_affinity_timeout ||
--	    invalid_llc_nr(grp, p, cpu_of(rq)) ||
--	    exceed_llc_capacity(grp, cpu_of(rq))) {
--		if (READ_ONCE(grp->cpu) != -1)
--			WRITE_ONCE(grp->cpu, -1);
--	}
-+	if (READ_ONCE(grp->cpu) != -1 &&
-+	    ((long)(epoch - READ_ONCE(grp->epoch)) > llc_epoch_affinity_timeout ||
-+	     invalid_llc_nr(grp, p, cpu_of(rq)) ||
-+	     exceed_llc_capacity(grp, cpu_of(rq))))
-+		WRITE_ONCE(grp->cpu, -1);
+diff --git a/include/linux/fdtable.h b/include/linux/fdtable.h
+index ba2536c3b..5159f7b46 100644
+--- a/include/linux/fdtable.h
++++ b/include/linux/fdtable.h
+@@ -53,7 +53,7 @@ struct files_struct {
+ 	unsigned long close_on_exec_init[1];
+ 	unsigned long open_fds_init[1];
+ 	unsigned long full_fds_bits_init[1];
+-	struct file __rcu * fd_array[NR_OPEN_DEFAULT];
++	struct file __rcu *fd_array[NR_OPEN_DEFAULT] ____cacheline_aligned_in_smp;
+ };
  
- 	mm_sched_llc = get_pref_llc(p, grp);
- 
+ struct file_operations;
 
 ---
 base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
-change-id: 20270102-sched-cache-unassigned-fastpath-65aae31fb83e
+change-id: 20270102-fdtable-align-fd-array-00df45dc324c
 
 Best regards,
 -- 
