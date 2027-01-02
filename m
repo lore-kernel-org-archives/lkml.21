@@ -1,52 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798876033;
-	b=vlRugwBUOH/jpCJuNupX80ycXR+I4AS+SuJnmSBvLwwn9hdN8l3IgsvfKImOYtBHJkV9
-	 tZRctIZkEuK4JthBs8zypuhssaiWvrKs4pNyA+PgeNfn/6AQjwut4rok77X4Bm+/Lwi21
-	 i5XkvHsLE6XLC8g3p05tseLihX1arNHAgYzghFDS2wlc+qtqMNmcM7UV9hs8vZL5HlOcU
-	 ztKVQ9XHA0+rYzKIlk7Z/jSJSSfcvmvOZjOCnOKbVgx3UvJZA/2dbWb4kdxGMsRbDQKD2
-	 U2wAp+UkwwaZvGS2D7YYXQUW9QojAod9yp8FV8TxUcv2rl/1rleXiq5KiTzdqEKmo5A==
+	t=1798876099;
+	b=POBYa6VlM+ZYukC/K2EYcgsusBNnVd4LvinTnAEH517PjW/NLJRGn1I3QG+xjQHH27hZ
+	 B1r9eNhDsNpD7KRtSek3j5BpnNmi/eo2A4bw+MUal8it04+pwM8HpKBPMBR2x/xwEusmT
+	 EJKpcsSkwcop8AHELZS1ShD2RMQUxz3D3/jQdiiIU4Ks4F1tUYnntwSTDwnF/so689+Dg
+	 TcgEsrpgWpYWbBioAitxLvevuh54t8MrsJreDjMUssaS7Dxb8COrVyDfdHQHFyg5Y5FAY
+	 Wi1XQfFPvQjC8g1ZaRAeAuBtceoKfcjp5FGZAo4+KMafCpD0K4mkehpaSBV5L88KvZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798876033;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=mSaglmjrZqiIDRZxfD9CE73a44a4crYzdNqSHmbkX9s=;
-	b=ITzlwr0QpYw/Mkw7ox96gowi3AtDkYHHA5dNfWWl4Ztv+UuLbwZDUY1WYZdHNSeOqcIO
-	 W9kJjnfWW8fgSwOgzFNK8UYCE5EWUsjOtD95cFKTDrgj1xQTc4xZBhTqi3iEIyEZzMGot
-	 TU44wGv6/yguAqO4+Yqm8f6sZp8Sl/mcwpL+JFuhYil8IbhAmeSBi88Wn3RV/cSg/jAqD
-	 QTI6EByANV1Hor+ZNRHGpAfp2OovAkLsmflMYZ8xeoSYbwNAlKViuBuP07xxvBYHy8i6O
-	 V4eHiP7sWnE3IPnfdGnpvTP6ZA6IZO6l6wNbg3gk52c+UJHjhKqCbXydhIEIzENVl4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798876099;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=u/L/eK+HocuBMB8+b+P+oz0xamF1aBbuv0R20VSUGIM=;
+	b=RsQVNO6LfI+Mz97uNPbvM7PvIlYz8bEftoikVSWUOw49XKxAXdH1CLlk/LHiLS6cQUK3
+	 cTOsADaG7P8ha8p4Syzp2ozG2LlN/kgQ60dbTZ2U9SQvWt6c6zcKpD/wZO0Qzh+TrxDc0
+	 DjsDlJJFUKlL+hCPPsrGLM4mWslrV16HQSwHlZObWLqF0w/NgW8w98Y4385Az+rwJyBis
+	 J+C7Qai9uQMKjDHpL5e3T6Ku4XW52t+NVYEHjfnEayx4cYkwACE/6goCGUgOsCLpE8MNs
+	 rXSFjXL071Zqc3lB40pARv3liGTa/xlN2hTzIMxJGwe8UIzOoZpduK9Af+MHaOQCZtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=enneenne.com;
-	spf=pass smtp.mailfrom=enneenne.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Gcub36Ak;
-	arc=none smtp.remote-ip=62.149.156.72
-Received: from smtpcmd0872.aruba.it (smtpcmd0872.aruba.it [62.149.156.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FMWRNKjs;
+	arc=none smtp.remote-ip=91.218.175.207
+Received: from out-207.mta0.migadu.com (out-207.mta0.migadu.com [91.218.175.207])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E098606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 07:47:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E098606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enneenne.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enneenne.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68B5606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 07:48:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B68B5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Gcub36Ak
-Received: from [192.168.0.186] ([101.57.122.26])
-	by Aruba SMTP with ESMTPSA
-	id jtpOxFiTk83fQjtpOxCnGO; Sat, 02 Jan 2027 08:47:03 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798876023; bh=FSSOS/Q9ZwuYAOKioTqUzjZzwHc9y3obZ0lezx7kQw8=;
-	h=Date:MIME-Version:Subject:To:From:Content-Type;
-	b=Gcub36Akq9M0FoL4ewoiZrkdLUdkSBts4rYb9rM9SGb8ZBfn/Vrl9tQzTPHCi56J1
-	 np2iIZ2IED0ZK1Tdr6c9YM9ShKB3AG17hNCEOVEWXFUX/DC/8KbSuSMqNCJtYc7Cnk
-	 q96Jp2LRUQB5okY5OFpzC5LqGftWEb0Jx6FSpIAlEVFKsoYXGK6/Kyl8pvGVzI6sI8
-	 jU3Vb+THdseTw3VR2DZqJWgtIQVJj8pI+RxBvRNUp1sF+YpcXJW8gpBmM0Txywcm6o
-	 5v0uCTVXMIDeuWgkMQqJVW/A8OKxvUcbYMoQYcSaPGCkQiCLAQQG3EB4AXxolueVjw
-	 LZ6Ss47HULdyw==
-Message-ID: <0f1a9ac1-5037-458e-927f-2e26c16b79f9@enneenne.com>
-Date: Sat, 2 Jan 2027 08:47:01 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FMWRNKjs
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=57l854YDKJfeOkm+2ue+cXPzKanVEOz2hCuCvjw7AYw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798876095; v=1; x=1799480895;
+ b=FMWRNKjsO5f8Qhe2rrkFAzYayLJnShGFRQWaXTC/VsaAEPjlg6hGaHB75RLuwrhN8IU9Rh2G
+ gwCm8V2iuO09RppNYkxERSOoW9T0SQNOc+Efl23U/5EUHyiWtchuaZfrbBm0OCwTQL/M3rkY0p0
+ yq+HwNi5KeKzNdVw7f6uFSzQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2f7b9e6ee2593c86;
+	Sat, 02 Jan 2027 07:48:15 +0000
+X-Mizu-Trace-ID: 2f7b9e6ee2593c86
+X-Migadu-Flow: FLOW_OUT
+From: Sreeraj S Kurup <sreeraj.kurup@linux.dev>
+To: kbusch@kernel.org,
+	axboe@kernel.dk,
+	hch@lst.de,
+	sagi@grimberg.me,
+	hare@suse.de
+Cc: linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	sreeraj.kurup@linux.dev
+Subject: [PATCH] nvme-auth: reject invalid suffixes in algorithm names
+Date: Sat,  2 Jan 2027 07:46:30 +0000
+Message-ID: <20270102074630.2769-1-sreeraj.kurup@linux.dev>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,63 +68,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] pps: generators: tio: release tio->lock before
- hrtimer_cancel()
-Content-Language: en-US
-To: Keqin Zhang <2024302183046@whu.edu.cn>
-Cc: linux-kernel@vger.kernel.org
-References: <179788097201.243262.6654558425509082176@whu.edu.cn>
- <73917cd7-e76b-409a-8ec1-231f197b026d@enneenne.com>
- <179879478468.8468.16870772764174956216@whu.edu.cn>
-From: Rodolfo Giometti <giometti@enneenne.com>
-In-Reply-To: <179879478468.8468.16870772764174956216@whu.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfAUXYF3l0aWQUAJeH7IbwjaCIlvPC3WXu8qJJupzqaurtwkcsOTR3cwMyCo+lI+2SkfCvomAj9HD7G4EPDKDNdslJvL53GUSsfHKu1y5ueyep8X+OqGG
- QWjEVCAqqAjGC6zW+B7UjwXhoEjXFjWEKwpD10nAGe8CnaJNDxNvuC1Djl3JaXiBgamLqmxURoBpP3gm7BDl1T2ocojWs+o3raJPMXI/pLwECP56aH+SjK7J
- qNZYfdQFnZrMwVNrpxWeFA==
+Content-Transfer-Encoding: 8bit
 
-On 01/01/2027 10:13, Keqin Zhang wrote:
-> Hi Rodolfo,
+The DH group and HMAC name lookup functions use strncmp() to
+check the supplied algorithm names.
 
-Hi.
+These comparisons only check the length of the known algorithm
+name. Because of this, a name with extra characters at the end
+can still match a valid algorithm.
 
-> No worries at all!  I took a look at Intel's patch 5/7: calling
-> hrtimer_cancel(&tio->timer) before acquiring spin_lock_irqsave(&tio->lock)
-> when disabling cleanly resolves the tio->lock vs hrtimer_cancel()
-> deadlock I reported.
+For example, "ffdhe2048-extra" is accepted as "ffdhe2048",
+and "hmac(sha256)extra" is accepted as "hmac(sha256)".
 
-Good!
+Use sysfs_streq() instead to compare the complete names.
 
-> One minor thing to double-check in the surrounding PPS core (in case
-> earlier patches in Intel's series haven't already addressed it):
-> PPS_GEN_SETENABLE in drivers/pps/generators/pps_gen.c serializes calls
-> to pps_gen->info->enable() under pps_gen->info_lock, whereas
-> enable_store() in drivers/pps/generators/sysfs.c did not hold
-> pps_gen->info_lock on v7.4-rc4.  If enable_store() is serialized by
-> info_lock in the series, cancelling before taking tio->lock has no
-> concurrent re-enable race; otherwise a concurrent enable=1 between
-> hrtimer_cancel() and spin_lock_irqsave() could re-arm the timer before
-> pps_tio_disable().
+sysfs_streq() checks for an exact string match while allowing
+a trailing newline. This is useful for configfs attributes,
+where userspace writes commonly include a newline at the end.
 
-Patch 1/7 should take care of this:
+This rejects names with unexpected suffixes without rejecting
+normal configfs input.
 
-https://lore.kernel.org/all/20261231153637.3736847-2-khai.wen.tan@linux.intel.com/
+Apply the same change to both the DH group and HMAC name
+lookup functions.
 
-Does it cover the case you have in mind?
+Fixes: f50fff73d620 ("nvme: implement In-Band authentication")
+Signed-off-by: Sreeraj S Kurup <sreeraj.kurup@linux.dev>
+---
+ drivers/nvme/common/auth.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-> Either way, Intel's series covers this deadlock well, so I will drop my
-> standalone patch in favor of theirs.  Thanks for checking!
-
-Thanks a lot for your time and effort!
-
-Ciao,
-
-Rodolfo
-
+diff --git a/drivers/nvme/common/auth.c b/drivers/nvme/common/auth.c
+index 1fdc4e4ed0b9..2aee42f13875 100644
+--- a/drivers/nvme/common/auth.c
++++ b/drivers/nvme/common/auth.c
+@@ -13,6 +13,7 @@
+ #include <crypto/sha2.h>
+ #include <linux/nvme.h>
+ #include <linux/nvme-auth.h>
++#include <linux/sysfs.h>
+ 
+ static u32 nvme_dhchap_seqnum;
+ static DEFINE_MUTEX(nvme_dhchap_mutex);
+@@ -78,8 +79,7 @@ u8 nvme_auth_dhgroup_id(const char *dhgroup_name)
+ 	for (i = 0; i < ARRAY_SIZE(dhgroup_map); i++) {
+ 		if (!strlen(dhgroup_map[i].name))
+ 			continue;
+-		if (!strncmp(dhgroup_map[i].name, dhgroup_name,
+-			     strlen(dhgroup_map[i].name)))
++		if (sysfs_streq(dhgroup_map[i].name, dhgroup_name))
+ 			return i;
+ 	}
+ 	return NVME_AUTH_DHGROUP_INVALID;
+@@ -122,8 +122,7 @@ u8 nvme_auth_hmac_id(const char *hmac_name)
+ 	for (i = 0; i < ARRAY_SIZE(hash_map); i++) {
+ 		if (!strlen(hash_map[i].hmac))
+ 			continue;
+-		if (!strncmp(hash_map[i].hmac, hmac_name,
+-			     strlen(hash_map[i].hmac)))
++		if (sysfs_streq(hash_map[i].hmac, hmac_name))
+ 			return i;
+ 	}
+ 	return NVME_AUTH_HASH_INVALID;
 -- 
-GNU/Linux Solutions                  e-mail: giometti@enneenne.com
-Linux Device Driver                          giometti@linux.it
-Embedded Systems                     phone:  +39 349 2432127
-UNIX programming
+2.55.0
+
