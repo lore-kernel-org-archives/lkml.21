@@ -1,78 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798886189;
-	b=ay7kGLTPk+UHT+54ZrWeycf7BvIxQVBUQGSebBCRe5//M25JI/ykSoZCUVxq2wDtpPVP
-	 ZFwPt2mZc+zNOY4S66vjIio4ZZCHbaBIXY6/wdic064HAB9/l2rUIA3AKNLKXJZSgYLGy
-	 iCJ26/aExPWJqfpcqoB1Dm+jrjHJNzuryXxWilu89+LaOJSzWyrm8rGtFjeGnK/L41Lwg
-	 wACBBMStyfEGLumiRv1YgwE/q26uPiA6Uz9QiL6yrsjWQcuGellhRvDVD8fXAemWavNKP
-	 B3w9BntabBLZtQhcoofHHyMrR5q20tNGWyA+HOrcLn8z2mMg2WzqCM9KuoFFSkWHhQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798886189;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=s9Nn0Zm2DdbwzCZ8MRwBPiq8Z8Je9cBXQtopt0AgRpg=;
-	b=hv2Q0mLc2w/CfHglEmINR3dumIArpKu0OVZEUnHbrFfwquKO9qxzeEw0hnV9s8MmlVJB
-	 TXRC6KyOWNgaCMLhXsBpYHPLcsqWo3PQmKuKkZmoG8GpPcVxRK4+18VHKuBc3MWh98Xsm
-	 JmO59i0jpzUNXpcolscwfdYO2MBgEZuKGqiq3OzAFizIRiyKHHSVnIZEJjRlgIDnDfp+N
-	 D7OwU7jPu9h9WpXlUlLcpGgOx3HX5gz3qcivmluMi2wBvWzbuP793GFg1Uqc+2gmxINWe
-	 bBb+TUy9pKHOsrbcmrs9GjCvMKBKQ4Gz+6Tt79LxigAQhmBeF5hIk7TNCO0TgB4juYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHojntXa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798886726;
+	b=1TYf8CHJu51xJvTKrPPFPxPZFwC/SSI85Dy/+WWrLnAJt4w198jviCXuC6s+bSWbyn+6
+	 L1+X9fW+fxvQwpTkjIORvXsgi7kUDrA5PKUlP1YaGvRr1dHJKAD1amILJVe1lN0Suy4Jy
+	 kDsVSlFLg/1YjUhc+hUEOnniF1AYr6dSJKhM3/i4223SJ8boiHPGJpzI55ls7difC1ZAT
+	 Oydx28cLlr356PHTHf9J4AkP1ECxZgfZSWLqGaSMnxLSkKncFELicIu62l77FWY08q+g8
+	 GMbtVxAOk71S71/0gr7lettWOcCDa4ru8gI8WgXcphRDkFx7SfjGFJqAc9kanzSyz3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798886726;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=z0o1cpwzL26+32zIGBGfDDjON1YfQJGZMoAUfkdqyfY=;
+	b=hnPCjKZ0EtfC+580juid+nCNEuHsx77bLyujoxneyjkfH5KQcrRQs82tDkYedvlZm5pZ
+	 wA9a6RTVXubT1hauVnfU+C1eFRGZeU49MPNJ1d/Or/yWk7I/mQ803tcoxD3qWtpXymikT
+	 lRiOEvWEh33ZIKMKYXb8Ybj3DehjjrHyZYRb/46NWz5K4FMoQ1MsQ8U7EZJmFH4WS5mdm
+	 U6A9ZK59GHJp4mK58PBA+wxJfoDE1xOY5PSFzi7amS5Nv22XNg8NSMnKiYc4LS+rPS1mO
+	 gPiMHufKrhIIrrW10/InmAh5UDW6Wk/zni7Od3RFpDf5PqZu9ASJVnOppOSvKNS1rtA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b="L/aSas/S";
+	arc=none smtp.remote-ip=212.227.15.15
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E70EB606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 10:36:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6DEE606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 10:45:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6DEE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHojntXa
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798886187;
-	b=y4hBJH9XYiDeyVTvTZZ03ZSRXNu/81GfwC0owEi61VpqiGGZZ4ZESEokPzpqU9iiNdY4
-	 XGZLvNauN9Q8s5e/LXVVqmebLd7AX1xIC5c578KiYidxO13epkfIZipftNmqZ8WewwZVa
-	 lPEhRQrpMXI+pTf2Oogycl2WDoyxfCCIBur6JBNB40EfqZqT3q48WDAkaAMpJgxbWmrp7
-	 eQUkE8SlzS3VBpqlqL///UKGgj6tL7fXNVPCT+gFCKV4tPYjjG88m5miuXln6+vPAEstc
-	 hSFuU/cFzZOiyX5wyaa0Wxo2z/fzfvkBL+JlmQ9yFE2PYMP6a/FFtZJs87XWTFevz4g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798886187;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=s9Nn0Zm2DdbwzCZ8MRwBPiq8Z8Je9cBXQtopt0AgRpg=;
-	b=TAJxtWSfzlpwSleW6EXTRexU+AG4ScLhKiDlK9MAKw4hssxVbxc7eR55HjxESYxk9U5t
-	 ONY9WRxI+A4GFJig/VclkOIEgiCfkXaM6AEeXoz1SssTfUaFurwnXBRfe9sI7+PQPete2
-	 vWrobf8RPOwE3tG4faztTk4r4UF2R2J9O+JzbnwTpQo5Fi6A8eUt+eJou3c+c9tAonX8y
-	 pniHQfIlUATD+AmVcGMuwzN3JhYIksMQhyBBMSS+hJ+PdfJVAxQlnUvFUf7dOW/uoR1I8
-	 vbNv4xTzySkP/lDO4xHhU8FHFh5i5Pd/hKZh28iWU2pE6FObHe1WJMUze+pr9/5+zNQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3FE7F1F000C4;
-	Sat,  2 Jan 2027 10:36:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798886187;
-	bh=s9Nn0Zm2DdbwzCZ8MRwBPiq8Z8Je9cBXQtopt0AgRpg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QHojntXazLDZZUrFqTpH7F5xjeZRqdWGdxgvuRxonhRuUc7ZkwsKrH3SHxo7aIngY
-	 kT+mQ3IcFzXcYOdk0zPC2OFDJmy/8mZr35OgJ1m69p7SqySZ7uchu14ZcbGf5uLs2E
-	 okmjoZyWWFBWU0ZtwDQIeBZBFKisXB4P46vi8Sv1C/MPgei984Z92NGUBKC7JG4YE9
-	 Y2CnqjUnIs/k2rlxUDQwGkWEvtxFlUNiUnhUXfSx0wvs10NodXOdOvDOq8y32JAOFy
-	 XY9E2SLM+OCTPUoazaP9GGVdEhDx36pSSbQU4Z6slfi2+Cj4yq7WHVQjswIg7FpWhv
-	 zFGXT3L+wfNaQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 95AFA5953A;
-	Sat,  2 Jan 2027 10:36:26 +0000 (UTC)
-From: Subham Roy via B4 Relay <devnull+rooney.steven9.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 10:36:14 +0000
-Subject: [PATCH] udf: mark bitmap buffer dirty on partial preallocation
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=L/aSas/S
+DKIM2-Signature:  i=1; m=1; t=1798886723;
+ mf=PGRlbGxlckBnbXguZGU+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:Bd2QXxkXE4VF/Cl4QWq1niVsfTA0
+   y2D9o4zUSyzkJwLYpJDh6h1uJvLuboHbJ5SiKree76tp1Q8sTfHo1LuNQFmU9fSpZgbW0qi2Em/
+   H101T+CkpXI+KZVxi/3K5mVbB9Nk/XdSoNqHv8FAIXnu/rUnNDVyeQyGqV5pJWdvoo6zuxcYHzS
+   oDx+Gbf2Y7WiftNAQgRs4f1NLZIk2Hk43fEboLIjK+fFNjjPU543pUomOpjI9Oy5h2PVg1FqPqX
+   vTra/Ov423djRLcrGOTTAhrxFGgCqw563k1iycX37D8uEnSNwvAa3XnUnLVNmn5a37JCmOEJX3b
+   NsBfkTrTZRKz1w==;
+Message-Instance:  m=1;
+ h=sha256:
+   DCmQnOwLUDCFHi9wQbg0UaplkF8SAd3vZdbvWrenwEU=:
+   o+mq8v1VvbmhQp1OgXPaBuhnhaGb2ohZj18Egwf4R7c=,
+  sha512:
+   ciadjTlFiFYYCozm1K6D5cDFApUT8/dh5DZXCtESZzUfEHd4at9p26qaatMje+S+DGJ6pJqrZLjjlRiDuBdLNQ==:
+   EgbYTkTXzp4PVEnzoa7ayrwjFRZL8P8oZZEYhNIG2Rxme77fNg++btjFtk9tkkfwTMuTRXD0PiwLqyLXvUF/bA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1798886713; x=1799491513; i=deller@gmx.de;
+	bh=z0o1cpwzL26+32zIGBGfDDjON1YfQJGZMoAUfkdqyfY=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=L/aSas/Sr8VcUsiCMT9p+zGn/bDt6Y5ALK+sIZu537azNdee3Bp8RAMr/ikFX+lq
+	 XpD4ArBiXM5tgAl0qWZyDC1SjMhS25ZVFlTEjwjSkE7MJr/z90TjIW5LkxoefAAgx
+	 MQ/0JZSQXPvIF4/PK8bPk3fkJFe3yfQs/Xdtral3MGodvAL0tTTmmg10skwEXkrR8
+	 srR0/2dmmXLmmFFnGPe0142rAs/1iK9lePF7/0WclLzNC5pTwtGRf6mAwUHddWIfU
+	 QDzXteDh0Phup3ARR06laDektSV3LMtxvmiUj9lKMhpguKqjWHzuSrXmvZ844miVZ
+	 ob9eT5mhhp3fGNBXgg==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MiJV6-1yGEgg3AdK-00nxOF; Sat, 02
+ Jan 2027 11:45:12 +0100
+From: Helge Deller <deller@gmx.de>
+To: linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Antonino Daplas <adaplas@pol.net>,
+	Tyler Ross <ardentsynapse@vinculumcloud.com>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] vt: don't draw the cursor of a hidden console
+Date: Sat,  2 Jan 2027 12:44:42 +0100
+Message-ID: <179889024318.77641.13512488977746197315.b4-ty@gmx.de>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20270102-hidden-console-cursor-v2-1-3f93c3eb456d@vinculumcloud.com>
+References: <20270102-hidden-console-cursor-v2-1-3f93c3eb456d@vinculumcloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,82 +95,137 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-udf-prealloc-dirty-v1-1-d8374fd2b5e3@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQ5AMBAAvyJ7tkmtQ9VXxAFdbCJIi5DG320cJ
- 5OZBJGDcIQ6SxD4kijbqlDkGQxzt06M4pWBDFlTGMLTj7gH7pZlG9BLOB50pXOqeiJbgYaqR7n
- /adO+7wePLTeOZAAAAA==
-X-Change-ID: 20270102-udf-prealloc-dirty-9399102b2278
-To: Jan Kara <jack@suse.cz>
-Cc: linux-kernel@vger.kernel.org, Subham Roy <rooney.steven9@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798886184; l=1811;
- i=rooney.steven9@gmail.com; s=20270102; h=from:subject:message-id;
- bh=j4jhQ/BpaO4Ru5lyQrXv68s8tRshAgh0sLs27/XuM2c=;
- b=YzFrytihCZ3M1dQHMVajnU+AxcSy30jfT1FfN+DhDqd2/zQn8M2pi6amMCcOz7+R0Hi7Rqxdj
- HE07t/TsNeiDd1SnhFFk1lRZLwMsIGFnPE3zBb3Jz3M8ihEdjqTshMg
-X-Developer-Key: i=rooney.steven9@gmail.com; a=ed25519;
- pk=qELTF0I+0QlvzlVwK6ohf7SLSf8QmPTlDBagaR+OSP8=
-X-Endpoint-Received: by B4 Relay for rooney.steven9@gmail.com/20270102 with
- auth_id=2092
-X-Original-From: Subham Roy <rooney.steven9@gmail.com>
-Reply-To: rooney.steven9@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:gX187YHj+K4oBe6NpS86LjUl+lgJ2OFB1NqnmmXWo9/kATHxElz
+ 7VDlXrqsgW7+HZ6J/hdCICL/x55nrIReGOqoJ7xuvlSbC5EW0rjcQ7IhAqXTnM3gXJfZyw2
+ e2P6yr9NXKKtDbBjXdMlCId1wdUJGYDNVgsprM/YH9TAZsHybMo84HZxyIQViMGP/S3s0UY
+ iYSfOlyTeJCtDTZZ0ryJw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:yzW8Fa8FsnY=;S4sXJS/ksqGnFCEJkG3IEV1fPM/
+ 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
+ Ny8=
 
-From: Subham Roy <rooney.steven9@gmail.com>
 
-In udf_bitmap_prealloc_blocks(), when an already-allocated block is
-encountered inside the preallocation loop, execution jumps to the out
-label, bypassing mark_buffer_dirty(bh). If at least one block was
-already cleared in the current bitmap buffer, the function still
-deducts alloc_count from free space and returns those blocks to the
-caller without marking the buffer dirty.
+On Sat, 02 Jan 2027 03:52:30 -0600, Tyler Ross wrote:
+> Setting a font on a background console with KDFONTOP, or writing its
+> cursor position through /dev/vcsaN, puts a stray character on the
+> visible console. To reproduce: place the cursor of tty3 on a letter,
+> switch to tty1 and set a font on tty3. The letter shows up on tty1, at
+> the cursor position of tty3, and stays until that cell is redrawn.
+>=20
+> Both paths call hide_cursor() for a console that may not be visible. To
+> hide the cursor, fbcon draws the character below it, without checking
+> whether the console is on the screen. The soft cursor has a similar
+> problem: its saved character is shared by all consoles, so it can end up
+> in the text of the wrong one.
+>=20
+> [...]
 
-If the buffer was clean, those cleared bits can be lost on cache
-eviction or unmount, leaving allocated blocks marked as free in the
-on-disk bitmap.
+Applied, thanks!
 
-Track whether any bit was cleared in the current bitmap buffer and
-call mark_buffer_dirty(bh) before jumping to out.
-
-Signed-off-by: Subham Roy <rooney.steven9@gmail.com>
----
- fs/udf/balloc.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/fs/udf/balloc.c b/fs/udf/balloc.c
-index 94baaa8fc..92bdc70db 100644
---- a/fs/udf/balloc.c
-+++ b/fs/udf/balloc.c
-@@ -201,6 +201,8 @@ static int udf_bitmap_prealloc_blocks(struct super_block *sb,
- 		block_count = part_len - first_block;
- 
- 	do {
-+		bool dirty = false;
-+
- 		block = first_block + (sizeof(struct spaceBitmapDesc) << 3);
- 		block_group = block >> (sb->s_blocksize_bits + 3);
- 
-@@ -212,8 +214,12 @@ static int udf_bitmap_prealloc_blocks(struct super_block *sb,
- 		bit = block % (sb->s_blocksize << 3);
- 
- 		while (bit < (sb->s_blocksize << 3) && block_count > 0) {
--			if (!udf_clear_bit(bit, bh->b_data))
-+			if (!udf_clear_bit(bit, bh->b_data)) {
-+				if (dirty)
-+					mark_buffer_dirty(bh);
- 				goto out;
-+			}
-+			dirty = true;
- 			block_count--;
- 			alloc_count++;
- 			bit++;
-
----
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20270102-udf-prealloc-dirty-9399102b2278
+[1/1] vt: don't draw the cursor of a hidden console
+      commit: 947c9a09ecf38bd39d6c265ae33e059222c521ab
 
 Best regards,
--- 
-Subham Roy <rooney.steven9@gmail.com>
-
-
+=2D-=20
+Helge Deller <deller@gmx.de>
