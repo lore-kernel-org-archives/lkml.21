@@ -1,78 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798847221;
-	b=RJ2BfgQz/xR0DEv8ZOJyoLKYChv9mSCMxuKxAIsCUUvQOG2OtK/hc1jKFD+y7s4Ah26p
-	 e6H4I7/jv5sWIIi0uq7cq+MR737cbl4QRsHpGfB4a+xy1H/T890tDqBIwklgkj0bL5OBk
-	 Bt6sUFjwarjvt1ny9q7vm4o8i5Qn31z8OvJ5BBp7FXhq5ByOXnTgU0cylkedVEUKhMOzy
-	 IQb8s8RxED7l284/bD8FAxZcFinT8/gkL28daiRCPksBQep3BKOB4uP/gLaXn8LluGYsL
-	 jFsaSHQAC+1KL3t4+SEOJoYoR4SMTUt+2/HqOovJ+5L3Ney1Kv3BDHlUwxREh0F4LIw==
+	t=1798848042;
+	b=VSWmiiXptg+g+FFGg1gDcvosn8fb4PEwbZE6sbdpdz+SJvGv168FOyqX39iqv12qYkKN
+	 WPoVLqiO47xZl8z/d5cBCvQDKadIHKJ5dlXynkDzmybn+ltzydyXxx/T/pY9spD06fHoq
+	 GZ4tqkHiePKXlTRZOTI6Gvh5LkZQHJooqQz4rkf3EOg++1Ew89cWxK23esitJP0KWPD0I
+	 Q0GcgyE5NVDmhuGTdcnhnLapD86kJP8LQGfRcnh+0CklJEvWrGo2osC6gWrTD7LBHsy2E
+	 VU2icOGVKgLd+HhpbPAlRj+Bn8ollCrvqrvNXf4LL6ZdFb3hNPJlfxtVaDsfqoFmLQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798847221;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=IjsFWlqW+3f8XZg5qbIfU5i04c3eEkrHV48lIYNkXAs=;
-	b=rOiyt8CWQgnt3qgIbrj4QsCbcafKXW697lmhY6dndS9zUQDfmHOoXuuPIcMxJUh3EceF
-	 ZDhsQQLomAquyRa5g8BtmpcuF5GetDV7CocME4ajD9No8K7qIOJYLvypLGGRdUSujpPJD
-	 cyW2xoOxDBPpmj3P0SJiyAyf6DjDrez8o8SFGjJxbLxr6dEckEC+eNBR6iAsUSyhOaHyc
-	 YXay/7V3C0SOZeH2JWu86iF6fLbzYsv6AfwflERa8KiB/QSkUbH91B5Kt8tg+LhAFbwMb
-	 1sC83C4gtBdUCncYlolEB0WRFPro/al6lbP97J73Gc4k1lzfvkM+JoPhS+LFU4yzbtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798848042;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BxwwekMjX3W79vB+I2i5n+0RlubULbOW2rzCkEyH5JE=;
+	b=emmD171dq5P4/J2BhO0ZT65hxqUWlb4VpsRe3Owvt9DA68Ad79+a8vYJ3mgMxDXIJD4x
+	 kzf3VhCnRENGkXDzTs8tb5XcRwuY9LVuj2p5W5Hk1GrjrNWnq1iJTaL6ApV89/CtKRHz7
+	 mcNiEqdPUheclJ+n/ljEMZY5FovcTTLm1TPLW+iWrv/klSdgVa/gMtKuVczwQvur4Yfvo
+	 lNdBrJuSlX5aIbbY99WzruKIFTO4H9gDC98SHFvFsEfF2sUw7SOv4A6I6fIyNd9NwGMW0
+	 SJljBisRUIJOA9iob7TG29F9wsEcO3tW8oL+XMRrj0T5r9BDosO6k8sDCQ3F/CP0c2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GyyK50GT;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akTCPgCG;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC719606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 23:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC719606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AABB606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 00:00:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AABB606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GyyK50GT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akTCPgCG
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f13c94e364so4049163f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 16:00:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798847219; x=1830383219;
-  h=date:from:to:cc:subject:message-id;
-  bh=IjsFWlqW+3f8XZg5qbIfU5i04c3eEkrHV48lIYNkXAs=;
-  b=GyyK50GT1z/3ES8NjoBEg8Bxs0XmBbas3XzxzMHqZs7Zfx65veaDJ8Oc
-   VdKxkDr/RiKajGuMfcKjFWW7acD2eZHmyl/RBDAbdFs8xya8gFVheJ71l
-   L2y4BqvL75G4JqDN924uEJkRtioRXxnA3zxwITQ/Z7ZZTQ6UTJEU2SaqO
-   CRqFM+bm+0/Q9kQ0tynAsVGPjQabkRnomyBnus4t75UnrKGUdwhHG5wRq
-   S7TcAqmkb6kZy8+lfTUXZ4eVIFcAgpzJtoaWJAv3IpHKkK1Jbu+SuiymB
-   5yGWyShRsdG9uSyc3I2PjwNArhCwxo5jP8OhibpKMhgQnr7kJrYvDw6Bx
-   Q==;
-X-CSE-ConnectionGUID: v0xxxPKGT0mHNzUyDABxoA==
-X-CSE-MsgGUID: EvcBG16qS1C1dcdBC8DGjQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7603983"
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7603983"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 15:46:59 -0800
-X-CSE-ConnectionGUID: GQiVUnVqRAG/3etqM7IK+g==
-X-CSE-MsgGUID: AwKIa4xNQbi9re0XmjVnFw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="22780433"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 01 Jan 2027 15:46:57 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjmKk-0000000014T-134u;
-	Fri, 01 Jan 2027 23:46:54 +0000
-Date: Sat, 02 Jan 2027 00:46:14 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hermes Wu <Hermes.wu@ite.com.tw>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Hans Verkuil <hverkuil@kernel.org>
-Subject: drivers/media/i2c/it6625.c:1107:1-20:
- it6625_audio_settling() asserts &it6625->audio_lock is held but lacks
- __must_hold(&it6625->audio_lock) or __must_hold_shared(&it6625->audio_lock)
-Message-ID: <20270102004536.oU2rgm6Q-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1798848040; x=1799452840; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BxwwekMjX3W79vB+I2i5n+0RlubULbOW2rzCkEyH5JE=;
+        b=akTCPgCGeX/q78ib1cYSXUBwYVgZwmgETep8WSJqqLUu3i7cvbQWDPxYuUctx0ERbp
+         fviCoxRxX562p7rbGQPW1XRAw5+94+2J3tomGBipZbbUzJDpJVIzkoevuGwFuLW8kNcT
+         9WmNIU9mTuPm+5+PaoxAv0uEQyhkSEoTSnH7DkRvso4mKfpsFxuqcHhC2/58zLDdSc0r
+         NUiLrXb/0LSFOEsFxQ0DH3IXPTlJzPVcI2uufK26qsbY4aJV4lmKouLh6lI7eabrTZeW
+         q2eE9aVsJWeOcQdwcjZzRg9565YrbGv4mGsz4DOa30No8oedhPG7aBnt44lsPgHNqqy5
+         THcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798848040; x=1799452840;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BxwwekMjX3W79vB+I2i5n+0RlubULbOW2rzCkEyH5JE=;
+        b=fVHeBG3Jy/65vb0IWiAiS+uerVbN0bd0JIFDjIfeLBr40N5jSkUTWq3mCGmbOcA8WZ
+         hmmwEDauZeDO406XwqEw4/+1DdR6mfY6cBXhlNZHAntdnf7uLP9sgd068GmaOoyvx+1T
+         iMUl6a8GifMgsZVVO8ucO9ngPfKibALQweSnOx4CAZDWx65TiDJVU/iSVGbZNg0V+DS+
+         0+5f2hltCS25LeYOFQXEYQGWjSa9pHclWXwyuf8kE0BF4DzDGiY7CoGa3Prapd75xW2S
+         3BIDWYA07V/J8uaeXm+/9zR7lY4rQUPV56ZezSjYZNYJSdIRDTmQRqoyfLBaAtNI/R9Q
+         nkeA==
+X-Forwarded-Encrypted: i=1; AL+hErFvEwqcTOMWKTn2hvVUY019bEak8qcHacBBzkfcRuSrJ63yrk+5+PBQ2krqYlDyw+FE2yjGUVXJ2p6cH8U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEq++FGMRnFqhJeEz8k2uwyzEaPN0w6mRCAtOu4r808b6MoJYMV
+	9qW1rHPKsRct6cN5s1FTuivSJ/MAG97qZECYuEMgKFbUIWVr2c29aWWv
+X-Gm-Gg: AZFdTZeZEVxkmDWwRghA8rxksCBG+ETerH/Y32XnNPNYD2TEdGhNzGqCpXYIKyOFK01
+	eTg7uMI3bsZyt1N1VDw3rxFck5CossyyQ4d/goMdqRY+UZw0hEw7o4X3lerILBvXpB6XyxNyE0S
+	a4dbOw+E0A9XmUXOjGFmxnZCPxNBFR+HdNOAw1kE8N+y3n7AVhzXJ5vSMCehI0/VNWItlZlkbok
+	ajBCG47PADEZUv48Ko5ck8qU1sGoiiR9RFjoiuFvglAGkNv3hNGNn7CGk/6+2GIK79c4P+AoUE6
+	18+cPuW2Rpjot4p9BjNSJOx6FqulWbp7do8Ho74q7AksOnJR2k5QNej8A065DC8TaIhqbVgW253
+	IjGJm4vK02y1r63h7YBmoEzhSst0WS89iEaYy0SH3XI9CGT/Ps8LQb7joQEC6Op/eDZ1sbEJHVX
+	UIemvWBa1f6PmXp00nl5BVInDgVIws4b5HNrc5zKQmRv8IxIqXoHibkuoKGRf/tvp6RcKQjvu8P
+	gKDm3+tENrTD38H7V0CNonqL8gp1pStZV6qolQ9GPcnX99phRCkdMOX1ElnGsBxXeeNASWeEmUH
+	TeY+otWzFITOocL3pTRcoI3AEquUjom80d7i+SMmX/KKRE6HxEQruatTV53tnPyy676hE7INi5n
+	IrSJU/RMwtOg53U4DkhL2JW3UFXA1Ld/kkvJwo8rsm2hsAeytmLm2YgvoSHI3U74=
+X-Received: by 2002:a05:6000:2204:b0:4f1:4b2b:660a with SMTP id ffacd0b85a97d-4f14b2b6b39mr52670925f8f.17.1798848039790;
+        Fri, 01 Jan 2027 16:00:39 -0800 (PST)
+Received: from Lenart-PC.local.wgn.si ([2a00:ee2:300:4d00::b27])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efae474099sm79286285f8f.1.2027.01.01.16.00.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 16:00:38 -0800 (PST)
+From: Lenart Kos <koslenart@gmail.com>
+To: Tomas Leypold <tomas@leypold.cz>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	linux-input@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [BUG] usbhid: logitech bolt (046d:c548) spuriously wakes system from suspend
+Date: Sat,  2 Jan 2027 01:00:29 +0100
+Message-ID: <20270102000029.311512-1-koslenart@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <5a6e9d44-52ca-4707-5b72-66d92dd799c4@leypold.cz>
+References: <5a6e9d44-52ca-4707-5b72-66d92dd799c4@leypold.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,40 +101,54 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 7d4bce293a8ffbb0903b98c0ad0de169afa9ac2f media: i2c: it6625: add I2S audio capture DAI
-date:   4 weeks ago
-config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102004536.oU2rgm6Q-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+On Mon, Aug 10, 2026, Tomas Leypold wrote:
+> Tried unbinding each of the four interfaces on its own, only interface
+> 0 makes a difference.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 7d4bce293a8f ("media: i2c: it6625: add I2S audio capture DAI")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102004536.oU2rgm6Q-lkp@intel.com/
+Hi,
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/media/i2c/it6625.c:1107:1-20: it6625_audio_settling() asserts &it6625->audio_lock is held but lacks __must_hold(&it6625->audio_lock) or __must_hold_shared(&it6625->audio_lock)
->> drivers/media/i2c/it6625.c:2227:1-20: it6625_audio_validate_locked() asserts &it6625->audio_lock is held but lacks __must_hold(&it6625->audio_lock) or __must_hold_shared(&it6625->audio_lock)
-   drivers/media/i2c/it6625.c:715:1-20: it6625_read_audio_info() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
-   drivers/media/i2c/it6625.c:1158:1-20: it6625_enable_stream_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
-   drivers/media/i2c/it6625.c:1176:1-20: it6625_set_mipi_config_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
+I have the same problem with an MX Keys S on a Bolt receiver, on a Lenovo
+Legion Pro 5 16ARX8 with S3 and kernel 7.3.10 (Fedora), which has the
+ALWAYS_POLL quirk. I think I found the cause: the Num Lock LED.
 
-vim +1107 drivers/media/i2c/it6625.c
+input_dev_suspend() turns off all active LEDs. The keyboard answers that
+with a HID++ event, and if the receiver is already suspended by then, it
+signals a remote wakeup. Interface 0 is the one with the LEDs, so that
+would fit what you saw.
 
-  1103	
-  1104	/* audio is present but its rate is not valid yet. Caller holds audio_lock. */
-  1105	static bool it6625_audio_settling(struct it6625 *it6625)
-  1106	{
-> 1107		lockdep_assert_held(&it6625->audio_lock);
-  1108	
-  1109		return it6625->audio.read_ok && it6625->audio.present &&
-  1110		       !it6625_audio_info_rate(&it6625->audio);
-  1111	}
-  1112	
+This is from usbmon, during a suspend that was aborted just before S3. I
+did not touch the keyboard or the mouse:
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+  465.56  the interrupt URBs on all four interfaces are killed
+  466.96  interface 2: 11 01 0e 00 00 00 ...
+
+That is an event from device 1 (the MX Keys S), feature index 0x0e, which
+is LOCK KEY STATE (0x4220) on this keyboard. The zero payload is what it
+sends when Num Lock goes off.
+
+Other things I checked:
+
+  - With the system awake, sending the LED off report to interface 0
+    through hidraw gives the same event after 0.5 to 1 s, 4 out of 4
+    times. If the LED is already off, there is no event.
+  - With Num Lock off and remote wakeup still enabled, the laptop stayed
+    asleep until I woke it with the keyboard or mouse. I have only tried
+    this once.
+
+With Num Lock on it does not fail every time. Some suspends are aborted,
+and others reach S3 and wake up within a few seconds.
+
+Tomas, is Num Lock or Caps Lock on when it happens for you, and does
+turning it off help?
+
+I don't know what the right fix is. Could the LEDs be left alone for
+devices that can wake the system, or be turned off early enough for the
+answer to arrive before the device is suspended?
+
+I can test patches. I used an AI assistant (Claude) for the debugging and
+to help write this mail.
+
+Lenart
