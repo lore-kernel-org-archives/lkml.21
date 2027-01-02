@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798873529;
-	b=SKJwAjZIhpijJ3lgVvUsD0DnY+t9BHk17/Lz/rF8R9GOUsDkaYl683sEITEVI/K7pVGZ
-	 zEplnfq7+F1OCY7XZABYDIFQo858hh6DHrPxlnJjoHA0LR9uOT2TTIioZwar8WYKZVkGv
-	 Hig9k7HuTwj31wqvCiMezZvVnASQYAwrf6d2Je8UZ0McrhsTRIlr4zh9Amg9L9025shAS
-	 X0hqx5yPgpSftzTSLAHheC4hapG9AGNnCs9sHhSKaKOHfBeDjLr+FtrQJUlZxvpxLzIT6
-	 3KGP/ZzVjLWHGp2Vu0GC0eQ8MXaREFz2pUV/lRs9ZBt8BeQ3027PvhslzARADGMcQvg==
+	t=1798874206;
+	b=Vjs0W5n1eskw8S1yNb3E72LDsCUBfnZ75mGn+pKqGdLnYJywIm3ekI2zB6rBM6keK25v
+	 3IKOPFiHtTTiHFQzErDIuYqYa/ir0CI7VWIoOWOko+0/g2FQXFnUmee8VzYSsB0rapAjk
+	 jxoOMFr4kh7wUmRObnVYTLMJQa98XAMCrlTbJWy/uYOCIiCdlsUSrlbQmPJweSzAb7xf9
+	 Y3sxAypuwZ4fu3vI2ngfHhBQnezbVps2ElI9XIR4YAE9wUD4ozCP91d98rRo/wSnZ3wsm
+	 xUEVK2dQMBXv3DblEmqR+xwfKgPhXcszp7gSqO5b9HZg4jmOictxjcAR4M4aaA5jNPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798873529;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=7mbTpqquIgLA9kMKSxfbkbwBtNxfDUFAVoxJgvwt0MM=;
-	b=mAZL73dRZx4T1v87CTZx7QEtGWffh/7TSm196Xc65yTPnzuyyNxcIt8I1ql72Niz+mAo
-	 0cxaTvtFX+TsCMDBdgQXk7OXw5w+2Nvg70Bky0oAMwQR6wVWL3j5ZHvc7MDxDfsn1J+hS
-	 O9DKPvbs58VjaEToeDdNocj/CJxISZY+WtwqD80Ts9lnVk3UuEjQ4vFg56C+8KrZuMLP5
-	 eqAsReBXBPzHHw9gFSoov2izXOJelKR/JLGXnHsxN5i6m/0BmKeJPXX4ybFd2Zyw1FzJq
-	 bJ4b4VYry0D9raDR83GtrrKJmqXvo+MUrODuCiy6DmmX7bEoehG2CVVe1wSRmdewXCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798874206;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=W9cYHZ+HChUDLHT+y5GSw5oIR7gsFLcURQKIc1T3JGo=;
+	b=K4iRjODuphl6TVZAz5eL+UC1XEjC4Dsdf8WVR/3lXlz4W4NxDnY208vSbwI3pb37cr+1
+	 dklPiDCprOAT4JoHk7SreUTfV2BRNjpUpwiseRygeuHyGXdDViMdS9pI7QZFt6vYWRjQm
+	 j9yPzNv2ZD2lJ7jyTS483VtNo9+Lj5YT+6jKn8rKwuoEnwVJ/Qt02cqGwuJ5aRonJzhoe
+	 bblB3xgCsfeaALli5Iyhs7RHRJoxFGPFLRA80K0M9hhLOfbzfX6Budztn4Abf2yvs9i0r
+	 VSkDENYrn2mBIv2jYATjLkJB9cdz9soC9rDL4z6Kyl9p05l2kAfrdtXClY9AhOcn37w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aRAOkqIL;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.65
+Received: from mail-oa2-f1.google.com (mail-oa2-f1.google.com [74.125.231.65])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC04B606A31F;
-	Sat,  2 Jan 2027 07:05:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC04B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aRAOkqIL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=7mbTpqquIgLA9kMKSxfbkbwBtNxfDUFAVoxJgvwt0MM=;
-	b=aRAOkqILaf2cmJWu+9mRUI5Xx60gQhmHYEJefCE2b5gOYX6jk9BukrsbN0fzJ4
-	HMai8HKpBkrVYMUeHxeT/vL4Idd+vIKYwcDYPFuOvaPISlqVy+WRhaokERTFuGoA
-	6PZ9JE+CkJswsq5qjTWpD7ZJJf99ZO106H2KEM1AoQl34=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDHf2CmoThrSXjOSg--.47559S2;
-	Sat, 02 Jan 2027 15:05:11 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: gregkh@linuxfoundation.org
-Cc: krzk@kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] w1: use sysfs_emit_at() in w1_master_attribute_show_slaves()
-Date: Sat,  2 Jan 2027 15:05:10 +0800
-Message-ID: <20270102070510.3202064-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <2027010102-estimator-duffel-102e@gregkh>
-References: <20270101140402.3171297-1-junlin_0118@163.com> <2027010102-estimator-duffel-102e@gregkh>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD209606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 07:16:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD209606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa2-f1.google.com with SMTP id 586e51a60fabf-5238df0cfe6so3354564fac.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 23:16:45 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798874205; x=1799479005;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W9cYHZ+HChUDLHT+y5GSw5oIR7gsFLcURQKIc1T3JGo=;
+        b=UyKucRlZzYUYBgL+LCm0tREgMf+OYmsZOfZKRMsjiTh4GaR9CkrYrT0/N6InRfIZKA
+         3jmV2eDUCxpkSVkC3TxxoK7FQM/hhySSlDw0C2w2emouXe9tR4FKXouF6Hx5DopM1nX1
+         Y/I6owbHelD9snHNiAUO5rVICWcoEOWSmz3GM0Qf3SsyOTxCvaFy/yLsjCDuOlg9u+Qt
+         4vz0pZWYPNI9w6YDlL5ih6iml1wqYryxpQhxO1xdWGZlVWdekjdSDfI6296F7p1B97ZW
+         q1jZ70Tu1s6jFM6a7nIv97zibVopGEhS12BNlbkg3H3t9A0HA1K7rd486Rb/vZj7LBgg
+         vxUA==
+X-Forwarded-Encrypted: i=1; AL+hErG5sGg64SR6VWbFLjowkfy6bvSDwU1hKPBX/BQ/OuZuVvJe+m53gO1ejdG3i14cHbm3gRxvlTfgdjAAjhY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFw2Tp3Z1ukUG0acKJWTnicoUyowXoLtavE3aXF3FXPDScX/o5u
+	O7j7YZvNKKHQlp8FGbomrGyy0XHMZNo6IAxSUIGyhE9qH0+BbKesdQn25b4crCaCPfCOwbwY/k9
+	s1ppUicCSQ+YKYuiJZn79nFwHpk77xEit4/Z+cjElXtC9IZaS2/7mNdd2AFY=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,41 +58,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHf2CmoThrSXjOSg--.47559S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Gw1kuw43JFyxZFWUur45Wrg_yoWDWwcEgr
-	WDKryDZ3yrGas7Grs2yr4kKaykGF43Cr4DAFWSqFySq348ZF1Ikr4qqrn0vF1xGFW7Jrnr
-	Cws5X34rKrnF9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU8UGYPUUUUU==
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+Ad6Dms4oadHNAAA3t
+X-Received: by 2002:a05:6809:91:20b0:58d:829:c232 with SMTP id
+ 5614622812f47-58d0829c807mr14727583b6e.7.1798874204945; Fri, 01 Jan 2027
+ 23:16:44 -0800 (PST)
+Date: Fri, 01 Jan 2027 23:16:44 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b38a45c.2d87765f.1a89df.002d.GAE@google.com>
+Subject: [syzbot] [kasan?] [mm?] KMSAN: uninit-value in gsmld_receive_buf (3)
+From: syzbot <syzbot+8f0eb7aef2f8c7fbd983@syzkaller.appspotmail.com>
+To: andriy.shevchenko@linux.intel.com, gregkh@linuxfoundation.org, 
+	hugo@hugovil.com, ilpo.jarvinen@linux.intel.com, jirislaby@kernel.org, 
+	john.ogness@linutronix.de, kasan-dev@googlegroups.com, kees@kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-serial@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Greg,
+Hello,
 
-Thank you for taking the time to review this.
+syzbot found the following issue on:
 
-> But it's impossible to hit this in a real system, right?  How did you
-> duplicate this?
+HEAD commit:    f69035c81d74 Merge tag 'kgdb-7.5-rc1' of git://git.kernel...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=178f585b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=c06bae6d9b981ade
+dashboard link: https://syzkaller.appspot.com/bug?extid=8f0eb7aef2f8c7fbd983
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-You are right that 256+ physical 1-Wire devices on one bus is
-unrealistic. I reproduced it in QEMU as root by writing 260 IDs to
-w1_master_add (which does not check max_slave_count) and reading
-w1_master_slaves. Because vsnprintf() rejects size > INT_MAX with
-WARN_ON_ONCE(), it only triggers warnings rather than an out-of-bounds
-write.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-> What uses this file?  Shouldn't it be moved to debugfs instead if it is
-> only for debugging?
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/50891d3d7887/disk-f69035c8.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/e2500f6fc826/vmlinux-f69035c8.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/0233757a9096/bzImage-f69035c8.xz
 
-w1_master_slaves is documented in Documentation/w1/w1-generic.rst and
-used by existing userspace tools (such as w1thermsensor) to list
-attached sensors, so it needs to stay in sysfs.
+AI-generated root cause summary:
+KMSAN reports an uninitialized byte read for `*cp` in `gsmld_receive_buf()`
+(`drivers/tty/n_gsm.c:3615`) whose origin still points to the slab allocation in
+`tty_buffer_alloc()` (`drivers/tty/tty_buffer.c:187`), with no intervening store
+origin chain. The underlying defect is in KMSAN's context tracking:
+`kmsan_get_context()` (`mm/kmsan/kmsan.h:81-84`) shares a single per-CPU
+`kmsan_percpu_ctx` between softirq and hardirq contexts (both have `in_task() ==
+false`), while `kmsan_enter_runtime()` does not disable hardirqs and
+`kmsan_in_runtime()` (`mm/kmsan/kmsan.h:100-107`) only special-cases nested
+hardirqs (`> 1`) and NMIs. When `serial8250_interrupt()` preempts a softirq
+currently inside `kmsan_enter_runtime()..kmsan_leave_runtime()`,
+`__tty_insert_flip_string_flags()` (`drivers/tty/tty_buffer.c:321`) calls
+`__msan_memcpy()` (`mm/kmsan/instrumentation.c:183-205`), which performs the
+real `__memcpy()` but returns early at line 195 without calling
+`kmsan_internal_memmove_metadata()`, leaving `tb->data[idx]`'s shadow poisoned.
+Later, `flush_to_ldisc()` reads that byte in task context and triggers a KMSAN
+false positive. (No producer mutual-exclusion bug or `port->lock`
+reinitialization was found in the inspected `serial_core.c`/`8250` paths, though
+without a reproducer trace the exact preemption timing cannot be definitively
+proven.)
 
-Given the root-only trigger and no memory corruption, this does not
-belong in stable. I will drop Fixes and Cc: stable and send a v2 as a
-plain sysfs_emit_at() cleanup matching the other show_* helpers in
-drivers/w1/w1.c.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=8f0eb7aef2f8c7fbd983
 
-Best regards,
-Junlin
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+8f0eb7aef2f8c7fbd983@syzkaller.appspotmail.com
 
+=====================================================
+BUG: KMSAN: uninit-value in gsmld_receive_buf+0x56a/0x5f0 drivers/tty/n_gsm.c:3615
+ gsmld_receive_buf+0x56a/0x5f0 drivers/tty/n_gsm.c:3615
+ tty_ldisc_receive_buf+0x1f7/0x2c0 drivers/tty/tty_buffer.c:397
+ tty_port_default_receive_buf+0xd7/0x1a0 drivers/tty/tty_port.c:37
+ receive_buf drivers/tty/tty_buffer.c:451 [inline]
+ flush_to_ldisc+0x499/0xec0 drivers/tty/tty_buffer.c:501
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
+ worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
+ kthread+0x54b/0x600 kernel/kthread.c:436
+ ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Uninit was created at:
+ slab_post_alloc_hook mm/slub.c:4785 [inline]
+ slab_alloc_node mm/slub.c:5093 [inline]
+ __do_kmalloc_node mm/slub.c:5600 [inline]
+ __kmalloc_noprof+0x71f/0x1510 mm/slub.c:5626
+ _kmalloc_noprof include/linux/slab.h:988 [inline]
+ tty_buffer_alloc drivers/tty/tty_buffer.c:187 [inline]
+ __tty_buffer_request_room+0x3d7/0x7a0 drivers/tty/tty_buffer.c:279
+ __tty_insert_flip_string_flags+0x14d/0x7a0 drivers/tty/tty_buffer.c:315
+ tty_insert_flip_char include/linux/tty_flip.h:77 [inline]
+ uart_insert_char+0x2fe/0x920 drivers/tty/serial/serial_core.c:3612
+ serial8250_read_char+0x1af/0x670 drivers/tty/serial/8250/8250_port.c:1657
+ serial8250_rx_chars drivers/tty/serial/8250/8250_port.c:1674 [inline]
+ serial8250_handle_irq_locked+0x8d0/0xc30 drivers/tty/serial/8250/8250_port.c:1851
+ serial8250_handle_irq+0x409/0x730 drivers/tty/serial/8250/8250_port.c:1872
+ serial8250_default_handle_irq+0xfe/0x2a0 drivers/tty/serial/8250/8250_port.c:1890
+ serial8250_interrupt+0xcb/0x3e0 drivers/tty/serial/8250/8250_core.c:88
+ __handle_irq_event_percpu+0x11e/0xf10 kernel/irq/handle.c:209
+ handle_irq_event_percpu kernel/irq/handle.c:246 [inline]
+ handle_irq_event+0xe0/0x2a0 kernel/irq/handle.c:263
+ handle_edge_irq+0x2aa/0xaf0 kernel/irq/chip.c:892
+ generic_handle_irq_desc include/linux/irqdesc.h:188 [inline]
+ handle_irq arch/x86/kernel/irq.c:209 [inline]
+ call_irq_handler arch/x86/kernel/irq.c:-1 [inline]
+ __common_interrupt+0x9d/0x180 arch/x86/kernel/irq.c:280
+ common_interrupt+0x94/0xb0 arch/x86/kernel/irq.c:273
+ asm_common_interrupt+0x2b/0x40 arch/x86/include/asm/idtentry.h:665
+
+CPU: 0 UID: 0 PID: 48 Comm: kworker/u8:2 Tainted: G             L       syzkaller #0 PREEMPT(lazy) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Workqueue: ttyS-serial_8250 flush_to_ldisc
+=====================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
