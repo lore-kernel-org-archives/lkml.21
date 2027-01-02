@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798866929;
-	b=PPixEM3LCLYfih0GGVxoM4g2hXrcp/6XqWf/hTF+fxi0iIKveda9mF17nlCLEVh7axDR
-	 CONwdqlqekXJHNZGiadrU6tTTZxoYsaz/yLVAAbv5g8hhVQpz0ts2mssvz4HgSID1Ue3L
-	 6mvHkr7gRaGs3MfCvRp0ZVdGDp6ND9H53KWS04ddsi+cwv+z+f2tu/sd/vDqzKtUo/vDT
-	 FcDlluV4zzI3GZYTuTf2Ot0Y00VcSHc0CKmylikvax5AcV/F31AlRNRZ03LL9hIt3lWNp
-	 IsCBunqq4nssntD+Iav3iezvp7SWxXB2ls/GX7xh7I9cytOAKJmSqjU9tOta/bfA8sQ==
+	t=1798866933;
+	b=PsXCSdoPEUy5+1QBdDWAUYV+MoRktSx139mOtTcCti9bLm34r1bvT+FW5jDuZCGDR2ey
+	 mGmgZtuv69Ged4Ttk7/eqHrkHBvLyWhRFiWVvhJt+BUH181N/bPQHKON6qLPfNJa+ZtAV
+	 HFARLo82zOA5GMYfCMBPil15JV0QmZdGDsKfn/c+Nj8mH8GO7LyZUHozl/FGiR4ARaohj
+	 IQ1SKIhcUjXEIL0W1Zq8tbrUyvzW3Cq2HDryW5GMHjzE3sAN9fSdAofRqrw3l3pkoujPr
+	 8zsWlPbSTYEJ8fOxItDRxGfI7/rdw8hVa28XNrSIy4eez4DWoUqiCIi/QYAG/YBYz9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798866929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798866933;
 	h=DMARC-Filter:Received:From:To:Cc:Date:Message-ID:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
 	 X-CM-SenderInfo;
-	bh=Tan5loxGDBuaTlHMIoJpbz74rFdRvmhyBfpuFv29+4c=;
-	b=vZz56bSPTzrbujwUujbbtKiUwPrtGd5q+p2L2QyVzIm/yySimmw0TCPgTFUYslQ6+Ihw
-	 1TUx28z+HBqgX2gMHFAfzE+Ufoj8Fd95k7V6Bl83iGYr0Rp0OHitmFo1BW72DrPH+KJOx
-	 86v41ODCgULuHXZHRGgm40yv8WHr6t3QecwNXwHqrwKJzkkiyloIYSeF3I3k/fX3l4X4i
-	 pbFtbVp5Mv1ahNAWNZ4VuQSB34qC3cBFgyk0DSlXVZ3ESK/19kxpVSED8uQS5YUeR/41r
-	 vGeJUe1rbzzYLj8A0QwfVK0uNNeIG6lEkLE4r1oCFNjyu8naIfCwGKSKfFo1ACS/MQw==
+	bh=iBQTOgsoWUWDTjr1kz2D4XJJTG3ztHt1D+MZmhG2T2c=;
+	b=G4jwUmmn/8U5wBJsxREIGGfUkD3T4xLdzHlTpNExrC7VkZhNj+tep8K6va6PyBgEcAeK
+	 CQ5vxi03sjc79cw7pkXBWgsUkdHyyVIo5xGk12ip5qBwqnyd6vazhwkIeL70B58jmrgiL
+	 hEj8UOAnd6kGBwj+fY6U7QmniXFv1LBP22RUKX0TxOFuSEv0ZacO0m8ycrfihkawVqfV4
+	 VmdDmPP1ryfO3eA3AcmS7uR9poMjdAaPaYE6fhm6etuRR8/u2oQruBc9Vt2WjZD56JJlo
+	 E7OTTCHIRKM5TUYAgX2j0ZjcQnZtPcOSrpJ+XIzGckJ0Kr2TV8Kq7YP6xvSsEJrlFyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=otcaix.iscas.ac.cn;
 	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
@@ -26,25 +26,26 @@ Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3971C606A686
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 05:15:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3971C606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06829606A686;
+	Sat,  2 Jan 2027 05:15:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06829606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
 Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-03 (Coremail) with SMTP id rQCowABn8VzlhzhreE5nAQ--.11976S5;
+	by APP-03 (Coremail) with SMTP id rQCowABn8VzlhzhreE5nAQ--.11976S6;
 	Sat, 02 Jan 2027 13:15:17 +0800 (CST)
 From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: vishal.l.verma@intel.com, djbw@kernel.org, dave.jiang@intel.com
-Cc: alison.schofield@intel.com, iweiny@kernel.org, nvdimm@lists.linux.dev,
- linux-kernel@vger.kernel.org
+To:
+ peterz@infradead.org, mingo@redhat.com, acme@kernel.org, namhyung@kernel.org
+Cc: mark.rutland@arm.com, alexander.shishkin@linux.intel.com,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Date: Sat, 02 Jan 2027 13:15:17 +0800
-Message-ID: <179886691784.2755348.17044632966281227122@otcaix.iscas.ac.cn>
-In-Reply-To: <179881814718.715276.17538961117874005715@otcaix.iscas.ac.cn>
-References: <179881814718.715276.17538961117874005715@otcaix.iscas.ac.cn>
- <sashiko-outbox-294844@kernel.org>
-Subject:
- [PATCH v2] nd/btt: use proper memory barriers for arena->rtt synchronization
+Message-ID: <179886691791.2755348.18093418153430528494@otcaix.iscas.ac.cn>
+In-Reply-To: <179881814719.715276.3868636369212545825@otcaix.iscas.ac.cn>
+References: <179881814719.715276.3868636369212545825@otcaix.iscas.ac.cn>
+ <sashiko-outbox-294846@kernel.org>
+Subject: Re: [PATCH] perf/core: use SMP acquire/release ordering for cgroup
+ time and is_active
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -56,119 +57,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:rQCowABn8VzlhzhreE5nAQ--.11976S5
-X-Coremail-Antispam: 1UD129KBjvJXoWxCw4fGrWDuFyfKFyrJF13Arb_yoWrXr4Upr
-	Z8KFWDXF98XF1Uur4DX3WDuFWS9a95CFy3WryF9a4I9F45Jw43ZrWkAFyvv3yDCrZ7XrW8
-	Zw4UCrWkt34DAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmYb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY
-	1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2
-	xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2
-	jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7
-	AKxVWUAVWUtwCY02Avz4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
-	Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
-	AY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAI
-	cVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
-	IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjxUksaBUUUUU
+X-CM-TRANSID:rQCowABn8VzlhzhreE5nAQ--.11976S6
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOT7k0a2IF6w4kM7kC6x804xWl14x267AK
+	xVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYIkIc2x26xkF7I0E14v26r4j6ryUM28l
+	Y4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF
+	4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWx
+	JwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxV
+	AIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE
+	14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2
+	IY64vIr41lc2xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxAqzxv26xkF7I0En4kS14v2
+	6r126r1DMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxV
+	Cjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY
+	6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6x
+	AIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY
+	1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUYU-PUUUUUU==
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-btt_read_pg() publishes arena->rtt[lane] = RTT_VALID | postmap and uses
-a compiler-only barrier() to keep that store ahead of the verifying
-btt_map_read(), which does not prevent store-load reordering on x86-64
-TSO, ARM64, or RISC-V. btt_write_pg() reads arena->rtt[i] without
-READ_ONCE() or an acquire barrier, and on weakly ordered architectures
-neither pmem_wmb() (store-store only) nor mutex_lock() in
-nd_region_acquire_lane() (acquire-only) orders the prior map update
-before reading arena->rtt[i].
+Please drop this patch.
 
-If btt_read_pg()'s verification read executes before its RTT store
-drains while btt_write_pg() finishes remapping and observes RTT_INVALID,
-btt_write_pg() can overwrite the block mid-read and expose another
-sector's data. Clearing arena->rtt[lane] to RTT_INVALID on exit also
-lacks release ordering after btt_data_read() and btt_rw_integrity().
+Sashiko's review is right: promoting these UP barriers to SMP fences
+adds unnecessary fence overhead to strictly CPU-local context/cgroup
+switch and NMI paths, and one-sided barriers still do not make remote
+calc_timer_values() safe against concurrent updates or per-CPU
+perf_clock() skew (and still miss plain EVENT_TIME clear sites).
 
-Replace barrier() with WRITE_ONCE() and smp_mb(), clear arena->rtt[lane]
-with smp_store_release() on both exit paths, and in btt_write_pg() emit
-smp_mb() before scanning arena->rtt[] with READ_ONCE(), followed by a
-single smp_acquire__after_ctrl_dep() after the scan loop.
+If remote perf_mmap_rb() / _perf_event_reset() callers need fixing,
+serializing them onto the owning CPU looks like the cleaner direction.
+Withdrawing this patch so it does not waste review time.
 
-Fixes: 5212e11fde4d ("nd_btt: atomic sector updates")
-Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
----
-Changes in v2:
-- Replace per-iteration smp_load_acquire() in btt_write_pg()'s RTT scan
-  loop with READ_ONCE() plus a single smp_acquire__after_ctrl_dep()
-  after the loop to avoid BTT_DEFAULT_NFREE (256) acquire barriers per
-  uncontended sector write (flagged by Sashiko review).
-
-Verified against torvalds/linux 4282ca8931bb (git apply --check).
-Not tested on NVDIMM hardware.
-
-diff --git a/drivers/nvdimm/btt.c b/drivers/nvdimm/btt.c
-index d7d2268..136c5b8 100644
---- a/drivers/nvdimm/btt.c
-+++ b/drivers/nvdimm/btt.c
-@@ -1241,12 +1241,9 @@ static int btt_read_pg(struct btt *btt, struct bio_integrity_payload *bip,
- 				goto out_lane;
- 			}
- 
--			arena->rtt[lane] = RTT_VALID | postmap;
--			/*
--			 * Barrier to make sure this write is not reordered
--			 * to do the verification map_read before the RTT store
--			 */
--			barrier();
-+			WRITE_ONCE(arena->rtt[lane], RTT_VALID | postmap);
-+			/* Order RTT store before map_read(); pairs with btt_write_pg(). */
-+			smp_mb();
- 
- 			ret = btt_map_read(arena, premap, &new_map, &new_t,
- 						&new_e, NVDIMM_IO_ATOMIC);
-@@ -1278,7 +1275,8 @@ static int btt_read_pg(struct btt *btt, struct bio_integrity_payload *bip,
- 				goto out_rtt;
- 		}
- 
--		arena->rtt[lane] = RTT_INVALID;
-+		/* Order data/integrity reads before clearing RTT. Pairs with btt_write_pg(). */
-+		smp_store_release(&arena->rtt[lane], RTT_INVALID);
- 		nd_region_release_lane(btt->nd_region, lane);
- 
- 		len -= cur_len;
-@@ -1289,7 +1287,8 @@ static int btt_read_pg(struct btt *btt, struct bio_integrity_payload *bip,
- 	return 0;
- 
-  out_rtt:
--	arena->rtt[lane] = RTT_INVALID;
-+	/* Order data/integrity reads before clearing RTT. Pairs with btt_write_pg(). */
-+	smp_store_release(&arena->rtt[lane], RTT_INVALID);
-  out_lane:
- 	nd_region_release_lane(btt->nd_region, lane);
- 	return ret;
-@@ -1354,10 +1353,20 @@ static int btt_write_pg(struct btt *btt, struct bio_integrity_payload *bip,
- 
- 		new_postmap = arena->freelist[lane].block;
- 
--		/* Wait if the new block is being read from */
-+		/*
-+		 * Order the preceding map update before reading arena->rtt[].
-+		 * Pairs with smp_mb() in btt_read_pg().
-+		 */
-+		smp_mb();
-+		/* Wait if the new block is being read from. */
- 		for (i = 0; i < arena->nfree; i++)
--			while (arena->rtt[i] == (RTT_VALID | new_postmap))
-+			while (READ_ONCE(arena->rtt[i]) == (RTT_VALID | new_postmap))
- 				cpu_relax();
-+		/*
-+		 * Order the RTT checks above before writing the block.
-+		 * Pairs with smp_store_release() in btt_read_pg().
-+		 */
-+		smp_acquire__after_ctrl_dep();
- 
- 
- 		if (new_postmap >= arena->internal_nlba) {
+Thanks,
+Yang Wang
 
