@@ -1,76 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798860425;
-	b=NFqGH8hMY2sDW6fTXd1quYy+NM+A7EVR3IzOBm+QVP6lRUXtvWBxsFvEbxgkE90ML5Tg
-	 7AzAvk5PeE9hD7iwVmwVEjLtrNx5MxrwgfPJVpvlirTERSyBSAKq8Kmlo4RcEmECm3xJa
-	 uRoUOkGS9ne3CpgH9SUYlyveq/ZC8aJUJO5BDldq0vgTHpmyqr1iMFp4tlf38KWCNo63e
-	 Am4IUbJsUTKMdAyGVrsSXXbLjNJ0iFB5Jg1bmGTeX3I766LhE9oCsMwGNbOCcDZIOM2HJ
-	 OKMkoCA+aAxmgSUQj0EStCtmt/oshjnFK7TN66A4kgdTpvoTkPGQijWhw5DjqHc1DjA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798860425;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-Authenticated-Id;
-	bh=lzlWn8u3HR24/wnPwjhWAxCFwMOj2m/OA3/SfcNaxBY=;
-	b=lDi4pWDhDi3+/29M24jW1M5qcWswkyYM7QyPN4Vb3utRQB4757uFXpM7sJxWqgvETYPa
-	 JSLVmGmchFQNWaNf0vkqZ3jGoA6oLRz5vGPeSJmfxWcVSQGBgx2vbvyGwJViWK++AG8nR
-	 YpfcqtbHCXFG3m26mSjH7/XcaVDOelUxg3FZ20k9DVvNTa66oM21h5xTBBlWH8WhrrdRi
-	 VdXZXti3W2TofH5rwVaU26p/Ht4isA3cEueInxIZPXeuasfJ+IcZhJgSbjnCHHP/YkNxC
-	 KuAyAbZ6tBDvyV6pGD0NaCcKrU2p/QIxCzOAzp0dLlAQYCpnMRdOhrxs6Y1RMJKy/dA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bydra.dev;
-	spf=pass smtp.mailfrom=bydra.dev;
-	dkim=pass header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=e1ZqrQ9M;
-	arc=none smtp.remote-ip=136.175.108.71
-Received: from mail-108-mta71.mxroute.com (mail-108-mta71.mxroute.com [136.175.108.71])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798861170;
+	b=s01JWBzJ7hmo+gUX0xcSHY/jd01iwNysT2g6hwNpT5hZrY2NhVrAEijjbDnR/ok2S4oN
+	 ZvFZridK8EjyFIdN6US6NgrzxZucq67Fl0Buh8CpsiB7L3ZwJ9Pm6e0jMByHMT6wQvNJw
+	 mOwZ4rxraDKx3VH82Syan5Ca0VQ2+FeYfYe3iMAT/DaP2Mehj0Xx4jmsHTqHtJxsWRTTu
+	 CWCuKhVi316YNQBS7AOWdXWLRz6xRTAacdK/UvOh0/jfxC1Nvx7NXLGtCVVeUeESLUVWH
+	 3tA/B8kFb92UxnjgHMH4j+8Ayavv45LRYf5zQIjEIw3bTwLQsL1C72FZgwKr7VFE51w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798861170;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WOGf05Kg3b32Kf6l+2To+tZ8vhgE1hugBXL0v0RXZfQ=;
+	b=rgOCiy0VUTWr1nolU6bx3Q5Zn3PG4WkQWdRmf0/iHtqBgO7oiIJ7/rQldWlMy7t4qHNu
+	 OvFMgI56PsRpyaBZw6In0Hea+Hig+hidHDjkrG7QkyWyiq0o2SQtv66znogPwOCpdcoba
+	 CcYh/ARzshTu1eo16x1k/pkky1AolHElztwkgi4tlJSp/4X+W6NNVnfRDMqJIHh4wqZvh
+	 pDrSvu3Pv/GFdSC4NA9lLQn/btntmkcuhWNr1Zbc9EbqIyLilA9r+LF0oAuifwPffbvZb
+	 NbeyjEb8Qg8YnMFQpgJ8mYebe8LHn9MC+GGw+EIIcIN1K0BPMpUQbT2Xl0RyZzhry5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V04cyFFa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88899606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 03:27:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88899606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bydra.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bydra.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6DEF606A684
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 03:39:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6DEF606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=e1ZqrQ9M
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta71.mxroute.com (ZoneMTA) with ESMTPSA id 1a2d46f9e2a000b42b.008
- for <linux-kernel@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Sat, 02 Jan 2027 03:26:54 +0000
-X-Zone-Loop: 11048fadcdb5dc05ad973e43db4f9da766ceaf601332
-Received: by filter007.mxroute.com (Postfix) id 4k1R1N3FrwzWZcJ;
-	Sat, 02 Jan 2027 03:26:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bydra.dev;
-	s=x; h=Content-Transfer-Encoding:MIME-Version:Date:Subject:Cc:To:From:Sender:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References;
-	bh=lzlWn8u3HR24/wnPwjhWAxCFwMOj2m/OA3/SfcNaxBY=; b=e1ZqrQ9M3EzTvH/yATF7Lf0sjw
-	RbQM1iSSZwtS7bWAzZ04mu6tbd+5fbvMBRWU1mC5BuF3fcwR/xx6VqrwYMLKoUL7z3re4HWeZxA5U
-	2E32czGSDaktLu667/HaWhHvJfLQ1X0OX9kHzYW3BFYL8ilT3AJ5VcPaZNF0eWXV7HnP0lV3H8AHA
-	xffIY7boxW0z2KB1qzBFNlDfdelocCJhQzIgMTlBoxWP6YuRil6/DYftrqoBJN7gO6ULgZBRd9q7Y
-	DVXHKGxmLCpDZROindkE94zuRx/2nBLMjjEJPNBFmVpsbItNDNNOpUdGW3NVScWLt9BtHfPopq02q
-	FJosw/tQ==;
-Received: from submission.mxroute.com
-	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <oss@bydra.dev>)
-	id 1xjplW-000000031mo-2xAC;
-	Sat, 02 Jan 2027 04:26:47 +0100
-From: Dra <oss@bydra.dev>
-To: Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	Oreoluwa Babatunde <quic_obabatun@quicinc.com>,
-	Wandun Chen <chenwandun1@gmail.com>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] of: reserved_mem: Reserve /memreserve/ entries before allocating memory
-Date: Sat,  2 Jan 2027 14:26:34 +1100
-Message-ID: <20270102032634.92576-1-oss@bydra.dev>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V04cyFFa
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8f29820c39fso3038286b3a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 19:39:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798861169; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pMzDNrYNNoFup/tS5TtuktkO+wNXEqgqdPqjvek1woZhlWVFFETmeo2IPTAsBNJrWj
+         eowmRNKswUsqaquqWVsNuBF1l8loC9VOUdRa5iwV94HOGUX2RQ1SVACBQ32FqZNWgJOr
+         ug/+cghDrFrBNPCYjewG0XONqA57YG2jTokqO/TM4aO6tUwh+H/e72gfA3jg+j9lQWvt
+         z95h27nJQ9KpxNg5lxAqCT0/HjLsAm1zF48BMLEwoteI6fIpYWYgq18SPSCcG1cY6hmE
+         I/YFiEQXDzstKMpD3zGZfqxoX3dQPsdV/lQAz3CMzt6IIg4OjL8k1OX5CgU6QqXHeAxS
+         gJLg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=WOGf05Kg3b32Kf6l+2To+tZ8vhgE1hugBXL0v0RXZfQ=;
+        fh=TFhChNoEOwa+8ERvT31/na+RdXrDEBsbmGPRvyzg9UQ=;
+        b=Y2YTUVhBoADRZ+/vYAOBoq/f0Pc38LTsn3rsFNq+25Yo/wI6zo0URuDHDZniKk8ehg
+         2X0QOyqgESrkBZicfb1tMCZB7fvGmnxvojpT6pyNOIs6FFGdZFsjEtJGWTrQw9hgGTy3
+         TxhPYW9XV1QoFYD1OIiO4c3QykEoXngSuClAW+plXclbSoHuE3vT0nyywJMYYXtWJWjk
+         uGuxbqb5Bhkj5mqUz5OQtIJ1DpWWBs3alAu4QEM1B0zRgkICYnwMR2TSboJhhOpC9hWp
+         JUbekq01r3+WNJ2HsXkV7SFDaRjbrW4mSFi/ckx8yISCqs8yy869WS72Hk/dqGH7UCti
+         crww==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798861169; x=1799465969; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WOGf05Kg3b32Kf6l+2To+tZ8vhgE1hugBXL0v0RXZfQ=;
+        b=V04cyFFauweFTchd0wfrzeXcdt8pCsHNubsFtZXptxrRsgjhRLfHyJpmqyCwGYTfJp
+         uxLUgR9xTEhOq0z0UhZcovc85CbLDK3H4bwVZ50dOSbvjc+02DUTIV9p8iG0/rxRRw0j
+         MPYsNBNyKKmiKRQDIs1vb96yVGQHXsag+oFOCAExbocd/wD2FR2rFoBz5TDpMbSfbbpS
+         jaACz9mKnXJiQNE0e/pVmdBefp0Pi/bYVGSrccX8o7gR2WadIUzQLgCttmd5dppyo+iq
+         hiLDyNou3aF9dYaCP7JO1dz8t1zsB0N5pXQk9Nudwn7orQ+PXTk9JmHnO+Pfn7myjUPv
+         oC7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798861169; x=1799465969;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WOGf05Kg3b32Kf6l+2To+tZ8vhgE1hugBXL0v0RXZfQ=;
+        b=nEanp8BAj7O1WgC/CKPg8EykPa8FI1GysSNFXLTNhmcGVLp7/tK5eB2cAmjUlhACag
+         1PGyqNy4cNuvlF5VG+/pvARVVC2v/1FRlRRDL7lSyTYxLJxIjdzn8s5d/lcC3OQNGPxy
+         LScMz2oxEhglPqoySJwbnAebmFR6OPT6uqijnOCjZKQXjXMjzzsZLiKdKWGtjsxwn3zG
+         WcPyCnFt41uhUWzNHYmaR2H6SM1RTsMRcLwGk3FwsOWDVmhIt9mn9l0++2gBwUcxms3o
+         0Bg0x8ZN8RR9QnM5UMYL32cdHCRwn15FZ9vZMBw3jyfhoZFr6JA6Toat/KQOjkiCaSi2
+         bwZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFbh0osuM0AHxTSxJNcP0P75wIhoP0O655ZcsbzEEnb7IAR6TMyzmLTTmRm+qI00B1F74wbbhFM7TTItr0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFL568XeSSgoiJZt3qqRGzicFS2rKCZQzyZ0Zk/nmUdAkwYLQwS
+	lWKOetLz0y2CT0gL7mtQgHral4y2RxEKs4GqLeJpb+529Hx/IOfATVl/KbgdRl6jsawOA1gPkCd
+	nLHNZ89cdjCaFhaOfreX4P2N1J8TEgcY=
+X-Gm-Gg: AZFdTZdy6bOT6B09RdZ5l9mpds5Bbwt/63yW/pVJWxoUSphiqolMMVg2B8fj61cMtjR
+	ay90u1jUEcZK+LCScygI1zlZjaQGl/M0g0JRGjCWVbL1IUlOwDdn0YNVXtbQuk9GQwBkWy1dLmK
+	XBb4yke5gOHTmFMrjj48lUl2J809ziImamjZTAN9xsRki1S/Xm+UHSmAxwzZ39N3iPd2fDlH96P
+	CCRCQIh23zEhJD1NeXVKSjFVV1HKYB+L3tM/dyox7L6pXaw4zG//0Cv3mwrx0YtXCtvIaRN/Cfw
+	iwAy3SHnocRr0Hh0WifNJMLjKvnviMan8R/1d6iuuBFGd48i3b8TF7gvsU6ZDoYbXlcWllicj9B
+	xueeWBDqfvI0k8yO02apBBqIYIELUkO/JrtDessMhpvNXlhn8KumCG+OocwVo
+X-Received: by 2002:a17:90b:4b12:b0:3bc:a87b:2db with SMTP id
+ 98e67ed59e1d1-3bca87b03ddmr10903580a91.58.1798861169026; Fri, 01 Jan 2027
+ 19:39:29 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 2 Jan 2027 03:39:28 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,201 +105,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: oss@bydra.dev
+From: Edward Jessen <edward.jessen@gmail.com>
+Date: Sat, 2 Jan 2027 03:39:28 +0000
+X-Gm-Features: Aa3M54oPwAWbIKp_5i01IlQPMji8SL5Z1GrIoi4aAnrLORi6g0PS3WYrGaAthDo
+Message-ID: <CAHh78mjoh1cf+Wv0S1ZFhCRZd4e2fHO768zxbARET3bPDbeNkQ@mail.gmail.com>
+Subject: Re: [PATCH v3 4/4] drm/msm/a5xx: Use the downstream GPU idle timeout
+ on A508, A509 and A512
+To: alexeymin@minlexx.ru, fabricioakio@gmail.com, robin.clark@oss.qualcomm.com, 
+	sean@poorly.run, konradybcio@kernel.org, akhilpo@oss.qualcomm.com, 
+	lumag@kernel.org, abhinav.kumar@linux.dev, jesszhan0024@gmail.com, 
+	marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	sajattack@postmarketos.org, dmitry.baryshkov@oss.qualcomm.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-fdt_scan_reserved_mem() allocates memory for dynamically placed regions
-and for the reserved_mem array, but the /memreserve/ entries of the FDT
-header are only reserved after it returns. Until then memblock can hand
-out the memory they are meant to protect:
+Hi Alexey,
 
-- Since commit 8a6e02d0c00e ("of: reserved_mem: Restructure how the
-  reserved memory regions are processed") a dynamically placed region can
-  end up on top of an entry.
+No need to hold up Fabricio's patch on account of PR #292 =E2=80=94 I've dr=
+opped
+that 250 ms change. It was an early 7.3.6 bring-up tweak before our
+Mesa/UCHE fixes landed, and I don't have an isolated 7.4 regression
+against 80 ms. I'll re-test 80 ms live on payton and follow up only if
+something concrete reproduces.
 
-- Since commit aa05faf81583 ("of: reserved_mem: allocate and map the
-  reserved_mem array early") the array can, too. It is taken from the
-  lowest free memory. If an entry covers that, the kernel overwrites
-  memory protected by the entry while it fills the array.
-
-Nothing is reported, as memblock_reserve() accepts the overlap.
-
-Reserve the entries before the first allocation, but still after the
-statically placed regions: memory that is already reserved can no longer
-be marked no-map, which is why the entries are scanned last since
-commit b41328187629 ("of: fdt: Scan /memreserve/ last").
-
-If the init function of a statically placed region fails, the region is
-freed, together with any entry that it overlaps. Released kernels lose
-such an entry, because they run the init functions long after the
-entries are reserved. Since the second commit above, mainline runs them
-before that, so the entry survives. To keep that, reserve the entries
-again right after the region is freed, before anything else is allocated.
-
-The call at the end of early_init_fdt_scan_reserved_mem() stays for
-device trees without a usable /reserved-memory node.
-
-The same kind of problem was fixed for the elfcorehdr by
-commit 3e8ade58b71b ("arm64: kdump: Fix elfcorehdr overlap caused by
-reserved memory processing reorder").
-
-Tested in QEMU on arm64, arm (with and without LPAE), riscv64 and MIPS
-Malta. The device trees put an entry where a dynamically placed region or
-the array would go, on top of no-map regions, and on top of static
-regions whose init function fails.
-
-The problem was found, and the patch, its description and the tests were
-written, with an AI coding assistant (Claude Code).
-
-Fixes: 8a6e02d0c00e ("of: reserved_mem: Restructure how the reserved memory regions are processed")
-Fixes: aa05faf81583 ("of: reserved_mem: allocate and map the reserved_mem array early")
-Signed-off-by: Dra <oss@bydra.dev>
----
-Found by reading the code. Nothing was tested on hardware, and I know of
-no board that fails.
-
-From the source only, not run: fvp-base-revc.dts and rtsm_ve-aemv8a.dts
-have an entry for the first 64 KiB of RAM and a /reserved-memory node.
-With aa05faf81583 the array should be placed on top of that entry when
-the model is booted without UEFI. The EFI stub removes the entries.
-
-Not addressed here: a statically placed region whose init function fails
-still frees every other reservation that overlaps it, for example the
-elfcorehdr. Mainline does that today. This patch only restores the
-/memreserve/ entries.
-
-One intended change in behaviour: a dynamically placed region that would
-only fit on top of an entry now fails to allocate, as it did before
-8a6e02d0c00e.
-
-Related work in the same file that does not cover this case:
-- "reject static mapped regions overlapping existing reservations", v3
-  https://lore.kernel.org/all/20260920092852.614973-6-chenwandun1@gmail.com/
-- keep the reservation when node_init returns -EBUSY
-  https://lore.kernel.org/all/20261103162429.2053989-3-radhey.shyam.pandey@amd.com/
-  A new version of it may change the branch that the last hunk touches.
-  I will rebase if it goes in first.
-- an automated review of 18 August 2026 already named /memreserve/
-  entries under a failed region
-  https://lore.kernel.org/all/20260818094117.8D2471F000E9@smtp.kernel.org/
-
-Stable: aa05faf81583 is not in a release yet, so its half needs no
-backport if this lands before 7.5. The dynamic region case is also in
-6.12.y (since the backport 9a0fe62f93ed), 6.18.y, 7.3.y and 7.4. This
-patch does not apply there. I left out Cc: stable because no affected
-board is known. I can prepare backports if you want them.
-
-Based on mainline 4282ca8931bb.
-
- drivers/of/fdt.c             | 36 +++++++++++++++++++++++-------------
- drivers/of/of_private.h      |  1 +
- drivers/of/of_reserved_mem.c | 14 ++++++++++++--
- 3 files changed, 36 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/of/fdt.c b/drivers/of/fdt.c
-index a58efdc..ad61d45 100644
---- a/drivers/of/fdt.c
-+++ b/drivers/of/fdt.c
-@@ -485,26 +485,17 @@ static void __init fdt_reserve_elfcorehdr(void)
- 		elfcorehdr_size >> 10, elfcorehdr_addr);
- }
- 
--/**
-- * early_init_fdt_scan_reserved_mem() - create reserved memory regions
-+/*
-+ * fdt_reserve_memreserve() - reserve the /memreserve/ entries of the FDT header
-  *
-- * This function grabs memory from early allocator for device exclusive use
-- * defined in device tree structures. It should be called by arch specific code
-- * once the early allocator (i.e. memblock) has been fully activated.
-+ * Reserving an entry again is harmless.
-  */
--void __init early_init_fdt_scan_reserved_mem(void)
-+void __init fdt_reserve_memreserve(void)
- {
- 	int n;
- 	int res;
- 	u64 base, size;
- 
--	if (!initial_boot_params)
--		return;
--
--	fdt_reserve_elfcorehdr();
--	fdt_scan_reserved_mem();
--
--	/* Process header /memreserve/ fields */
- 	for (n = 0; ; n++) {
- 		res = fdt_get_mem_rsv(initial_boot_params, n, &base, &size);
- 		if (res) {
-@@ -517,6 +508,25 @@ void __init early_init_fdt_scan_reserved_mem(void)
- 	}
- }
- 
-+/**
-+ * early_init_fdt_scan_reserved_mem() - create reserved memory regions
-+ *
-+ * This function grabs memory from early allocator for device exclusive use
-+ * defined in device tree structures. It should be called by arch specific code
-+ * once the early allocator (i.e. memblock) has been fully activated.
-+ */
-+void __init early_init_fdt_scan_reserved_mem(void)
-+{
-+	if (!initial_boot_params)
-+		return;
-+
-+	fdt_reserve_elfcorehdr();
-+	fdt_scan_reserved_mem();
-+
-+	/* fdt_scan_reserved_mem() may return before it gets to the entries */
-+	fdt_reserve_memreserve();
-+}
-+
- /**
-  * early_init_fdt_reserve_self() - reserve the memory used by the FDT blob
-  */
-diff --git a/drivers/of/of_private.h b/drivers/of/of_private.h
-index 895f868..5aa1533 100644
---- a/drivers/of/of_private.h
-+++ b/drivers/of/of_private.h
-@@ -185,6 +185,7 @@ static inline struct device_node *__of_get_dma_parent(const struct device_node *
- #endif
- 
- int fdt_scan_reserved_mem(void);
-+void fdt_reserve_memreserve(void);
- 
- bool of_fdt_device_is_available(const void *blob, unsigned long node);
- 
-diff --git a/drivers/of/of_reserved_mem.c b/drivers/of/of_reserved_mem.c
-index a5cd8c2..b6fe1d5 100644
---- a/drivers/of/of_reserved_mem.c
-+++ b/drivers/of/of_reserved_mem.c
-@@ -430,6 +430,13 @@ int __init fdt_scan_reserved_mem(void)
- 	if (!cnt)
- 		return 0;
- 
-+	/*
-+	 * Reserve the /memreserve/ entries before anything is allocated, but
-+	 * after the static regions: a region that is already reserved cannot
-+	 * be marked no-map anymore.
-+	 */
-+	fdt_reserve_memreserve();
-+
- 	array_bytes = array_size(cnt, sizeof(*array));
- 	/*
- 	 * Allocate bottom-up, as some architectures (e.g. Xtensa, C-SKY,
-@@ -590,10 +597,13 @@ static void __init fdt_init_reserved_mem_node(unsigned long node, const char *un
- 		pr_info("node %s compatible matching fail\n", rmem->name);
- 		rmem->name = NULL;
- 
--		if (nomap)
-+		if (nomap) {
- 			memblock_clear_nomap(rmem->base, rmem->size);
--		else
-+		} else {
- 			memblock_phys_free(rmem->base, rmem->size);
-+			/* Keep /memreserve/ entries that overlap the region */
-+			fdt_reserve_memreserve();
-+		}
- 		return;
- 	} else {
- 		phys_addr_t end = rmem->base + rmem->size - 1;
+Best,
+Edward
