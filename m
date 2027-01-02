@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798893572;
-	b=XGg8fibz/BHuhLEL9KdEu0pWTrtsZq4xCGtbgxqKf8iCfUmgzaeJWiSAqNmLEOR+N4CU
-	 thoOPAGPoSLEvXhpd1Fs3ZfjLbjIm7+jqEOCDhtEct3KKLp/MY8Fo3HECsKK8JDPKX+ug
-	 BZBufjJHJaGh8dbmwLyuLVmsFDKoQxHFvFXRv6eCA28ZthjeswCtjCJXkQqw67rQQ8IsL
-	 k0BzMUYb0skBMgBmO1JAEi/xS2MmVHLW/DpVHklbJ8RIj0QkLxBzj6VF6uk206VgUSZAt
-	 UAvnt8Xbqjg8LAVEmdm/dPv9519zs8/3FDUWn5n2VoX7QstCb+4IHqPF5J2M9TNTjNw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798893572;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=aNmvt42/3bfFq3vhCdIT4a1qL1MCWOavXm3uGtrfgRU=;
-	b=W0lcpsdX/PSWAHP00fuooBM2VH+G1wYQznvI98Abw+e2ToJ6WUAo67yc8WqOlRDk8zWP
-	 G2YYhEnYma/9iKSqTTOoebBmQ9jD0vHlJ2lU+82PZ4YwT0wdfBfBC8c68ImxSt7A2/4lY
-	 CLVJ/+4wN7r8LO4eXJBpEyjKpSbcJZkT/X8tdvdIgC/as7YjYR2yKnG++2zVE4GNwx2xr
-	 qTsLg2UPMmwmh2aVIfoN8zS2DeJOzE30fPowfeksqvUNxn4ki+CLs9um5M/HT7XxpgKD8
-	 /MgFts9DHNC4QQ6MTmqFvDSyRq2F8gEF2zUzsetIR0HCfLm8fjLhGoqQYtGhBH3cASw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PiG5kDvK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798893592;
+	b=dsIjM3nNCTXYBHdl000P1uM21NeMzorGS2C2ZJCsH54ak9Lc5BsuUEul6lVkdO6t40d1
+	 9QKmZkyHu/MasGUGUFowge48npGOaAHpgrqzrbjEijD/Ta7MnBAjlqTf5JflTsRNQ5cNU
+	 uFOwckevKrOuS3vcfVm7x6LJcrb9NgEGwlKF2G65gXIN8sZZ3KFk4ZYIikxm+BQc6ZtAL
+	 juPlLy8UaQGCEZ5BBwh0Huzs9VehTKJ62d1pAPMf9nHDYyvflbYIWnCgD1XDpDIqj0rwb
+	 rvaEmaYypjN2gdiUY1IgI3V4/wsWUJtxawIE30T+2rJejnWB1PpZKjxr80OXHNEt+nw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798893592;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zGmGW7H+/wUHqBe0PZX/3bFY9yacQhyQwFc8tDuMYjM=;
+	b=yhCVMWmzbIPoQtFZk/aXqdst0maGDJjlgVQPe1bkOVMH1hLW3ve5NMj+DestfssZ1YlT
+	 m+qT7aRV8x59uyG1DCzofNgO/9xhnZwEap3ml0enlVGFyAicEjS/UIVd2KRJfCdHhQEjk
+	 C6UaaT1BQ2nemt0qwOzgzGxXHDTs7pSGyK8b7yXZhSXPDk6VJoTJfYik6TNJky1xMqg8R
+	 Ab9n9KGmC+XJ2RTds+0gw1aNK/T2Kmt7xDkWx9vjlEVxnsUHGuunwQzhBCecs67P8hco2
+	 w9ibUZSzzHGhfbr6aLao02o4BSWN4ZLX4UeBIieun/Mor2gNvXxWhdzGuBvck44uEPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="E/xZ21Ro";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 040B8606A31F;
-	Sat,  2 Jan 2027 12:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4765C606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 12:39:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4765C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PiG5kDvK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB681F000C4;
-	Sat,  2 Jan 2027 12:39:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798893571;
-	bh=aNmvt42/3bfFq3vhCdIT4a1qL1MCWOavXm3uGtrfgRU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PiG5kDvKUN62l4+ZnHAvYAJxz4btQYfqHfEQ4HZkWluDZ5AHmorLPxEXMy5b5w510
-	 Ta/lwKEZv3VOciAPKFND4MnR9aOdkceoNPo+WFRiO8Uhdm3Gd3P5I3fK9XUBRp5Qu0
-	 0o6CpCkNzFag3bR0wv7zdlMhLgzL44UhZwkk83t4Icoosl9g0AZl+6mTbmGRMe5PQz
-	 X72ju6SHCxy0wkew5pVMiNDXOZXwGYw4nHnFzJV1FpezLuwpldEpb6jzKIaCeqFB0f
-	 wekrxCah2Ot9dKwCYSzAql1oDv1Ij8fkASteQ6qNXdEIVG0kf5aaufxZJEq8sln2sP
-	 VQW2AgicPViSw==
-Message-ID: <78c834f5-5ccc-4818-ac48-35e4c457e74e@kernel.org>
-Date: Sat, 2 Jan 2027 13:39:24 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E/xZ21Ro
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-8664d69383eso6636145a34.3
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 04:39:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798893591; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ilL/aREqYiHq/L1W6C7Csmq+z17wZf1k8bahGBtJ/jzoXcPcgXijzY7BGHeSC7uh7F
+         VsNbdHVWw0QmYOF4aIpcAm4LuFTqmDWEslpOm/Wd694U79c1HclOOIOTYQO8C3waQYK5
+         4/3xxMXxuwXuqi/R4ZQi5aQ90fpNm7P8RlxY5OxhIGJGGgK8m7cjdJX0G0WYpWxsLdMf
+         PkJXd4E95RjGUD+BGrhgxm5t4f21Aw7D3EjPdt2V3BZIfCQN2if+hcHNUs4bRLMYO08P
+         /r31v9+pTZd2OSPU8y7Dy9iMjIj2X5453mhX3YveoilfEsXts0kbfIhHonuJOCWdnm35
+         s7bA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zGmGW7H+/wUHqBe0PZX/3bFY9yacQhyQwFc8tDuMYjM=;
+        fh=XbPN7J2FI49KMNZRwwgmIU67xDNC/gMrvL09wB7HF3g=;
+        b=Z3wC9DHBGt1tuISzo5YUz5LBv8VSrThLkt/9iMv01bNRXPzoU23Lm2weZugRy4VdX7
+         RR0kzajpMqfbEc3K7p/XlfZDTff7uTlbseAj/puNiUiE2khiv7k34T69ajLPeeSqKb+4
+         UkErbUdco4Dkjp1AjD4AFCWOUhlIEERb3QsuLLKcbpwVrQEb5WUqDlNhYfgAl/QkPtQq
+         hm721UpTAVmX9yBljdIe6V3cQOp7oiNmKXHhZJ8/jKXg4DlFln0gudaEz/vFQ2nuhNIJ
+         3wnlzu17B1RE0Xve8LLQDV/hwePV4F9iEiSvyEs9GR9V0bKQfN83bDvV4t7qZrfJy9xI
+         a7Gw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798893591; x=1799498391; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zGmGW7H+/wUHqBe0PZX/3bFY9yacQhyQwFc8tDuMYjM=;
+        b=E/xZ21RopirDgsnHeQX1a4hSLVMAlJtCoZ+SqurBgP8cJS52HxgaeyClpkPr7uy2Yz
+         wRuYJ1KOGaIGHf21lFjB5iI/wBO5qyGYfRql+t4FTds/yYMxoR8Wdmn8633N2Jo16bL0
+         4VnvoHI966b26LT+m1xwpZE8WbtBwW7eOFqjBuqFSeIVAcw+eXKJcajCD9Hk+WmW7k7I
+         /U2HjsS2FSmmHw+r5XwrQBd/OJL+nll2syGtcHWutOc5FoocYmlJyoPbiN681txANtfn
+         KKD+taMrdoOIP2YZmbvhFzYBPLQ4fbEqmSUBI/B5HD6Cb7p+/F2ZLdy6onDqp1I3PdoM
+         EVpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798893591; x=1799498391;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zGmGW7H+/wUHqBe0PZX/3bFY9yacQhyQwFc8tDuMYjM=;
+        b=iGabXX0ZfH3Re6O9KebIFsxgAzsHrOKPO7uTWnCe6FWAs3Suu19ReDBzKwP+jGOgzI
+         oh0ePJvVkEbseyNCjTnLM91PSuohBA02t8r81Fb35oTPozy1UrY/77FU4V2N/mF96Nx0
+         2NH3wVAQdMBPdCjZTI/EV3+pPK9XLO0/FdFf8KON5W441d9IBKJpDsoKswZ2OS/6p50m
+         V8Vz7fYaWFzQFPPfx1aEq+D8GnlOBU0cNgiClShH80cEGi833b4KVaUscXuUMdRmbUND
+         fl5NGQyIII1t3YSwMJ1lS/kOCWHBHzmxRmG+QwO3GbHvMNkBp92WAsyp4v7oTbGZJ8m2
+         J6rA==
+X-Forwarded-Encrypted: i=1; AL+hErH1wd/SG315Dz5ZwkMtngxUwUP38hCzzUYQynWntmqnZHz9KddTlmv0MWRMqdOZODhWopu5gr2wIeHkZCI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTaM8zPUz+tztGIkDNsprcmKyoLW9+wiKyyDr/fh/+lqXr3v0e
+	4ywOsf/L15yMhJjNbrD7p08dH/7iqR0poXtWKbClOTa3+iiCRDMRgxieWWVKhwmXLh4xPIDhD18
+	j5JSlGD98BAgqvqnsVMdLkBgi7xnSy+A=
+X-Gm-Gg: AZFdTZeYBXKAPIZtgSrj9IgpJHK9gOWZ8sJiNaXESefO2C9Ag43tldhHx+k/4vEJaMc
+	6NzESHcTshvRpvtVFIUG5NoAJ8vwo4KNdmsH+ON8HkVbrA6QGvG6Ic+R3l2vxUIqZz9d4g5kKjN
+	xnp9uJBF9HKoqFHF/ZwgJpICiaHBPNxibi02S52s9bhohMw+4y4D9y5CE+rwjvorQPVS0saUotX
+	Y2QSDnMhMhtfpVgSRIhdv3p61ki3Sg4Kq+PXxhBe4Q63FiYrLmGrLdfZWw+OaZyujwQHg7JIYET
+	qrB+ciHt2hMqtsyu8qWJdRXDAoTOkTARQ7/3zEpF+YKpY+0Ij0gMbw4O6AQQjDm4rZBlppqqxsi
+	YTbjpU/23+OnySrqFttHmqEmZ43sEMkR98P86HFUrmYnA34/yos5xxWO+7fImq0DaY3vMKBCJPe
+	0KVmMEdNeESDwo69aNyp8k3xA=
+X-Received: by 2002:a05:6808:6712:b0:587:8a9:4652 with SMTP id
+ 5614622812f47-589a0594323mr24279772b6e.2.1798893591271; Sat, 02 Jan 2027
+ 04:39:51 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,130 +105,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mm/khugepaged: fix bufferless folio left behind on
- collapse rollback
-To: Jelasin <captainai@foxmail.com>, Zi Yan <ziy@nvidia.com>,
- linux-mm@kvack.org
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Nico Pache <nico.pache@linux.dev>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org, Pedro Falcato <pfalcato@suse.de>, tytso@mit.edu
-References: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
- <sashiko-outbox-293872@kernel.org>
- <tencent_B0B9599744017303A1706652EA3613ED6709@qq.com>
- <sashiko-outbox-295302@kernel.org>
- <tencent_D4342997084A6906B0CE20B17B1692D54405@qq.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <tencent_D4342997084A6906B0CE20B17B1692D54405@qq.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20221212045558.69602-1-gch981213@gmail.com> <20270102121949.3089a87e3773d6f3@lapis-mainline>
+In-Reply-To: <20270102121949.3089a87e3773d6f3@lapis-mainline>
+From: Chuanhong Guo <gch981213@gmail.com>
+Date: Sat, 2 Jan 2027 20:39:40 +0800
+X-Gm-Features: Aa3M54q0CVOZpAPQXtsAaX0_qCIr7m1x05459lKqJHLy6bXqP1ygC5i9fjjZYJM
+Message-ID: <CAJsYDVJzviGJSJJ3cHT+yQcOKmaHDNA_A9ujAgjwSAW8K0Dd3g@mail.gmail.com>
+Subject: Re: [PATCH v4 0/3] leds: add driver for SPI driven WorldSemi WS2812B
+ RGB LEDs
+To: Utsav Balar <utsavbalar1231@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, linux-leds@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzysztof.kozlowski+dt@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 1/2/27 11:25, Jelasin wrote:
-> collapse_file() calls filemap_release_folio() on each folio before
-> try_to_unmap() and before checking folio_ref_count().  For buffer-head
-> filesystems such as ext4, filemap_release_folio() detaches the
-> buffer_heads via try_to_free_buffers() and clears the folio dirty bit.
-> 
-> If a folio has an unexpected reference, for example a GUP pin acquired
-> by process_vm_writev() racing with MADV_COLLAPSE, the refcount check
-> fails with SCAN_PAGE_COUNT and collapse_file() rolls back.  The folio
-> is put back into the page cache, but its buffer_heads are already gone.
-> When the GUP pin is released, unpin_user_pages_dirty_lock() calls
-> folio_mark_dirty(), which reaches ext4_dirty_folio() and triggers
-> WARN_ON_ONCE(!folio_buffers(folio)).  With panic_on_warn disabled,
-> ext4 writeback later drops the dirty folio with a "page ... does not
-> have buffers attached" warning, losing the data written through the
-> GUP pin.
-> 
-> Fix this by unmapping the folio and verifying that it has no unexpected
-> references while its private data is still attached, then releasing the
-> private data.  The expected reference count includes the private data
-> reference and the PG_private_2 reference used by fscache.
-> 
-> Private data can also be detached asynchronously without the folio
-> lock, for example by NFS commit completion.  If that happens between
-> reading the private-data state and checking folio_ref_count(), the
-> private-data reference can disappear and mask an extra reference such
-> as a GUP pin.  Re-check after the private data has been released, or
-> was detached asynchronously, that no private data, including
-> PG_private_2, remains attached and that only the expected base
-> references remain.
-> 
-> A FOLL_PIN holder can also mark the folio dirty without holding the
-> folio lock while filemap_release_folio() is running.  Re-check dirty
-> and writeback after the post-release reference check before collapsing.
-> 
-> The folio lock prevents removal from the page array and the xa_lock is
-> not needed until the post-release check, so acquire the mapping xa_lock
-> once after the private-data release rather than bouncing it around the
-> release call.  The post-release re-check still runs unconditionally
-> because asynchronous private-data detachment can make
-> folio_needs_release() false while invalidating the earlier reference
-> count observation.
-> 
-> Fixes: 1b6444331beb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
-> Signed-off-by: Jelasin <captainai@foxmail.com>
-> ---
-> Changes in v3:
-> - Take mapping xa_lock once after filemap_release_folio() instead of
->   taking it before and dropping/reacquiring it around the release call.
-> - Account for the PG_private_2 reference in the pre-release refcount
->   check and check folio_has_private() after release.
-> - Re-check dirty and writeback after the post-release refcount check.
+Hi!
 
-Don't send any new versions before you have feedback from maintainers. And as I
-said, Pedro is likely working on this.
+On Sat, Jan 2, 2027 at 8:20=E2=80=AFPM Utsav Balar <utsavbalar1231@gmail.co=
+m> wrote:
+>
+> Hi Chuanhong,
+>
+> are you still working on this driver?
 
--- 
-Cheers,
+No. I'm not working on upstreaming that anymore.
 
-David
+> I need it for the LEDs of a PamirAI Lapis One (RK3576). I have reworked
+> your v4 along the review comments: the colour order comes from the
+> compatible, as you and Krzysztof agreed,
+
+I later felt this idea was annoying to implement. There are so many
+WS2812B clones with unknown vendor and model names. Figuring
+out the exact part names will be difficult so it's likely to end up being
+the ws2812b-rgb form which is already NACKed...
+
+I don't mind seeing how far the original compatible idea can go.
+
+> the color-index property and the
+> remove function are gone, and a data bit is sent as four SPI bits, so tha=
+t
+> the timing fits the current WS2812B datasheet.
+>
+> If you don't plan a v5 yourself, I would like to post mine. Your vendor
+> prefix patch stays yours, and the driver keeps your copyright line. If yo=
+u
+> would rather continue, I can send you my changes and test on my board.
+
+Go for it :)
+
+--=20
+Regards,
+Chuanhong Guo
