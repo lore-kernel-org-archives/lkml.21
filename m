@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890777;
-	b=whZjQDfbO3+tKsnMifT7ZTIRaNpgPdtmiQo/WZ0cACJes0PEOi7AHEskSIEgalIEqg24
-	 5X3/2Lmql1WkSEnIhVSoRyhowrNAtv7VjF8reLmpoURnOoFOVJkIHyyqXOQNfNSF0K0P0
-	 3i8CsqkuYtrHAEpYJxU5lbLf+pfWwZj3XmddX5pbdiNwRJA5AFCfKUoiG4FIYsIWvs6oz
-	 OQSxf6k9h92KkO1P9wCsq1lP1/7IaD16USRnMUMuAoKRt9aFH4nUbTRuvLEjIu30J2fQA
-	 iY/hqK4G4Pd/wRiZX/iW2CjZccNXyv36sWTi+bCShcbr8pAakV5IvJ2RlEx1ZKdW2NQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890777;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 DKIM-Signature;
-	bh=DHNHllbbObhdvMf46D/68iMqHD8suot7D6XRxSUeJm4=;
-	b=1zcT3wM6N2lWU+uL/a1vPhJHuJYFUODOvIqzYQ3K3USNm6vs5Ll4JUHU6L6CKxfLTqJ+
-	 zcJ4TxqhEzsJxSWNMUkO7O+PdgDSNTH2d8wREhTf/G/W7dpQ0tJwXZBvBK6RqIC6zhnQM
-	 qd96a/3/PDRX3sCK/SuOhC2FvKflHSP4UotyYyruMcNKAntIpAG0NZbiSz8egmwPBK6VV
-	 7xJLuwpD2fxhyC/AlEVlAS6xgmFpxgTv2qzi6lm4sassi0CG46gqyIELDwDtPkDqjHNz/
-	 GEiSz6H862n4aCoo/MNTJFaH6TAmv3BOdIHTamORA80kWxF87YsZ0HDwChRq5nJbAXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=iW562mvT;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798891055;
+	b=3hp7RHAYrPZnEfEcrY+WCykffJsQTIbLk2eFC2/hCoZn6mVrcGZu66qRbgv9bkbVLKIY
+	 YSGILhSgKJtrcKo4tDltop2sff8BR+H5K4o0Cnalyaa2Mo7XMWgKZNwR/aSs+wOj2nBge
+	 VK46xlfSVqKnV9+Vy4o0dI0XSDa9G0mTXKxccWXzebHbLmNXIJDy9BwUEbDbMilmZi76a
+	 ePi+IENYQ3FT764jthA1GWAIakt1OkQYF4LM42rNTcC0PA96szjzju9SmfpmBdJhhcHXc
+	 JitkMwCasMlVlaei62Vp55vFUox07My+efg+OfRDfMuooq1p2DmZXJ0gBrgJt4cQ5cA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798891055;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yLdCe7Rwken00UIgKkpbj4HXmdccOfmWEyk4mWap8U8=;
+	b=qUewv+mRjzYISaBkmYUs40oGOkZxxldA/pFNQH8cB+CZRtJT0OAX1qZf0QLR6zECMuEC
+	 EsqHOfoclZAgO9s7++/hi+V6FauxzMfmkmbZfXuvpQYNPz/8RLJTc30pKCrEkr1V0qa7e
+	 7UKBzf5kV92g0KHae8FqGgpUA81jeBC3tJKpVtPx6E5CCwLdAYWBsDP4cGNbOZP2cbwl4
+	 g4TMR16i9x0fp71N4TXGRujrGsKBkKMnjKnIDvgSDdYHMdlUxIv7GoMQdKTtldwTwQS9l
+	 oTbXjUazsh9bHPnmQeCl7BUn4EXPIs1ABiJue/j6JughaBrKNknpNluH8phEIA5ObTw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcAGFeiw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC977606A68F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 11:57:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcAGFeiw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798891054;
+	b=HieMHSNTJaofPCiI4S3pTxXPpT1eUdPa1wy/AW8hUQjeU8hY8GUOBAgIe2nayzXwaBvI
+	 EN8YnaP9/FwDsj2JF9+BqyRXDfHf4z/8oBcRj9p9KggY30qPspAwSPzx55Rp4+/rs/Vdi
+	 D2qKNZHn9qSOQr8Oo9e3yGCzmltl7GQiJrgv2GOyXiLgS42MYl/ki2pkt2/n/23GhBgg2
+	 TjPVHMBIklroM3+z1lB5EXvK7ltvenbg56aFZVqzPheW+INGwvpIIhkwp5tZhPRkPaA9K
+	 cY3RV7bNg14qSZURbJ6HmwI5sbqW1hy5rYhVqBgoaSNWEuVNrS9LxkMOWIcv6uWsINw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798891054;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=yLdCe7Rwken00UIgKkpbj4HXmdccOfmWEyk4mWap8U8=;
+	b=OTGnefd5zl73zC79w1Gg5M5dSxLYt9MDY+mung2YcV7gDDQAyD0VvNxQ4QAyE8kilRx+
+	 cxtNpyBpzic6PGHqlUEjl9kLra8cu9aUdKli2pcuh8+lj2XhC/lwPyIS4tdaSwHGdCUJT
+	 a7sIoxzrLQdGvo4QBs3f4rVJoDJwB07fhJGdcICTdhUoGNirru+v5LxDlyeXAzxkhs3AR
+	 v/cHJvEOpRUxWH6rYNb7s2KrdO1dyYlkj9MCfbezlamLFCN9eU+L/+NeyLMvvQQhpwqjZ
+	 EPgAfdEFredf6AwCFbB8THq3JkmyGSmBV2kYq7panoajGqpmo/H5m8mUU8BxZzXhbCQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB73606A31F;
-	Sat,  2 Jan 2027 11:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AB73606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=iW562mvT
-Received: from abreu.speedport.ip (p5dc554f8.dip0.t-ipconnect.de [93.197.84.248])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 65CF04C4DE3C4F;
-	Sat, 02 Jan 2027 12:52:19 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Chaotian Jing <chaotian.jing@mediatek.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	linux-mmc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH v2 2/2] mmc: mtk-sd: Do not warn about expected timeouts of card detection
-Date: Sat,  2 Jan 2027 12:52:07 +0100
-Message-ID: <20270102115209.173009-2-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20270102115209.173009-1-pmenzel@molgen.mpg.de>
-References: <20270102115209.173009-1-pmenzel@molgen.mpg.de>
+	by smtp.kernel.org (Postfix) with ESMTPS id 059581F000D0;
+	Sat,  2 Jan 2027 11:57:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798891054;
+	bh=yLdCe7Rwken00UIgKkpbj4HXmdccOfmWEyk4mWap8U8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=NcAGFeiwZ95PQgTNoHjLCA/GYUXZ8KDhmCBorDJBV1hkFfg64MYUaapdtB6BHvQny
+	 xIX7jbgK1XAQS55S4hBDqCGRr4+wVb+mHWqyl9TJQsyuTOGtjyvK8SdeoupLeWM3fm
+	 p76w6jAWCPFZRcMAWCPHfNrcdyK7SozbPk532gxq3rtyPMQ1MXawx88f3eoWa+Y5pv
+	 bmTp+Z6vb5rwxuInWwbfyQNy4s2h97D8O7TpRhUNuiq36S0ikcf5zBJ/wENiO7hTaa
+	 gyF8FzVVhDm6KS7ZBUJPCtvR0mlm2YwmhcdH2436bQhwTtpA7aSSiEVVWlZdWPBoON
+	 94GqDoU1Pkadw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 82E1559547;
+	Sat,  2 Jan 2027 11:57:33 +0000 (UTC)
+From: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>
+Date: Sat, 02 Jan 2027 05:57:34 -0600
+Subject: [PATCH] futex: avoid redundant hash allocations while resize is
+ pending
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,108 +83,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798890739; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=DHNHllbbObhdvMf46D/68iMqHD8suot7D6XRxSUeJm4=; 
-	b=iW562mvTBcpMsQ6wLxjvUykyk5Xyx5B3QnX28PBc0BTDq5UKgSaf4K362ZUqEJenN8RKE8CswUs7
-	sbRApHwr4KEeBpLTYI+geYoFXxAhOGvmC8v0Zw7ekEO1rlE6ZzgUV7371furhSrB02OEQI4oneoA7g
-	cfuNo3Xbir6nO+bfNf1X92pAEBMfcvx0+T98CzYIU9eCamvwt1c3/qorE/skmaWYj/6FyNM4xdEE7l
-	RtQvhD4N7XLWfLNY7eLYiKNx6kN3f7zGI0aegT/obvxOfbntwIIkDclrkvTnj0z5oiyU6Ottrwcv2R
-	nEBl2YxOzuWBuibDwIHHE1zjEjf+XjTw==
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-futex-phash-skip-redundant-alloc-v1-1-d959c7e7ab07@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAC3mOGsC/x3NQQqDMBBA0avIrB2IgzWlVykuYjKaoRJDRosg3
+ r2hy7f5/wLlIqzwai4o/BWVLVV0bQM+urQwSqgGMmRNZwjnY+cTc3QaUT+SsXA4UnBpR7eum0c
+ 7PPonTVNvyUPN5MKznP/Fe7zvH4vCTOdyAAAA
+To: tglx@kernel.org, mingo@redhat.com, peterz@infradead.org
+Cc: andrealmeid@igalia.com, linux-kernel@vger.kernel.org, 
+ dvhart@infradead.org, bigeasy@linutronix.de, dave@stgolabs.net, 
+ Fedor Truntsev <ftruncev@gmail.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798891053; l=2999;
+ i=ftruncev@gmail.com; s=20270101; h=from:subject:message-id;
+ bh=79UBdn8jzPaRrVgxoTE4WgE/D2uq/s7aoUAdZyEvmnA=;
+ b=vE69/C8XpzquARYDjVVKmAtLZOcEgsz1E4j8Wo0ypI5BwZuCjY9Rr2AlKBQ6Cy4eQrgSe0rxc
+ l6qSJkQvs6KADJ7aewaDRLN5rxueKJa3pypwIHHAcqBHKLW3cHV5fLR
+X-Developer-Key: i=ftruncev@gmail.com; a=ed25519;
+ pk=gOiF6ZDBg7UvEnd2gP8u7/MWbBAQrRWPdd7GOrA51t4=
+X-Endpoint-Received: by B4 Relay for ftruncev@gmail.com/20270101 with
+ auth_id=2089
+X-Original-From: Fedor Truntsev <ftruncev@gmail.com>
+Reply-To: ftruncev@gmail.com
+Content-Transfer-Encoding: 7bit
 
-To find out if an SDIO, SD or (e)MMC card is present, the MMC core sends
-commands which only some of these types answer. The timeouts of the
-others are expected, and the core handles them. Since
-commit 9463571b29bf ("mmc: mtk-sd: Increase the verbosity of msdc_track_cmd_data")
-the driver warns about each of them, for example on the Acer Chromebook
-R13 (MT8173) with a working eMMC (11230000) and a working SDIO Wi-Fi
-card (11260000):
+From: Fedor Truntsev <ftruncev@gmail.com>
 
-    mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=52 arg=00000C00; host->error=0x00000002
-    mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=52 arg=80000C08; host->error=0x00000002
-    mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=8 arg=000001AA; host->error=0x00000002
-    mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=5 arg=00000000; host->error=0x00000002
-    mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=55 arg=00000000; host->error=0x00000002
-    mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=52 arg=00000C00; host->error=0x00000002
-    mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=52 arg=80000C08; host->error=0x00000002
-    mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=8 arg=000001AA; host->error=0x00000002
+During thread creation bursts (e.g. spawning a thread pool via
+pthread_create()), copy_process() calls futex_hash_allocate_default()
+on every clone().
 
-Device tree properties like `no-sdio` cannot avoid all of them. A slot
-for SDIO cards needs the CMD52 reset, and mmc_sdio_pre_init() repeats it
-and CMD8 each time it powers up the card again.
+Once a resize is initiated, the replacement table stays parked in
+mm->futex.phash.hash_new until the old hash finishes its RCU grace
+period and reference count drain, while mm->futex.phash.hash still
+points to the smaller table. Every subsequent clone() during that grace
+period sees current_buckets < buckets in futex_hash_allocate_default(),
+enters futex_hash_allocate(), allocates a full futex_private_hash via
+kvzalloc_flex(), initializes all hash bucket spinlocks, acquires
+mm->futex.phash.lock, finds that hash_new is already at least as large
+(or custom), and immediately discards the newly allocated table via
+kvfree().
 
-So, do not warn if the only error is a command timeout (REQ_CMD_TMO),
-and the command is either a broadcast command with response
-(MMC_CMD_BCR), which no card has to answer, or the CMD52 of
-sdio_reset(). The type tells CMD5, CMD8 and CMD55 apart from
-MMC_SLEEP_AWAKE, MMC_SEND_EXT_CSD and the CMD55 to a selected card,
-which have the same opcodes. CRC errors, a busy controller, and timeouts
-of all other commands are still reported, and if no card can be
-initialized in the end, the MMC core says so. The debug message in
-msdc_cmd_done() still covers the expected timeouts.
+For automatic (!custom) resizes once a hash already exists, check
+mm->futex.phash.hash and mm->futex.phash.hash_new under
+mm->futex.phash.lock before calling kvzalloc_flex(). If an existing or
+already-pending hash already satisfies the requested slot count (or is
+custom / global-hash), attempt to complete the pending pivot via
+__futex_pivot_hash() and return 0 without allocating or freeing a
+throwaway table.
 
-Tested on the Acer Chromebook R13: The warnings above are gone, and eMMC
-(HS400) and Wi-Fi card (SDR104) work, also after suspend. An occasional
-timeout of another CMD52, which wakes the Wi-Fi chip, is still reported:
+Tested on Linux 7.4.0 x86_64 KVM (AMD Ryzen 9 7950X, 64 vCPU,
+CONFIG_FUTEX_PRIVATE_HASH=y, CONFIG_PROVE_LOCKING=y, 0 warnings)
+spawning 256 threads in a burst across 5 fresh processes (verified
+final hash size 256 via PR_FUTEX_HASH_GET_SLOTS):
 
-    mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=52 arg=90000002; host->error=0x00000002
+  Pair 1: 157.85 ms -> 126.50 ms (-19.9%, 1.25x faster)
+  Pair 2: 130.53 ms -> 107.89 ms (-17.3%, 1.21x faster)
 
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Compiled with W=1 (0 warnings) for both CONFIG_FUTEX_PRIVATE_HASH=y
+and CONFIG_FUTEX_PRIVATE_HASH=n.
+
+Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
 ---
+ kernel/futex/core.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-Notes:
-    v2: Use macros for the argument of CMD52 (Roman Vivchar), drop the Fixes:
-        tag, as only the log changes
-    
-    Code and commit message were written by an LLM (Claude Opus 5.6 in Claude
-    Code), which also ran the tests. The tests on the Chromebook were done with
-    v1, on commit 4282ca8931bb8 with further fixes and an out-of-tree GPU driver.
-    v2 is build-tested, and its condition was compared with the one of v1 for all
-    2^32 arguments: They only differ if the RAW flag or the reserved bit 26 is
-    set, which sdio_reset() never does.
-
- drivers/mmc/host/mtk-sd.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/drivers/mmc/host/mtk-sd.c b/drivers/mmc/host/mtk-sd.c
-index b7a45d56d897f..1fc43e6ae4a50 100644
---- a/drivers/mmc/host/mtk-sd.c
-+++ b/drivers/mmc/host/mtk-sd.c
-@@ -1345,8 +1345,32 @@ static void msdc_recheck_sdio_irq(struct msdc_host *host)
+diff --git a/kernel/futex/core.c b/kernel/futex/core.c
+index adf512aa9..5b76e36cc 100644
+--- a/kernel/futex/core.c
++++ b/kernel/futex/core.c
+@@ -1896,6 +1896,26 @@ static int futex_hash_allocate(unsigned int hash_slots, unsigned int flags)
+ 		}
  	}
- }
  
-+/*
-+ * To find out which type of card is present, the MMC core sends commands which
-+ * only some types answer. No response to these is not an error.
-+ */
-+static bool msdc_cmd_is_probe(struct mmc_command *cmd)
-+{
-+	/* Broadcast, for example CMD5, CMD8, and CMD55 without a card address */
-+	if (mmc_cmd_type(cmd) == MMC_CMD_BCR)
-+		return true;
++	if (!custom && rcu_access_pointer(mm->futex.phash.hash)) {
++		scoped_guard(mutex, &mm->futex.phash.lock) {
++			struct futex_private_hash *cur, *new;
 +
-+	if (cmd->opcode != SD_IO_RW_DIRECT)
-+		return false;
++			cur = rcu_dereference_protected(mm->futex.phash.hash,
++							lockdep_is_held(&mm->futex.phash.lock));
++			if (cur && (cur->custom || !cur->hash_mask ||
++				    cur->hash_mask + 1 >= hash_slots))
++				return 0;
 +
-+	/* sdio_reset() reads SDIO_CCCR_ABORT of function 0, and sets RES in it */
-+	return FIELD_GET(SD_IO_RW_DIRECT_FUNC, cmd->arg) == 0 &&
-+	       FIELD_GET(SD_IO_RW_DIRECT_ADDR, cmd->arg) == SDIO_CCCR_ABORT &&
-+	       (!(cmd->arg & SD_IO_RW_DIRECT_WRITE) ||
-+		(cmd->arg & SDIO_CCCR_ABORT_RES));
-+}
++			new = mm->futex.phash.hash_new;
++			if (new && (new->custom || !new->hash_mask ||
++				    new->hash_mask + 1 >= hash_slots)) {
++				mm->futex.phash.hash_new = NULL;
++				__futex_pivot_hash(mm, new);
++				return 0;
++			}
++		}
++	}
 +
- static void msdc_track_cmd_data(struct msdc_host *host, struct mmc_command *cmd)
- {
-+	/* msdc_cmd_done() has a debug message for these */
-+	if (host->error == REQ_CMD_TMO && msdc_cmd_is_probe(cmd))
-+		return;
-+
- 	if (host->error &&
- 	    ((!mmc_op_tuning(cmd->opcode) && !host->hs400_tuning) ||
- 	     cmd->error == -ETIMEDOUT))
+ 	if (!mm->futex.phash.ref) {
+ 		unsigned int __percpu *ref = alloc_percpu(unsigned int);
+ 
+
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270102-futex-phash-skip-redundant-alloc-765482bb472c
+
+Best regards,
 -- 
-2.56.1
+Fedor Truntsev <ftruncev@gmail.com>
+
 
