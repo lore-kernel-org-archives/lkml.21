@@ -1,51 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798893874;
-	b=w7Yx265d/hmKy6bOWuP2pRg+wAX2pGFuwi8clSzJ4BsJfHevOb5XhBS5r1kkhmp6CiD9
-	 rcx4oS/6vXwn0zrc3mM8qod39gcwTprT261Dbw67/XalzdHmguhpSJbudf+0Fow4hYsZJ
-	 /qL5GUcydsvZhYhzUJrG0fK/9iw9AdEPHbBDQT2jvCyOsXTr32I3PUnOK0lcLQqZOVUka
-	 ALJux+bzp/BEskDrYMVE2KHGTdcWHxRwzYpCd2NpaooVDYiaqDpS5gVmVqgVavwhZVE25
-	 zWUqkJIQNmpI7FdY7oKRh/K7KAqKV3lWo+688lyVLT34XEhUtCKFpqYa4iwDNP1BCNQ==
+	t=1798894054;
+	b=CMywps3Qwt/c0FCm67mOLvZIVfA/nMGf2sa5J+ElSi57iPCOrXj2EKT8a6m6Z/zrasZB
+	 x+AWEMDKOHRf7/5ruNMdtvtfSpWB5TgrsTqB4D7Q6ZAf9QW2tsRyI7KWy3DKV1Q6cKvmX
+	 sZD2LIm+ov+lENDqtXShzrZz/g+PHZ4oWIPT6fS3KGbiVgDVE384ip0fqfFlTiAQ7ESiJ
+	 FiT0mBPciosOhS1daODcLS3xJ+10Io6S4Cq+D7muCF0JdAnURzGjlE1D/GtBt6Bh1etIp
+	 ICnNF+vAGZ2eeLVDprwax2AiVSEjttrAkefgyCCVwXT5qUuqQjXFeeAVaIVN9YijdZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798893874;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=me0cYyzEYMnFBPjLThr0+cpkP2T796zPKwNS+qvzGzk=;
-	b=yzZMhcjE8NL1aEWwx15NXR6lWhyicxMui+VFVAACF1iHmkUiTH/bzFSXjb1bL7Xg3Bau
-	 lgLILbOvIaCiCu9agZLZKX6Q4eKvQdyJiF4FRQy1b/C1FG+HJRjCyA9elvOiXglEnxim0
-	 ggB8PhPI+Ab0l1uiCKUgwqEjnYTVY8/YMdWRypCARz5t5Kzsqgp/90rm+oNpoiATvyzZj
-	 egp2iHh3VgGiUqkEP4Piz1oDfI6xBM+/LB5SSa/Eeh15PW8/XhYaEfiUs77FjmPB/GEg1
-	 sWelY9Xeb5PQJu5FvcliYGmksxjIZqv4R4G0A31FuFMQKr2n8Ljj54kq0gjGaJUvRTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894054;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9clbjSSVJgmjMD0KUQSENWxJZ50ZLOtrkEcxummLqyc=;
+	b=3NsdfYB2mqmUHjO+QmvR4/AZF1drPXwmGRPOLi0uvvsqchP5yXcUmDN/z7QMxMtQak+u
+	 5jQezDK0wxSfwSE32U7hFu9j1F8LyldLfNVZ0vxxWQjotG2sBaQ2sGikKy9DrbUdBASUZ
+	 cPofGUW5zoBxVUITVc1KihfvejbNZ+ER/vhX3Jx9yU81p4TZ9g1v7qn5PzvLzn1ItlLMb
+	 xOAZt7RFGVaabPueaIbttN8c1ye0AgKsOMgZ5Cbfa3WJdWX9YVuLRmr/jmjFuKlakRAHV
+	 gcCtKFLA6GMgYt/wmKNzKdIOBdRUPQaslxYAgHOAjg4wQSZMj8t94NQKNYu/JzTCREA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cuc.edu.cn;
-	spf=pass smtp.mailfrom=cuc.edu.cn;
-	dkim=pass header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=ZfzbM7Za;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=furiosa.ai;
+	spf=pass smtp.mailfrom=furiosa.ai;
+	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=XisppLjE;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B330B606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 12:44:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B330B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cuc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cuc.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F289606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 12:47:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F289606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=furiosa.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=furiosa.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=ZfzbM7Za
-Received: from zyh-syzfuzzing.b903.lab (unknown [36.112.162.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7301142bf;
-	Sat, 2 Jan 2027 20:44:29 +0800 (GMT+08:00)
-From: Yihuai Zhang <ptilopsis@cuc.edu.cn>
-To: Alexander Aring <aahringo@redhat.com>,
-	David Teigland <teigland@redhat.com>
-Cc: gfs2@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yihuai Zhang <ptilopsis@cuc.edu.cn>
-Subject: [PATCH v2] dlm: reject unlock-only flags in lock and deadlock requests
-Date: Sat,  2 Jan 2027 12:44:28 +0000
-Message-Id: <20270102124428.1394019-1-ptilopsis@cuc.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=XisppLjE
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38af265f23cso20835707eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 04:47:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=furiosa.ai; s=google; t=1798894053; x=1799498853; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9clbjSSVJgmjMD0KUQSENWxJZ50ZLOtrkEcxummLqyc=;
+        b=XisppLjEw0W0v3lv6QSEhZigtS6Tu6Hr3K0XKvhsMZlB4U2UbAlOtOcPfpWTMcIOO7
+         zILrJiNm0Q4zDRgi0FsuBDZjUnrpLvhwtW+ESgVhwJDnv9z9OOfkiZC1hvuQop84KH0e
+         NVP5DR7CoJP0KH4dfKuH9fjvo3ovMtp3JETVc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798894053; x=1799498853;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9clbjSSVJgmjMD0KUQSENWxJZ50ZLOtrkEcxummLqyc=;
+        b=XuVyRnrBlN7qW2Y8ePbP7G3wBmka88NdEJm1SYg2ilRaLM+vJtxyflKg3JcaFzHTdf
+         V6zLDOCDj2y1XZXt1k82/qytbKFY3hgdSw+PMB37NZi5PF7aZEmhtzW47KpoHsU/l4cY
+         CWYINPCn2a2FcaJhxEiu+VFuRMlVpzdeR0p2nenAiulKSElyDLQJNPwaGOIBOaXOM2NM
+         vja935psZUWVvpOBQspX/01ibh1MblTgRjDJG5/IMThB3GZfeQFy8rqgdDbZpbF4cEdW
+         DZQWatAju3IQ+TcN1CMF5D4qFrn0+9QWxvkRGSe5iCISV3Or0fmmxqb3NyoUz3ZGzF8O
+         BEDA==
+X-Forwarded-Encrypted: i=1; AL+hErFBdvVmuYPnjYkOpGEFi++Dn2elvWYAfiLpLABulya8IHVmREd67kP8mhOuplLJg/xFH3dadC5MO1dDfAo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpdcsPX9y/6y88wn2pvCFmDy4N4lR377/V7aKQFlC1Nub3YUGE
+	kc/xdNiuDG80au3mrr0PVlEf62sptJkCrEC4Wl3EAgQYDEiSt7rRfAjXOBzU/xIX9cs=
+X-Gm-Gg: AZFdTZdfbgr+CJ+N236XCtIPRchk/jaaAKoU7QpCerlf6tUpmiPMjEkIGBHlCbLeqKe
+	mnbwedKQxIr4HJCzAkU5otD6HbditnWpiAYtGVgeWxnXMhAmalWHZ4nuF7mBOa+oFmL4EJVjt1i
+	LIipYNn312VyyYAHG/y7mNJpZ4+S05tL9p31ZTEgA3xEH1eX5kHFEAQYqvv5lXIgvKsALbevlbE
+	q94QQ+BU4+8gHX0vlbYM4TDs4ACl5Y/UiAyh6Ygrx34xp6EUGvABVOvAQRoVUS6W+FOmjlnKshN
+	3tl0SxiYrUWc3jxt/LogKz+4tDJRm4qVOqhknYCvPLSv92BvsZ5bMUGnG4uEw2dfjWPh50jHp6y
+	r8GKe2l/sdSSuks2txQtEFwq0GzrPCzYeVK5aFjvCeH/ToeDYcvCoFGzOAF4Q2tpRP8UbFWdbol
+	pB82anmc7qKhMndmooBclP03gr2oChmk9G73Pn3K2PTd1J6iqVbLVFicMvuhbKJyWmkjjZ4Fbeu
+	KCJIL6xUnn83RjAuanJOuKTqr8sPcxAe8UkXb/w7z0cpo5NeovUwANDmWdIWN5kV2bzbJ4wFWyP
+	wiks8r46MtHc6rpGOylpiJQ0gb4ypwK846FNPWwj//nQEDm3LSidy4iLnio4DYYCGDpOaMkVMw8
+	ca/GZ607MijMYhOFtFc0aSR9rt95dXODlsg==
+X-Received: by 2002:a05:7300:80d6:b0:387:474a:c46c with SMTP id 5a478bee46e88-38b1834725fmr50752919eec.12.1798894053343;
+        Sat, 02 Jan 2027 04:47:33 -0800 (PST)
+Received: from rock-5b-plus ([61.83.209.48])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm65470810eec.17.2027.01.02.04.47.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 04:47:33 -0800 (PST)
+From: Sidong Yang <sidong.yang@furiosa.ai>
+To: Ross Cawston <ross@r-sc.ca>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/5] accel/rocket: Support standalone DPU/PPU tasks and pipelined workloads
+Date: Sat,  2 Jan 2027 21:47:11 +0900
+Message-ID: <20270102124725.22001-1-sidong.yang@furiosa.ai>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260217-accel-rocket-clean-base-v1-0-d72354325a25@r-sc.ca>
+References: <20260217-accel-rocket-clean-base-v1-0-d72354325a25@r-sc.ca>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,177 +104,15 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2d66e17e703a2kunme3fc82fae397a
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGUhKVkgYSUhITkpLSRhJGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlITVVKSklVSk1JVUlJTllXWRYaDxIVHRRZQVlPS0hVSktJSE
-	5DQ1VKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=ZfzbM7ZaK//2LqPJlxDMdFzOgiSj/6yNJxHKm8szEoXmQk0AKT1lV3GhlCg3CycCDI6xcZ+iKNK81ZnWyeDbl6/DBZb2uy6QOKPk3ZLdh6J/suGUFmJfVByQHXsGRreGK96Lzv53H6lkQ5aJ21voVgMDNN2RE5TUTkt1OXU+894=; s=default; c=relaxed/relaxed; d=cuc.edu.cn; v=1;
-	bh=me0cYyzEYMnFBPjLThr0+cpkP2T796zPKwNS+qvzGzk=;
-	h=date:mime-version:subject:message-id:from;
 
-set_lock_args() rejects DLM_LKF_CANCEL on lock request and conversion
-paths, but does not reject DLM_LKF_FORCEUNLOCK. Similarly,
-device_user_lock() passes raw userspace flags into
-dlm_user_adopt_orphan(), which records them in lkb->lkb_exflags without
-calling set_lock_args(), and dlm_user_deadlock() passes raw userspace
-flags to set_unlock_args() without enforcing DLM_LKF_CANCEL, allowing
-DLM_LKF_FORCEUNLOCK to be recorded in lkb->lkb_exflags on a granted
-lock that _cancel_lock() leaves active.
+Hi Ross,
 
-When lkb->lkb_exflags carries DLM_LKF_FORCEUNLOCK on an owned userspace
-lock and the file descriptor is closed, dlm_clear_proc_locks() calls
-unlock_proc_lock() with DLM_LKF_FORCEUNLOCK | DLM_LKF_IVVALBLK.
-validate_unlock_args() sees DLM_LKF_FORCEUNLOCK already set in
-lkb->lkb_exflags, returns -EINVAL, triggers WARN_ON(1), and aborts the
-cleanup unlock while dropping the process list reference.
+Are you still planning to send a v2 of this series?
 
-Reject DLM_LKF_FORCEUNLOCK alongside DLM_LKF_CANCEL in set_lock_args()
-and device_user_lock(), enforce DLM_LKF_CANCEL in dlm_user_deadlock() so
-set_unlock_args() rejects DLM_LKF_FORCEUNLOCK and validates through the
-cancel path, clear DLM_LKF_CANCEL from lkb->lkb_exflags once a
-conversion cancel reverts to granted, fails to send, completes during
-recovery, or becomes moot so repeat cancel/deadlock requests do not trip
-on a stale flag, and restrict the WARN_ON(1) on -EINVAL in
-validate_unlock_args() to in-kernel locks (!DLM_DFL_USER_BIT).
+I got max pooling running on the PPU from Mesa. For that it was enough to
+enable the PPU completion interrupts along with the DPU ones, without
+changing the uAPI. If you don't mind, I'd like to send that as a small
+patch of its own.
 
-Fixes: e7fd41792fc0 ("[DLM] The core of the DLM for GFS2/CLVM")
-Fixes: 8b4021fa436f ("[DLM] canceling deadlocked lock")
-Fixes: 2ab4bd8ea3a6 ("dlm: adopt orphan locks")
-Fixes: 9ac8ba46a701 ("fs: dlm: handle -EINVAL as log_error()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
----
-Changes in v2:
-- Clear DLM_LKF_CANCEL from lkb->lkb_exflags in revert_lock(),
-  _remove_from_waiters(), send_cancel(), _receive_cancel_reply(), and
-  dlm_recover_waiters_post() when a conversion cancel reverts the lock
-  to granted, fails to send, completes during recovery, or becomes moot,
-  so subsequent dlm_user_deadlock(..., flags=0) calls on the granted
-  lock continue to return 0 instead of -EINVAL.
-- Reject DLM_LKF_CANCEL | DLM_LKF_FORCEUNLOCK upfront in
-  device_user_lock() so userspace DLM_USER_LOCK orphan adoption cannot
-  record unlock-only flags in lkb->lkb_exflags either.
-- Link to v1: https://lore.kernel.org/r/20270101131125.905647-1-ptilopsis@cuc.edu.cn
-
-Discovered with a customized syzkaller instance on mainline 72b3a0e6557f.
-An LLM assistant was used to help minimize the standalone C reproducer
-and draft the fix/changelog; all changes were manually reviewed and
-verified in QEMU/KVM (CONFIG_DLM=y, KASAN, lockdep) by the author.
-
- fs/dlm/lock.c | 33 +++++++++++++++++++++++----------
- fs/dlm/user.c |  3 ++-
- 2 files changed, 25 insertions(+), 11 deletions(-)
-
-diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
-index c715e171bab7..456587a8ae3e 100644
---- a/fs/dlm/lock.c
-+++ b/fs/dlm/lock.c
-@@ -1817,6 +1817,7 @@ static int _remove_from_waiters(struct dlm_lkb *lkb, int mstype,
- 			  lkb->lkb_id);
- 		lkb->lkb_wait_type = 0;
- 		lkb->lkb_wait_count--;
-+		lkb->lkb_exflags &= ~DLM_LKF_CANCEL;
- 		unhold_lkb(lkb);
- 		goto out_del;
- 	}
-@@ -2035,6 +2036,7 @@ static int revert_lock(struct dlm_rsb *r, struct dlm_lkb *lkb)
- 	int rv = 0;
- 
- 	lkb->lkb_rqmode = DLM_LOCK_IV;
-+	lkb->lkb_exflags &= ~DLM_LKF_CANCEL;
- 
- 	switch (lkb->lkb_status) {
- 	case DLM_LKSTS_GRANTED:
-@@ -2769,7 +2771,7 @@ static int set_lock_args(int mode, struct dlm_lksb *lksb, uint32_t flags,
- 	if (!(flags & DLM_LKF_CONVERT) && (namelen > DLM_RESNAME_MAXLEN))
- 		goto out;
- 
--	if (flags & DLM_LKF_CANCEL)
-+	if (flags & (DLM_LKF_CANCEL | DLM_LKF_FORCEUNLOCK))
- 		goto out;
- 
- 	if (flags & DLM_LKF_QUECVT && !(flags & DLM_LKF_CONVERT))
-@@ -3014,13 +3016,17 @@ static int validate_unlock_args(struct dlm_lkb *lkb, struct dlm_args *args)
- 	case 0:
- 		break;
- 	case -EINVAL:
--		/* annoy the user because dlm usage is wrong */
--		WARN_ON(1);
--		log_error(ls, "%s %d %x %x %x %x %d %s", __func__, rv,
--			  lkb->lkb_id, dlm_iflags_val(lkb), lkb->lkb_exflags,
--			  args->flags, lkb->lkb_wait_type,
--			  lkb->lkb_resource->res_name);
--		break;
-+		if (!test_bit(DLM_DFL_USER_BIT, &lkb->lkb_dflags)) {
-+			/* annoy the user because dlm usage is wrong */
-+			WARN_ON(1);
-+			log_error(ls, "%s %d %x %x %x %x %d %s", __func__, rv,
-+				  lkb->lkb_id, dlm_iflags_val(lkb),
-+				  lkb->lkb_exflags, args->flags,
-+				  lkb->lkb_wait_type,
-+				  lkb->lkb_resource->res_name);
-+			break;
-+		}
-+		fallthrough;
- 	default:
- 		log_debug(ls, "%s %d %x %x %x %x %d %s", __func__, rv,
- 			  lkb->lkb_id, dlm_iflags_val(lkb), lkb->lkb_exflags,
-@@ -3670,7 +3676,12 @@ static int send_unlock(struct dlm_rsb *r, struct dlm_lkb *lkb)
- 
- static int send_cancel(struct dlm_rsb *r, struct dlm_lkb *lkb)
- {
--	return send_common(r, lkb, DLM_MSG_CANCEL);
-+	int error;
-+
-+	error = send_common(r, lkb, DLM_MSG_CANCEL);
-+	if (error)
-+		lkb->lkb_exflags &= ~DLM_LKF_CANCEL;
-+	return error;
- }
- 
- static int send_grant(struct dlm_rsb *r, struct dlm_lkb *lkb)
-@@ -4673,6 +4684,7 @@ static void _receive_cancel_reply(struct dlm_lkb *lkb,
- 		queue_cast(r, lkb, -DLM_ECANCEL);
- 		break;
- 	case 0:
-+		lkb->lkb_exflags &= ~DLM_LKF_CANCEL;
- 		break;
- 	default:
- 		log_error(r->res_ls, "receive_cancel_reply %x error %d",
-@@ -5286,6 +5298,7 @@ int dlm_recover_waiters_post(struct dlm_ls *ls)
- 				break;
- 			case DLM_MSG_CONVERT:
- 				if (oc) {
-+					lkb->lkb_exflags &= ~DLM_LKF_CANCEL;
- 					queue_cast(r, lkb, -DLM_ECANCEL);
- 				} else {
- 					lkb->lkb_exflags |= DLM_LKF_FORCEUNLOCK;
-@@ -6044,7 +6057,7 @@ int dlm_user_deadlock(struct dlm_ls *ls, uint32_t flags, uint32_t lkid)
- 
- 	ua = lkb->lkb_ua;
- 
--	error = set_unlock_args(flags, ua, &args);
-+	error = set_unlock_args(flags | DLM_LKF_CANCEL, ua, &args);
- 	if (error)
- 		goto out_put;
- 
-diff --git a/fs/dlm/user.c b/fs/dlm/user.c
-index 0b0a7e1bd109..2df33fad080c 100644
---- a/fs/dlm/user.c
-+++ b/fs/dlm/user.c
-@@ -258,7 +258,8 @@ static int device_user_lock(struct dlm_user_proc *proc,
- 	if (!ls)
- 		return -ENOENT;
- 
--	if (!params->castaddr || !params->lksb) {
-+	if (!params->castaddr || !params->lksb ||
-+	    (params->flags & (DLM_LKF_CANCEL | DLM_LKF_FORCEUNLOCK))) {
- 		error = -EINVAL;
- 		goto out;
- 	}
--- 
-2.34.1
-
+Thanks,
+Sidong
