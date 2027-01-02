@@ -1,67 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.206
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798858363;
-	b=OTH/7mitqa/ujtXRAyvM/DJlUH5stWMRaXev250zkvIMonzugErgMdmPzMsRwW6InPPB
-	 pXhHnnlEorQEUVQn48ForQa3RvOXwrCwgGLavJ/6LAiI0O/w2CD4BVHLOFPT41SQLbKvB
-	 NXI5yjHYe1QgCQ+Hi5nGIC1ew9B0EHaYvVWiZyKE5fqkpIwa3sRparmnlYPLBus5o3Q0R
-	 2GWsbZlHU8i/fJMqm9WShgbEr4zs4y457a2IBA9BqiuXUmTrpzNgn0Z7DwgGBd6getbbm
-	 NXUNbEyc8gv7O6hVUtuwl04dxCKbq9X74A71ldaCtpCfCaKqXl92s8llTXhNCsj3AWA==
+	t=1798858681;
+	b=F+dGmPqrev2LvXO8XPDb7NDj814gpKq+pRFMyAajvSGysGGhYXboksf6y8ey+5LZy+gX
+	 OCO7pNZLhb9hWUV211izjVTOsIwttjjmPYlJ7i7qrm8X82rrrULQmkt523WQTByKHkzVk
+	 58BJ0JuYmcOj7vtyZu7/jdETsVRK8nBEFjSOOC/oNHPZf/VOYDDRPD4/ZOPRkCItZBE0e
+	 3fT7es1SpEwbsIz4az6zvZTavZ57mtoGjLswc3eSTa6JR1fG9E8M1A9wSwkFtB1rwsRmT
+	 alCUdf7WY3PD8NH8Vv2I2yyUxvEe5v1pxFhEpSaGn77gjAbaXeSnEMQgqowskFfdcfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798858363;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=EirDOVqtuZGfKQHZ2o5yaxJlfATdRg7L4GosZBlUX8M=;
-	b=yjJe+EyU4giHQP1VA7+aOSwN0dILvrsTtkoGLDHVo8hibNgrgFz9rwau8lf0vNVG/Igk
-	 b4hj1vuOAY8qYLQ4RFLhDHNKVahiAWjoJQRzhDRB3WK0AkpAYhxv/zvv+pHcZse2W3Zo2
-	 jf+WxH3i6lH9csZwcdLpGw0W8nWZX2C3KYQNtNttCUjMi+nmzgt80003V8lgOczBe67vN
-	 /hGJL+GmARFsS2m6Dp6CV0oAsZYBFR3MbfFQF9qEI61pgPqB/BImZt3REDr9gcAOg2jY1
-	 l6ixOhgQ3G0l2orxjPdUNMkwmRXmfb6kpal7LLj4ibPUeeUSxTRbbxNvqg4yFVtO/YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798858681;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=AS7znnxtv4gg6/kHTg1dVCqi2LA21b0Bj3gjRVmxH6E=;
+	b=1SUI0Lc029Sqlwot0M7Jj6tAYCUkakel7C233991at4YnN/MWsoe3vfrH0jNK07I1FpO
+	 afzZrOvNO9svHFfYJZtQ8py0seXtdbUaUpGEyFIOx18934HWZm1r7bXDmj02WDukJHQB9
+	 IaKkYO3sbiQHuUX8cl8uEeZwAJFPE6AnrdPnu3FMmmrV3bxbcl4ZrozXu5wJwmyyowGey
+	 FpqSRVCcPu09ltutMyZfsSMIdU0TeVrM0I9kFsYIEPM3Hrf364Wk4ydZ2SBi6/LkQ3c7X
+	 UyNwhWGnlV0vQ4vSdg8JbKLpe4BL6JXuj3rMA2izIbVMFyP9/6D4mIgZfBLm1JroGog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=laJJCkMm;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pDCdhooD;
+	arc=none smtp.remote-ip=95.215.58.206
+Received: from out-206.mta1.migadu.com (out-206.mta1.migadu.com [95.215.58.206])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01395606A683;
-	Sat,  2 Jan 2027 02:52:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01395606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6D5606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 02:58:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6D5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=laJJCkMm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=EirDOVqtuZGfKQHZ2o5yaxJlfATdRg7L4GosZBlUX8M=;
-	b=laJJCkMmzVm984QEphLONFKe/mgITM93YSLEBoyW/6B1W4fJP8+QUcSB6AQFCv
-	sf97Z4xO88JTGTH5j3AQq0pa6LiF/YgKhfIpEGCeROkkCAj6Cu555RocHdk2Pwma
-	GaDyenLXQKDQ5BlU4E4OQ7yxErOnDw85NFK0j/lDuDAZY=
-Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wAH5RA8ZjhrBKK1Sw--.31542S2;
-	Sat, 02 Jan 2027 10:51:40 +0800 (CST)
-From: Yi Lu <cod2643377464@163.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: David Howells <dhowells@redhat.com>,
- Marc Dionne <marc.dionne@auristor.com>, Yi Lu <amatri@whu.edu.cn>,
- Jing Chen <chenjing@whu.edu.cn>, Cong Wu <cnacwu@whu.edu.cn>,
- Ruichao Liang <ruichao.liang@ntu.edu.sg>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, linux-afs@lists.infradead.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] rxrpc: Fix lost wakeups when recvmsg() contends on
- call->user_mutex
-Date: Sat, 02 Jan 2027 10:51:42 +0800
-Message-ID: <179885830202.286.12897769746273594290@163.com>
-In-Reply-To: <179875722724.2435140.16528013486167158059@kernel.org>
-References: <20261229044410.377-1-cod2643377464@163.com>
- <179875722724.2435140.16528013486167158059@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pDCdhooD
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=nbNW3vLzDksWeLrx/g7WBWsPMr7I4lQ8v8M28UW5eEY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798858679; v=1; x=1799463479;
+ b=pDCdhooD0eRqUwLMY5WrIeUx0HIAd31ww9Wpi5enM1qYsvVt/xshc7ycVXVMPla7dVThBgiG
+ tWWTtmL0p7snUhekoCVHDvWwD2mmowmNLGWGLnRlP3zwd29fJqU9CTWn7uQBWsn8UqC618PGMqY
+ 3o/Fr13267ZhRNQ8rC4J/oOw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 16af11a9aa81b68b;
+	Sat, 02 Jan 2027 02:57:58 +0000
+X-Mizu-Trace-ID: 16af11a9aa81b68b
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <17234819-8223-48a9-83dc-10342cde51e0@linux.dev>
+Date: Sat, 2 Jan 2027 03:57:54 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,46 +58,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wAH5RA8ZjhrBKK1Sw--.31542S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uw17uF43Xw1fCryfGrW5GFg_yoW8Xr1xpa
-	y5WrZxJ3W8JrZ2yw4DtFyIqF48Xw1fW3W3Gwn5Jas5CryfWryY9FZ5Wa98uF1jkwn3J3y0
-	qa40g34jvay8JaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uca9-UUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0hyRf2s4ZjyFTwAA3j
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] Input: ff-memless - fix infinite and overdue effect
+ timer scheduling
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ Ian Rogers <irogers@google.com>, Vicki Pfau <vi@endrift.com>,
+ Roderick Colenbrander <thunderbird2k@gmail.com>,
+ Sanjay Govind <sanjay.govind9@gmail.com>,
+ Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
+ David Heidelberg <david@ixit.cz>, Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
+ Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org
+References: <20261224051820.3549373-1-dmitry.torokhov@gmail.com>
+ <20261224051820.3549373-4-dmitry.torokhov@gmail.com>
+Content-Language: en-US
+From: Denis Benato <denis.benato@linux.dev>
+In-Reply-To: <20261224051820.3549373-4-dmitry.torokhov@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, 31 Dec 2026 22:47:07 +0000, netdev-bot+sashiko@kernel.org wrote:
-> New issues:
-> - [Low] The new inline helper rxrpc_unlock_user_mutex() (net/rxrpc/ar-
->   internal.h) releases call->user_mutex but has no...
-> - [Low] The new post-contention validation in rxrpc_recvmsg()
->   (net/rxrpc/recvmsg.c:572) reads call->recvmsg_queue with...
+
+On 12/24/26 06:18, Dmitry Torokhov wrote:
+> calculate_next_time() returns state->play_at as a fallback for
+> infinite-duration effects once any attack envelope finishes. When
+> ml_schedule_timer() runs on the same jiffy that playback starts,
+> time_before_eq(now, next_at) returns true and arms the timer for now,
+> firing a jiffy later and sending a duplicate playback call to hardware.
 >
-> Unanswered issues:
-> - [High] rxrpc_recvmsg() (net/rxrpc/recvmsg.c) can still swallow an
->   exclusive wakeup when a reader is interrupted by a signal.
+> When a finite-duration or envelope effect has a next transition
+> timestamp that already passed before ml_schedule_timer() runs,
+> time_before_eq(now, next_at) ignores it and skips arming the timer,
+> which can leave the actuator running indefinitely.
+>
+> Replace calculate_next_time() with ml_get_next_event_time() so effects
+> with no remaining transitions are skipped explicitly, and clamp overdue
+> timestamps to now in ml_schedule_timer().
 
-Hi,
+Reviewed-by: Denis Benato <denis.benato@linux.dev>
 
-Thanks for the review. All three items make sense and will be addressed
-in v5:
-
-1. Forward pending wakeups on wait_interrupted / wait_error ([High]):
-   Call rxrpc_notify_socket_if_pending(rx) after finish_wait() on the
-   wait_interrupted and wait_error exits so an exclusive waiter that is
-   selected by sk_data_ready() right before aborting on a pending signal
-   or socket error forwards the wakeup to the next waiter as well.
-2. Context-analysis annotation on rxrpc_unlock_user_mutex() ([Low]):
-   Add __releases(&call->user_mutex) to rxrpc_unlock_user_mutex() to
-   match mutex_unlock() and rxrpc_send_data().
-3. Lockless queue check and unified post-user_mutex validation ([Low]):
-   Use skb_queue_empty_lockless(&call->recvmsg_queue) and run the
-   released/drained re-check once call->user_mutex is held on both the
-   uncontended and contended paths.
-
-I will send v5 shortly.
-
-pw-bot: cr
-
-Best regards,
-Yi Lu
-
+> Fixes: 7d928a2b14ee ("Input: unified force feedback support for memoryless devices")
+> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+> ---
+>  drivers/input/ff-memless.c | 51 ++++++++++++++++++++++++--------------
+>  1 file changed, 33 insertions(+), 18 deletions(-)
+>
+> diff --git a/drivers/input/ff-memless.c b/drivers/input/ff-memless.c
+> index afb7e745d884..ebea2719f1f7 100644
+> --- a/drivers/input/ff-memless.c
+> +++ b/drivers/input/ff-memless.c
+> @@ -70,19 +70,30 @@ static const struct ff_envelope *get_envelope(const struct ff_effect *effect)
+>  }
+>  
+>  /*
+> - * Check for the next time envelope requires an update on memoryless devices
+> + * Determine whether a started effect has a future transition and calculate
+> + * its next event timestamp.
+>   */
+> -static unsigned long calculate_next_time(struct ml_effect_state *state)
+> +static bool ml_get_next_event_time(const struct ml_effect_state *state,
+> +				   unsigned long *next_at)
+>  {
+> -	const struct ff_envelope *envelope = get_envelope(state->effect);
+> +	const struct ff_envelope *envelope;
+>  	unsigned long attack_stop, fade_start, next_fade;
+>  
+> +	if (!test_bit(FF_EFFECT_PLAYING, &state->flags)) {
+> +		*next_at = state->play_at;
+> +		return true;
+> +	}
+> +
+> +	envelope = get_envelope(state->effect);
+> +
+>  	if (envelope->attack_length) {
+>  		attack_stop = state->play_at +
+>  			msecs_to_jiffies(envelope->attack_length);
+> -		if (time_before(state->adj_at, attack_stop))
+> -			return state->adj_at +
+> +		if (time_before(state->adj_at, attack_stop)) {
+> +			*next_at = state->adj_at +
+>  					msecs_to_jiffies(FF_ENVELOPE_INTERVAL);
+> +			return true;
+> +		}
+>  	}
+>  
+>  	if (state->effect->replay.length) {
+> @@ -91,20 +102,25 @@ static unsigned long calculate_next_time(struct ml_effect_state *state)
+>  			fade_start = state->stop_at -
+>  					msecs_to_jiffies(envelope->fade_length);
+>  
+> -			if (time_before(state->adj_at, fade_start))
+> -				return fade_start;
+> +			if (time_before(state->adj_at, fade_start)) {
+> +				*next_at = fade_start;
+> +				return true;
+> +			}
+>  
+>  			/* already fading, advance to next checkpoint */
+>  			next_fade = state->adj_at +
+>  					msecs_to_jiffies(FF_ENVELOPE_INTERVAL);
+> -			if (time_before(next_fade, state->stop_at))
+> -				return next_fade;
+> +			if (time_before(next_fade, state->stop_at)) {
+> +				*next_at = next_fade;
+> +				return true;
+> +			}
+>  		}
+>  
+> -		return state->stop_at;
+> +		*next_at = state->stop_at;
+> +		return true;
+>  	}
+>  
+> -	return state->play_at;
+> +	return false;
+>  }
+>  
+>  static void ml_schedule_timer(struct ml_device *ml)
+> @@ -119,19 +135,18 @@ static void ml_schedule_timer(struct ml_device *ml)
+>  	pr_debug("calculating next timer\n");
+>  
+>  	for (i = 0; i < FF_MEMLESS_EFFECTS; i++) {
+> -
+>  		state = &ml->states[i];
+>  
+>  		if (!test_bit(FF_EFFECT_STARTED, &state->flags))
+>  			continue;
+>  
+> -		if (test_bit(FF_EFFECT_PLAYING, &state->flags))
+> -			next_at = calculate_next_time(state);
+> -		else
+> -			next_at = state->play_at;
+> +		if (!ml_get_next_event_time(state, &next_at))
+> +			continue;
+> +
+> +		if (time_before(next_at, now))
+> +			next_at = now;
+>  
+> -		if (time_before_eq(now, next_at) &&
+> -		    (++events == 1 || time_before(next_at, earliest)))
+> +		if (++events == 1 || time_before(next_at, earliest))
+>  			earliest = next_at;
+>  	}
+>  
