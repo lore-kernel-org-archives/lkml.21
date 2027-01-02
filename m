@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798864556;
-	b=poSsA63kuRr+9VpilDeIcWZVesKyVZCHP4m5bkyTY0h9cp+d3zHv21vS63CvtzWjDYi7
-	 cLt5bJ/rXyQdi9GlhxnQ80bn0becqrEr6GM/e9Mj6PdzLg+0etRa993/26lfq8+0YMqCP
-	 ZgGLGxFVi2yhbogmhJvSmSxyoKYG7RmNya9UaPMBryzXEYCJR37ms4rCrPzeG6cqbBcAi
-	 G+JsqJN/DKYnj/kxnfODt7cffyJzj2iiKgEf6fuqbvE21e6pHKth47o0LzonBKiJnz+Mq
-	 PKi5ZB3xWpNPvuPvY+4LzB2gsnYOk60naAtBEHjwNo5f4R8m8kcELn1rMfYeakjE1dg==
+	t=1798864629;
+	b=5Z/avXmIpvn95Y90RaefKd0yHtdu+XEbBQm/E8N8nJKKUH49z66uLSQvVADEzOoSmw0u
+	 qoc/WJBQUyor/IcYcWoMT5SRM2kDuIYHatsyBFzr9vz/7zI/g1FcmZSPdcmVUHw30+Hik
+	 rwHsoya4cGb2A/EFx/aNZbiM/nQvbocKs1qyxqGa7XSiEJep0etEnT5LNAlwa3k2DvnUV
+	 iNF5cc+O7ENM5lTolyg4j3jke0f6C6ojen13hy5XW9N20eeFUwQhiuYgCeA9wpqurXVk9
+	 h1ySHAamO0SHori/FgTN5ljsBaEUGI0XKd8p9/3hYvVGviV45o5gzdjfJ6c/kIWGVAw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798864556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798864629;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gFL1dcuVsXr3sS+j4CBv2wqjjR7OuZLuGviR0SWSfsE=;
-	b=gFkQKOifNZjEPJuWnR2cn55wzFv/Ir0b2z+jsxo4LdpKpFkEyeeDfkL8UDGH1vKUYr22
-	 uTeHunN3KOFp7ioTXvUNatXuLJTpUboxcptkPS4l5kpY+uT/z8plw2dMkgFzwov0z50M8
-	 voeENaWmZxv0AcVEK/nKgeAQHPZr+oNeroW4TZvFcR/TXqJIPHuzXFWV/N+Wnq/Tv6Ywz
-	 dFLQnyZwk59EZW7bVOvrfEgLnUOSiIv7Wr3OGw8ljEXHx+vgUwPuKWNUA5BTRFSivOccw
-	 UKlF3UdclphY72XHtQyx1HND7ZYH7joD5oN0uq5pEWUUmRgLAClrrrzCcppMlSt6LUw==
+	bh=JE4jjgevsrBsPiH5FzrKwqZsbDhyCLCi64kRsA7SNNk=;
+	b=uTmWAtoD26nF6aWhs+/nfDvOOk2mPOEevxJrLJy6ypTUuYdu+lBlzQvkspbT49GjVCVe
+	 sYd41BAWautjdb7YCHZqLakfcoRb+CQoYP4gKIDNYkDCprgwTMeQnYUayJVmgOvQw5WCX
+	 k8HY4rudEtD7ny8cB17+pTeEyN9cQeRPiJfl6WEwxGdU4TNZp7Zq+Oqvij7EsDBRNzwwP
+	 ZBKqd8M1xyoFQ//Rfx6bkvyezVKsATvi2nKQt0/SSFQH2GowXz/pipaPorKJHFLlTfk+7
+	 Q3HUA/Oj2u51NVWNoSjVNYRtFrE/eiLS6Zh04ToSuBdj2czeLPde02Jooc2yDEjuMZg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bPXU5/s4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A5Bul9py;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1468E606A697;
-	Sat,  2 Jan 2027 04:35:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8210D606A683;
+	Sat,  2 Jan 2027 04:37:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPXU5/s4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A5Bul9py
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798864555;
-	b=EHC5BqOoxSP8yTFnyKWCXmzw2nHAatVZ9W9pRE5XcnII9mKHPRHH95gs1L7UJJBP9Tzs
-	 vvZOIQ+j2DvsaOWRdKvJgRjwJ+gki++OgONNPoBK/DUWMkckhIXyk4Ut3p6XsmxQ2ZtID
-	 979mtQK9MYBlzPZd+1rSvvUKH5H3gbL5cUR9n1M6RJ4jMaievpyh8/J+Dl6b8Wa1BpAZL
-	 6hZAp5R0pBjRuRB03GJaDtdy41Qgdkvmj8/JJm9SAtatKTDeMve41j6IIEXPaNkOT2wv+
-	 WS2OGALZpLcFdDA1LUl15/SGUPrUcpkelj3/SX7ws5pKz+PJ3ns9aEgnSFOxmfg37uw==
+	t=1798864629;
+	b=3q3gTvULpc8kbWrqTqdXGUtW6WKG/nPfkHhV3jLJ67u2ZLJCnsJgQa4+6HXfiKBikRdr
+	 XJ4RMbOUexc1WEv5yv+/j0eosayrp7+4FfHFHkelLAKNCcxDskh7fZsImBk42VHigag7h
+	 8A8hMA51NJRCGxNeaJbl+F/GNu5eaH2zPD507JLLD/3S+6kWbgLhd02S/Qwpa9p6GzLMW
+	 q5JtB3o98CozHSAPeAC9EwZDcROLHVbWHVNqZxLY1a0OO/hNJdsTbHwEca0PJaJRfVCvv
+	 pewyiFISjDHH3N9LzVKPzcT7/E/eNjixN+mq9WjHkOtJV4hsgEmwBTRaPmbYRvO3GdA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798864555;
+	c=relaxed/relaxed; t=1798864629;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gFL1dcuVsXr3sS+j4CBv2wqjjR7OuZLuGviR0SWSfsE=;
-	b=dvmw4WiqGNAjV18AE2J2USW+6TpA+ihBdio4+BxhR3KrUVXxTtK1JtfBqGkNltrf+ngo
-	 WRs2623rCyh0oBLoDC/sQu+FGR+zkV0BTvRBL+RiILWPk9KNna5AnFU2gZPrL7kUwrbHX
-	 woLoQaNMPM8IBjbIFlbkLyqQSfV/qYAH44I3eKVn2ws4dtqdS5omBie1rfPsJW4kSnQpI
-	 4Ur+UbC/iq5eie/jbY4W6nx4lhgXmIOKu6h0B4jpl1jUM3kdAGF9K6eBUSlS+TmdrflPt
-	 pa/YB9/o4+TnLxK8iY/m9ORv5aoKZwRK8n5u55NEJ9lsqtgMcN2poUqL0hOrdMz9M8A==
+	bh=JE4jjgevsrBsPiH5FzrKwqZsbDhyCLCi64kRsA7SNNk=;
+	b=PfDBIymDb46ZKiaw95eiFi+2tJA6aPcnE6s1u0qCFgqG0mj343mahYq+SnE9EPsfJOnX
+	 8arUgF9v8wgM17m6+TQ+52QE+eV5gTuZoQaoC+Csl1udxQeXN7m3XjJgkVIxoHuZNcawT
+	 o+NvaPumGRGKNUe0W6CrniVusksz/cB/KjzPozGmSFiHK8dlrFdTr+TmxFsHZZl9/GNVc
+	 qis3n7F1cYupsLcqrPQbt3a+6jCq/KEYsTD0LijMWbhgaA4P0UlcfUCLtT5A+EReR5Ffw
+	 1Bju0xmlPqN0DwgWQVIo55nL2B5xxdvXO06Wk79TxDaUnzUmZ4HyKG8U0v0/UqtTbrw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 041F21F000D2;
-	Sat,  2 Jan 2027 04:35:55 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C36781F000CA;
+	Sat,  2 Jan 2027 04:37:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798864555;
-	bh=gFL1dcuVsXr3sS+j4CBv2wqjjR7OuZLuGviR0SWSfsE=;
+	s=k20260515; t=1798864629;
+	bh=JE4jjgevsrBsPiH5FzrKwqZsbDhyCLCi64kRsA7SNNk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bPXU5/s4x6HunS8yuEug7cVIRUrXzdemGpvFSgza+ccNQqhMmlGHbM3oXuWFabJR6
-	 +C3NRxm9Ks0/EmJQQxk2B9vFexwTE8+VrWPxSwXMLhfILWHRUn4RVnhtdc4jB+oCMp
-	 HCuZOl7fTmbkAVC3iRKM0yoMamIyS3yXmzeerozT0ouvMjoyuX3s47VIyJ40ZKNvrd
-	 MzyAya/ps8hqlngnConqvoBlinLNJOWpH0gvUxpFvUCjXbUTKn5J5L5Rp8UQGIwlGi
-	 Er1Y2j1ifczCPdL1dVAdh7tmmAjB4Xqs9Po2bNrMMXa/XjRTi0VdEdywAcgYD7QK4t
-	 lUZKjhlfkdlOA==
+	b=A5Bul9pykrsEoeaQqUax6mUu+lfrqiTkkcGCiP54fDWtxioObU+gM3/b5J84w5zPL
+	 4w0yzpklZ1Y/S9x71U/AOr2yAWGQDY7+0UmtGxYkhnKc2f21PUk6KSgVV3+y+51cAp
+	 tIM0VxBOR3kh2deVYFA4NfA7etZTqYADgogklAPrdJYMWgyzKdV1FA6qZBsbrvneQM
+	 T2UXcU76g6JyF+gv4BWjt5TmNTNffVbSDUb4IN6pyicC3quZplhaYutEVOkXY63qlc
+	 321v0tYCidUsG0wHsu/GHvG4BGdpWHHOwsMMbqn8Xu1Z/iyOWuYoq9ODoblRfYSSNr
+	 gcGzbkj1wkCsQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7EDDD59453;
-	Sat,  2 Jan 2027 04:35:54 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 507545945A;
+	Sat,  2 Jan 2027 04:37:08 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Sat, 02 Jan 2027 05:35:34 +0100
-Subject: [PATCH v2 3/3] ceph: drop a folio read without Fc before a store
- dirties it
+Date: Sat, 02 Jan 2027 05:37:00 +0100
+Subject: [PATCH v2 1/2] lsm: tell filesystems if d_instantiate() reads
+ inode xattrs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,19 +84,26 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-ceph-writeback-fixes-v2-3-1563148144b2@clyso.com>
-References: <20270102-ceph-writeback-fixes-v2-0-1563148144b2@clyso.com>
-In-Reply-To: <20270102-ceph-writeback-fixes-v2-0-1563148144b2@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+Message-Id: <20270102-ceph-security-xattr-wanted-v2-1-6c0a568374c3@clyso.com>
+References: <20270102-ceph-security-xattr-wanted-v2-0-6c0a568374c3@clyso.com>
+In-Reply-To: <20270102-ceph-security-xattr-wanted-v2-0-6c0a568374c3@clyso.com>
+To: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+ "Serge E. Hallyn" <serge@hallyn.com>, 
+ Stephen Smalley <stephen.smalley.work@gmail.com>, 
+ Casey Schaufler <casey@schaufler-ca.com>, Ilya Dryomov <idryomov@gmail.com>, 
+ Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: =?utf-8?q?Ondrej_Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>, 
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ ceph-devel@vger.kernel.org, linux-security-module@vger.kernel.org, 
+ selinux@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798864551; l=10216;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798864626; l=6291;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=cxnIroC5AP9WpoIxgm2aV1xBBYJ0NtEx+vgYOy+2Qps=;
- b=klFMYkWRZ7pMs953djR+YHEIQszXc8Jd+CsVc3WBmUlmpA5ayUUb3XIvAaKwB1nRaJecpziJQ
- mYhQZ2WWWb0D3FK4P9uQllV6eFaxP1eV28MZyg0GYTDf5kYFHZhgLDt
+ bh=nccHvpfyQzNfHpgvd5xenQgn1WUNNDgkLya6GIuwIco=;
+ b=4ZqgbJd/NU1d6g+60eI7+oHVtcBCWRgFw4IcmhC/CqUmf4TOOBUr2ChyzMeW4D1yXD0rdLreb
+ 2TRU4AidC/7AV4Ms+2c2Dn+Ze4USs84CDi7fhsqbjdE+yJVeRr0MPA2
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,266 +114,166 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-A shared mapping is faulted in from the page cache also while the
-client holds no Fc, the file being in MIX: ceph_filemap_fault() only
-falls back to the inline data path if the file has inline data, and
-the read for the fault also reads around it.  Nothing drops such folios
-when the client gets Fc and Fb later, so they may still hold what the
-file had before other clients wrote to it.  A store through the
-mapping, or a write() into such a clean folio, then dirties it as a
-whole, and its writeback puts the stale bytes over what the other
-clients wrote.
+SELinux and Smack read the label xattr of an inode in their
+d_instantiate hook.  A network filesystem can't always serve that: ceph
+calls d_splice_alias() while it handles a reply of the MDS, and a
+getxattr that has to ask the MDS from there deadlocks.  So ceph has to
+know whether an enabled LSM does this.
 
-Mark every folio of a read issued without Fc (the rw context of the
-fault has no Fc or LAZYIO) with PG_checked.  page_mkwrite() and
-write_begin() with Fc drop such a folio, writing it back first if it is
-dirty, and read it again; the local cache is invalidated as well, as it
-may hold the same data.  Without Fc a folio read again would be marked
-again, a folio pinned for DMA has to stay, and a folio that cannot be
-dropped (its writeback fails) stays too: those are dirtied as they are,
-as before.  The pin is checked with the folio locked and unmapped, so it
-cannot be pinned between the check and its removal: a new pin needs a
-fault, which waits for the folio lock.  Reads through the mapping or
-with read() are not made coherent by this.  With fsc, a folio read
-without Fc from the local cache is not marked, as netfs does not ask
-ceph to read it, so the stale data this caches can still be written back
-over other clients' writes.
+It takes a set inode->i_security for it today, but that only says that
+some LSM has an inode blob.  blob_sizes.lbs_xattr_count doesn't answer it
+either: it counts the xattrs that LSMs add to a new inode, and EVM, which
+is always enabled if it is built in, and the BPF LSM set it without
+reading an xattr in d_instantiate().
 
-Tested on a vstart cluster with two kernel clients (testing on a KASAN
-kernel, this patch on KASAN and release kernels): B maps the file and
-reads page 0 while C holds it open for write; C writes 16 bytes at
-1000 into the page B faulted in (a one page file), or into page 5,
-which the fault read around (a 16 page file), and closes; B gets Fb
-and changes byte 0 of that page, through the mapping or with pwrite():
+Add LSM_FLAG_INSTANTIATE_XATTR, which an LSM sets in its DEFINE_LSM(),
+and security_d_instantiate_xattr(), which returns whether an enabled LSM
+has it set.  Set it for SELinux and Smack, the only LSMs in the tree that
+read xattrs there.  The BPF LSM has a d_instantiate hook too, but it is
+not sleepable and bpf_get_dentry_xattr() is KF_SLEEPABLE, so a BPF
+program can't read an xattr in it.
 
-                   store through the map   pwrite()
-  page faulted in
-  testing          C's bytes lost          C's bytes lost
-  with this patch  C's bytes kept          C's bytes kept
-  page read around
-  testing          C's bytes lost          C's bytes lost
-  with this patch  C's bytes kept          C's bytes kept
-
-With a test-only delay after write_begin() decided to drop a folio
-that was dirtied as it was in MIX, a pin taken in the delay through
-its writable PTE keeps the folio, and the bytes stored through the pin
-reach the OSD.
-
-fsx (mapped reads and writes on) passes with this patch on the release
-kernel: 3 x 20000 operations with another client holding the file open
-for write (MIX), and 100000 operations on one client.
-
+Suggested-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/addr.c  | 114 +++++++++++++++++++++++++++++++++++++++++++++++++++++++-
- fs/ceph/super.h |   3 ++
- 2 files changed, 116 insertions(+), 1 deletion(-)
+ include/linux/lsm_hooks.h  |  2 ++
+ include/linux/security.h   |  6 ++++++
+ security/lsm.h             |  3 +++
+ security/lsm_init.c        |  3 +++
+ security/security.c        | 18 ++++++++++++++++++
+ security/selinux/hooks.c   |  3 ++-
+ security/smack/smack_lsm.c |  3 ++-
+ 7 files changed, 36 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 58f1320f1efa..81e84b5e1a21 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -638,9 +638,27 @@ static int ceph_netfs_prepare_read(struct netfs_io_subrequest *subreq)
- 	return 0;
- }
+diff --git a/include/linux/lsm_hooks.h b/include/linux/lsm_hooks.h
+index 13621e9e233e..02f72479a1ab 100644
+--- a/include/linux/lsm_hooks.h
++++ b/include/linux/lsm_hooks.h
+@@ -146,6 +146,8 @@ extern void security_add_hooks(struct security_hook_list *hooks, int count,
  
-+/* see ceph_folio_may_be_stale() */
-+static void ceph_mark_read_without_fc(struct address_space *mapping,
-+				      loff_t start, size_t len)
+ #define LSM_FLAG_LEGACY_MAJOR	BIT(0)
+ #define LSM_FLAG_EXCLUSIVE	BIT(1)
++/* the LSM reads xattrs of the inode in its d_instantiate hook */
++#define LSM_FLAG_INSTANTIATE_XATTR	BIT(2)
+ 
+ enum lsm_order {
+ 	LSM_ORDER_FIRST = -1,	/* This is only for capabilities. */
+diff --git a/include/linux/security.h b/include/linux/security.h
+index 40831fab5470..72c4e6187f25 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -573,6 +573,7 @@ int security_sem_semctl(struct kern_ipc_perm *sma, int cmd);
+ int security_sem_semop(struct kern_ipc_perm *sma, struct sembuf *sops,
+ 			unsigned nsops, int alter);
+ void security_d_instantiate(struct dentry *dentry, struct inode *inode);
++bool security_d_instantiate_xattr(void);
+ int security_getselfattr(unsigned int attr, struct lsm_ctx __user *ctx,
+ 			 u32 __user *size, u32 flags);
+ int security_setselfattr(unsigned int attr, struct lsm_ctx __user *ctx,
+@@ -1568,6 +1569,11 @@ static inline void security_d_instantiate(struct dentry *dentry,
+ 					  struct inode *inode)
+ { }
+ 
++static inline bool security_d_instantiate_xattr(void)
 +{
-+	pgoff_t index = start >> PAGE_SHIFT;
-+	pgoff_t end = (start + len - 1) >> PAGE_SHIFT;
-+	struct folio_batch fbatch;
-+	unsigned int i;
-+
-+	folio_batch_init(&fbatch);
-+	while (filemap_get_folios(mapping, &index, end, &fbatch)) {
-+		for (i = 0; i < folio_batch_count(&fbatch); i++)
-+			folio_set_checked(fbatch.folios[i]);
-+		folio_batch_release(&fbatch);
-+	}
++	return false;
 +}
 +
- static void ceph_netfs_issue_read(struct netfs_io_subrequest *subreq)
- {
- 	struct netfs_io_request *rreq = subreq->rreq;
-+	struct ceph_netfs_request_data *priv = rreq->netfs_priv;
- 	struct inode *inode = rreq->inode;
- 	struct ceph_inode_info *ci = ceph_inode(inode);
- 	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
-@@ -659,6 +677,11 @@ static void ceph_netfs_issue_read(struct netfs_io_subrequest *subreq)
- 		goto out;
- 	}
+ static inline int security_getselfattr(unsigned int attr,
+ 				       struct lsm_ctx __user *ctx,
+ 				       size_t __user *size, u32 flags)
+diff --git a/security/lsm.h b/security/lsm.h
+index 32f808ad4335..655c95f8a97f 100644
+--- a/security/lsm.h
++++ b/security/lsm.h
+@@ -27,6 +27,9 @@ extern const struct lsm_id *lsm_idlist[];
+ /* LSM blob configuration */
+ extern struct lsm_blob_sizes blob_sizes;
  
-+	/* marked while still locked, before anything can dirty them */
-+	if (priv && priv->no_fc && subreq->len)
-+		ceph_mark_read_without_fc(inode->i_mapping, subreq->start,
-+					  subreq->len);
++/* An enabled LSM has LSM_FLAG_INSTANTIATE_XATTR set */
++extern bool lsm_instantiate_xattr;
 +
- 	if (ceph_has_inline_data(ci) && ceph_netfs_issue_op_inline(subreq))
+ /* LSM blob caches */
+ extern struct kmem_cache *lsm_file_cache;
+ extern struct kmem_cache *lsm_backing_file_cache;
+diff --git a/security/lsm_init.c b/security/lsm_init.c
+index 8d5ecea99c46..f194ebc65b4d 100644
+--- a/security/lsm_init.c
++++ b/security/lsm_init.c
+@@ -286,6 +286,9 @@ static void __init lsm_prepare(struct lsm_info *lsm)
+ {
+ 	struct lsm_blob_sizes *blobs = lsm->blobs;
+ 
++	if (lsm->flags & LSM_FLAG_INSTANTIATE_XATTR)
++		lsm_instantiate_xattr = true;
++
+ 	if (!blobs)
  		return;
  
-@@ -771,6 +794,7 @@ static int ceph_init_request(struct netfs_io_request *rreq, struct file *file)
- 	struct ceph_file_info *fi = file ? file->private_data : NULL;
- 	int got = 0, want = CEPH_CAP_FILE_CACHE;
- 	struct ceph_netfs_request_data *priv;
-+	struct ceph_rw_context *ctx;
- 	int ret = 0;
+diff --git a/security/security.c b/security/security.c
+index c50f833d55a6..40dc5e17630d 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -82,6 +82,8 @@ const struct lsm_id *lsm_idlist[MAX_LSM_COUNT];
  
- 	/* [DEPRECATED] Use PG_private_2 to mark folio being written to the cache. */
-@@ -807,7 +831,10 @@ static int ceph_init_request(struct netfs_io_request *rreq, struct file *file)
- 		 * ceph_read_iter() and ceph_filemap_fault() hold caps and
- 		 * register an rw context before entering the page cache.
- 		 */
--		if (ceph_find_rw_context(fi)) {
-+		ctx = ceph_find_rw_context(fi);
-+		if (ctx) {
-+			priv->no_fc = !(ctx->caps & (CEPH_CAP_FILE_CACHE |
-+						     CEPH_CAP_FILE_LAZYIO));
- 			rreq->netfs_priv = priv;
- 			return 0;
- 		}
-@@ -858,6 +885,7 @@ static int ceph_init_request(struct netfs_io_request *rreq, struct file *file)
- 	}
+ struct lsm_blob_sizes blob_sizes;
  
- 	priv->caps = got;
-+	priv->no_fc = !(got & (CEPH_CAP_FILE_CACHE | CEPH_CAP_FILE_LAZYIO));
- 	rreq->netfs_priv = priv;
- 	rreq->io_streams[0].sreq_max_len = fsc->mount_options->rsize;
- 
-@@ -2499,6 +2527,67 @@ static bool ceph_folio_write_leaves_gap(const struct folio *folio,
- 	return start + len < dr->start || start > dr->end;
++bool lsm_instantiate_xattr __ro_after_init;
++
+ struct kmem_cache *lsm_file_cache;
+ struct kmem_cache *lsm_backing_file_cache;
+ struct kmem_cache *lsm_inode_cache;
+@@ -3792,6 +3794,22 @@ void security_d_instantiate(struct dentry *dentry, struct inode *inode)
  }
+ EXPORT_SYMBOL(security_d_instantiate);
  
-+/*
-+ * A folio read in while this client held no Fc (the file in MIX: a fault
-+ * and its read-around read through the page cache without it) is marked
-+ * checked: it may miss what other clients wrote since, as nothing drops
-+ * it when Fc comes back.  A write into it, or a store, dirties the whole
-+ * folio, and the stale bytes would go out with it.  With Fc it is
-+ * dropped first and read again.  Without Fc it would only be marked
-+ * again, and a folio pinned for DMA has to stay: those, and one that
-+ * cannot be dropped, are dirtied as they are, as before.
++/**
++ * security_d_instantiate_xattr() - Does d_instantiate() read inode xattrs?
++ *
++ * Tell whether an enabled LSM may read xattrs of the inode when it is called
++ * through security_d_instantiate().  A filesystem that can't serve a getxattr
++ * in the context it instantiates a dentry in can use this to find out whether
++ * it has to avoid that.
++ *
++ * Return: true if an enabled LSM reads inode xattrs there, false otherwise.
 + */
-+static bool ceph_folio_may_be_stale(struct inode *inode, struct folio *folio)
++bool security_d_instantiate_xattr(void)
 +{
-+	return folio_test_checked(folio) && !folio_maybe_dma_pinned(folio) &&
-+	       (ceph_caps_issued(ceph_inode(inode)) & CEPH_CAP_FILE_CACHE);
++	return lsm_instantiate_xattr;
 +}
-+
-+/*
-+ * Drop such a folio from the page cache, writing it back first if it is
-+ * dirty.  It is checked for a pin with the folio locked and unmapped: a
-+ * new pin then needs a fault, which waits for the folio lock, so the
-+ * folio cannot be pinned before it is removed.  The caller holds a
-+ * reference and does not hold the folio lock.  Returns 0 if the folio is
-+ * no longer in the page cache.
-+ */
-+static int ceph_drop_stale_folio(struct inode *inode, struct folio *folio)
-+{
-+	struct address_space *mapping = inode->i_mapping;
-+	bool written = false;
-+	int err;
-+
-+	for (;;) {
-+		folio_lock(folio);
-+		if (folio->mapping != mapping) {
-+			err = 0;
-+			break;
-+		}
-+		unmap_mapping_pages(mapping, folio->index,
-+				    folio_nr_pages(folio), false);
-+		if (folio_maybe_dma_pinned(folio)) {
-+			err = -EBUSY;
-+			break;
-+		}
-+		if (!folio_test_dirty(folio) && !folio_test_writeback(folio)) {
-+			/* the local cache may hold the same stale data */
-+			ceph_fscache_invalidate(inode, false);
-+			err = generic_error_remove_folio(mapping, folio);
-+			break;
-+		}
-+		folio_unlock(folio);
-+		if (written)
-+			return -EBUSY;
-+		written = true;
-+		err = filemap_write_and_wait_range(mapping, folio_pos(folio),
-+						   folio_next_pos(folio) - 1);
-+		if (err)
-+			return err;
-+	}
-+	folio_unlock(folio);
-+	return err;
-+}
++EXPORT_SYMBOL_GPL(security_d_instantiate_xattr);
 +
  /*
-  * We are only allowed to write into/dirty the page if the page is
-  * clean, or already dirty within the same snap context.
-@@ -2513,6 +2602,7 @@ static int ceph_write_begin(const struct kiocb *iocb,
- 	struct ceph_inode_info *ci = ceph_inode(inode);
- 	struct ceph_dirty_range *dr = NULL;
- 	bool lazy = ceph_file_is_lazy(file), noread = false;
-+	bool drop_tried = false;
- 	int r;
- 
- 	*fsdata = NULL;
-@@ -2534,6 +2624,18 @@ static int ceph_write_begin(const struct kiocb *iocb,
- 		}
- 		noread = r > 0;
- 		folio = *foliop;
-+		if (!noread && !drop_tried &&
-+		    ceph_folio_may_be_stale(inode, folio)) {
-+			drop_tried = true;
-+			doutc(ceph_inode_to_client(inode),
-+			      "%llx.%llx %llu dropping folio read without Fc\n",
-+			      ceph_vinop(inode), folio_pos(folio));
-+			folio_unlock(folio);
-+			ceph_drop_stale_folio(inode, folio);
-+			folio_put(folio);
-+			*foliop = NULL;
-+			continue;
-+		}
- 		if (!lazy || !ceph_folio_write_leaves_gap(folio, pos, len))
- 			break;
- 
-@@ -2984,6 +3086,15 @@ static vm_fault_t ceph_page_mkwrite(struct vm_fault *vmf)
- 		goto retry_caps;
- 	}
- 
-+	/* see ceph_folio_may_be_stale(); one not dropped is dirtied as is */
-+	if (ceph_folio_may_be_stale(inode, folio) &&
-+	    !ceph_drop_stale_folio(inode, folio)) {
-+		doutc(cl, "%llx.%llx %llu~%zd dropped folio read without Fc\n",
-+		      ceph_vinop(inode), off, len);
-+		ret = VM_FAULT_NOPAGE;
-+		goto out_put;
-+	}
-+
- 	/* Update time before taking folio lock */
- 	file_update_time(vma->vm_file);
- 	inode_inc_iversion_raw(inode);
-@@ -3031,6 +3142,7 @@ static vm_fault_t ceph_page_mkwrite(struct vm_fault *vmf)
- 			__mark_inode_dirty(inode, dirty);
- 	}
- 
-+out_put:
- 	doutc(cl, "%llx.%llx %llu~%zd dropping cap refs on %s ret %x\n",
- 	      ceph_vinop(inode), off, len, ceph_cap_string(got), ret);
- 	ceph_put_cap_refs_async(ci, got);
-diff --git a/fs/ceph/super.h b/fs/ceph/super.h
-index a204c5d497f7..7a81ad485b52 100644
---- a/fs/ceph/super.h
-+++ b/fs/ceph/super.h
-@@ -569,6 +569,9 @@ struct ceph_netfs_request_data {
- 
- 	/* Set it if the request is a random read miss, not readahead */
- 	bool file_ra_random;
-+
-+	/* Set it if read without Fc: see ceph_folio_may_be_stale() */
-+	bool no_fc;
- };
- 
- static inline struct ceph_inode_info *
+  * Please keep this in sync with it's counterpart in security/lsm_syscalls.c
+  */
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 0ec1d1a0df78..05d1ccbd29ff 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -8105,7 +8105,8 @@ void selinux_complete_init(void)
+    all processes and objects when they are created. */
+ DEFINE_LSM(selinux) = {
+ 	.id = &selinux_lsmid,
+-	.flags = LSM_FLAG_LEGACY_MAJOR | LSM_FLAG_EXCLUSIVE,
++	.flags = LSM_FLAG_LEGACY_MAJOR | LSM_FLAG_EXCLUSIVE |
++		 LSM_FLAG_INSTANTIATE_XATTR,
+ 	.enabled = &selinux_enabled_boot,
+ 	.blobs = &selinux_blob_sizes,
+ 	.init = selinux_init,
+diff --git a/security/smack/smack_lsm.c b/security/smack/smack_lsm.c
+index 3a4a33568297..442fc3851e00 100644
+--- a/security/smack/smack_lsm.c
++++ b/security/smack/smack_lsm.c
+@@ -5411,7 +5411,8 @@ int __init smack_initcall(void)
+  */
+ DEFINE_LSM(smack) = {
+ 	.id = &smack_lsmid,
+-	.flags = LSM_FLAG_LEGACY_MAJOR | LSM_FLAG_EXCLUSIVE,
++	.flags = LSM_FLAG_LEGACY_MAJOR | LSM_FLAG_EXCLUSIVE |
++		 LSM_FLAG_INSTANTIATE_XATTR,
+ 	.blobs = &smack_blob_sizes,
+ 	.init = smack_init,
+ 	.initcall_device = smack_initcall,
 
 -- 
 2.53.0
