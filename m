@@ -1,89 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798864414;
-	b=5eKcKxeFermvAxY8hyAmu5LqwJV6BbXdgNbTzPfpGmVHFPG9SVg8RLCI0qUSs2fMqW4N
-	 kfy4elFN9unNZJrpjpLoPBj5tYJXypkbnYL1Fc15dcCtdOvRgN+wVRt3wuaQERfDJskXk
-	 8WNMYpC55hdpuegqfmamc10Eo2cJjTZ0vHbo2wttzOdISsnSeDZMloEw8fwxags36H/Nj
-	 bgGvXuBCijQIbHnQWOPpL7sJAXS03xniV0Z3iBKu4u56f40Pa0dunZk/r2f2sOV4i8cHU
-	 UyMbJgEnDRumfJo6Mq5oetmpIzf6mCGDPugwDTBI6Dv1orxMFNzGTmFYu30xc+wnV/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798864414;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TSIuYxESRDbG6LsZa0ty9g7Z3ONHhJypHxeoJgLH8A8=;
-	b=wwFtF/IuPT9CaYJ9URMsHOXIt1EKN/G2mpCfNpt7psNG5xSa0NbQxj2nDsHb+CMneauj
-	 XF9dZMUyHqq3adRT3K481sFo5Li7sBQRwOqkTV+Zk7lm8gRHmEGZRBFMdfZUuTMpKqidr
-	 +LQiIfn+w/uv2ggIab2iFw9cIou/eh8xzODmW1ogbstBr/iR/ZFYtiWK1cRPKklYrVU3+
-	 H2T3dBMRxhX77PsP+ywENZ2G7FbAo1a6w9Arb2pTmJvu+pGy4qAm3Olgwj1zASzl3Qx7E
-	 VT1BZnbGxQ+qw74txE2PVT2sz+I00p/S+GBwjd4lNIpDOWVVcEmlHFWdxOafXACx1XQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=qoM8gtsb;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798864450;
+	b=zav4+FmTc60ZI0uH2ohhtox+r8k7Bo7skyYpg10XoaaBTmtSM12HOGcG6w5lmoVbmNaw
+	 OGmyWfywNIdKWkKCiynBYeGFt7u7EWG6rKcyt35063mvzcwtkdOCSGAhx3xFJE7KnNkgy
+	 x552j8igeRONgaxr2bzGp6/zShPi2suKY5gE4og+hsLZ+IL6vvLxWqQR0NceNTCpK1l5U
+	 NjvNW2K9ctb7er8MR5hkfuPoBZrpin/k8fY67JfjL4lVmSF1FpE2g7Li4vYDV7BiYvj94
+	 AQCddV7CMC5WHv9tJQPgv4MyfaQau5Y6phD3lL3NDZBs2As7FQq5V/k7Ybpa/6ttxMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798864450;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=oE6WxhcZ4D06+DaBNVTIee8xrNija/M99ESzRpYoy+Q=;
+	b=2J++Uub9hAqpIimE6rNwAOTCYR1o4WNMlkXb6bp2yIglhjWOvwxSY9OOI7ioPTJcsEPO
+	 dQn/ZRW4v867pZIgngmpqQMkVUHWU76kvoZ0IJF/0ylrigoNjPlnMYG4w2rlnxRb9SBNb
+	 Ocby+lJvmGlHnW1OAWoVrolQ4Kgxyx/YVuqFz4gNAUCOlrXsy+wVdt8K+eqB0p+c5A0To
+	 l8X4SAMJpP6+NfQWiKXFGt+fF5Y4dSBMCtzl5XkKPNAJJTu/sySIHk5YZ2ZxcMsXB7krZ
+	 XaGuH0gjFd7vtc1ljyG88RR+DbtxJJgm0c3LPxEOUP+N3EdktPXPsHyn1Qi6mPD2fsw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLC2s3LR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A358B606A31F;
+	Sat,  2 Jan 2027 04:34:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLC2s3LR
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798864450;
+	b=Ub/wP/0DoD+E3a9al43aq3sas/nmZDsrxRsFy0qaGIZO0/dYSuVMctbDBmGD3KR1KyVf
+	 wcXZ1TirJBT3CdtNC6Z/Ez5gJrqZ7fg9d0zUcdWaKLi0rypLT1D39bPjlBHeIJ8kJc2tW
+	 mrAy9vz8BwNLxG5aREHbyT1M/vlmioHDwShxBJCIwrvQtJcQT8OKSxBdHpBkuuBi/a3Or
+	 0LbYCGJGXn6qOHqgGjb3wUyP7VIuhuc94Lx5TGDUWb8rUQ1baDNf5DehZaWKXf+4KA1Tj
+	 IcZSEw2zFBfu8iHQLJcYXlwv1ItbFJ+ghfMy3RAZKcHkVnR3tEvEIwq5tPfF0D4dIgg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798864450;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=oE6WxhcZ4D06+DaBNVTIee8xrNija/M99ESzRpYoy+Q=;
+	b=w8kSYJrrvM+8LyMwCoZutYozMPvrgftvZRuc8Axv2DGqmWRtAcIOhN42EctXjBfk1x7B
+	 /b5z7sm6wZqcSY5cJJNwaiX1bSCnMxPKpPiox/9UL5NZN2eK0WQU//+Hw4B4YZs9i3uxn
+	 7t6Rirj6UaLEX6/p1D9e5+SusIz/0wEZNXiTBNfLCn7Ne+sL0o+bFPzwbNPDXR7hYcxSk
+	 8Xyu64RdoHxEZNh+XRK73Hqo4ianlt4E2jnOWpKbuYYGKv9sZ5YPT/HwKbaX7feJTisrU
+	 rcmSXmoiSRqIiORcYJ7KEDa7Qw1MkyUY3Bw8nZT08kktttvyjxVVLYqZsbARo67+o0Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E53606A683
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 04:33:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74E53606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=qoM8gtsb
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso87124535e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 20:33:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798864411; x=1799469211; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TSIuYxESRDbG6LsZa0ty9g7Z3ONHhJypHxeoJgLH8A8=;
-        b=qoM8gtsblHUtL29iEMqBjgYizliDa8fWB6RDSuuFyTbNcEGlrH8c0bXVLVFnlBYyUo
-         sq1In4Lpby8GiVgfYH8MvBi5HHg1fRNIEi/4hz8zn9DkAM2sP5Y98T1qB8HOF8rnKefd
-         EuNCQentL12sFwonJcyfbJDP8gy7duvlY57WXoIeo7QE+zbDDdNn/b28Z8X/1yRe/MzH
-         Zh+tbV7zdzgsvSfDHtMV0UPkEUW53kAYyjAeo91rEHU00R/sbkXiPXMzgYveJ2NpCl4b
-         yR9U4z9niiHq582tWq8xscHMC+hsL2C2GoeDWkFF5yb95B31oHZOOKpCPOcB078RQpRg
-         YCuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798864411; x=1799469211;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TSIuYxESRDbG6LsZa0ty9g7Z3ONHhJypHxeoJgLH8A8=;
-        b=cgnlnHJbo7TNC5lgBozkPmDwRMGohi7FRqCyq8AJewepllFQfyERROEEO0EF/lL+yc
-         OLffBdxvlhRcJSctGGmmsHKpb9/1yvNYJ4KsXnbZwuNuYkUeJTajQ6ZnrS0PYWIAi4ZF
-         6AWiQYgk68YjfJbPLMylsXtdfayrdeYj867dcW6nLEy1lB7LADNgg1V6JMQodMtD451/
-         XMvUFwNaVUqeaypaOWfWczIYvX1TGvFu+/VHwRS1dvZSiRqcJHMK96S3S2sngJqH15lr
-         +zfsJhH28csPI/t+hRRD5WSvffxzPHRQ2CMx/86xEzGEcjDEgelGPrUPhlUyB+L1gyVp
-         1DWg==
-X-Forwarded-Encrypted: i=1; AL+hErHuQ1AvmxjVjrP5AwcssVFxTE2FxtZj2VJdlXsr/5W2fa7PgdxZQmgf0QPBLFK7Z2kdCaMpfDw32kKIaNY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNl4WcqwHsr6N52wywdXmRbdZcpQJ8upg1VKyVqFeLM9SAgwUj
-	uiYj83AuqVGarmDEwbf3xmt1yEz8kCfcANWGKIJU9asYsS59EhI20MI8aSL+uYG/V6k=
-X-Gm-Gg: AZFdTZe9uxLKyHKQOFw1bO4EsScKlmSkQUVlenQk4IALlehRgzkC4WuzF15mtiYWZJj
-	7kcFM4LIQIKdJpBkFMn51cm499hF//m85QqjS9NH3ePBTsIAcubSCb4eaAJctN3EwRD22y34Z7D
-	cysbMjrCWEF5I5zVaXAvOYNhk+foNqs+ihkFmEJOGbO5wq026da1Bj4dB+/yzr4x6cNwhQDQ6wA
-	I3EnB9cv85lLwtXoiqC+ks3J1jYkbKCF55+uuRTDaupxjm5MD7QsvNDMH2smujn9pnEmrlyztrG
-	pyAtstT/0vU+oDSwJr0F2sD2s++muLImZgbfovRhcLw8tGZslhBL5kO3FNnlz9/OM/50y84BSzb
-	qvx8jr/uc5BWTqFNr5oTkNgIozYe46TNAji/1pF+eiP21k3kqJ8UGumQXMUiO4H9RlgWpN5Ub6s
-	j+W9N9Jlf8pBZul/D9yuwDmjMbWaZ7TPuOLlNELMNth9eYt/TtYl0dcsWzjwYsfO8qwkr/5Xh86
-	LGiJXMQ+Mytc8CBG+H3sfNCER9Ex5d/C+PjDZxedlbLB3lV8MY5XUFSsAwjms3vO9BpI7cOVQUF
-	m57/nPrgJRzxgwPbI88AM25aQwtt/t+BbeNSSa+/V0T8ZseLyisRRwoLbzyRjzSL38TfRP/DYPf
-	ZyoLG
-X-Received: by 2002:a05:600c:37c7:b0:4bd:9fe0:fa2f with SMTP id 5b1f17b1804b1-4bdcf8dc9b0mr536660685e9.30.1798864411658;
-        Fri, 01 Jan 2027 20:33:31 -0800 (PST)
-Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm61656560f8f.11.2027.01.01.20.33.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 01 Jan 2027 20:33:31 -0800 (PST)
-Message-ID: <f0ea0eda-9b84-47a9-bcca-80997e674446@clyso.com>
-Date: Sat, 2 Jan 2027 05:33:25 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id CA6F71F000C4;
+	Sat,  2 Jan 2027 04:34:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798864450;
+	bh=oE6WxhcZ4D06+DaBNVTIee8xrNija/M99ESzRpYoy+Q=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=XLC2s3LRrTV3mEW0pM5cvwjzbImB+Ni7BqMbsIw/OdHUb/xhfHuQzC0BFc+W7sZMN
+	 XkwLYALpBJ2H7dVldAVOrfySvO5q2sI4HGd3Rt62lldnbJYOKfYX/lxD3vM78X9V/x
+	 4o2XqwmSt//rkW54tpI9H4qqCHY2LbON9NeohNS6/5X4tZZmkei+Jz9CsLqswHztdx
+	 ev4YvR/hbtLXNl5mvdjOY67H3859DlcPK03y9t3c+Yk0osJ65mtBLEmv3O152OuTCC
+	 B4znTCK7xYFvSa+VeI6po7csl1ougOwaczjvfu1Js/IYDYvSHTMA0Xyj7/KEKmgWcZ
+	 Vj95mpZFmMF/Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4480159432;
+	Sat,  2 Jan 2027 04:34:09 +0000 (UTC)
+From: Mikhail Nezhinsky via B4 Relay <devnull+mikhail.nezhinsky.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] Fix an interpolation overflow and the ncpXXwm474
+ table
+Date: Sat, 02 Jan 2027 05:34:07 +0100
+Message-Id: <20270102-ntc-wm474-v2-0-cafc57b2c2c5@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,25 +84,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/5] libceph: support pg_upmap_primary (the read
- balancer)
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261219-b4-libceph-upmap-primary-v5-0-91a551b848f8@clyso.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261219-b4-libceph-upmap-primary-v5-0-91a551b848f8@clyso.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02Nyw6CMBAAf4Xs2Zpu5aUn/8NwKHWBNVJMi6gh/
+ XdbvHicZDKzgifH5OGUreBoYc+TjaB2GZhB254EXyODkqpEdZDCzka8xrzKxbEs60LVigqNEP2
+ Ho47fW+vS/Ng/2xuZOQWSMbCfJ/fZZgsmL3UriRL/ugsKKToilKZuUROe+1HzfW+mEZoQwhcIb
+ yuCtAAAAA==
+X-Change-ID: 20261230-ntc-wm474-96685282e5a1
+To: Guenter Roeck <linux@roeck-us.net>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Sebastian Reichel <sre@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, 
+ Emil Dahl Juhl <juhl.emildahl@gmail.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, linux-hwmon@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798864448; l=1320;
+ i=mikhail.nezhinsky@gmail.com; s=20261230; h=from:subject:message-id;
+ bh=/N0z4HEVmMoTSwJCcEuRiyWena8m32jN1Ds8eBcuSoQ=;
+ b=b/gJg965z8wBeIkrX6BzMekO4xPFWOEmgMzQD7QiN5PdZp1mbYVkypAsyjgtlEqmoN66qTPHR
+ oZpG6mxHC5LClOcrjHX4VdQ4dePR9nRU9eL7V/xexQAyp6VIpQflNdW
+X-Developer-Key: i=mikhail.nezhinsky@gmail.com; a=ed25519;
+ pk=GPXxywd0/I6QsnzylsA6w4lYLXfW18h5IFahcmpO55w=
+X-Endpoint-Received: by B4 Relay for mikhail.nezhinsky@gmail.com/20261230
+ with auth_id=2051
+X-Original-From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+Reply-To: mikhail.nezhinsky@gmail.com
 
-Hi All,
+fixp_linear_interpolate() overflows with tables of ntc_thermistor and of
+the Samsung batteries. Patch 1 fixes the helper. Patch 2 corrects the
+NCP18WM474 table, whose new values need patch 1.
 
-I sent the V6 to drop the 1/5, which will base on aainscow@uk.ibm.com's series， 
-and 2/5, which has already fixed in the testing branch.
+The series crosses trees: fixp-arith.h has no MAINTAINERS entry of its
+own, and its last changes went through Dmitry Torokhov. Guenter, could
+you take both through hwmon, if Dmitry and Sebastian agree? Otherwise
+patch 1 has to go in first.
 
-Thanks
-- Xiubo
+AI agents found the problems and prepared the patches and this text.
+Compile-tested only, not run on hardware.
+
+---
+Changes in v2:
+- Move the notes on AI use and testing below "---" in both patches (Dmitry)
+- No change to the code
+- Patch 1: add Linus Walleij's Reviewed-by
+- Link to v1: https://patch.msgid.link/20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com
+
+---
+Mikhail Nezhinsky (2):
+      fixp-arith: Fix overflow in fixp_linear_interpolate()
+      hwmon: (ntc_thermistor) Fix the ncpXXwm474 sensor table
+
+ drivers/hwmon/ntc_thermistor.c | 66 +++++++++++++++++++++---------------------
+ include/linux/fixp-arith.h     |  3 +-
+ 2 files changed, 35 insertions(+), 34 deletions(-)
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20261230-ntc-wm474-96685282e5a1
+
+Best regards,
+--  
+Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
 
 
