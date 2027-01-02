@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798874978;
-	b=xlvPaB/2GetL6UqM3dx3ZAxc6TLCfANXZVGhvyNfPZWhews96YDD961KC4IkGg9cUcAG
-	 SlA9Afky89d3856RewIlHOZlhM7jKrbnp46vtCZosQYPaS0dED1qYn9GpXYJysVtaNRUY
-	 5Q9ekaGvykCSrXJYhaRBnZCYO7xKkBQF34Vkc1nx0kTEM7602nFpvINL/nSnQCEr/DUk/
-	 G7OTiQMQCAmKy809qt1R3Qbft+KLT78N7ZXeJy/5Vkv3inr+N96zhc9MTUGdrnIB+hyfy
-	 uKpr8vBfwDCrIfnKkvtm4MZ5AfKlhR/6PBgKsXcRrtQ56j4FHchv7dP3EuzVMG9GheQ==
+	t=1798875197;
+	b=mpUJ8ugOMymQCSWN6S+X26ZhIdtxIQuws1KjI3/mvWRG39EjroXvo96VUCDrOsd47/sU
+	 VN1+s9Gy3i5YJIVkzaczmyJOCQwoGqNHqaXG+CrSb3y5STE8McZRR4aYpNKdCZ08pkKRM
+	 hFn2/f6zbCb6HCmDHfnHwrfdai5KqiixMtOgSYQRTKy9XjsnTQgk9v14eu+4JBm94qMfw
+	 9E67ASAZfAeJ0W7n2aqrWMEWuEsPit01MoaOj8lg+PjM7Nakfr2fKt8KpWPXUskqZgbc4
+	 j3lXttWTVNiGJtTaocgrrNpcNmSDHcDa4iFXKeyb3fXVkNwhJYjdNCaKSnuh9Xzdgjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798874978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798875197;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=wRkOflrKq8kCBwWG3MH5UilteWn2QJStllnhRrPA1yM=;
-	b=K9P2Jdbt0nIar9FgXnihGTfwnzqeis73llLXONcVQ2HMchf8VifP//mBz3THaDVxADH2
-	 H8tA/wocP0b55mI69bp+87Dr9HDf3uS135h7qUxc++/yfN5xV2APO5YzscSKl4mUAYwmi
-	 BY9RHO7Td7X/5HiuxTPCRKV5BT+FvhJ+hMnSqzawii0MDWZSvbMf026WhofI0bBxkYuUz
-	 wGtP5RUcd1oPzoh28oFcie09vTGmxRkILFq/KumETd4HUeQ/t51jI+ZUiTsEnUB+sYroi
-	 bVHHTE0ZCzg4RpIg8sUl86FzZ1bYlItuUf4QikL43gqztq6JvD/uLz1145g3HgIHIHQ==
+	bh=K3H2RdxEcjsbui2W8ivdQ9MElAZX22uo8OXhotbAvd8=;
+	b=Py56KKxiTO5uTdt0GaGs0VYMx6XxyJcEztPUQCdQyM+kuGIfG1KgagKfuW8+FAriYn+V
+	 A8Hh7tzzBkE563C/tJ4Mnq0iZjdllIEKfFZXCJuwAROQ0OF/zK+/SRMVGIOnZDCXjREgE
+	 Y7SFA1zX6vRM4sKqGnR648sMoS2rxYfpnQpG4MK9+Aj4aofleA9pDjVCsgs4Dce2Pcli3
+	 ujrm55Uk2ymtIx0Ntm1L6NEdLCjNI6BDJWJXyLQr9AdvylkA+QrVwRaTSVZ0mMozvjVGg
+	 ksRHzWR4+aShyAwoyq8BHy/s3PDH6MKD1wJUMVkf0EU0FFFGfZ1CxytAitHXl2xN+vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hctZco8i;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UqehZVMX;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA71606A31F;
-	Sat,  2 Jan 2027 07:29:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CA71606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446D4606A31F;
+	Sat,  2 Jan 2027 07:33:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 446D4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hctZco8i
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UqehZVMX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=wR
-	kOflrKq8kCBwWG3MH5UilteWn2QJStllnhRrPA1yM=; b=hctZco8iNRO3Lo4DYz
-	z83iolb0JBQgGMkpx6tlEZQ7RcvMLpYpWIyyzZ/rxaRysibnpj4RHBnChItn7Dr5
-	tjM9msuLgFGlrYNeIAp/SFKo7xOOj1n08AtdfsF8jJAAEvXWFntU0t0j8cOUtlHn
-	HC6ls4mKGOB1xTUHHiMA54LAY=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=K3
+	H2RdxEcjsbui2W8ivdQ9MElAZX22uo8OXhotbAvd8=; b=UqehZVMXS0wZKDkGja
+	82AsdvcSwHa2Z4qSJwkkLwxPBMiGGy4jAccw72DS/Qw292rsCOhrGQ4Z2lX0f0fn
+	YrF0q2u5VcFb4KPkWGmHyCPoDBbd9bF3fH5Ja90fy3vTuD1kJhq2fJu/UbSdNWpz
+	lwReTUUfkNHIacMi+cCSv6iDc=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD33zE0pzhroeawSg--.27409S2;
-	Sat, 02 Jan 2027 15:28:53 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3fx0pqDhrerUNTQ--.16810S2;
+	Sat, 02 Jan 2027 15:32:58 +0800 (CST)
 From: Junlin Li <junlin_0118@163.com>
-To: richard@nod.at,
-	chengzhihao1@huawei.com
-Cc: linux-mtd@lists.infradead.org,
+To: dennis.dalessandro@cornelisnetworks.com,
+	jgg@ziepe.ca,
+	leon@kernel.org
+Cc: linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] ubifs: avoid empty sleb->nodes dereference in GC
-Date: Sat,  2 Jan 2027 15:28:49 +0800
-Message-ID: <20270102072849.3209870-1-junlin_0118@163.com>
+Subject: [PATCH] RDMA/hfi1: retry SDMA pin after any cache eviction progress
+Date: Sat,  2 Jan 2027 15:32:54 +0800
+Message-ID: <20270102073254.3210822-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -62,59 +63,54 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD33zE0pzhroeawSg--.27409S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WF1rWw4kCFyrWr48CF18uFg_yoW8CF1fpa
-	1rCa4Ygr4rGr4I9a42qFs7trWaqr4kJFZ8Kr15Aa4Syay3Cr4agw18Kw1Fgr45Aa18CF4U
-	uF4jgr98Kw4UZw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jkjjgUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC3BXfc2s4pzWs5wAA3v
+X-CM-TRANSID:_____wD3fx0pqDhrerUNTQ--.16810S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AFW8CryfWr1rtr4DZry8AFb_yoW8CF17pr
+	yxGFyYyw40qayav3WUKF1ku34xA3sFya1xKry8Zwn8C3W5WrW2vFnxKFnrta4DJrZ5Cw4a
+	qr4Ut3Wq9w1DZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZcTQUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC3AodsGs4qCq2MgAA3u
 
-In ubifs_garbage_collect_leb(), the free-LEB fast path is skipped when
-LPT reports lp->free + lp->dirty != c->leb_size. On a corrupted or
-crafted image where that LEB actually contains only empty space or
-padding nodes, ubifs_scan() succeeds with an empty sleb->nodes list.
-ubifs_assert() does not abort execution by default, so list_entry()
-casts &sleb->nodes to struct ubifs_scan_node and reads snod->type out of
-bounds past struct ubifs_scan_leb, triggering a slab-out-of-bounds read
-and type confusion.
+pin_system_pages() calls hfi1_can_pin_pages() to enforce
+mm->pinned_vm, n_locked, RLIMIT_MEMLOCK, CAP_IPC_LOCK, and cache_size.
+When that check fails, it calls sdma_cache_evict() and retries only if
+at least npages were evicted; otherwise it falls through directly to
+hfi1_acquire_user_pages() and pins the pages anyway.
 
-Replace the assertion-only check with an explicit list_empty() check
-that logs the inconsistency and returns -EUCLEAN via out so the caller
-handles the corruption safely (switching to read-only or failing
-recovery mount).
+Because hfi1_mmu_rb_evict() skips nodes with kref > 1 (held by
+in-flight SDMA descriptors), eviction can return fewer than npages or
+zero. Reachable from write() on the hfi1 character device, a process
+can pin more pages than the configured memlock and cache limits allow.
+
+Retry hfi1_can_pin_pages() whenever eviction releases any pages
+(cleared > 0), and return -ENOMEM when eviction releases zero pages.
 
 Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
+Compile-tested with W=1 on x86_64; not tested on real hfi1 hardware.
 
-Fixes: 1e51764a3c2a ("UBIFS: add new flash file system")
+Fixes: 5511d7810752 ("IB/hfi1: Add SDMA cache eviction algorithm")
 Cc: stable@vger.kernel.org
 Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- fs/ubifs/gc.c |    9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/infiniband/hw/hfi1/pin_system.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ubifs/gc.c b/fs/ubifs/gc.c
-index 933c79b5cd6b..a2c81d728203 100644
---- a/fs/ubifs/gc.c
-+++ b/fs/ubifs/gc.c
-@@ -537,8 +537,13 @@ int ubifs_garbage_collect_leb(struct ubifs_info *c, struct ubifs_lprops *lp)
- 	if (IS_ERR(sleb))
- 		return PTR_ERR(sleb);
+diff --git a/drivers/infiniband/hw/hfi1/pin_system.c b/drivers/infiniband/hw/hfi1/pin_system.c
+index e62b4d9c7a0f5659dcc693a7151aab2d21db56f8..71fc451bd246996a63a2575295d289e0701d5bd4 100644
+--- a/drivers/infiniband/hw/hfi1/pin_system.c
++++ b/drivers/infiniband/hw/hfi1/pin_system.c
+@@ -129,8 +129,10 @@ retry:
+ 		SDMA_DBG(req, "Evicting: nlocked %u npages %u",
+ 			 atomic_read(&pq->n_locked), npages);
+ 		cleared = sdma_cache_evict(pq, npages);
+-		if (cleared >= npages)
++		if (cleared)
+ 			goto retry;
++		kfree(pages);
++		return -ENOMEM;
+ 	}
  
--	ubifs_assert(c, !list_empty(&sleb->nodes));
--	snod = list_entry(sleb->nodes.next, struct ubifs_scan_node, list);
-+	if (list_empty(&sleb->nodes)) {
-+		ubifs_err(c, "empty LEB %d (free %d, dirty %d)",
-+			  lnum, lp->free, lp->dirty);
-+		err = -EUCLEAN;
-+		goto out;
-+	}
-+	snod = list_first_entry(&sleb->nodes, struct ubifs_scan_node, list);
- 
- 	if (snod->type == UBIFS_IDX_NODE) {
- 		struct ubifs_gced_idx_leb *idx_gc;
+ 	SDMA_DBG(req, "Acquire user pages start_address %lx node->npages %u npages %u",
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
 2.43.0
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 
