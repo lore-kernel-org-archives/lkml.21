@@ -1,83 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.124.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798849682;
-	b=kzDXACz7Ka5AbOmzylkvySDUBWiq/bXhitxkq2uyAO6tK/uKNOdfTdfiIPaKZht4K+BJ
-	 Awpkt/nzRWrPwsLTns3SZeFvSCxpF0NzADTLkZhdGqjkr7k5NYJ95MvPMPgVCbnxYpC7+
-	 Ji6wGUt2PuciVgjAXGEfV+EQ28OkvB+Bd27AGk7q1TZsWtDyUtXgXCGtc1DgfyUkUauex
-	 AfZTKnkZgH4rCu9nTVvNYIs7QMV8BNNnl8rO1LJwMH1WHS6uLJDS749femeV141QHfN0+
-	 438uUTW+9TQOOxMAbt4Nqsl9oSU8kUV3yW+VUGIZH9iXUfbSQ5e8Kqb3e6fhCDjqYnw==
+	t=1798849991;
+	b=FHOIN24IE2lnAbcNY5Pp4UOxgaiJE7cRMGxxeWP1c54CiC0YUkV7M5GvTbUkNgyrSnOf
+	 /zdw3WKpdod6NdQItPGp0/iEz/Xt53Cgyjfo4feqQQecmIutqMdA3lEQBSzyWOwP5rVaq
+	 9cegS3RwopBoUZ0dycaBKn8NuLn2Df4Hi6zgYpx0C/BdE3jlzdFm82b7ROkGWfytVbmdE
+	 GqT6btVrnHhEyxkA3GAnaGdlQ/yuXVmXnZpxWgF6af74k5DOqboXLk2dz+8wMvdLH1gV4
+	 nEgW8qg8jn5sX/omMbEsx67WXF2acJKpcstjX48rSDaS84ykN2HapLpUPtzZg5E8a/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798849682;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=mOEzlXlPTUSpC+j7v2EdF2qCOUnhA2skmA3TxCGNCQo=;
-	b=AL/LesYs1g3Lu+AYi6aJOZzSl5M5cs0Ec6n6LDiUt6LsnukDaizLkI/16tZUZfurVSwx
-	 q4qxHNzOHbWTuSU1Z6szQpv7j74B5zlMmFwms2agFBDvBw9DWM8ZeYf25bfQeIWTtoN7Z
-	 Q8KZjHJKgksFu822gf3hovW2jAcSqxNjNfopVyZ2TryYqo5AoaIgyAlIqEj2feJkx2rYJ
-	 aiPmuKFiJXwLRYx/spMUst33WMUWzFtV5YRgGeQ7dhWNckRdG0Ou8iN5QcjMZTqb/Bblv
-	 l1x3SG4gZ4OSzCtrB9HpAu/UripJo/NMgQb8bj55arSwtRNf0YSViNRExa9X7GMJuCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798849991;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1gau6ZoXOLNDoNLMFLo8l5rIobyiQU67Bh9zTt3rNyM=;
+	b=E5MArXErzWdkVqbnbXWhRIcclOOizQ5tWingkAA7G4JWy4qWOiHRoKChqnNCN1UktJQj
+	 12Eu8gNcmpVPmmH9cVT2TsfNAEjGvYkC5MuBBi/Jrw7InEg1E7e2MDIkrjV52DxMNK37r
+	 t/hf+peBS7+v3V4EU48XjejMkwN91+nUvX4s+UuBOjnIkZ3z8mgnS+wRiUMGcv/UVISeZ
+	 TCtXGA/fAUnUsTso0NnRxe/ZVtUF3ykkAGSZHQtiMW0KmFPQDa1a1aRdFAYyb3K/ikmFp
+	 rSUK5EH/1pafnXxWZRmpE41yHk5XaS+KZ325bxqbXvDYdeessjPXzK3jzlU7iw2ZgOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jz7qDoAa;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=okhsunrog.dev;
+	spf=pass smtp.mailfrom=okhsunrog.dev;
+	dkim=pass header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=JYOmb+CQ;
+	arc=none smtp.remote-ip=51.250.124.101
+Received: from forward105a.mail.yandex.net (forward105a.mail.yandex.net [51.250.124.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F90F606A683;
-	Sat,  2 Jan 2027 00:28:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F90F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B6C606A31F;
+	Sat,  2 Jan 2027 00:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B6C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=okhsunrog.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=okhsunrog.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jz7qDoAa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798849681; x=1830385681;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mOEzlXlPTUSpC+j7v2EdF2qCOUnhA2skmA3TxCGNCQo=;
-  b=Jz7qDoAabvRFfZ7aTm2TgDm/Of/YjQz3jPJvxU0ZxPwkQAF6dFgqTFac
-   LMquJvCUU08jUwnCJ+bQkD8/wkCfOYBXbtzxNEeS6sXkkxfsGv+rCTqeu
-   zo7GRu5qJtJwb3qlNjaecRKplDvyBRlz1scmih7nKc0RsVggEUnYrq2fR
-   9YQ43tMJUDyWABuP8YItmCiIU05m5Op3ip2NVzxlPhxTMDmnJHULldaVe
-   2BAsMqWCJiXhg7BSwbQqxX7GEByHKgYp1yZi1QrPGkvnBapX4eM2mocQE
-   h6R89vYc9GtnXa8deYnBGwip5QcxjQ8ueIhhbVHm9Qt+rcMT1y2KsrOs6
-   w==;
-X-CSE-ConnectionGUID: R7dGA2EcQWGoO2Op3xnc7Q==
-X-CSE-MsgGUID: cbR23XbjTIC0DKNCp889/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7693694"
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7693694"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 16:28:00 -0800
-X-CSE-ConnectionGUID: R+kTKhpwRKyvjFoGARaUxA==
-X-CSE-MsgGUID: BbRCSsKqQu+YMpkna5feuQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="21833384"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 01 Jan 2027 16:27:59 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjmyS-0000000015P-14sd;
-	Sat, 02 Jan 2027 00:27:56 +0000
-Date: Sat, 2 Jan 2027 01:27:35 +0100
-From: kernel test robot <lkp@intel.com>
-To: Yuansheng Yang <0xbeac@gmail.com>, Lucas Stach <l.stach@pengutronix.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Russell King <linux+etnaviv@armlinux.org.uk>,
-	Christian Gmeiner <christian.gmeiner@gmail.com>,
-	etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4] drm/etnaviv: quiesce GPU and disable IRQ before
- destroying workqueue
-Message-ID: <20270102012645.cA7Q5LGs-lkp@intel.com>
-References: <20261230092928.1506460-1-0xbeac@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=JYOmb+CQ
+Received: from mail-nwsmtp-smtp-production-main-68 (mail-nwsmtp-smtp-production-main-68.yp-c.yandex.net)
+	by forward105a.mail.yandex.net (postfix) with ESMTPS id 7E7FC147E57;
+	Sat, 02 Jan 2027 03:33:00 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-68 with ESMTPSA id wWAhU5TR8W20-aEu3mbSB;
+	Sat, 02 Jan 2027 03:32:59 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=okhsunrog.dev;
+	s=mail; t=1798849979;
+	bh=1gau6ZoXOLNDoNLMFLo8l5rIobyiQU67Bh9zTt3rNyM=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=JYOmb+CQoYDVGefCUyKBCeP/tTMhO6VY2A/kjH2w0p17o+PfkC+LdLTggSe24HaRf
+	 ptce1FYaa4vEXj4+jCrBbZIbzJNfuGFJW28NZfwCIbdfP5CgUvuKX1B70tIJT8l+Yc
+	 6BClX0XVC1yUdJ6RjME3v+a+VtdTJeTzQ9ecdKns=
+Authentication-Results: mail-nwsmtp-smtp-production-main-68; dkim=pass header.i=@okhsunrog.dev
+From: Danila Gornushko <me@okhsunrog.dev>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Danila Gornushko <me@okhsunrog.dev>
+Subject: [PATCH nf-next v2 0/2] netfilter: ipv4: preserve the socket UID on reroute
+Date: Sat,  2 Jan 2027 03:32:55 +0300
+Message-ID: <20270102003257.1267715-1-me@okhsunrog.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,55 +70,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230092928.1506460-1-0xbeac@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Yuansheng,
+Hi,
 
-kernel test robot noticed the following build warnings:
+I noticed that an Android app excluded from a VPN could still send
+IPv4 packets into the tunnel after an OUTPUT rule changed the packet
+mark. Tracing showed that ip_route_me_harder() received a socket with
+the app's UID, but the subsequent route lookup used UID 0.
 
-[auto build test WARNING on ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7]
+This also reproduces without Android or a VPN. With a separate route
+for UID 0, changing the mark alone moves a non-root socket's packets
+onto that route even though no routing rule matches the mark.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Yuansheng-Yang/drm-etnaviv-quiesce-GPU-and-disable-IRQ-before-destroying-workqueue/20261230-172928
-base:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-patch link:    https://lore.kernel.org/r/20261230092928.1506460-1-0xbeac%40gmail.com
-patch subject: [PATCH v4] drm/etnaviv: quiesce GPU and disable IRQ before destroying workqueue
-config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102012645.cA7Q5LGs-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+Patch 1 initializes flowi4_uid with sock_net_uid(net, sk), as IPv6
+already does. Patch 2 adds an nftables regression test that also checks
+that a root socket still takes the UID 0 route.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102012645.cA7Q5LGs-lkp@intel.com/
+I tested x86_64 kernels in QEMU with an Alpine 3.22 initramfs: the
+reproducer and selftest fail before patch 1 and pass after it.
 
-cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/etnaviv/etnaviv_gpu.c:1190:1-20: etnaviv_gpu_fence_alloc() asserts &gpu->lock is held but lacks __must_hold(&gpu->lock) or __must_hold_shared(&gpu->lock)
->> drivers/gpu/drm/etnaviv/etnaviv_gpu.c:1866:1-20: etnaviv_gpu_abort_events() asserts &gpu->lock is held but lacks __must_hold(&gpu->lock) or __must_hold_shared(&gpu->lock)
+I used OpenAI Codex to help trace the failure, develop the reproducer,
+fix and selftest, and draft the submission.
 
-vim +1866 drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+Changes in v2:
+- rebase onto nf-next
+- selftest: skip when required tools or kernel features are unavailable
+- selftest: enable CONFIG_IP_ADVANCED_ROUTER and CONFIG_IP_MULTIPLE_TABLES
+  in the selftest config fragment
+- selftest: verify setpriv can switch to UID 1000 and pass --no-new-privs
+- selftest: drop ping -4 for GNU inetutils compatibility
 
-  1861	
-  1862	static void etnaviv_gpu_abort_events(struct etnaviv_gpu *gpu)
-  1863	{
-  1864		unsigned int i;
-  1865	
-> 1866		lockdep_assert_held(&gpu->lock);
-  1867	
-  1868		for_each_set_bit(i, gpu->event_bitmap, ETNA_NR_EVENTS) {
-  1869			struct etnaviv_gem_submit *submit = gpu->event[i].submit;
-  1870	
-  1871			gpu->event[i].fence = NULL;
-  1872			gpu->event[i].submit = NULL;
-  1873			gpu->event[i].sync_point = NULL;
-  1874	
-  1875			if (submit)
-  1876				etnaviv_submit_put(submit);
-  1877			event_free(gpu, i);
-  1878		}
-  1879	}
-  1880	
+Thanks,
+Danila
+
+Danila Gornushko (2):
+  netfilter: ipv4: preserve socket UID in ip_route_me_harder()
+  selftests: netfilter: add IPv4 route UID selftest
+
+ net/ipv4/netfilter.c                          |   1 +
+ .../testing/selftests/net/netfilter/Makefile  |   1 +
+ tools/testing/selftests/net/netfilter/config  |   2 +
+ .../selftests/net/netfilter/nft_route_uid.sh  | 126 ++++++++++++++++++
+ 4 files changed, 130 insertions(+)
+ create mode 100755 tools/testing/selftests/net/netfilter/nft_route_uid.sh
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1
