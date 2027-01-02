@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798858681;
-	b=F+dGmPqrev2LvXO8XPDb7NDj814gpKq+pRFMyAajvSGysGGhYXboksf6y8ey+5LZy+gX
-	 OCO7pNZLhb9hWUV211izjVTOsIwttjjmPYlJ7i7qrm8X82rrrULQmkt523WQTByKHkzVk
-	 58BJ0JuYmcOj7vtyZu7/jdETsVRK8nBEFjSOOC/oNHPZf/VOYDDRPD4/ZOPRkCItZBE0e
-	 3fT7es1SpEwbsIz4az6zvZTavZ57mtoGjLswc3eSTa6JR1fG9E8M1A9wSwkFtB1rwsRmT
-	 alCUdf7WY3PD8NH8Vv2I2yyUxvEe5v1pxFhEpSaGn77gjAbaXeSnEMQgqowskFfdcfQ==
+	t=1798859758;
+	b=bkTz9+eIbYkq03z4cSHcgA3AmOne9oxooLzJE1kgvN15J5rQYdjMSyy06aFrc2TQ1wsp
+	 hfx/YpDLBc1zgoVTxuDDYc6JZMqVvJNGOpMdcThyMI27EbsssuF0Zi9WhGjPrZyoX2Gxb
+	 NDbY6z77ZYUKOtzR/f/yeASaQrkxJS3Kw6mo9vhydAVNoDD9AHb7TxIYf1ybk/zzLky+h
+	 SL8ILqoH/aRxLd3QO7Ol9AlVDoIvM355VJgAq6MiSRnoL9kfnTNbkYqNpvd25jtbInG1J
+	 OjDaUVDpIo2Ln3OADGOVe4fNAQLCI+ruLxIvZuPg3VgW2vxfhrASHxBHOLMFaEPWQ6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798858681;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AS7znnxtv4gg6/kHTg1dVCqi2LA21b0Bj3gjRVmxH6E=;
-	b=1SUI0Lc029Sqlwot0M7Jj6tAYCUkakel7C233991at4YnN/MWsoe3vfrH0jNK07I1FpO
-	 afzZrOvNO9svHFfYJZtQ8py0seXtdbUaUpGEyFIOx18934HWZm1r7bXDmj02WDukJHQB9
-	 IaKkYO3sbiQHuUX8cl8uEeZwAJFPE6AnrdPnu3FMmmrV3bxbcl4ZrozXu5wJwmyyowGey
-	 FpqSRVCcPu09ltutMyZfsSMIdU0TeVrM0I9kFsYIEPM3Hrf364Wk4ydZ2SBi6/LkQ3c7X
-	 UyNwhWGnlV0vQ4vSdg8JbKLpe4BL6JXuj3rMA2izIbVMFyP9/6D4mIgZfBLm1JroGog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798859758;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:X-Flectar-Submission-ID:From:Subject:To:Cc:In-Reply-To:
+	 References:Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=01DSWgFy4onl1bwNtOOFmWFZiQLo7FyYLhdi4ZEUk48=;
+	b=Trxwniu4zvhYZnoQk5I20nYN7iA0khmAPCOI767+UDkKGRIybUO8NCjKNkF0FMFvdIKk
+	 dzYq8OA6RlEltv3rpMO14g0Dm+j3ZOB7z+SBEe5QWCeY/quYsMRun7BuDoWJbZqgYvB3r
+	 FDSF0DjpHD8Yzc9St1gt3vwfD5gWPK8x6t6hcpw6e4dhc8+4dgMJ34zz1TTu/p7FhBdtH
+	 Icke9XEuPV0fLYKenWDKzZie/H2WTgLiZx0thvhLWulFMHhk+jztybzDFCAoycYFGiQRv
+	 f31EwpzI+8MaQw6ON5Xx4MthMMoyQwL2r6IxzgZ8Px8EKKQgsSjs4LwouUiRCXEKWzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pDCdhooD;
-	arc=none smtp.remote-ip=95.215.58.206
-Received: from out-206.mta1.migadu.com (out-206.mta1.migadu.com [95.215.58.206])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="Z9/cshIN";
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6D5606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 02:58:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6D5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBC6606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 03:15:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EBC6606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pDCdhooD
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=nbNW3vLzDksWeLrx/g7WBWsPMr7I4lQ8v8M28UW5eEY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798858679; v=1; x=1799463479;
- b=pDCdhooD0eRqUwLMY5WrIeUx0HIAd31ww9Wpi5enM1qYsvVt/xshc7ycVXVMPla7dVThBgiG
- tWWTtmL0p7snUhekoCVHDvWwD2mmowmNLGWGLnRlP3zwd29fJqU9CTWn7uQBWsn8UqC618PGMqY
- 3o/Fr13267ZhRNQ8rC4J/oOw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 16af11a9aa81b68b;
-	Sat, 02 Jan 2027 02:57:58 +0000
-X-Mizu-Trace-ID: 16af11a9aa81b68b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <17234819-8223-48a9-83dc-10342cde51e0@linux.dev>
-Date: Sat, 2 Jan 2027 03:57:54 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Z9/cshIN
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a3a7cb097so17021411eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 19:15:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1798859756; x=1799464556; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:references
+         :in-reply-to:cc:to:subject:from:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=01DSWgFy4onl1bwNtOOFmWFZiQLo7FyYLhdi4ZEUk48=;
+        b=Z9/cshINa9SjGQ/tETHbMQKGMnMRHesuykiNGJwwZrfY9seTQlmcyruZD2SQXh/Jz+
+         tinx8pE7jTt8ZSq8R66TlSf0wlXD27ywTkcSY6OSNPQiGkdWis4LOcttdjhwULnp6Bow
+         Fdj5A4IhVq0omNFyMLMWVcendjIfSK3yZx7wI80sU9/dZG9Air/y/wbF2PibJ8nrlUyH
+         IBUI77NbY0cTj+EQjDKBVjho66o75YWPqMUeAx1sZf1S3y0HKfqYkFjNYJMVumf2wDxD
+         OURGoinVDp2runcJbBxHuaCzfk1trgeJTXKzJnd6aFT6ZZftZDAL+ZYfk4PzT6IefmIW
+         Qu8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798859756; x=1799464556;
+        h=content-transfer-encoding:content-type:mime-version:date:references
+         :in-reply-to:cc:to:subject:from:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=01DSWgFy4onl1bwNtOOFmWFZiQLo7FyYLhdi4ZEUk48=;
+        b=kj9uFz2yda1Wa9VFzvS3qX6OIGJ1tBMvj7mNuI8eUqpthSrW5ru7VWRM3TBW6H/O6i
+         GjHdfmsIf0yLOeMzDl13ollmR/4oKPiQgBn+nzM9eO/7LG24VuJ2mX4H22YvgZxKbz2+
+         sY794N1z3HZh0WSIso44jtYvRS4A4TcgLOKkt35gJMoTc4PLfaLRZvMH6ghjP2hDrU0m
+         mC0MViY+XSZvv4brSUflprcNxdfBuk42OkwOoASdidoAdB79rmVdwbMGoO2I6HOqq/dh
+         cbazuI9dWsuR+PYvXgvesVB/gc0zpxOcmQJfy/W63vjIfCIB7mm7U7jNiqZo73NrM+ur
+         HEIw==
+X-Forwarded-Encrypted: i=1; AL+hErFMIRFZjqT7j8LinJbDApgNgMdTqOx2GuxTfbOFblSzguSkOUqg1zpPsFpg62X7mebuVFyq6qTx+fouRQ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCi1B8JlYvTq3faJG6UzvVLLkGzFJ8EZRqxypahpYGmyLHOKA6
+	sqkxVeP7O9RBN1srBrpfxWfm86CPijnCt08Sk1+BJxfhL6y+VIX/j7B/Zk78Ax+TOdk=
+X-Gm-Gg: AZFdTZdsvXjaDgsYl/sc7QkKMT4rr0OZniGJkNnRneGWgDRntn8mAWPadNyqQ3YiuAX
+	GFO5wGEhBsHYyR+zIdApkdZzeGssTJ2xInoxtf7dIFykSp1wjcASVrPTyvlupm9/yXjaktBQcnG
+	o6A7l8vHSCHZSlOLSryxNNr7Cd4+xvUME+MhNxZhvft9721i5Ta6Rk3iPLI+bajjb6KMJS7b0sg
+	9j9CgP2p7ZWVLNaPnBLIyKbCPc0M0yVSqwy+ms9fNo90jAxmcBHmBI9P1XerG4UWdAnWJ77zpwn
+	184XkyxQxpz1Dpd2SrmZJpRInElF4EWidI39cT21TGVKA2tghqcOYmrYeHW/uV7iW+JjJaF/QN0
+	FJW5p/I0bmjiZShWj7R7VU7Mxmea4dDTeFztu4qfC+m3awTwZfy0Twb8BlTENMbVimCHo2v8hC6
+	cUzBYDGXhCxpLR2KaSFyMDftmONR+jF9JH0aN3KKpPch6an5tdoRBK/plpWPJp7b6H2F6d2VAfk
+	IYi0zAob2FLM+4mNaMRWspGboauan/J8Q9oFhqCWq/JbjdXhiKuzx84NqHoAkqIT5RoI/d7ZypQ
+	d/80CxIWEmIXBpd3Oq1rLlQzLfaEtAXT/iIYIb6nf9EIG+MqfrMHcpQzgW3lcNUNkD4Z4VFCrEP
+	qSr2NFSTwSPTcznHHySE/+FwUnQy5RngPSKX9CQ0BmYKvv6lTha8V2f8kREMUxr/s+OO4
+X-Received: by 2002:a05:7300:d70b:b0:38a:a854:b707 with SMTP id 5a478bee46e88-38b2787b7edmr48712857eec.9.1798859756248;
+        Fri, 01 Jan 2027 19:15:56 -0800 (PST)
+Received: from flectar.local ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm84083250eec.20.2027.01.01.19.15.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 19:15:55 -0800 (PST)
+Message-ID: <45q9ffny1zrn6ftkxqidv77kmb@kernel.dk>
+X-Flectar-Submission-ID: 45q9ffny1zrn6ftkxqidv77kmb@kernel.dk
+From: <axboe@kernel.dk>
+Subject: =?us-ascii?Q?Re:_[BUG]_io=5Furing/mock=5Ffile:_kernel_BUG_and_h?=
+	=?us-ascii?Q?ard-IRQ_NULL_pointer_dereference_on_sync_read/write_with_r?=
+	=?us-ascii?Q?w=5Fdelay=5Fns_>_0?=
+To: "dangyuyan" <dangyuyan0427@gmail.com>
+Cc: "Pavel Begunkov" <asml.silence@gmail.com>, 
+	<io-uring@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+In-Reply-To: <20270101030125.77-1-dangyuyan0427@gmail.com>
+References: <20270101030125.77-1-dangyuyan0427@gmail.com>
+Date: Sat, 2 Jan 2027 03:15:55 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,145 +101,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] Input: ff-memless - fix infinite and overdue effect
- timer scheduling
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- Ian Rogers <irogers@google.com>, Vicki Pfau <vi@endrift.com>,
- Roderick Colenbrander <thunderbird2k@gmail.com>,
- Sanjay Govind <sanjay.govind9@gmail.com>,
- Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
- David Heidelberg <david@ixit.cz>, Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
- Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org
-References: <20261224051820.3549373-1-dmitry.torokhov@gmail.com>
- <20261224051820.3549373-4-dmitry.torokhov@gmail.com>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261224051820.3549373-4-dmitry.torokhov@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"; format="flowed"; delsp="no"
 Content-Transfer-Encoding: 7bit
 
-
-On 12/24/26 06:18, Dmitry Torokhov wrote:
-> calculate_next_time() returns state->play_at as a fallback for
-> infinite-duration effects once any attack envelope finishes. When
-> ml_schedule_timer() runs on the same jiffy that playback starts,
-> time_before_eq(now, next_at) returns true and arms the timer for now,
-> firing a jiffy later and sending a duplicate playback call to hardware.
+On Thu, Dec 31, 2026 at 8:01 PM, dangyuyan <dangyuyan0427@gmail.com> 
+wrote:
+> From: Yuyan Dang <dangyuyan0427@gmail.com>
 >
-> When a finite-duration or envelope effect has a next transition
-> timestamp that already passed before ml_schedule_timer() runs,
-> time_before_eq(now, next_at) ignores it and skips arming the timer,
-> which can leave the actuator running indefinitely.
+> Hi io_uring maintainers,
 >
-> Replace calculate_next_time() with ml_get_next_event_time() so effects
-> with no remaining transitions are skipped explicitly, and clamp overdue
-> timestamps to now in ml_schedule_timer().
-
-Reviewed-by: Denis Benato <denis.benato@linux.dev>
-
-> Fixes: 7d928a2b14ee ("Input: unified force feedback support for memoryless devices")
-> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> ---
->  drivers/input/ff-memless.c | 51 ++++++++++++++++++++++++--------------
->  1 file changed, 33 insertions(+), 18 deletions(-)
+> While fuzzing /dev/io_uring_mock on Linux 7.3.10, I found a 
+> deterministic
+> crash (kernel BUG in new_sync_read()/new_sync_write() followed by a 
+> hard-IRQ
+> NULL function pointer jump / stack UAF in io_mock_rw_timer_expired()) 
+> when
+> performing synchronous read() or write() on a mock file created with
+> rw_delay_ns > 0.
 >
-> diff --git a/drivers/input/ff-memless.c b/drivers/input/ff-memless.c
-> index afb7e745d884..ebea2719f1f7 100644
-> --- a/drivers/input/ff-memless.c
-> +++ b/drivers/input/ff-memless.c
-> @@ -70,19 +70,30 @@ static const struct ff_envelope *get_envelope(const struct ff_effect *effect)
->  }
->  
->  /*
-> - * Check for the next time envelope requires an update on memoryless devices
-> + * Determine whether a started effect has a future transition and calculate
-> + * its next event timestamp.
->   */
-> -static unsigned long calculate_next_time(struct ml_effect_state *state)
-> +static bool ml_get_next_event_time(const struct ml_effect_state *state,
-> +				   unsigned long *next_at)
->  {
-> -	const struct ff_envelope *envelope = get_envelope(state->effect);
-> +	const struct ff_envelope *envelope;
->  	unsigned long attack_stop, fade_start, next_fade;
->  
-> +	if (!test_bit(FF_EFFECT_PLAYING, &state->flags)) {
-> +		*next_at = state->play_at;
-> +		return true;
-> +	}
-> +
-> +	envelope = get_envelope(state->effect);
-> +
->  	if (envelope->attack_length) {
->  		attack_stop = state->play_at +
->  			msecs_to_jiffies(envelope->attack_length);
-> -		if (time_before(state->adj_at, attack_stop))
-> -			return state->adj_at +
-> +		if (time_before(state->adj_at, attack_stop)) {
-> +			*next_at = state->adj_at +
->  					msecs_to_jiffies(FF_ENVELOPE_INTERVAL);
-> +			return true;
-> +		}
->  	}
->  
->  	if (state->effect->replay.length) {
-> @@ -91,20 +102,25 @@ static unsigned long calculate_next_time(struct ml_effect_state *state)
->  			fade_start = state->stop_at -
->  					msecs_to_jiffies(envelope->fade_length);
->  
-> -			if (time_before(state->adj_at, fade_start))
-> -				return fade_start;
-> +			if (time_before(state->adj_at, fade_start)) {
-> +				*next_at = fade_start;
-> +				return true;
-> +			}
->  
->  			/* already fading, advance to next checkpoint */
->  			next_fade = state->adj_at +
->  					msecs_to_jiffies(FF_ENVELOPE_INTERVAL);
-> -			if (time_before(next_fade, state->stop_at))
-> -				return next_fade;
-> +			if (time_before(next_fade, state->stop_at)) {
-> +				*next_at = next_fade;
-> +				return true;
-> +			}
->  		}
->  
-> -		return state->stop_at;
-> +		*next_at = state->stop_at;
-> +		return true;
->  	}
->  
-> -	return state->play_at;
-> +	return false;
->  }
->  
->  static void ml_schedule_timer(struct ml_device *ml)
-> @@ -119,19 +135,18 @@ static void ml_schedule_timer(struct ml_device *ml)
->  	pr_debug("calculating next timer\n");
->  
->  	for (i = 0; i < FF_MEMLESS_EFFECTS; i++) {
-> -
->  		state = &ml->states[i];
->  
->  		if (!test_bit(FF_EFFECT_STARTED, &state->flags))
->  			continue;
->  
-> -		if (test_bit(FF_EFFECT_PLAYING, &state->flags))
-> -			next_at = calculate_next_time(state);
-> -		else
-> -			next_at = state->play_at;
-> +		if (!ml_get_next_event_time(state, &next_at))
-> +			continue;
-> +
-> +		if (time_before(next_at, now))
-> +			next_at = now;
->  
-> -		if (time_before_eq(now, next_at) &&
-> -		    (++events == 1 || time_before(next_at, earliest)))
-> +		if (++events == 1 || time_before(next_at, earliest))
->  			earliest = next_at;
->  	}
->  
+> Root Cause
+> ==========
+> In io_uring/mock_file.c, io_mock_read_iter() and io_mock_write_iter() 
+> call
+> io_mock_delay_rw(iocb, len) whenever mf->rw_delay_ns != 0 without 
+> checking
+> is_sync_kiocb(iocb):
+>
+>     static ssize_t io_mock_read_iter(struct kiocb *iocb, struct 
+> iov_iter *to)
+>     {
+>         ...
+>         nr_zeroed = iov_iter_zero(len, to);
+>         if (!mf->rw_delay_ns || nr_zeroed != len)
+>             return nr_zeroed;
+>
+>         return io_mock_delay_rw(iocb, len);
+>     }
+>
+>     static ssize_t io_mock_write_iter(struct kiocb *iocb, struct 
+> iov_iter *from)
+>     {
+>         ...
+>         if (!mf->rw_delay_ns) {
+>             iov_iter_advance(from, len);
+>             return len;
+>         }
+>
+>         return io_mock_delay_rw(iocb, len);
+>     }
+>
+> When userspace invokes synchronous 
+> read()/write()/pread64()/pwrite64() on
+> the mock fd:
+> 1. new_sync_read() / new_sync_write() allocates `struct kiocb` on the 
+> kernel
+>    stack with `ki_complete == NULL` (is_sync_kiocb(iocb) == true).
+> 2. io_mock_delay_rw() stores that on-stack `iocb` pointer into 
+> `mio->iocb`,
+>    arms an hrtimer (`io_mock_rw_timer_expired`), and returns 
+> `-EIOCBQUEUED`.
+> 3. new_sync_read() / new_sync_write() immediately hits
+>    `BUG_ON(ret == -EIOCBQUEUED)` at fs/read_write.c:496 (or :598).
+> 4. Once `rw_delay_ns` expires in hard IRQ (`hrtimer_interrupt`),
+>    io_mock_rw_timer_expired() writes to the on-stack `iocb->private` 
+> and
+>    invokes `iocb->ki_complete(iocb, mio->res)`, jumping to `RIP: 0x0`
+>    (`Kernel panic - not syncing: Fatal exception in interrupt`).
+
+Do you want to send a fix for this? I'm almost tempted to yank the mock
+file testing out of the tree, it never really gained any traction for
+test purposes, not even in liburing.
+
+-- 
+Jens Axboe
