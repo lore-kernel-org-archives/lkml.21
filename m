@@ -1,111 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798872308;
-	b=uAsnCgfjsqoOe5p+Oz/XnZDKP94TEvJZGEPzhRDnelzeUD4smMwfMnRaB5V3dD+gTTQV
-	 G+hkuUItGcF47KtVU3JndsKAm1/FlD/MGCWhvDRmuPbBLjpg/EXRtCrIBEfatrKxoHvzx
-	 9dbtudWJ/YTj24ANUwoCIr9wAx9M+HC42DWEa64IBqG1piXpa4R4DovcU8ayjuQSMe8pd
-	 AYDvIYE8QmMHEHGEyDh32Z5zkPOccVeSW/+MDdxKAd6OQ3t7cdrvrIdGgabY1FwaHxpT1
-	 +WJ1OhSBEIgIQ7cdEtpH1RZm7g/g7z4xyk/6+mM/Xv+L62wpk8+kDIHVq/RylhA0Xyg==
+	t=1798872347;
+	b=X4yuBOabwaZiT3wIV4lg5uKKnquIvWd+Xl6c2fFwzvwMefXqaz76tidqgh1Y46Dr+EwO
+	 642zBEe/wLofOYe0t4mLipf+1Rpd9s1nkQrMvtx9K88G/UJ1F0zSOTLoHtcz7MJwWBtZg
+	 ZpHpbXZVIlctRV2KVKAPt11kPPziRbstD46fPqi91gnU49zVpolaWWzGaui0LxkRsbxZ7
+	 HmYRUFHcrJ+kD8Oco2i2E3/fgeHn+J0LXr6Kzv2kfxeqmnCkleVchA7nzi+KKYCTuWnED
+	 4PPk5uNBeMq3S6eDdjLqzHad0+0wrQqg5FuE2zxchP7fmwPpArrVbN2SFGTznp5K16g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798872308;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=BpcRcUBfF0iCl1yEkCfH6Ew26eT3Ek319vgKNP0idpM=;
-	b=16LV41bD0cclIPmA2xehMpPpwl/4S5xsUO86hMVmjDKLhP/aVS1hQYHNBcNf70DKYb01
-	 V2/AD4S1mviV/DJrLEeYwl1gGxX7Id5OWfpvTGhEathqmiUXE1CsIbFezL2GQU4PAXPzv
-	 ySFkEV66z2Ak++n1LPOOiD15oKLZtFkim+siFGq2XUWqrz4pd6jJbVDBOM52rj1/1RbzS
-	 7o13L1XSVJBpa3eOUCGQNpGqBTkarTWzoWLRhchwvTaz4QMyA7/GTjJEPOm/5Dem+4ora
-	 WX5Rb0DZnirycPpBFJHhNIutVw4+HZ6jtAEW0ZPrR0E+Z75meaEtJO8WEDfrQhFhGdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798872347;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject;
+	bh=I64JMD2+o2mBeEtHoFPSHJidjlJtlwKN26oe/5hESyc=;
+	b=qXLiApEXo+7SHRcF1/CL5q6jlGrN7JycsspKZ6lP8p/6tpeJmN8g1filerLF3ElKzVrk
+	 wb8QzA5ANWSYuyuYjKy9rba/XU2PJtpKAUFjmOejav1jz4cTE24IqEtrHeHEnH5pS6aEM
+	 M6nyf+PeRQcVdtke2MchxfXwS/SKtEkk3RoPxGeMLLTfLikjb6fHmA2bs7dYmOKXfixnI
+	 fS5HTKWxH53Z29O7ofZWzIDZUTeMcAivHvvg/dc+nzVCuiI5uD49YJyNXBKrxrz9Guugs
+	 vls8HJR1LDbAX5nwdbp9qQ5E4mqwiJ3OFu9KJ3dhpNoFvL09l4CNs4JH3CWLA+6wwLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=vinculumcloud.com;
-	spf=pass smtp.mailfrom=vinculumcloud.com;
-	dkim=pass header.d=vinculumcloud.com header.i=@vinculumcloud.com header.a=rsa-sha256 header.s=fm3 header.b=Z+D0PkgW;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CKAL8gmO;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kWyT3b/W";
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 006E0606A684
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 06:45:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 006E0606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=vinculumcloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vinculumcloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38311606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 06:45:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38311606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vinculumcloud.com header.i=@vinculumcloud.com header.a=rsa-sha256 header.s=fm3 header.b=Z+D0PkgW;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CKAL8gmO
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 27E61140026D
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 01:45:07 -0500 (EST)
-Received: from phl-imap-06 ([10.202.2.83])
-  by phl-compute-06.internal (MEProxy); Sat, 02 Jan 2027 01:45:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	vinculumcloud.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1798872307; x=1798958707; bh=BpcRcUBfF0
-	iCl1yEkCfH6Ew26eT3Ek319vgKNP0idpM=; b=Z+D0PkgWaC6gOEwq539k1BJo64
-	nAboo0TBIHTfd/xoalwNK+EfL2rXMVswmPx3e+cBDsKvLIpwcn66PIMcBe+rKa2A
-	xhYZV+e4LZsWATdK+kltWOaLJBuR8aLiAqCMJ955Zm8J+o6eovc5r4tvfW59Lezg
-	zhZXURH+nJ7jYaijehG1fQTKWqLoQEJeAmAFRr9pFoifHQQi0BsG1hWBDHhj5fNb
-	oGHtNqqc9o+YogGTvIBQ8iwz0w5c62K6Wh/tgANTerGaFYG5h2ZTpNOMLPvz4a24
-	L6sZ4BjqsxFZNvhTsC6fiNhmLbkiP7FTrWSp4GQdHPbSL2L+cW0kXo0VJAew==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798872307; x=
-	1798958707; bh=BpcRcUBfF0iCl1yEkCfH6Ew26eT3Ek319vgKNP0idpM=; b=C
-	KAL8gmO13RR2wI37CB8n2gmYVqG7iXuBjRNU1mMdgU+cldNiOXKERMrrhVhVf+t7
-	C7ylzrjNM7tqO8WalSDxKojGfzxr4J+r/hhYF7WjzsPNF1pOUJX6Hg0sHEI/l6Ll
-	btMZTW5zsdwShaYAvGlnaGV9i2Hacv4YY/qdl8NO8IslfvOs5etIrnUBAj4dpfqP
-	0/9bBkaMW6GrlQIEnOAWNuUGfcIHySF+QlVS11JnfcyRfuthl0tg2+2VoQd806af
-	3mNangW2v5S9HN55PV2SOkhqdB3ur5+GUz+eYmkYLs6FTxH4kSJ2bj061P5xL4zf
-	3o7WYzEl6sKDUp9eCchcQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=vinculumcloud.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798872307; d=vinculumcloud.com;
-	mf=PGFyZGVudHN5bmFwc2VAdmluY3VsdW1jbG91ZC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Da9MiD1cmCHSMGW/0NeHCnRRp5NAgn5K7SNcw4dgH2LWBme
-	HC+XkVPJjsZSu5XsBeC7vwywpqMFrSMx/sk5flAGyfbMvyhtQVTVO/D5g+X+mUUR
-	VzgOF8aJM3fCu8pnuWEWFTMnfFv9WFEIsbG80KE8RHVMQQiq8Vcl2w7ti1kmxeMj
-	rZav45ibCYvxfjXv8/nsM/TCLR4GaYUGMLwkpkeVeXNpWnhOZBE2p/oDmC3gdXv9
-	xbYyh19zl8GAjXgkY9v/pc7C3lhecpANixO+1lvixSwk67cRBMwIAzX4U3XqxtO8
-	LQtBjCzj/Hj33v4FPpCFC01RHvR3a6gd8eaI+xA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:4jrJJ31DNxOyPt6VMcXr5wVcOy6Ii0iklGGZ3jxPwEo=:a3hpomfCK0wmWvDXGutorXEBXzKXxGTmhaSS9zvSOo8=;
-X-ME-Sender: <xms:8pw4a0kriAouaPEjyIiWd5U8ojJwvdTDUbJ4-BLofFURvwx2WtJD7w>
-    <xme:8pw4a-rXuOMIniEPXHXxT6aqve96VvGLE-1CC_PA0o3Uam4V5txxTE_mSg1ioJAyB
-    RicspdBfY2QKOVySUalYpYO5GSLmlneq8YxUu5j4_fsyziIsCS5jFE>
-X-ME-Proxy-Cause: dmFkZTEBq87C6m6ztmUcw5s97AyKO+ip3lfiGLRYheUyTe9HPnvDNXMWSgCZ35ZC4nNz6l
-    hDMg3ofX1747TeB92czNi5hCnO4Qcl93cfAoFrVIzVjhkfvZIiAhBbuXQTgriWxHP2KaIp
-    D09Fuk3Luezski4q6ccaZvUCPqs6m76+Gs54YjGuQnpvAP9YnYdKVweLnYxmHbQ1tkXHji
-    Q+8lGdUZaIk5RjGHryGjJ2YnvXabk+1wrU7z13IuQsvKq+ULtSZHOBoovza6KboBFMjlU1
-    bKa23TmsTz4+j1GcENpo7Cpr6IM3fNlkt8LfQnch+AFecata7GzDJk1DQzMc/LwwRYgmN2
-    OGRK1jxzPSsnpfqOsKl3jDfwUNQU9rfn1T58jF611ZL5bQqzG+ByYq0FDAVioPXXXNhPt3
-    ivqbS+ZlZi3ckomORu+Kfwl3QFZwn1gtD4Bdo7ew6n8WJnkS5jlNMQyiV8hzpfoIRtj6uo
-    nex13UUiVymVVwVEDRpxlJE0LADI1yzqLyBScpKmonY0ya3oy79Wdyu5WqBt0i0iMO5tsi
-    3DBzkCpvATEZPHif9+y+0tFubfD0cNF+zWQGpYv3K3cYCFwZ1/I8hFaP998aSuCTgtMkr2
-    beM1R7o1GT0OhhyMBcUsF9jlmqVmz7BSkWrcRIexruUwNG6jiWixlPCRgQ8Q
-X-ME-Proxy: <xmx:8pw4awKnjST-yxAH1hV_cqvQGtv1P_gyTviaG0E_4R0wJKZUi68pJA>
-    <xmx:8pw4axsl4rjaFXfOcrLvB3L8KCY-2m88WR9WESxkUfCSDmcHP968QQ>
-    <xmx:8pw4a_-kDssEX0X51h9qvkxXi9zFxHOw9huuIJThqELqtpXl3fttmg>
-    <xmx:8pw4az0sjAUTklh8xTLdz9VVZRVbO_WnCojn23rcLVMdKSao_NGGOg>
-    <xmx:85w4a2wmDL4sNLEL9g6PsnH8c45D0QU7MX2XIJW5DtW4LI26HAuUTtN7>
-Feedback-ID: if74e4a91:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 77EB42400098; Sat,  2 Jan 2027 01:45:06 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kWyT3b/W
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-952863b7614so1444974685a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 22:45:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798872346; x=1799477146; darn=vger.kernel.org;
+        h=subject:content-transfer-encoding:content-type:mime-version
+         :message-id:cc:to:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=I64JMD2+o2mBeEtHoFPSHJidjlJtlwKN26oe/5hESyc=;
+        b=kWyT3b/W/cMkXDbyIwmCwhe4p5nQV6ZliWgon7s1wpl5OyHWxa4lI+MPjJlM+NSXwm
+         epE5bwFES5izOf3cVT2nPSuuWmmaF6fmvIscfRrfbH5e0VYEIF4vqpz/qgiCfNTO5Oe3
+         LIGnCYiUkIuwYNh5a5WdlRxNKeto6GnxgMpA6nIrBGz+tG+OCV2/bQMVePTfEQg5c2ms
+         AwDv2CemsUcTLUQRpo56EN3BB8oUXV5T/I8Pus3qEQniCzGVyYfsp9uJR+Aj1MXdV664
+         gdtjUpraiC2aSrCNeKhe4G4oNHfNjP6fV6qjtK4TivbJ5qMTigxXwzfuhTJofzHnIyWf
+         OS7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798872346; x=1799477146;
+        h=subject:content-transfer-encoding:content-type:mime-version
+         :message-id:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=I64JMD2+o2mBeEtHoFPSHJidjlJtlwKN26oe/5hESyc=;
+        b=MCWd6SaMRbybOgOkiZeKBnPAc05x6SU03yjiFy8Xv+69WSXy3vQbrIWQ1F+W7Kg4mE
+         7nhyklQr4LjX7foeU/X9foZ5wmllyaQpUKvg/WipggC5ZJ+AQUltz1akJjRrp/FEE7aR
+         R2YFOIS0IAaVPqE3Vi6LRRL5c1pFLUGMRFTtvhIqYZ22DSYQLPhForZcpsj50oawjKNF
+         cC8S2SPcg6qaPvSCzDeEbofye7y+IekfVwgcKswvv3ychBOdxHku1twbrEB4M+qy/knl
+         aV7RdHmy20R2VS/Or6W2nfCLUHEJfGZqRxl7mkijKQY2k9XOuS2O7FdMu1X518s48KNg
+         a5+g==
+X-Forwarded-Encrypted: i=1; AL+hErFkknYQ+/beKcTG4sJn/m4A0cNXMCyG9MJ/60Ett6VEN9ZtTJQ/hnUxrjcW5REO+dPIebkZ/Q0sUE881eo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7Mh9TJJL7WAjyJORr3/OPyXjpE7PDB19uXBmVIczZ5PCQ7BZg
+	ZPrwk0KLg9w9f1XNWbR5igr54Y/yCuFbzq4JYXPAiKSY4z7Edww8Jaaz
+X-Gm-Gg: AZFdTZfU4OHalTbiMncCA61rFyfkAuIAFQzoi22+y2o0rszlLruJzZunZv36Ept/Pr+
+	5OiEGAHmquy7XjtjwcMXM0zSf67GVtF6B7uoBd2aQmiW6fguoED6dqLb55OeBQKQggu10+nHVQN
+	J+9Esm7p9YgtPbOesM13isDNDUBbzeSIgKYtlUehHJk+C9NI1xrcw6zahOg7ZJ+RxR4Kk2S6ESO
+	cvbV5FVbNRrioJuwhqMhG4Q+aBhvAKZNJH+RLfVqEXSBWxfAH8mqbnSXm7IQUbHdHJlSTIPGqcS
+	iOe6rJlphXy19NPd+oHhNgvXBAtzUF0sa6sX95KOaxX/4M8GlnGRK8PWd7TZUxLY0L87DmfsFw8
+	0jtp2KFQIJinFBnWte1KdLO620W4y/UCM1fmxWZQB2c2DKGhh1pKLYbbA7yLn+MwfEPickLaXmo
+	Mt1TI4rrudXJb+vs2RH+fzg7EqFn1GtMlk4GkBNeCfiiab9N9OplU6sDYAknfBy4/Tek59PbnEX
+	kgYvcsIrKdB2iBk8oOj2XRSViUKO49LFnGDo40Dfi5g066jptiV2++QjxbGt36Sp4bN39LvGru0
+	YxZ2vLFL5PA4JVoEli62BFOWvAMBRoF3l55AUqG4sA==
+X-Received: by 2002:a05:620a:46a7:b0:949:733e:dde5 with SMTP id af79cd13be357-9562c6cc5e3mr6627757185a.66.1798872346071;
+        Fri, 01 Jan 2027 22:45:46 -0800 (PST)
+Received: from fedora ([74.72.148.79])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm3200980785a.26.2027.01.01.22.45.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 22:45:45 -0800 (PST)
+From: Chase Fiore <chasefiore@gmail.com>
+X-Google-Original-From: Chase Fiore <ChaseFiore@gmail.com>
+Date: Sat, 02 Jan 2027 01:45:35 -0500
+To: Hans Verkuil <hverkuil@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-ID: <20270102-vivid-bufsize-ba01f673e031@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,95 +93,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ALdB7peliSfN
-Date: Sat, 02 Jan 2027 00:44:46 -0600
-From: "Tyler Ross" <ardentsynapse@vinculumcloud.com>
-To: "Helge Deller" <deller@kernel.org>
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@kernel.org>, "Helge Deller" <deller@gmx.de>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Antonino Daplas" <adaplas@pol.net>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, linux-serial@vger.kernel.org,
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Message-Id: <cf235c76-6478-4ba2-b019-c52e9659db30@app.fastmail.com>
-In-Reply-To: <aziIpQXvSy-dWdmk@carbonx1>
-References: 
- <20270101-hidden-console-cursor-v1-0-d30c9bbfb709@vinculumcloud.com>
- <20270101-hidden-console-cursor-v1-1-d30c9bbfb709@vinculumcloud.com>
- <aziIpQXvSy-dWdmk@carbonx1>
-Subject: Re: [PATCH 1/2] vt: don't draw cursor on a hidden console on font changes
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Subject: [PATCH] media: vivid: fix capture buffer size calculation
 
-On Sat, 02 Jan 2027 06:18:29 +0100, Helge Deller wrote:
-> Instead of adding a new function, doesn't this patch has the same effect: ?
->
-> diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
-> index 58ccb27d7ea2..0094f8d31c3a 100644
-> --- a/drivers/tty/vt/vt.c
-> +++ b/drivers/tty/vt/vt.c
-> @@ -994,8 +994,10 @@ static void hide_cursor(struct vc_data *vc)
->  	if (vc_is_sel(vc))
->  		clear_selection();
->  
-> -	vc->vc_sw->con_cursor(vc, false);
-> -	hide_softcursor(vc);
-> +	if (con_is_visible(vc)) {
-> +		vc->vc_sw->con_cursor(vc, false);
-> +		hide_softcursor(vc);
-> +	}
->  }
->  
->  static void set_cursor(struct vc_data *vc)
+For formats that put several planes in one buffer, tpg_g_line_width()
+divides each plane's bytesperline by its vertical subsampling, drops the
+remainder, and the caller then multiplies the sum by the height.
+vivid_thread_vid_cap() places the planes multiplying first. The buffer
+can therefore be too small for the planes written into it.
 
-Yes, that's a simpler choice, it also covers the 2nd patch because
-putconsxy() calls hide_cursor(). I tried exactly that at first, however
-it breaks a single case: redraw_screen() changes vc_display_fg before it
-calls hide_cursor(old_vc). The old console already counts as hidden and
-its soft cursor will stay in the text.
+Replace tpg_g_line_width() with tpg_g_buffer_size(), which multiplies by
+the height before dividing.
 
-Here's what the LLM says:
-How it shows with your diff: soft cursor on, and a VT_PROCESS program that
-prints before VT_RELDISP. Afterwards the highlighted cell stays on the old
-console, and its character overwrites one on the new console. Mainline
-handles this case correctly.
+Fixes: ba01f673e031 ("[media] vivid-tpg: add hor/vert downsampling fields")
+Signed-off-by: Chase Fiore <ChaseFiore@gmail.com>
+Assisted-by: Claude:claude-sonnet-5-6
+---
+Tested on 4282ca8931bb with KASAN.
 
-Hiding the old cursor before the switch fixes it. Diff below.
-
-What was tested: in QEMU only, font change, /dev/vcsa, normal switch and
-VT_PROCESS switch. The LLM wrote the tests and helped with the analysis
-and this diff.
-
-Would you be fine with the moved call, as a single v2 patch?
-If so, I'll add you to the Suggested-by.
-
-diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
-index e949c84..1bc100c 100644
---- a/drivers/tty/vt/vt.c
-+++ b/drivers/tty/vt/vt.c
-@@ -997,8 +997,10 @@ static void hide_cursor(struct vc_data *vc)
- 	if (vc_is_sel(vc))
- 		clear_selection();
+diff --git a/drivers/media/test-drivers/vivid/vivid-vid-cap.c b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+index 147af0f9b..9922d1ce9 100644
+--- a/drivers/media/test-drivers/vivid/vivid-vid-cap.c
++++ b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+@@ -109,15 +109,13 @@ static int vid_cap_queue_setup(struct vb2_queue *vq,
+ 		if (*nplanes != buffers)
+ 			return -EINVAL;
+ 		for (p = 0; p < buffers; p++) {
+-			if (sizes[p] < tpg_g_line_width(&dev->tpg, p) * h /
+-					dev->fmt_cap->vdownsampling[p] +
++			if (sizes[p] < tpg_g_buffer_size(&dev->tpg, p, h) +
+ 					dev->fmt_cap->data_offset[p])
+ 				return -EINVAL;
+ 		}
+ 	} else {
+ 		for (p = 0; p < buffers; p++)
+-			sizes[p] = (tpg_g_line_width(&dev->tpg, p) * h) /
+-					dev->fmt_cap->vdownsampling[p] +
++			sizes[p] = tpg_g_buffer_size(&dev->tpg, p, h) +
+ 					dev->fmt_cap->data_offset[p];
+ 	}
  
--	vc->vc_sw->con_cursor(vc, false);
--	hide_softcursor(vc);
-+	if (con_is_visible(vc)) {
-+		vc->vc_sw->con_cursor(vc, false);
-+		hide_softcursor(vc);
-+	}
+@@ -151,9 +149,8 @@ static int vid_cap_buf_prepare(struct vb2_buffer *vb)
+ 		return -EINVAL;
+ 	}
+ 	for (p = 0; p < buffers; p++) {
+-		size = (tpg_g_line_width(&dev->tpg, p) *
+-			dev->fmt_cap_rect.height) /
+-			dev->fmt_cap->vdownsampling[p] +
++		size = tpg_g_buffer_size(&dev->tpg, p,
++					 dev->fmt_cap_rect.height) +
+ 			dev->fmt_cap->data_offset[p];
+ 
+ 		if (vb2_plane_size(vb, p) < size) {
+@@ -554,8 +551,7 @@ int vivid_g_fmt_vid_cap(struct file *file, void *priv,
+ 	for (p = 0; p < mp->num_planes; p++) {
+ 		mp->plane_fmt[p].bytesperline = tpg_g_bytesperline(&dev->tpg, p);
+ 		mp->plane_fmt[p].sizeimage =
+-			(tpg_g_line_width(&dev->tpg, p) * mp->height) /
+-			dev->fmt_cap->vdownsampling[p] +
++			tpg_g_buffer_size(&dev->tpg, p, mp->height) +
+ 			dev->fmt_cap->data_offset[p];
+ 	}
+ 	return 0;
+diff --git a/include/media/tpg/v4l2-tpg.h b/include/media/tpg/v4l2-tpg.h
+index a55088921..98e2b5b17 100644
+--- a/include/media/tpg/v4l2-tpg.h
++++ b/include/media/tpg/v4l2-tpg.h
+@@ -478,19 +478,25 @@ static inline void tpg_s_bytesperline(struct tpg_data *tpg, unsigned plane, unsi
  }
  
- static void set_cursor(struct vc_data *vc)
-@@ -1089,9 +1091,10 @@ void redraw_screen(struct vc_data *vc, int is_switch)
- 			return;
- 		if (!con_is_visible(vc))
- 			redraw = 1;
-+		/* hide_cursor() skips a console that is no longer visible. */
-+		hide_cursor(old_vc);
- 		*vc->vc_display_fg = vc;
- 		fg_console = vc->vc_num;
--		hide_cursor(old_vc);
- 		if (!con_is_visible(old_vc)) {
- 			save_screen(old_vc);
- 			set_origin(old_vc);
+ 
+-static inline unsigned tpg_g_line_width(const struct tpg_data *tpg, unsigned plane)
++/*
++ * Size of one buffer holding @height lines. The planes of a single-buffer
++ * format follow each other, each bytesperline * height / vdownsampling bytes
++ * long, so multiply before dividing: dividing bytesperline first loses bytes
++ * on every line when it is not a multiple of vdownsampling.
++ */
++static inline unsigned tpg_g_buffer_size(const struct tpg_data *tpg,
++					 unsigned buffer, unsigned height)
+ {
+-	unsigned w = 0;
++	unsigned size = 0;
+ 	unsigned p;
+ 
+ 	if (tpg->buffers > 1)
+-		return tpg_g_bytesperline(tpg, plane);
+-	for (p = 0; p < tpg_g_planes(tpg); p++) {
+-		unsigned plane_w = tpg_g_bytesperline(tpg, p);
+-
+-		w += plane_w / tpg->vdownsampling[p];
+-	}
+-	return w;
++		return tpg_g_bytesperline(tpg, buffer) * height /
++		       tpg->vdownsampling[buffer];
++	for (p = 0; p < tpg_g_planes(tpg); p++)
++		size += tpg_g_bytesperline(tpg, p) * height /
++			tpg->vdownsampling[p];
++	return size;
+ }
+ 
+ static inline unsigned tpg_calc_line_width(const struct tpg_data *tpg,
