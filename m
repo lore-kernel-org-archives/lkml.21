@@ -1,119 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798887549;
-	b=gTejaWOr9ORLBfDIh5aUfPeDvW3H4YC3ALCR56cUB8J4yZ1PB0KfKghOajBnl+N834SB
-	 Uilmomepa9Aupg1haMfa+Rt+wa0RDV62AtJu0b9GkmX+EprqcT1yO2tE9zm4lngaiJyXw
-	 P4gFOfifyPDVA6FkxYy8NWcSgKVh6ozhBDQXYVgsSyi2jCyWpZpB3WZdUczIjDN2hHzV7
-	 +aqumOZBMFeifDvXRe9ZeRDyzvpG6TemKWEVQhB4dA4OQFaUT2ARl5iSA+tM5LqsfHfCE
-	 g+botNS7bicosX1otLTgKRvsSAFb1ZBINekEHexiOkS2oMhBBqJFKyYOJYQCiF19Ryw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798887549;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
-	b=i6pnS2R4uq77Fn7AsnMxE+7wF6y/T05oLIqaMLOxTSB2noV81tsasY2qU08nh/Wadea+
-	 kwFpP+GwkybgMSPiyaHGpH6aESWTSu8R7Pl9C1iG7SUXcv8LDtID2tBe0aiPAUVktZawZ
-	 TpG9Rh0JUKmwkmeKl4kgfGmFdsS4c09eeTq56WyGcWu8tfIUFvuKdI6QFxJ4CN+01yseU
-	 QHgQN46kr+MBJ/Py+sspgW8RZn2kXEfc2rugGBBpfJhSPPWL1umOLH/D3SUnRMxlD533y
-	 aEvlmyfy3qBbq21jDweIGnfW13v/bR0HjXTQeQZgAc5C7tAGpD1ao4OUkGk5qiEvkQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=haV41ou2;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="PYXD/Wi7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798887689;
+	b=lGdOeENlI7qxR6zBvsMnIwpc/Aq0u4alaztgbJ2l0HDx0Tfq8XoMaroJQTrLhn+0Vs6x
+	 G84RW/8bC6SJAKEccfxYfPbhbHU4CRvpuOCnoJbTmz7KXMt4CQOdKxNtC1pF73ApDBrq4
+	 oLA/kRkprIOnB+rkiFNXW8jxY6Qqfli7v5mUxdmXgniQrKezvyFC4bE1jW30o4PinD0lH
+	 ynLn/WpDdvXASpNxjYLqbe59mvqyJgD0Qf9ToZ5A+MCAKHmxP88GDH+nXZF5MrIYZr/FD
+	 htOkcS2mErPkAeOXzKm1ztDTjKQo/aInmXyCef7YJ/+S0WGH6GnEHLNR16fhZmaottw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798887689;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+q/he4Oz/Y7IDCN8rs/7/KmyKb2wTJXcOEcxXD7ngdM=;
+	b=Kj67hk8lqu8zk6qGjh9pPdV5jY+cFNBywV4idFKsWAa7p2t4YnDsOuE6wLzCy2DOGEDY
+	 ONR9qkt9w6s1BHaIyBYIWebcBxZxe6UKyHrsAkhkedidI8u6e9E0sv+/TyST3JVfL4lkE
+	 4NZCCaEFu1jC++iwbB1F7okt/pDsy4sWU63SX2kXTh6Ec0MzbL7HADdNKHdOECACV4eZr
+	 bCOu+cFeNy+oj1PPGLWjPDzeR+9zqL1a6MzyQfv9b+MPSCpxrQPBngfRHTpvtQVXXAhhz
+	 2Ne9iNVbU4qBadQy9mm/OMsOnnF6ZzY/ZuNVoXsP45JZve74WYDMGSO9BZQYiV5SaNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M33d4Bim;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A0B8606A683
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 10:59:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A0B8606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F1F606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 11:01:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46F1F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=haV41ou2;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PYXD/Wi7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798887547;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
-	b=haV41ou2nBqGensgJuHyh6NAnO12W9BhX9ANkpLt9GSwoolYAn7uddcPJBSyyIgBIo7KUY
-	iYExjwfG/F78/TQsT69yjLnWMs34tbUJEWQUpHSsWv91dwPavgGvtgMJFfbRDdiRiyigZ1
-	M37wKaoiqCdGRF996Tw1Gioxww2nblU=
-Received: from mail-lj1-f199.google.com (mail-lj1-f199.google.com
- [209.85.208.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-657-DfSOO2aONnqcQgbT395q6g-1; Sat, 2 Jan 2027 10:59:05 +0000
-X-MC-Unique: DfSOO2aONnqcQgbT395q6g-1
-X-Mimecast-MFC-AGG-ID: DfSOO2aONnqcQgbT395q6g_1798887544
-Received: by mail-lj1-f199.google.com with SMTP id 38308e7fff4ca-3cf6b1a16bcso4437511fa.2
-        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 02:59:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798887544; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OCh8saruh9mZUi+TevbEYKaidp+Fyzxy9tcj28mB4SlpkkPof4R1fxDaUSP9meozwO
-         cutL74S6kTCgYiQK6wsxEA/hZI9k/z403IuzLqHmzzW+lSw/IgWnu20FNXBpYqrei2Nv
-         wRRXhigLHHi8zLzSxmyXUEBbR+hjH1ShtwLo3nj5qQ9onYV5/f5AC5qOffkExQDJkrPx
-         QgImu0m3U/2CGAtpfV37A+EpFYO+9Bq1gJ5TG3yL2UOxeuoJhu1kQfU6b9DQSZ2vzauw
-         oKchbTsoRt/YuLx5EAS+10Iyqgd2PspWnG4ztShzD+XactWJZj2owzcl3OUXvZfWWk1B
-         Ui0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
-        fh=0TGcnKbIM3BA/2PYZzeD55BiyQc1DscnHFx5ag3/xUU=;
-        b=BcpdHMu2PjM6MD/slyfnFrMsbHivSLkecsFFM8KPDXIU7pu0db9ojzACWGKLBn6HHv
-         RSeKV8vNxh1LmAhUwE8xY3RJN+rxmEAQA+b5XSsKhtQKhJRgYLgCdqS2qsz4NGnjKDu4
-         zPY+1RIMb4QIDLD41n6QVsXmsLvhARj//wH9UuouVkoazJK3eEdWFFSKsF4ziJkHPKr5
-         F5KGxITu7VpMdVa9jv3Q5uCvb+uP/mCNAt2KVHJzGJWVHpvQO40Hdjpyz1y26jbjtYdS
-         EEUk5r7sHsBot5O6YdHrgRxoCimq+5Gz5+1/l2ioZqk3Furt3zPm9CXMbGFvtFqtZiXH
-         dxBw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M33d4Bim
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38adbe81e8dso10947731eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 03:01:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798887544; x=1799492344; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
-        b=PYXD/Wi7EMalOZgNJRS/HOJ6EC+W4CYMts26LeG3riRDrOpo6g7rKrSNx/lY6FIYJS
-         hQaMbB9XBgefO9BHzUA2iziWW0oMixmZyh7PuF/tC3ZWAtJvrZYVLSEGqXEHHpSgACVZ
-         WpnyqxSyQ5byDZ6SRyxFmTNgYBaat/h7Hl+OX/qT14K7N0soAAEo/spi10xfcotvZORu
-         nAWezbBO1eWXxLgI+pZdim6GBauQZw0k3XVkOyjHTPuqMj0nBqVMkiin/SBIoH5L9mt8
-         cZyuyw3DwwfAbOeVUnt45bG5Qg/EY0EedpCR4jerN6tLxsEwQ7zHQlDHOoUVscuxgEnp
-         x3hA==
+        d=gmail.com; s=20260707; t=1798887688; x=1799492488; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+q/he4Oz/Y7IDCN8rs/7/KmyKb2wTJXcOEcxXD7ngdM=;
+        b=M33d4BimthzZVMKhNkzAzFA+f+bRjqoiBZauOxkhRucIlrWoiE+JQ1p8LjVlLIhqPX
+         5bdjYcExlCWvya5AknoSqjTT1UljpWrsvu1x+M3UBX42c2btluDFXF5CFXXu/706M5w/
+         LKIKhA94lMulTCdvBGMhFMo5E8ZR3Qr5UowGWZ8RtNCOwdY4OuIUfIWb4yZsHU9CQ9io
+         oUPIWJDJ0PhYeSzggKovKpPHBIBYwKy/xntHrK7TGFMkeVNMx2K12sG72eyacFCuxpBx
+         3biZSD+NAq8y375qG4ir2X+6PoJJzsPCsKtL6FgVJ2/nrvFhgHsT3cz2kcW/WyiwPd30
+         RH2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798887544; x=1799492344;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
-        b=sGhIqGToDmeZefGTMjaPYPVemJNOp9pFNNZzV+YVX1PHV20SR/uqkcl5dUQd+y6ZGk
-         ySqO11wR+TjziVYVMOISLhw/En7ZI4YVwLOIonYQZeb/Ht3zOOaewYL2aBocsj/vUrpn
-         6QS5HicVzOSZph1tzFL/jQ3rVAvenI9b/JnO0FBiOqxU3BCFhGLjD2XThni/8EK2IYvZ
-         rusO/hl4Wi2KMtkXUc5Q0BaS/jeKVE7BguNdPNp16UDinouvUbsmZjgmgH0N2fvj/fZB
-         rTPRJ7x0MPK1YBDR75JJvX/0UNVxR9za/yGFisDuRADfUcLyAtWDYb6AdIlTE0jd4f6Q
-         jVZw==
-X-Forwarded-Encrypted: i=1; AL+hErHv9J3i/Tc/2KF/DPTOTLcaB5QFJcSucXKLXxDcqh5OgM633fwfTdEevs50Won3/aOzy+Sg1D9b058AhrI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7Yb62AjJWcMF3q/vOS4GZ5Iy3UtyQEijuGKsJIobEIedf1MNb
-	TWALKJ/Ex86oNyNdbFpKjx2PfB8oVNwMdv1jDy4f7Nopj9kXrR3buNU7FWOq9zwmS2rVFiewY1n
-	vMMuMz1SuPDnL3t9G3Jg/Oa3p0Pb/48zgRHK+D/BzCSLIEdIhidGRCI+FudJHfkI0UH4BkNX2OD
-	+WgNqwsr9WejGcGagIqQ7p0qG8H8W+phVNsP3OJ5QUBfbi73yw
-X-Gm-Gg: AZFdTZcat5Xpbj93PDmGDHwmHoyEzORu6PH3hyIzVOugA/lFymMR2wp0Uq4mULwzbzb
-	V1SIyacepjcSa+XxBfQlUpajm/kM3f3IJ7mSBEixdalkvqFjioqX0+3WuwI34SI+PjuzCgIjWAp
-	FVAnkNYxPj3VHr9FrdLjEn9ZOal71IUyU/vbK0+DRZuLLjgXOYeoJqyW00gYK7Rurt/bERcx4aP
-	Lmz2rHnptGSVc2QQuvRckTbx4GBLmSstVmKBqQjlGF02IhZ5677TnKqqlK8lpoCSeOqbXAPsnTZ
-	v4DB2FKSMnKobvt+
-X-Received: by 2002:a05:6512:1103:b0:5c3:ab61:26e8 with SMTP id 2adb3069b0e04-5c5a3ae5d0emr7851847e87.6.1798887544130;
-        Sat, 02 Jan 2027 02:59:04 -0800 (PST)
-X-Received: by 2002:a05:6512:1103:b0:5c3:ab61:26e8 with SMTP id
- 2adb3069b0e04-5c5a3ae5d0emr7851843e87.6.1798887543743; Sat, 02 Jan 2027
- 02:59:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798887688; x=1799492488;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+q/he4Oz/Y7IDCN8rs/7/KmyKb2wTJXcOEcxXD7ngdM=;
+        b=m+1g9r2I+RauJOKD2ZJ8vP+MOJ322Y8/2x+eSCVQ/EHsUhAjbTUZgzUlvhaRHmq5YI
+         4K81tKpRzKThP/V7P8AXRMh9axCK5y89GX/AKy1DrilnqRUTat56mVDizzcbZwJLiwp6
+         jNP0C8BBE0MQgmQGybf9DsDw3b/Ax2/nIfJlPFVsBSeMOMqiJkJk11q8/KmMowyyMYK6
+         BY8Ire3rENmq+UOrfZH2qK6uvilO8hjkzHggnX0VFULyRpd226Ybn3SJntlpX0bLcRfJ
+         KApyHl7BCAHSltqowVte86bdc/NgB+CNZvqgRbthsHUk9fd4fjc/C2bp8LXPJNlKSIzt
+         jbiw==
+X-Forwarded-Encrypted: i=1; AL+hErFH101atzRMsgViJhgzcvOdQH0ytqY1DYxjXdJQ82ZHYKFoXEnuOR2ASVlh05g8ITP9ZyIP4wNqmAbTanQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgW1rY9MZj5QZgcJM9IFBgx9duUOzkKOO/r7dpIClHgN9ndZhs
+	tjFdjcPcfJgU470SavGvYSkPWnbGx+hXI4KsmIhGBvuenggVrZ3viqeutY8ciRnB
+X-Gm-Gg: AZFdTZfdUgkzWUFP7++28xbjTQt1hKS+NxSabmu/4HGAmd94P914m1SS3RVDEg4YFXK
+	8wBMwV69F+Et2iMCUbjUvMXzA4074tPfnHUb9mmMt8x/iriaJPc1HAZ3uhioZDXI07DdDKkY7gH
+	9BAI8n+mf+ky0JNLlT4XkOr9NHB+PH/DpRNIkTsDHSPRugQTk7g0qP+KBEAe4p0sUdIT8gyjNNN
+	sRWoUKAfdb/QkS7pUHf3L7YZW4SloUQuCYGBO7R/OqGbBLbBz1+2rJ64cV5NjO3IlIWtv+BWF90
+	iHKfOTZyUBGGpd3miwKvcqoVMm/IM9FoKvdR4CjGxyWUx0or2ecG6VgwVcE2X5lE7EYtrMWOQhF
+	c8Jp6nBL8QHUQM28a34R6xwtkjSBjv+IkPz84gfbedrqc6rkmPRL6R4Nrpslfk6wreOoW0z4htO
+	PI4AIln589G9G46McnZ4nEd11MdYyQN3/+WafXdKnSjrSItqcBoMwYvsDuTk/GQEnrtIG2Dy3uR
+	xIAagfW0YTMkbUyCcsSmSut9hKmdyrqscyubZixRiL5TfJ4SVV/tgAjf6G2kpZtMChSV2JcSmpr
+	CSHoaQhLkHqQeYQUdIsSJYgYVa9I8poxR3kOWp1E+gxVQG0Ts6qemoI4+CjjHRy1M8YrIaMDwN1
+	uzZPNUZLOZxfe3cvB
+X-Received: by 2002:a05:7300:2d06:b0:389:cc60:a569 with SMTP id 5a478bee46e88-38b180cdf07mr56584604eec.3.1798887688189;
+        Sat, 02 Jan 2027 03:01:28 -0800 (PST)
+Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm104554947eec.28.2027.01.02.03.01.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 03:01:27 -0800 (PST)
+From: Utsav Balar <utsavbalar1231@gmail.com>
+To: Jacob Chen <jacob-chen@iotwrt.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	=?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>,
+	Michael Tretter <m.tretter@pengutronix.de>,
+	Artem Butusov <art.sormy@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: rockchip: rga: Fix swapped horizontal and vertical flip
+Date: Sat,  2 Jan 2027 16:31:20 +0530
+Message-ID: <20270102110112.158730729c893bbb@lapis-mainline>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,60 +102,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230075606.274038-1-xyangxi5@gmail.com>
-In-Reply-To: <20261230075606.274038-1-xyangxi5@gmail.com>
-From: Andreas Gruenbacher <agruenba@redhat.com>
-Date: Sat, 2 Jan 2027 11:58:52 +0100
-X-Gm-Features: Aa3M54ptVsS3ypZ64RlZo6bwfW-shS9VaE3UrO-dpouqCpTDV3pGH-E2x_pqhRA
-Message-ID: <CAHc6FU7Cij8mbzC2aUbT7Ub9-oSXSf+sVFXL-p42JvcS8HZ-tQ@mail.gmail.com>
-Subject: Re: [PATCH] gfs2: Fix double put in the glockfd iterator
-To: Yangxi Xiang <xyangxi5@gmail.com>
-Cc: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Wed, 30 Dec 2026 at 08:56, Yangxi Xiang <xyangxi5@gmail.com> wrote:
-> seq_read_iter() can stop filling its buffer with the glockfd iterator
-> already pointing at the next file. gfs2_glockfd_seq_stop() drops the
-> file and task references but leaves both pointers in the iterator.
->
-> On a subsequent read, gfs2_glockfd_seq_start() returns NULL for a
-> nonzero position. seq_read_iter() still calls ->stop(), dropping
-> the same references a second time. This can lead to a use-after-free.
->
-> Clear i->file and i->task after dropping their references.
->
-> Fixes: 4480c27ca3ea ("gfs2: Add glockfd debugfs file")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
-> ---
->  fs/gfs2/glock.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
->
-> diff --git a/fs/gfs2/glock.c b/fs/gfs2/glock.c
-> index 21b71fe286b7..44bd37c5be8c 100644
-> --- a/fs/gfs2/glock.c
-> +++ b/fs/gfs2/glock.c
-> @@ -2575,10 +2575,14 @@ static void gfs2_glockfd_seq_stop(struct seq_file *seq, void *iter_ptr)
->  {
->         struct gfs2_glockfd_iter *i = seq->private;
->
-> -       if (i->file)
-> +       if (i->file) {
->                 fput(i->file);
-> -       if (i->task)
-> +               i->file = NULL;
-> +       }
-> +       if (i->task) {
->                 put_task_struct(i->task);
-> +               i->task = NULL;
-> +       }
->  }
->
->  static void gfs2_glockfd_seq_show_flock(struct seq_file *seq,
-> --
-> 2.34.1
->
+V4L2_CID_HFLIP turns the picture upside down and V4L2_CID_VFLIP mirrors
+it left to right.
 
-Applied, thanks.
+Mirror mode X exchanges left and right, mode Y top and bottom. The table
+of start corners in rga_lookup_draw_pos() agrees with that: for mode X it
+starts at the right top, for mode Y at the left bottom. But the driver
+sets mode X for the vertical flip and mode Y for the horizontal one.
 
-Andreas
+Exchange the two. Users who swapped the controls to work around this have
+to swap them back.
+
+Fixes: f7e7b48e6d79 ("[media] rockchip/rga: v4l2 m2m support")
+Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
+---
+Tested on a PamirAI Lapis One (RK3576) with next-20261229 and two patches
+that add the RK3576 to this driver, which I have not sent yet. A random
+640x360 picture in RGB24 and NV12: without this patch each flip gives the
+exact result of the other one, with it both are right.
+
+I have no board with a chip that the driver supports today. A test on an
+RK3288, RK3399, RK356x or RK3588 would be welcome:
+
+  f=width=640,height=360,pixelformat=RGB3
+  v4l2-ctl -d /dev/videoN --set-fmt-video-out $f --set-fmt-video $f \
+    --set-ctrl horizontal_flip=1 --stream-mmap --stream-out-mmap \
+    --stream-from in.rgb --stream-to out.rgb --stream-count 1
+
+Artem Butusov found the same on an RK3528 and has the identical change in
+his tree, a few days before mine. Artem, if you want to send yours, I am
+happy to drop this one:
+https://github.com/sormy/tvbian/blob/HEAD/patches/linux/tvbian/rockchip/media-rga-mirror-axes.patch
+
+Based on media-committers next.
+
+ drivers/media/platform/rockchip/rga/rga-hw.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/media/platform/rockchip/rga/rga-hw.c b/drivers/media/platform/rockchip/rga/rga-hw.c
+index 2e7ec8b7c20f..e6f6bd61dc4f 100644
+--- a/drivers/media/platform/rockchip/rga/rga-hw.c
++++ b/drivers/media/platform/rockchip/rga/rga-hw.c
+@@ -221,10 +221,10 @@ static void rga_cmd_set_trans_info(struct rga_ctx *ctx)
+ 		}
+ 	}
+ 
+-	if (ctx->vflip)
++	if (ctx->hflip)
+ 		src_info.data.mir_mode |= RGA_SRC_MIRR_MODE_X;
+ 
+-	if (ctx->hflip)
++	if (ctx->vflip)
+ 		src_info.data.mir_mode |= RGA_SRC_MIRR_MODE_Y;
+ 
+ 	switch (ctx->rotate) {
+@@ -353,9 +353,9 @@ static void rga_cmd_set_dst_info(struct rga_ctx *ctx,
+ 	dst_x = ctx->out.crop.left;
+ 	dst_y = ctx->out.crop.top;
+ 
+-	if (ctx->vflip)
+-		mir_mode |= RGA_SRC_MIRR_MODE_X;
+ 	if (ctx->hflip)
++		mir_mode |= RGA_SRC_MIRR_MODE_X;
++	if (ctx->vflip)
+ 		mir_mode |= RGA_SRC_MIRR_MODE_Y;
+ 
+ 	switch (ctx->rotate) {
+-- 
+2.98.0
+
