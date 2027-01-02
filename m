@@ -1,54 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798872399;
-	b=3qW0R++ll7qP5PVCUMjVuAydp7H+SSKLexG4XPFxWW09JU6G2REfC6gCnWdgr8Rpmd72
-	 g9riXR15myBc3GwbH4mTp96iY0MgZ6ckH3v/wi60iFLVxDjY0R3TtTTiDT9l//Az017Oz
-	 KvJ7Snjyt0pIMn11EqS+ynUL75oHqFPEf49SNV3vt9Pi0N+Cx8oQyQo0nZ1C/HYvoN9mi
-	 2eXFtysjgnxDV6bJVwNir8tbEpzjzDQr5MshfoPxnekESJWYtaBzcvTzpm49MS+AUJmIG
-	 kWglsai1Yx/F4w4MCc1S2trPsApqI/PZk0R+B9D2Yt4JuzBWNxzOZPcj7GRRo2sgBFQ==
+	t=1798872693;
+	b=MoK32FKkzN+Pc8jxGbx3Lk9qTcqSJELkZMzDwtIUEgrgB0HyydK82EsNLGwAvIJaVbyE
+	 UxB0vpcMffIJANB2liEoaDckDR+ou/yLY4t0UGGmUtL+8K6viy2iyG5QD1U/my007bJ1O
+	 4mjcKnze7atv/eNH5zGKcM0eH6d0VcJdmEvy1HTA6xBRAJIVSCqjJPySIO1pmIRY1rB6h
+	 usU/5YryDXRwHTW0C4MXJuOrwvD/1xqeuHbLk43tSg8QfD+ZbpoAP+TOLmLH+fgpBez5c
+	 Y4XqFdVwSHE1UX1zjt2TvSz+Qf0RgKqm9FSoxZbFoLnlOeT5Fm3xi1Qs75cJv+MSHXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798872399;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=XrPrKq+9wqn+5glrkNDaOQZk4B0KEdLixwLn5vq+KiQ=;
-	b=hhJ4RJ/Xoqo0ewMgt1Re3lehAoUMJXAw0klqYaHTPo5SLur00RQvbrjur4SK9Uw5N9VO
-	 gJaFBrCtQd1jkKA6bwLp6iXd3sHB3Z50bugtHkCcIYxRDeGLhi1xSWa7Xvh8AG1mKkdlJ
-	 or/vb5+DKb96/AsE4EsbTRUGb9m9h1mDlGuoN3Vxwl6Mf2h3/iaULLhnk4yqKl+JtmuEW
-	 51MIoInnmJw+O7JC4U62hDFkJMvaEwZcxur3ojn+i0zyl+IjBRvNb0t7YhsRRfLkg8bYa
-	 RbUD4wQ2SsbZGvd7HRmRu40A1UoPhqEonNeK9j8BxPwc6r9nbEjWnfQUlFH0Ae47hMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798872693;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=syUJHnpPXQzq+h+NIbNFiDuZGr5lG8Az1AapjhZy6Rs=;
+	b=uroP1PvmbMvemCWGaqE3j5sUQ9DNn0O0EBjTXLFtEmWMv47MKUfvDIH39NJwSK+REUn9
+	 kfQIoBMmEbLBeI8sZU0Cq87BdNMIZ34Fr3SlnQ/d8kXrWhLcAU6zVZhh7IQYTYQmzXCyM
+	 1Vc7kfArP5AMJcQAM2U/h1xUYCP/997lHTyu/6D3BGMVneXLU2ieLQhnc10cSSVhPa8bN
+	 K3MWWBa4DceWR2OZnwiCJPomFjr1BcrAYGzaU8waHWZRgCyj02bsU//grFukKZmgg5vPq
+	 k/9HrAgP/IldzDdONyjqZU+LL3juyKSYfsPvd0kbw3gpmLj7raDf7wTRoneeZkRkvlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=smail.nju.edu.cn;
+	spf=pass smtp.mailfrom=smail.nju.edu.cn;
+	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=MxvUDKWQ;
+	arc=none smtp.remote-ip=54.204.34.130
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02128606A683
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 06:46:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02128606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-580350eb90aso1824470b6e.1
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 22:46:38 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798872398; x=1799477198;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XrPrKq+9wqn+5glrkNDaOQZk4B0KEdLixwLn5vq+KiQ=;
-        b=JD9+65f0MMLzzktULXG4+k3nTKZtibZ+us163Y/Vj/ZNcftr+k+VibIkCpXCz9wmKa
-         08wdaHU4ZjwvCcfuNnfdnCTEJ/cuzpaUnf8Nv/67EFWDbE3mks/oPE3T1EPxhksDmAdr
-         QBFtF9AuJmsMijm1HBcbF0fWtTqa2Gd9oSvLapcCkzZvOo8xqVMGhe9sflyFBLIdUtjy
-         HRyojKm/0psmNBi9QVUgv9jSxcmiYMnsiP+r5rH2N8B8XjT/yoXQOO5a5DrafaDu7hmK
-         L9DjJcTE/H6Nx9TY+qMuo768nCAibJ4rvPrVYQihqoyTxGXtOnWU9NyBadK2cZb3mGve
-         k3Qw==
-X-Forwarded-Encrypted: i=1; AL+hErH9yQ6hHphoJ3e1CfKwlcgkPt3PdOkTN9MrhYxH9fq8Afn1gFbGp9HvLWxB6BmaeG72xDQHyuIupLxtQRk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbeLcUZbEyUHSszo5bKZEaOiqIbqaP4nIDtp9gjmbxRCXg2SCb
-	tHKEBXJZLzgX/NCFvFCIxYNcYUAQGveGF7n4gFwMgyh0y0+j2mFK2sTyHj1HIVHb/YvybhBuUi0
-	UEnaE51MQQ4nnsFdNzXNz07blDNGb8UGFRBi2oXUdSym2pSp/UIWfGx01p9Y=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2202606A31F;
+	Sat,  2 Jan 2027 06:51:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2202606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=MxvUDKWQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
+	s=iohv2404; t=1798872652;
+	bh=syUJHnpPXQzq+h+NIbNFiDuZGr5lG8Az1AapjhZy6Rs=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=MxvUDKWQIUIMQyulekCpAkqD03NAcRDj/9LW5ypoSsLAzfl9+kRMZTSd/BqAck1jL
+	 en74IXAwIyPq4MkBLiF/fCyAYSBgNFiTrVCE7Dtr2AnnxVG7r7cOE2h6ye+R/1D8lZ
+	 qK3DrHZsrwzycUuRBq1PrnX2a1A432HAHdpPSRGU=
+X-QQ-mid: esmtpsz20t1798872649ta011fbe5
+X-QQ-Originating-IP: TXHQAU1XSKUTdhiWZQQqHgVkzuCQJqaeNfGNVzX4WnI=
+Received: from hepeiyang-vm.wu.lxd ( [114.212.83.113])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sat, 02 Jan 2027 14:50:47 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 7592697823671834808
+EX-QQ-RecipientCnt: 6
+From: Peiyang He <peiyang_he@smail.nju.edu.cn>
+To: Zhu Yanjun <zyjzyj2000@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Peiyang He <peiyang_he@smail.nju.edu.cn>
+Subject: [PATCH rdma-next] RDMA/rxe: Serialize rxe_modify_qp with a per-QP mutex
+Date: Sat,  2 Jan 2027 14:50:40 +0800
+Message-ID: <7AEBD68C77D6F923+20270102065040.2959362-1-peiyang_he@smail.nju.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,215 +70,249 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:19a9:b0:583:c1b9:5ae5 with SMTP id
- 5614622812f47-5899a08c603mr31204505b6e.9.1798872398043; Fri, 01 Jan 2027
- 22:46:38 -0800 (PST)
-Date: Fri, 01 Jan 2027 22:46:38 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b389d4e.6a70fc7c.20349.00b4.GAE@google.com>
-Subject: [syzbot] [jfs?] KMSAN: uninit-value in sw842_compress (3)
-From: syzbot <syzbot+a611fee16e627d7bf101@syzkaller.appspotmail.com>
-To: davem@davemloft.net, haren@us.ibm.com, herbert@gondor.apana.org.au, 
-	jfs-discussion@lists.sourceforge.net, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, shaggy@kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: MecNH7wTdChILLhGMWk+zSOUDiecNbxXzQbobOZQfedythTzSoKTaE8/
+	JRlD0nfMFhuaXtKa9UWzFYMt9QTD+9ezVXpJjCY4LygrTcPb4x8TA9atpSqIzCmMCT1xcE1
+	2DgbmTkdm7vNrVD/9YV12HwsWrZ/vz0xaXkZHp6aZVdyCqMtOdrwrappCjWDJIPfSPCZVZa
+	INfmaU/kEMKqD0JAxz/udrZjeQvJlIidjjSKrNkXa/cgqxfaJVknwgdfussnpmXqWASs1BF
+	ErdK9jOasifI32LDau955L8SS4WITcpAzk3dTu+TfDPYZps3uNIi/HzkIbbKIj2FPGEPCkw
+	2k0bp3Glac9Wme3hqlkogurnTsqN7deW8y4R8/+9mNZVPZvbEnAD/A5k+rCTVLWYTLawHfP
+	m4dd4S0YuXbOJGSkr6oecACOS9jPjbl/+6JneFNOxneC+9R7qnHJX5LQ/lpLwlAtmUU/W0Q
+	d10Y/Mz6vp7F0yF2dMOm5K/Rc+LxgWElr94lsDpHqbGr3XYtQBNjMg+mrwcUDc2il81S7Il
+	SdqYm0y6P4HyLHUZZrzmqBchb4AXpQx5Bu+cCtF6ZXSxlDKl1oTNjcxPyiGLJkjCeGjEEX8
+	l2Sl5hA2i0n6m2oNnozwmv/obEfS0I/J2r1RB2EB9e7oKZztipzjhwZw46TwVPPR/Ag1hEL
+	74qXHg/mr5lZrF7P7w+xLOAZ0RKXrXj+Q7adamMg93jYoRfKLxX8J8O1pn0IXyfVY5xv832
+	uBDF0hK50JAzylcphclDXhL2AW+e69FUU9nqtKzZPQD4Yq22UgFHUVJv3FxH21taU0s3X30
+	7yFStC0W1TpwCEf3iuW8kUOYDK4lbMGppZ3cwc81n7aqRYDT7baBmiTSpYXYZO6tU4rxIhf
+	zj2lGrtHnvm+1FNXPMa1MnCqhuDZwXdEXh+QubQrNv0JhyghUkWgBidhMXbtgxgXP0jkxEs
+	SKWh2d4ullhDbYoLtvDZaQdjc/0MXV26Bcz7MFAOXfQzbuPDe/uCkZcO0onuwUZE3A6fKsF
+	DruzbWgg==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-RECHKSPAM: 0
 
-Hello,
+ib_uverbs modify_qp() only acquires a shared read reference on the QP
+uobject via uobj_get_obj_read(), and the IB midlayer does not serialize
+calls to struct ib_device methods. Low-level drivers like rxe must
+provide all synchronization required when concurrent calls operate on
+the same object.
 
-syzbot found the following issue on:
+In rxe, rxe_modify_qp() and rxe_qp_from_attr() only hold qp->state_lock
+briefly while checking and updating qp->attr.qp_state. Both
+rxe_qp_reset() and the IB_QP_MAX_DEST_RD_ATOMIC handling run *without*
+any mutual exclusion between concurrent rxe_modify_qp() callers.
 
-HEAD commit:    ec4bfec84a86 Merge tag 'scsi-misc' of git://git.kernel.org..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=10159365580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=c06bae6d9b981ade
-dashboard link: https://syzkaller.appspot.com/bug?extid=a611fee16e627d7bf101
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: i386
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=17d6dfbb580000
+Commit 6f7014237405 ("RDMA/rxe: Fix responder UAF on
+IB_QP_MAX_DEST_RD_ATOMIC modify_qp") quiesces qp->recv_task around
+free_rd_atomic_resources() and alloc_rd_atomic_resources() to serialize
+against rxe_receiver(). However, rxe_disable_task() is not a mutex and
+returns immediately when recv_task is already drained or not running.
+Thus, when one modify_qp call transitions the QP to IB_QPS_RESET and
+runs rxe_qp_reset() -> cleanup_rd_atomic_resources(), a concurrent call
+updating IB_QP_MAX_DEST_RD_ATOMIC can pass rxe_disable_task() and call
+free_rd_atomic_resources() to kfree(qp->resp.resources), causing a
+slab-use-after-free write in free_rd_atomic_resource().
 
-AI-generated root cause summary:
-In fs/jfs/jfs_logmgr.c, lmLogInit() allocates a 36-byte `struct lrd lrd` on the
-stack without zero-initializing it, leaving `lrd.aggregate` (4 bytes at offset
-12) and the unused trailing portion of the `lrd.log` union (16 bytes at offset
-20..35) uninitialized. It then calls lmWriteRecord(), which copies the entire
-`LOGRDSIZE` (36 bytes) into the log buffer via memcpy(), and synchronously
-writes that page to the underlying block device with lbmWrite(). In the reported
-trace, the block device is a loop device backed by a shmem file, so the
-uninitialized kernel stack bytes are copied into the shmem folio and
-subsequently read during zswap pageout compression in sw842_compress(),
-triggering KMSAN. The same uninitialized `struct lrd` pattern also exists in
-lmLogSync() and lmLogShutdown() in fs/jfs/jfs_logmgr.c, and in logMOUNT() in
-fs/jfs/jfs_mount.c.
+Found by Syzkaller fuzzing and reproduced on rdma/for-next with
+a standalone PoC running concurrent IB_QPS_RESET and
+IB_QP_MAX_DEST_RD_ATOMIC modify_qp threads:
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=a611fee16e627d7bf101
+  BUG: KASAN: slab-use-after-free in rxe_qp_from_attr+0x1f48/0x21e0
+  Write of size 4 at addr ffff88801e099000 by task rxe-modify-qp-r/8235
 
-AI patch candidate, your feedback is welcome:
-jfs: zero-initialize struct lrd before writing log records
-https://lore.kernel.org/all/8bad5b47-b9c1-4b9c-86bd-77466c46d5c9@mail.kernel.org/T/
+  CPU: 0 UID: 0 PID: 8235 Comm: rxe-modify-qp-r Not tainted 7.4.0-rc2-00245-g3e89eb91d933 #9 PREEMPT(full)
+  Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x10e/0x1f0
+   print_report+0xf7/0x600
+   ? __virt_addr_valid+0x231/0x420
+   ? rxe_qp_from_attr+0x1f48/0x21e0
+   kasan_report+0xe4/0x120
+   ? rxe_qp_from_attr+0x1f48/0x21e0
+   rxe_qp_from_attr+0x1f48/0x21e0
+   rxe_modify_qp+0x1e7/0x540
+   ib_security_modify_qp+0x228/0xfa0
+   _ib_modify_qp+0x338/0xed0
+   ? __pfx__ib_modify_qp+0x10/0x10
+   ? __sanitizer_cov_trace_switch+0x54/0x90
+   ? uverbs_try_lock_object+0x37/0x140
+   ? rdma_lookup_get_uobject+0x1b2/0x520
+   modify_qp+0x13cf/0x1940
+   ? uverbs_request+0xe8/0x180
+   ib_uverbs_modify_qp+0xd0/0x130
+   ? __pfx_ib_uverbs_modify_qp+0x10/0x10
+   ? __might_fault+0xc1/0x140
+   ? __might_fault+0xc1/0x140
+   ib_uverbs_write+0xb90/0x1040
+   ? __pfx_ib_uverbs_write+0x10/0x10
+   ? __fsnotify_parent+0x2b9/0xcf0
+   ? security_file_permission+0x6e/0x1e0
+   ? rw_verify_area+0xd4/0x6d0
+   vfs_write+0x2af/0x1040
+   ? __pfx_ib_uverbs_write+0x10/0x10
+   ? lock_acquire+0x1cb/0x370
+   ? __fget_files+0x39/0x3d0
+   ? __pfx_vfs_write+0x10/0x10
+   ? __fget_files+0x21a/0x3d0
+   ? _raw_spin_unlock_irq+0x33/0x50
+   ? __fget_files+0x224/0x3d0
+   ksys_write+0x1fd/0x250
+   ? __pfx_ksys_write+0x10/0x10
+   do_syscall_64+0x119/0x760
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  RIP: 0033:0x423ecd
+  Code: e5 48 83 ec 20 48 89 55 e8 48 89 75 f0 89 7d f8 e8 78 fe 02 00 48 8b 55 e8 48 8b 75 f0 41 89 c0 8b 7d f8 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 33 44 89 c7 48 89 45 f8 e8 cf fe 02 00 48 8b
+  RSP: 002b:00007f8ddf0b6f50 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+  RAX: ffffffffffffffda RBX: 0000000000000078 RCX: 0000000000423ecd
+  RDX: 0000000000000078 RSI: 00007f8ddf0b6f80 RDI: 0000000000000003
+  RBP: 00007f8ddf0b6f70 R08: 0000000000000000 R09: 0000000000000003
+  R10: 0000000000000008 R11: 0000000000000293 R12: 0000000000000000
+  R13: 000000000049d618 R14: 000000000049b14e R15: 00007ffdc81f5fc0
+   </TASK>
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+a611fee16e627d7bf101@syzkaller.appspotmail.com
+  Allocated by task 8236:
+   kasan_save_stack+0x33/0x60
+   kasan_save_track+0x14/0x30
+   __kasan_kmalloc+0xaa/0xb0
+   __kmalloc_noprof+0x368/0x860
+   rxe_qp_from_attr+0x491/0x21e0
+   rxe_modify_qp+0x1e7/0x540
+   ib_security_modify_qp+0x228/0xfa0
+   _ib_modify_qp+0x338/0xed0
+   modify_qp+0x13cf/0x1940
+   ib_uverbs_modify_qp+0xd0/0x130
+   ib_uverbs_write+0xb90/0x1040
+   vfs_write+0x2af/0x1040
+   ksys_write+0x1fd/0x250
+   do_syscall_64+0x119/0x760
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-loop0: detected capacity change from 0 to 1024
-diRead: diIAGRead returned -5
-=========
-=====================================================
-BUG: KMSAN: uninit-value in check_template lib/842/842_compress.c:393 [inline]
-BUG: KMSAN: uninit-value in process_next lib/842/842_compress.c:456 [inline]
-BUG: KMSAN: uninit-value in sw842_compress+0x1492/0x5020 lib/842/842_compress.c:545
- check_template lib/842/842_compress.c:393 [inline]
- process_next lib/842/842_compress.c:456 [inline]
- sw842_compress+0x1492/0x5020 lib/842/842_compress.c:545
- crypto842_scompress+0x4e/0x70 crypto/842.c:46
- scomp_acomp_comp_decomp+0xaf2/0x11b0 include/crypto/internal/scompress.h:-1
- scomp_acomp_compress+0x33/0x40 crypto/scompress.c:281
- crypto_acomp_compress+0x598/0xe10 crypto/acompress.c:285
- zswap_compress mm/zswap.c:922 [inline]
- zswap_store_page mm/zswap.c:1550 [inline]
- zswap_store+0x21d9/0x4340 mm/zswap.c:1663
- swap_writeout+0x720/0x1230 mm/page_io.c:249
- shmem_writeout+0x1e67/0x23c0 mm/shmem.c:2034
- pageout mm/vmscan.c:617 [inline]
- shrink_folio_list+0x58d4/0x9bd0 mm/vmscan.c:1857
- reclaim_folio_list+0xd8/0x400 mm/vmscan.c:2643
- reclaim_pages+0x8bc/0xa00 mm/vmscan.c:2680
- madvise_cold_or_pageout_pte_range+0x3674/0x4490 mm/madvise.c:-1
- walk_pmd_range mm/pagewalk.c:147 [inline]
- walk_pud_range mm/pagewalk.c:237 [inline]
- walk_p4d_range mm/pagewalk.c:278 [inline]
- walk_pgd_range+0x1b5f/0x42c0 mm/pagewalk.c:319
- __walk_page_range+0x9be/0xb10 mm/pagewalk.c:427
- walk_page_range_vma_unsafe mm/pagewalk.c:735 [inline]
- walk_page_range_vma+0x419/0x460 mm/pagewalk.c:745
- madvise_vma_behavior+0x6421/0x7f30 mm/madvise.c:-1
- madvise_walk_vmas+0x924/0x14d0 mm/madvise.c:1788
- madvise_do_behavior+0x599/0x730 mm/madvise.c:1984
- do_madvise+0x3f9/0x500 mm/madvise.c:2082
- __do_sys_madvise mm/madvise.c:2091 [inline]
- __se_sys_madvise mm/madvise.c:2089 [inline]
- __ia32_sys_madvise+0xc3/0x140 mm/madvise.c:2089
- ia32_sys_call+0x2529/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:220
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+  The buggy address belongs to the object at ffff88801e099000
+   which belongs to the cache kmalloc-256 of size 256
+  The buggy address is located 0 bytes inside of
+   freed 256-byte region [ffff88801e099000, ffff88801e099100)
 
-Uninit was stored to memory at:
- get_next_data lib/842/842_compress.c:412 [inline]
- sw842_compress+0xad9/0x5020 lib/842/842_compress.c:522
- crypto842_scompress+0x4e/0x70 crypto/842.c:46
- scomp_acomp_comp_decomp+0xaf2/0x11b0 include/crypto/internal/scompress.h:-1
- scomp_acomp_compress+0x33/0x40 crypto/scompress.c:281
- crypto_acomp_compress+0x598/0xe10 crypto/acompress.c:285
- zswap_compress mm/zswap.c:922 [inline]
- zswap_store_page mm/zswap.c:1550 [inline]
- zswap_store+0x21d9/0x4340 mm/zswap.c:1663
- swap_writeout+0x720/0x1230 mm/page_io.c:249
- shmem_writeout+0x1e67/0x23c0 mm/shmem.c:2034
- pageout mm/vmscan.c:617 [inline]
- shrink_folio_list+0x58d4/0x9bd0 mm/vmscan.c:1857
- reclaim_folio_list+0xd8/0x400 mm/vmscan.c:2643
- reclaim_pages+0x8bc/0xa00 mm/vmscan.c:2680
- madvise_cold_or_pageout_pte_range+0x3674/0x4490 mm/madvise.c:-1
- walk_pmd_range mm/pagewalk.c:147 [inline]
- walk_pud_range mm/pagewalk.c:237 [inline]
- walk_p4d_range mm/pagewalk.c:278 [inline]
- walk_pgd_range+0x1b5f/0x42c0 mm/pagewalk.c:319
- __walk_page_range+0x9be/0xb10 mm/pagewalk.c:427
- walk_page_range_vma_unsafe mm/pagewalk.c:735 [inline]
- walk_page_range_vma+0x419/0x460 mm/pagewalk.c:745
- madvise_vma_behavior+0x6421/0x7f30 mm/madvise.c:-1
- madvise_walk_vmas+0x924/0x14d0 mm/madvise.c:1788
- madvise_do_behavior+0x599/0x730 mm/madvise.c:1984
- do_madvise+0x3f9/0x500 mm/madvise.c:2082
- __do_sys_madvise mm/madvise.c:2091 [inline]
- __se_sys_madvise mm/madvise.c:2089 [inline]
- __ia32_sys_madvise+0xc3/0x140 mm/madvise.c:2089
- ia32_sys_call+0x2529/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:220
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+  The buggy address belongs to the physical page:
+  page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x1e098
+  head: order:1 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+  flags: 0xfff00000000040(head|node=0|zone=1|lastcpupid=0x7ff)
+  page_type: f5(slab)
+  raw: 00fff00000000040 ffff888016441b40 dead000000000100 dead000000000122
+  raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+  head: 00fff00000000040 ffff888016441b40 dead000000000100 dead000000000122
+  head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+  head: 00fff00000000001 ffffffffffffff81 00000000ffffffff 00000000ffffffff
+  head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000002
+  page dumped because: kasan: bad access detected
+  page_owner tracks the page as allocated
+  page last allocated via order 1, migratetype Unmovable, gfp_mask 0x252800(GFP_NOWAIT|__GFP_NORETRY|__GFP_COMP|__GFP_THISNODE), pid 4621, tgid 4621 ((udev-worker)), ts 90728551809
+   post_alloc_hook+0xfc/0x120
+   get_page_from_freelist+0x10a4/0x33c0
+   __alloc_frozen_pages_noprof+0x7c1/0x3180
+   new_slab+0xbb/0x690
+   ___slab_alloc+0x652/0x880
+   __kmalloc_flags_noprof+0x494/0x8f0
+   alloc_slab_obj_exts+0x75/0x190
+   __memcg_slab_post_alloc_hook+0x412/0x14b0
+   __kmalloc_noprof+0x66f/0x860
+   lsm_blob_alloc+0x6d/0x90
+   security_prepare_creds+0x35/0x240
+   prepare_creds+0x550/0x830
+   selinux_lsm_setattr+0x2c3/0x8f0
+   selinux_setprocattr+0x46/0x60
+   security_setprocattr+0x14f/0x1a0
+   proc_pid_attr_write+0x326/0x780
+  page last free pid 25 tgid 25 ts 90699652299 stack trace:
+   __free_frozen_pages+0x70b/0x1070
+   rcu_core+0x5e3/0x1220
+   handle_softirqs+0x222/0xa30
+   run_ksoftirqd+0x3d/0x60
+   smpboot_thread_fn+0x424/0xb90
+   kthread+0x36f/0x490
+   ret_from_fork+0x735/0xd60
+   ret_from_fork_asm+0x1a/0x30
 
-Uninit was stored to memory at:
- memcpy_from_iter lib/iov_iter.c:86 [inline]
- iterate_bvec include/linux/iov_iter.h:123 [inline]
- iterate_and_advance2 include/linux/iov_iter.h:318 [inline]
- iterate_and_advance include/linux/iov_iter.h:344 [inline]
- __copy_from_iter lib/iov_iter.c:257 [inline]
- copy_folio_from_iter_atomic+0xdde/0x3a50 lib/iov_iter.c:487
- generic_perform_write+0xa5c/0x1250 mm/filemap.c:4444
- shmem_file_write_iter+0x2b7/0x2f0 mm/shmem.c:3872
- kiocb_write_iter include/linux/fs.h:2928 [inline]
- lo_rw_aio+0x134c/0x1a20 drivers/block/loop.c:490
- do_req_filebacked drivers/block/loop.c:-1 [inline]
- loop_handle_cmd drivers/block/loop.c:1960 [inline]
- loop_process_work+0xbb6/0x1830 drivers/block/loop.c:1995
- loop_rootcg_workfn+0x2b/0x40 drivers/block/loop.c:2026
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
- worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
- kthread+0x54b/0x600 kernel/kthread.c:436
- ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+  Memory state around the buggy address:
+   ffff88801e098f00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+   ffff88801e098f80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+  >ffff88801e099000: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                     ^
+   ffff88801e099080: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+   ffff88801e099100: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
 
-Uninit was stored to memory at:
- lmWriteRecord+0x12d0/0x1e30 fs/jfs/jfs_logmgr.c:471
- lmLogInit+0x1fe2/0x2770 fs/jfs/jfs_logmgr.c:1364
- open_inline_log fs/jfs/jfs_logmgr.c:1173 [inline]
- lmLogOpen+0xbd2/0x23d0 fs/jfs/jfs_logmgr.c:1067
- jfs_mount_rw+0xdf/0x9f0 fs/jfs/jfs_mount.c:257
- jfs_fill_super+0xb00/0x1900 fs/jfs/super.c:542
- get_tree_bdev_flags+0x6f2/0x930 fs/super.c:2111
- get_tree_bdev+0x38/0x50 fs/super.c:2134
- jfs_get_tree+0x35/0x40 fs/jfs/super.c:662
- vfs_get_tree+0xae/0x5d0 fs/super.c:2171
- fc_mount fs/namespace.c:1306 [inline]
- do_new_mount_fc fs/namespace.c:4094 [inline]
- do_new_mount+0x88a/0x1a60 fs/namespace.c:4170
- path_mount+0x7a2/0x2150 fs/namespace.c:4521
- do_mount fs/namespace.c:4534 [inline]
- __do_sys_mount fs/namespace.c:4761 [inline]
- __se_sys_mount+0x704/0x7f0 fs/namespace.c:4738
- __ia32_sys_mount+0xec/0x180 fs/namespace.c:4738
- ia32_sys_call+0x2ad1/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:22
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+Add a per-QP mutex (qp->modify_lock), initialize it in rxe_qp_init_misc(),
+destroy it in rxe_qp_do_cleanup(), and hold it across rxe_qp_from_attr()
+and the subsequent qp->src_port update in rxe_modify_qp().
+Other RDMA drivers already serialize modify_qp() with a per-QP lock,
+for example mlx5 (qp->mutex), hns(hr_qp->mutex).
 
-Local variable lrd created at:
- lmLogInit+0x41/0x2770 fs/jfs/jfs_logmgr.c:1240
- open_inline_log fs/jfs/jfs_logmgr.c:1173 [inline]
- lmLogOpen+0xbd2/0x23d0 fs/jfs/jfs_logmgr.c:1067
-
-CPU: 1 UID: 0 PID: 6151 Comm: syz-executor469 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
-
-
+Fixes: 8700e3e7c485 ("Soft RoCE driver")
+Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ drivers/infiniband/sw/rxe/rxe_qp.c    | 3 +++
+ drivers/infiniband/sw/rxe/rxe_verbs.c | 3 +++
+ drivers/infiniband/sw/rxe/rxe_verbs.h | 1 +
+ 3 files changed, 7 insertions(+)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+diff --git a/drivers/infiniband/sw/rxe/rxe_qp.c b/drivers/infiniband/sw/rxe/rxe_qp.c
+index 7c095fe3b73c..74cc88023154 100644
+--- a/drivers/infiniband/sw/rxe/rxe_qp.c
++++ b/drivers/infiniband/sw/rxe/rxe_qp.c
+@@ -220,6 +220,7 @@ static void rxe_qp_init_misc(struct rxe_dev *rxe, struct rxe_qp *qp,
+ 	}
+ 
+ 	spin_lock_init(&qp->state_lock);
++	mutex_init(&qp->modify_lock);
+ 
+ 	spin_lock_init(&qp->sq.sq_lock);
+ 	spin_lock_init(&qp->rq.producer_lock);
+@@ -939,6 +940,8 @@ static void rxe_qp_do_cleanup(struct work_struct *work)
+ 		kernel_sock_shutdown(qp->sk, SHUT_RDWR);
+ 		sock_release(qp->sk);
+ 	}
++
++	mutex_destroy(&qp->modify_lock);
+ }
+ 
+ /* called when the last reference to the qp is dropped */
+diff --git a/drivers/infiniband/sw/rxe/rxe_verbs.c b/drivers/infiniband/sw/rxe/rxe_verbs.c
+index 8b591b75e659..75514b55ce62 100644
+--- a/drivers/infiniband/sw/rxe/rxe_verbs.c
++++ b/drivers/infiniband/sw/rxe/rxe_verbs.c
+@@ -618,8 +618,10 @@ static int rxe_modify_qp(struct ib_qp *ibqp, struct ib_qp_attr *attr,
+ 		goto err_out;
+ 	}
+ 
++	mutex_lock(&qp->modify_lock);
+ 	err = rxe_qp_from_attr(qp, attr, mask, udata);
+ 	if (err) {
++		mutex_unlock(&qp->modify_lock);
+ 		rxe_dbg_qp(qp, "modify qp failed, err = %d\n", err);
+ 		goto err_out;
+ 	}
+@@ -628,6 +630,7 @@ static int rxe_modify_qp(struct ib_qp *ibqp, struct ib_qp_attr *attr,
+ 		qp->src_port = rdma_get_udp_sport(attr->ah_attr.grh.flow_label,
+ 						  qp->ibqp.qp_num,
+ 						  qp->attr.dest_qp_num);
++	mutex_unlock(&qp->modify_lock);
+ 
+ 	return 0;
+ 
+diff --git a/drivers/infiniband/sw/rxe/rxe_verbs.h b/drivers/infiniband/sw/rxe/rxe_verbs.h
+index 3ab4a9aed286..4a92e57b63f7 100644
+--- a/drivers/infiniband/sw/rxe/rxe_verbs.h
++++ b/drivers/infiniband/sw/rxe/rxe_verbs.h
+@@ -301,6 +301,7 @@ struct rxe_qp {
+ 	struct timer_list rnr_nak_timer;
+ 
+ 	spinlock_t		state_lock; /* guard requester and completer */
++	struct mutex		modify_lock; /* serialize modify_qp */
+ 
+ 	struct execute_work	cleanup_work;
+ };
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+-- 
+2.43.0
