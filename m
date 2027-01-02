@@ -1,94 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798880613;
-	b=W2hqan4O3bVEHyLTwKkTE4SIatm1bEjVs6KcceH1bAz6gS24EMmXMsikoujUXKuUdaja
-	 EiB85frf+6qod84+7Tj3E/Vkg57ynfWdZOAKJ1rOuTyXBL1NNZpwJcqZ+qDjrp+62+091
-	 jkGMMAU/+Oe65h5mhHTy0BdUJMpTC9km6C7MQvkttsboM+GkfkdaQ1rY0MmSrzEcvW+Gs
-	 4vtJEd3s4xGnecqo16nSPlLthxnFnh1hP6ETbnfi91xjtQTyHWgCeKkF3GLJCHCNgMkcJ
-	 Gea+aPmw/O0V4HZtLQemlTZHAEg9hfuc5Fza6NKVPB5SK1zBnxyQ8aSlpT52a6Zce1w==
+	t=1798880675;
+	b=Kz+DuKvcjTUFm/EphhtFBc+D2QUnw70Dsafrl142FlYBU2hY4ig9A0Hj8zZWb+0KFWiD
+	 3X3PdBabI8BFxtHE9rbdvdCaJANfUbvxug9XhJcs0fOMANXacutnVZk6dWA/h6g+7e+Xk
+	 V4w/vR+8GwsKQyv7IH5wMcEY0GUTEdWiAFoyrGZOXCzCJWN4BGtsYI/FVqsihMR8uCdPr
+	 1Tct+PwmkxwuQdVCMX4JdcaYnwBw+y4A65xMsZu0PJZZJ/qGZfM5uQon/Nd2Pvl2nRZkz
+	 XQsjETIwX9ojm6y0EXM1On5mtDc4kH8IctzolVpRsm6CayvBHIOrJNZfrbHpeBW/SrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798880613;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=uKaofqE0ZdnFKncarzp9u1TCX2d7iErE2gBMfsestZ8=;
-	b=WVScgglsg+rDS2Ydd3CAZiHamvWuI6hBmdS85S0wFrYlciKNQFOd3HmgIRI7Dgl07T+A
-	 TZRs0QBDBdcQCL9I90fBoGhCWbLUG8Y9Hga4b8IsT9JL6UptmmeP040Qvy5Nph7kfFhEd
-	 Q238+j4yEn7as1kpxw+n2AYxaJcCVqhw7Bmd5OebczZUO+O52LUuazO+zdLIpbE3MOjHm
-	 cOhVA3ZLljthLpRA0IQGsOgHr8KMoqc0bfzYaIvWMN6E9682Ebk4LrPWruMBgJJpS2IEu
-	 X7b3jcmwRyCH2q4Ydz8PJe3plj9SdlWYtwO4QK0KY8hbt/M5JRGc7B/R/KdG36Wbskw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880675;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Uo/Oq7aVezGP+wA8zo3eF/roYCGByMVvIE8r14kSZ+c=;
+	b=hbFzhssQHBY8AmonVhyUEjY5TaVb9tDQ35/MwaSNiuy6UKoIUufoUab/kBKlx0wuv4Lj
+	 6Vs/AkpJUngwnLkxN/8bGI3zCfvmbpTH+dBawd+cZ8EgpJ5kd/Co0VsmgtUwWnilsIljv
+	 isuzmrxHDIf1lUeTbzmfnUGu7UzKvK80TBETFQCv+vBL55qCUiDZL93vrXlFNx3HDX6am
+	 fnsLOpCdajPcfAP8J3EQzYCzOOH+87hCIeotPxuZwXP2wY7KXBy3CNCt5NNVKI7fiWOkT
+	 VT0GZQXyHyzejOd4bRYIe8LHk7OOjHcJwD3X4rsOTK/sKqHQZECM3I0liPq6A6A4MAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="xkSIy/Xf";
-	arc=none smtp.remote-ip=195.10.208.61
-Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=L6EX3co9;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B3B606A683;
-	Sat,  2 Jan 2027 09:03:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B3B606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E880606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 09:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E880606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=xkSIy/Xf
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4k1ZTj73h4zLmNc;
-	Sat, 02 Jan 2027 10:03:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1798880602;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uKaofqE0ZdnFKncarzp9u1TCX2d7iErE2gBMfsestZ8=;
-	b=xkSIy/Xf023+e98h7BszC/3CSigc3mw7tNYe27AVULSyoAmHqrvx6O/NEslJ0sqKAY0JnU
-	F8Usjyw/2HK9Yz0wyGD/S7YjV414fbjVdhp/1Ap3YEpZJ+mhtBUHfyG+7wo7IiuSHm6S+v
-	E2SUvo0UILt1j+D8XNO419u/87qaaZmCsMn2w3elhStKP0Xg6wGjdCZzUaQBqQZSD/O/aY
-	9WwnBwo91yGydCF9nCIn/MEPByy4rHHsCzSIwuBypCEzbjFNUhwx4692abj4wncXrhJf5/
-	AWeYmgAGHXGBnaYIEBBumcfCRjsmtERc+ahb0GGcpMGiYy3cvqpU7Nyy4AeFGQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Cooper Lees <me@cooperlees.com>
-Cc: XavierHsinyuan@outlook.com,
-	antonio@mandelbit.com,
-	bgalvani@redhat.com,
-	coreteam@netfilter.org,
-	davem@davemloft.net,
-	david@hardeman.nu,
-	dsahern@kernel.org,
-	dxld@darkboxed.org,
-	edumazet@kernel.org,
-	fw@strlen.de,
-	horms@kernel.org,
-	idosch@nvidia.com,
-	ipv6@lists.monostack.org,
-	jool-list@nic.mx,
-	kuba@kernel.org,
-	linux-kernel@vger.kernel.org,
-	lorenzo@google.com,
-	maze@google.com,
-	netdev@vger.kernel.org,
-	netfilter-devel@vger.kernel.org,
-	pabeni@redhat.com,
-	pablo@netfilter.org,
-	phil@nwl.cc,
-	toke@kernel.org,
-	willemb@google.com,
-	ydahhrk@gmail.com,
-	Goetz Goerisch <goetz@goerisch.eu>
-Subject: Re: [RFC net-next v3 00/15] net: introduce ipxlat stateless IPv4/IPv6 translation
-Date: Sat,  2 Jan 2027 10:03:12 +0100
-Message-ID: <20270102090313.90460-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <1005DBBD-F3BE-4025-8700-3C3D367A627B@cooperlees.com>
-References: <cover.1796635693.git.ralf@mandelbit.com> <1005DBBD-F3BE-4025-8700-3C3D367A627B@cooperlees.com>
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=L6EX3co9
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f157907a7dso3795462f8f.2
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 01:04:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1798880672; x=1799485472; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Uo/Oq7aVezGP+wA8zo3eF/roYCGByMVvIE8r14kSZ+c=;
+        b=L6EX3co9M0AVIrYSk1FmHPzrCXyVHYuFxXCIIdh5UqL9Cp6AIhBd7C3cORDwX8kb7x
+         NF7uAeuncT6Vmap4AcRPtARhBhrIp8sFqa2Tro9+yjRLJPAd2PQxevGpr/PaKbmLyOv+
+         AR3cp3JMVLdyEzl6eyJ/ZrewqJjs0dFq8PU4YB+5SNfMYuCUClzbk3XAqhDWSKsSgzHV
+         DEOJrfXtSxQBwzleK2Ru/cQcS2RGap2Z3cuFcKpG+pgHNfilP2B8BBixIU9p03DogKdl
+         K58rFBy/0JDFWOyhT7DOiS9RBEGt+9iEjVVsuU43j1/RF0qW2Fo3gxtIC5a3nXCoAYb7
+         OlRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798880672; x=1799485472;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Uo/Oq7aVezGP+wA8zo3eF/roYCGByMVvIE8r14kSZ+c=;
+        b=zEtva/XeA7Dd+g0M8cww49zA0eduDgvy2ViYSBb6CJ+jnpGhj/G5CLk7UGurq9KpCJ
+         qI+pFfOWMNjGQxHkfad09gUPCszTONLXUPYOc9znHOMs+6Vnuwbcqdrkd/huoJr0qQ0H
+         kpALFCsvokRJcrrbrXi9WugliRzpj9dYXuS5YK8RyURQLS2CrCeI2YWiUMKKnOJWe38F
+         UsxX7gdbrSf7PvHUAGIEqQ1l0Uve6q/UDIm5bD4KeLUNndoNTcvLBGDwpBwGEpsH9Wuh
+         2se51eA/PXAVjFQ5wPTRxcfIiwmW4JwD9iFeoFISBP4Nre/mZrrwBNXpuYecQl4t5K8K
+         OIHQ==
+X-Forwarded-Encrypted: i=1; AL+hErHGqW8731VBNG21jGHe5U7M+VCJfUVZUX6SiZFGqQdyn6s8qcJkZ7S0v3NP6QS4+DZGp2ySy1bVG1wx3aQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRKLoeOqp08T+xD4FRwpNd9gOhoQYaVyUsdjAQy9tTldLHvyAq
+	ptg/uarKlQ1cJunc9exMPvnRK/4yckckQxf9BCqrCZ7tike7WMWsYMQrQxBIvDbz99c=
+X-Gm-Gg: AZFdTZdHq9pvEnUSZebwrw+r+vrurNFPugjFDetvoVyHztMzlIoTHUGkGyGTbfekXq/
+	vCDBkLGeiqzLnX+V1NE+eIkub6GeWA6/o6Y8bONMbk/Vfix6YcXckTTxn1AnwvaBNHrdOXyNOvK
+	gZglhBMDhIKkzfrACzoNm+lGhj63NM8USoIy/9cqjrzgu4LazuJta8blPshqaxV53VbN9FTnNqD
+	S2Cmb9vmJ0P4oKqy1B4UI0Wbj9GSESkN8A/jGcRdW/jvT9hW+VUYLhEq2u4md/SNPAkpbXc31c1
+	NN1D8m5JUarOMYy5Mt/C2vn96Ly8qsqisSf6eACCpzHlPqUegIFa4Ki3Lj+tVwyohejj0sJVZTh
+	C4O40WJpRT7WSh5EAke96KLlf4miJlLxYo21NGrvp4s+F8o116oWbs9XLeiwN2kYXFw/6BaCcLd
+	YTtELz8ABGIU9LyogbVkrtUChJF+zO5G1f1+1uwdDt+Cchd2xbHvvhPePyDAXv4vQ+ZHU1Fntz7
+	Q+AEHT0QO62Y9iwU93j2pL9w/0JkbU4vrU/lC4JGdSzXA2I1l/5M/r/DzOLu3i0CkZUixNHX4eo
+	ng5PS25ksc+YeBdZJ3GpGonT+MdUyLnHwKIoYD/wn+ZHwjHlXMN3Ksks2rky5AOsAiM2eq9eQp3
+	P9Ic12f5ZUZloRaey0ggY8QNj8Q==
+X-Received: by 2002:a05:6000:18a3:b0:4f1:5b80:8264 with SMTP id ffacd0b85a97d-4f15b808429mr36721591f8f.27.1798880672326;
+        Sat, 02 Jan 2027 01:04:32 -0800 (PST)
+Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm84301827f8f.50.2027.01.02.01.04.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 02 Jan 2027 01:04:31 -0800 (PST)
+Message-ID: <a0b72fd8-2fed-4255-bf98-73e98dc8597a@clyso.com>
+Date: Sat, 2 Jan 2027 10:04:23 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,129 +93,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4k1ZTj73h4zLmNc
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ceph: zero the holes that a partial write to an encrypted
+ file reads
+To: Zong Cao <zong.carry@gmail.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+ Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20270102-ceph-fscrypt-rmw-hole-v1-1-2b4dcb7ba25d@clyso.com>
+ <20270102082503.3931785-1-zong.carry@gmail.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20270102082503.3931785-1-zong.carry@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Cooper,
+Hi Zong,
 
-On Thu, 31 Dec 2026 22:19:59 -0600, Cooper Lees <me@cooperlees.com> wrote:
-> Thanks for this work. I run stateful NAT64 on two home routers with Jool,
->   built through DKMS for every kernel, and would very much like to replace it
->   with something in-tree. An nf_tables object fits well: the rest of the
->   router's NAT and firewall already lives there.
->
-> I tested v3 (applied to a16891a6c2f7, with the ipxlat branches of libnftnl
->   and nftables) in VMs only, not yet on real routers.
->
-> nft_ipxlat.sh passes completely (23/23) on a kernel with KASAN and
->   PROVE_LOCKING, with no reports in dmesg.
+Thanks for the review and the testing.  Both notes are right, I could
+reproduce them on testing (bdf85c3de6e2) with Ceph main.
 
-Thanks a lot for taking the time to test this so thoroughly and for
-publishing the test scripts.
+ > 1. Just above this hunk, when first && last, the second sparse-read op
+ >    is initialized with the file offset last_pos and raw ci->i_truncate_size
+ >    instead of object-relative values:
+[...]
+ >    (0/19 failures when combined with this patch).  I can send that as a
+ >    separate follow-up patch if that works for you.
 
-> I then tested a PLAT whose public IPv4 address is dynamic, which the guide
->   does not cover. The EAM maps an internal IPv6 address to an internal IPv4
->   address, and ordinary IPv4 masquerade does the rest:
->
->       table inet nat {
->           chain postrouting {
->               type nat hook postrouting priority srcnat; policy accept;
->               ip6 daddr 64:ff9b::/96 snat ip6 to fd00:64::64
->               ip saddr 10.0.0.0/8 oifname { "wan0", "wan1" } masquerade
->           }
->       }
->       table inet nat64 {
->           ipxlat home {
->               pref64 64:ff9b::/96
->               eam 10.64.64.64/32 : fd00:64::64/128
->           }
->           chain out {
->               type filter hook postrouting priority srcnat + 10; policy accept;
->               ip6 daddr 64:ff9b::/96 ipxlat name "home" drop
->           }
->           chain in {
->               type filter hook prerouting priority dstnat + 10; policy accept;
->               ip daddr 10.64.64.64 ipxlat name "home"
->           }
->       }
->
-> This worked for everything I tried, behind a drop-by-default stateful
->   forward chain:
->
->    - TCP, UDP and ping, with checksummed 20 MB transfers
->    - connections from the router itself, which my Jool setup cannot do
->    - traceroute, fragmented UDP and ICMP, and a smaller path MTU
->    - zero-checksum UDP replies
->    - new flows after the WAN address changed, and after moving to a second WAN
->    - about 65k concurrent UDP flows to one server port, after which new flows
->      were dropped, as expected with one internal address
+Yes, please send it, with
 
-That is a very neat composition, and great to hear that WAN address
-changes, failover, and router-originated flows all worked out of the
-box.
+Fixes: 33a5f1709a44 ("ceph: add read/modify/write to ceph_sync_write")
+Cc: stable@vger.kernel.org
 
-For a standalone example in the guide we'd probably narrow the
-masquerade match to "ip saddr 10.64.64.64", and in v4 the hardcoded WKP
-non-global check is going away (following Goetz's review), so the same
-setup can also reach non-global IPv4 destinations through 64:ff9b::/96.
+It is worth its own patch: without either patch, a write over two blocks
+that both have data already destroys the rest of the last block in every
+object but the first.  Your change alone fixes that case, so the two
+patches can go in independently.
 
->   One thing that may deserve a line in the guide: with the pref64 route on the
->   uplink device, as in the PLAT example, the route disappears when that link
->   goes down, and NAT64 stays broken after failing over to another uplink. A
->   route on a device that stays up avoids it.
+I tested your two expressions, 20 tries each with a second client that has
+the file open, and 20 with O_DIRECT.  Number of tries with wrong data, for
+3000 bytes over two blocks that have data:
 
-Right, that's definitely worth calling out in the guide. Putting the
-pref64 route on a dummy interface (which stays up across link failover)
-looks like the cleanest recommendation for multi-WAN setups, as the
-route only steers packets to postrouting, and IPv4 picks the actual
-uplink after translation.
+                                    my patch   and your change
+   first object                          0           0
+   second object, at 6M                 40           0
+   third object, at 10M                 40           0
+   stripe_unit=64K stripe_count=2,
+     first object, at 128K              40           0
+     second object, at 192K             40           0
 
-> Single-stream TCP over veth in a 4 vCPU VM, median of three 2 second runs in Gbit/s (non-debug kernel, conntrack active in all cases):
->
->                                            offloads on   offloads off
->       routed IPv6                   42.5             10.2
->       NAT44 masquerade      53.1             10.4
->       ipxlat (above)                27.2              6.4
->       Jool 4.1.15                    31.9              6.3
->
-> These are rough numbers from a shared machine, but ipxlat is in the same
->   range as Jool even with a NAT stage in each family.
+So with a striped layout (inherited from a directory that is not encrypted)
+it also happens in the first object.  That may be worth a line in the
+commit message.
 
-Encouraging to see it in the same ballpark even with two NAT/conntrack
-stages. Two seconds is probably too short for steady-state TCP
-throughput, so longer runs, a static-pool comparison with a single NAT
-stage, and small-packet pps measurements will be interesting to look at
-once the design settles, but I must admit I haven't focused on
-benchmarks and profiling yet.
+The truncate_size half is needed too.  I put the old content of an object
+back after a truncate, so that the OSD had not seen the truncate yet, and
+wrote over two blocks beyond that point.  With only the offset fixed, the
+stale data came back in the last block, 8 of 8 tries in the second and in
+the third object.  With both it is 0 of 8.
 
-> I would like to help this get merged. Would any of these be useful, and is
->   anyone already working on them?
->
->    - JSON support, tests and man page text for the object in nftables
->    - a selftest and guide example for the dynamic address setup above
->    - retesting v4 when it is out
+ > 2. Minor optional nit in ceph_fscrypt_rmw_block(): checking
+ >    op->extent.sparse_ext[0].off != op->extent.offset ||
+ >    op->extent.sparse_ext[0].len != CEPH_FSCRYPT_BLOCK_SIZE (rather than
 
-Nobody is working on those yet, and help is very welcome:
+Agreed, v2 will have it.  With an object that has only the last 100 bytes
+of a block, v1 accepts the write and turns the block into garbage that
+then reads without an error.  With your check the write fails with -EIO,
+as a read of that block does.
 
-- For nftables JSON, tests, and man page: definitely needed before the
-  userspace side can be merged, though I'd hold off until the netfilter
-  maintainers weigh in on the nf_tables object direction and UAPI so you
-  don't end up having to rework it.
-- For the dynamic-WAN PLAT guide example and selftest: yes, that would
-  fit nicely. I'm updating the PLAT and filtering sections for v4 based
-  on Goetz's feedback first, so we can either coordinate on top of v4 or
-  you can send a patch once it's posted.
-- Retesting v4 (and eventually on a real router if you get the chance)
-  would be hugely helpful.
-
-> Later on, and not for this series, it would be nice if the common stateful
->   case were closer to a single masquerade-like statement.
-
-Indeed, that'd be cool, and flowtable offload support would be another
-interesting piece of (non-trivial) follow-up work.
-
-Thanks again for the testing and feedback!
-
--- 
-Ralf Lici
-Mandelbit Srl
+Thanks,
+Xiubo
