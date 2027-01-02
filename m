@@ -1,96 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798892405;
-	b=RoypUIsJiKEV8LDz3ELT712qQA+cK9f/kuYPMa4vxDy2yrRLPZK99QFIoBHc0ggDKugW
-	 aX6pvS/DmnjS803jQUgqv8KmW3CqVMNtLZlefY4RgPk9AG8gYh0aktwwl7awb7DYi9zrQ
-	 MGvedo4QQiAI8mLaQYTCgzgDawxASlvZsI0YKoWQmVUN8iMji3HG3LoVt1bzPu2bcS0O2
-	 sZJg7PqO0q+BhaLIowFB99xxJZQDRU9cbd63eVgQfHaViFanricebJBqP6mzMpcyh1qgD
-	 A/swr/Xvo7qkelRXFvz8zn6YeXpsRUzPPvotgdSOoP7nrnmn8eNv7pgt7FuYXv4vfYA==
+	t=1798892445;
+	b=dPZSVsSnhN5n864OgQbc3NElR/K/Y4ubIpQRFi2lvTLYyBQ0Hyq84J0ao1KxNMyBoADT
+	 J0ANCetXeDmOJmHzaBz5dqrOnTYMRFMT4ydeEgMP/1nOaf/OT+LyAh1d7lRoOHLcyhM7o
+	 QF0O3algRU30/W3dzjYyFwkbtc8OSD+b/svp3IhLZiluzUPsvn8Urjxqf+7fvY+OT7B/d
+	 0FPz5/6h57HsrJg9vBnaywLYXJWNoR4er0kRPjDF6m/z7RFcbwPAE8TniRNZsu9Ty8HvN
+	 hTUG8GDalONnzeW/l9co6Il0X+uhOcEOGjlSPfviJ2By2sP9h9a8ZPtLiuglAWbhYKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798892405;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JFIYJ6qv984jGRuCIZ/KMEjOgj4I+ZfnDUqMc99aFV0=;
-	b=dONEVaX5tzghgDzzikvL6vBJSQWqg1MB1x0nplse14hCMtk8PU1g62VyEvkcudszuhxE
-	 ESgqYDrNhLq/C/a8vxKgSbqoOcnY/Xj/MFLuKxDPiHZePDhWkL2uBLpXNdELeuxcvMHzH
-	 cdUaKwWJ0c+AfkxxLSSduTN0Cs/BlT5IIsIqCzgUhfSCY5wUzT3OQOjfmMxbQMydp1c6/
-	 p20w3NUX69T3rcO26tUy1vvY/Um9p04MR4NJSjxQpK//A+pyCldSmMW8IRMjeRLSyw/ld
-	 6stsMqYxFXDbcUZ5um2uY7WqJptq5ph1PhPkxKaC2LIQvCXNQgtIrRRAYGE1yplNu+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798892445;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=99sQAFNJ/XojfjcVdvSkFyFic2D0oIWeszx6ljaoNJ4=;
+	b=zEElv+U0U9iJND8KQ2nk71YgQ8Tas6JZvP8ZyoLpVGaYITmN9p8lEwR7wjMcdnnZ7kdy
+	 s/3OGbZIsFZG8ZvjWfgh2q4iyYgjCy5m0ET26qXVLrHJcOvDMyv8lUtJS3eaclt1sqsui
+	 fc4OUarC3dA18sUslkj1/Syg+dq2c6Gm2Ww1NyMdos1ilpC4+sBHgaJliVIN700RGa9VI
+	 Gg79VlDN0rNhxFTOCYW5fD48v73SJklU3YtHL7rZiRmUr69yfyO55gSsZhSVARhrz4nWJ
+	 NxwnmTEXlDs/8kcafCjPWv2kyi5OCylF9+0SxHliIhfz9zItLe88O0zTN2bhfL9oo6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTeCF+zi;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDet2A6E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28E9606A683
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 12:20:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A28E9606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CDF1D606A31F;
+	Sat,  2 Jan 2027 12:20:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTeCF+zi
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38ab8092b33so14036001eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 04:20:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798892404; x=1799497204; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JFIYJ6qv984jGRuCIZ/KMEjOgj4I+ZfnDUqMc99aFV0=;
-        b=WTeCF+ziWwb8l2E14dIPjlAZxT+1ZhUIrJVaSrLacKfELq4lsbz59Q8oQAl3Tl6trT
-         4pSRbh3YW5jHkHE3A2VXQb9Uit+Rrh3IBO3qIhhLtTxwSuN0VP+qT67TCUbuBqoVRTP3
-         t4s86Qb5d68h33kErSvJyY5AEWd4hDl9nnrKYPxArPtq2QGzMIIKbqaY9B0S9OrlfriM
-         LoqbsNxSLGY7fP9NkmjzhrIxeHHe1LtyTSgQYNZtcYxsgwpxWiq/1jItbXhS9PYLz4Z5
-         16kDiJD6ydiFZU6g1R8wjhYYVJT2tHdtigczzFMtzA3YFYGuJJsfSGj5r+2RKJLEZQ+H
-         Lidg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798892404; x=1799497204;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JFIYJ6qv984jGRuCIZ/KMEjOgj4I+ZfnDUqMc99aFV0=;
-        b=cob8kVavgO3278q1LLEJRhLHybgYOC766/HLkuG4pDVFr03zq1E3xP1i8LKU8P3k2+
-         lRMG9l58YRc0llHFJTk7U+yMBesNDyw30JcNqwnC1tCZ8m0pYIkigXf7SCVcmkY6KPC9
-         BVMDiy3eUfoVWKHj8D+D1ulOagJpZlG8h9UYmOShFYdmyVq5T+DoQ3n0b2sNlCGzjcPE
-         F2CxeUIzPXXXBlt0Ff1kMCIKxsNy4hBcBlAgQ56Wy5wNilBFZMzQPJoHIk9evt+XEzex
-         kG82SiJif8L0+4wmUz0XPx6pnW9C2zQ9JOmyznCRI6rVW/YkJU2eKipbOvQkbnvr2oVB
-         zANw==
-X-Forwarded-Encrypted: i=1; AL+hErGv7MRq7l8niocH2fdslLMRTcmG5XC1i2LDp165+MExH3ejGYCNcyP7iwu1oEJnRG9bvihtfDhnYACKjrU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFZr9o5or2TQpYSgjDKxl1ISYJzsjWMvK5640qj8TB0mHe30lu
-	4GxXs3J7ot7NB45dFz1pyu/ju3A5foY2/ZDony0Erw8MhydBrQeFHV3Qw85CFvbK
-X-Gm-Gg: AZFdTZfuQLriVlfMMgFPZDo9trlbC2HhMVKRsx09bSTUaDwI0WCLSb5F5tUk/QEt67N
-	6VLsqK9LcDcuUkKFQlQVUkaPqchmk0PpcynO1x2WDstNi/PZE2P9Dw78IHQTGpfo3tf9aT2eRPc
-	Yl96lZvHTH9cnm5e8VQKnxR+wOxk/0kJ0fFtJH5i3lWylwCE/w/Cj/J0Nk4RZDFGOq0j0/Jo+5n
-	8lvG7Js+70gQRRP5y7rWhcFNlkwJ+5Wu1gGgdinpKH13FcFzelo/zbJmp9OKCu1rhr9AUZEqSxh
-	C3sYgK1hUFeHKHntvsMmsirB/RgTJVQjgcvBF1M1QKmrgdja2FI0jEh+9S8GF3LUoALkCYGog16
-	I5DpoQbP/isZWrIg344Uk8yW3EuS9hcmfQLg1uWQMkl6afny3WEk6hJfXexHbUYVf7X3Ia+VQWd
-	JMn8YP+tXDQseaTm2sZRH4gpq3Xv26GqeHUbxRCYN0Ed3JsD9kBol/5uiuGbGmeYrnGL10VFr8N
-	fJgedQpWLHhIa9y0SkWof51ZvGfGxTPXQqFAQvpHMb+hT3Ki84iXKD5HhFbykogyO29OyWogJtF
-	PFnYS6vRJnivAOPqDmzfFcrkhErK7p4KE7a3dnU/Q3mq6Uj6CG8oPhd0pKdCcxQ5CfhctrxJBG7
-	lsAK0OgnxfCsOJ0Mq
-X-Received: by 2002:a05:7300:1825:b0:38d:d54:5cea with SMTP id 5a478bee46e88-38d0d545ebfmr41457198eec.29.1798892403646;
-        Sat, 02 Jan 2027 04:20:03 -0800 (PST)
-Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm77942406eec.6.2027.01.02.04.20.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 04:20:03 -0800 (PST)
-From: Utsav Balar <utsavbalar1231@gmail.com>
-To: Chuanhong Guo <gch981213@gmail.com>
-Cc: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/3] leds: add driver for SPI driven WorldSemi WS2812B RGB LEDs
-Date: Sat,  2 Jan 2027 17:49:57 +0530
-Message-ID: <20270102121949.3089a87e3773d6f3@lapis-mainline>
-In-Reply-To: <20221212045558.69602-1-gch981213@gmail.com>
-References: <20221212045558.69602-1-gch981213@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDet2A6E
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D04991F000CA;
+	Sat,  2 Jan 2027 12:20:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798892445;
+	bh=99sQAFNJ/XojfjcVdvSkFyFic2D0oIWeszx6ljaoNJ4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XDet2A6Erkxy4mEp2DT6kFjxiBGuNzZW35bY796tD83KJCJboZTILJWkoIQdSDqnq
+	 18AFZNzUt0QviiYwypYmanrG6qhsCNGDXP2zYp387U9dOzk5LA4cE8LR/6wDILC+l3
+	 T7GcZ0SNHAXVPCQ1m2WwOg4oEzh40qpdT04irGXLaZffubOThV9TiNfUgEf7nNnrdn
+	 zdGiFg2Y3/hiFiLeaU8+gvRYZFRDhcDZhWKZZ2Pt+2K59l1MyiXRDpDR0lRpTmwTt3
+	 YFA4hVghnhZyckZNWQoKa1JCZ+bAX9Ic8+jLVHHi/N9tcomTQqf8nrUMLGKJ5QZDD0
+	 z9EH3jpQin7pA==
+Date: Sat, 2 Jan 2027 14:20:41 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Linux ACPI <linux-acpi@vger.kernel.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	Brian Cardozo Unrein <cardozounreinbrian@gmail.com>
+Subject: Re: [PATCH v1] ACPI: PNP: Do not use acpi_pnp_handler unnecessarily
+Message-ID: <azjrmTuLhtWJj85b@kernel.org>
+References: <13049360.O9o76ZdvQC@rafael.j.wysocki>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,22 +57,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <13049360.O9o76ZdvQC@rafael.j.wysocki>
 
-Hi Chuanhong,
+On Thu, Dec 31, 2026 at 08:31:36PM +0100, Rafael J. Wysocki wrote:
+> From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+> 
+> Do not build acpi_pnp.c if CONFIG_PNP is unset and do not add
+> acpi_pnp_handler in acpi_pnp_init() if pnpacpi_disabled is set.
+> 
+> Link: https://lore.kernel.org/linux-acpi/CAJZ5v0ipvau+qJ-ievph_+rGDstAn5X_tbcwqU0tebFWh9L1Xw@mail.gmail.com/
+> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+> ---
+>  drivers/acpi/Makefile   |    2 +-
+>  drivers/acpi/acpi_pnp.c |    3 +++
+>  2 files changed, 4 insertions(+), 1 deletion(-)
+> 
+> --- a/drivers/acpi/Makefile
+> +++ b/drivers/acpi/Makefile
+> @@ -51,7 +51,7 @@ acpi-$(CONFIG_PCI)		+= pci_root.o pci_li
+>  obj-$(CONFIG_ACPI_MCFG)		+= pci_mcfg.o
+>  acpi-y				+= acpi_apd.o
+>  acpi-y				+= acpi_platform.o
+> -acpi-y				+= acpi_pnp.o
+> +acpi-$(CONFIG_PNP)		+= acpi_pnp.o
+>  acpi-y				+= power.o
+>  acpi-y				+= event.o
+>  acpi-y				+= evged.o
+> --- a/drivers/acpi/acpi_pnp.c
+> +++ b/drivers/acpi/acpi_pnp.c
+> @@ -359,5 +359,8 @@ EXPORT_SYMBOL_GPL(acpi_is_pnp_device);
+>  
+>  void __init acpi_pnp_init(void)
+>  {
+> +	if (pnpacpi_disabled)
+> +		return;
+> +
+>  	acpi_scan_add_handler(&acpi_pnp_handler);
+>  }
+> 
+> 
+> 
 
-are you still working on this driver?
+Thanks.
 
-I need it for the LEDs of a PamirAI Lapis One (RK3576). I have reworked
-your v4 along the review comments: the colour order comes from the
-compatible, as you and Krzysztof agreed, the color-index property and the
-remove function are gone, and a data bit is sent as four SPI bits, so that
-the timing fits the current WS2812B datasheet.
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-If you don't plan a v5 yourself, I would like to post mine. Your vendor
-prefix patch stays yours, and the driver keeps your copyright line. If you
-would rather continue, I can send you my changes and test on my board.
-
-Thanks,
-Utsav
+Br, Jarkko
