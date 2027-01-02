@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798879651;
-	b=cw7G7UYUFtworlA5rPhAh7zJ5KiV9nTwaOw/HmOOuCk1NypJiJkgfWG4pUNX+ASEvfX5
-	 5VipdtHyPnoS6248uv/FpAyOvJuHJ+R9fE/B/yp3Cj13GgjhGQ7tABcBFXZLHd5zycE3K
-	 1ykiUfJhboVxEL3aWBodis4M4yTPPmEk6KwdX7ICx9T0KN/ZbBLfkmrSxiGtOrZnXCHH0
-	 qh6HxGAKii2qVQagwam8XlM8g/oVEXy2JG8K77YXFCrPH2NmnJ+Adb0G70JJisTD5vs1j
-	 0ZCZcunUWlbGZt2H3rYHt7gnon9XdQfeXNzUuHv/WRLF4KU5UX6PpBtC78ONy/hqYrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798879651;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E3x8fipzqon9ZiyBoUeI1aEVYOlF9A/jXDNsR47reuY=;
-	b=DHreOiy+St4PPgqJaLhXLLSS71y8E2SYtfUnFhByDjSCH6HAUDX0BdFL37fA4nZr2EoB
-	 HWbxw5rgNGnoOVTTPs8v3HHB2kDftShk60PvJN9TARVV1jx/zDiep86x05UsnkcS4IF96
-	 Z62ccGtXO6Ikh3xN17TkqUwINSudRDiWtZomiMB/aynUmO5lZUJAJzClixb8/eaCPwe+L
-	 GwTrqymaPDBcHdPyKjWTnNn5SFlDfHWSO425Ll6dA66AYtpQHchfABrtqLeqBUVsgQTk5
-	 rjqwOQ1W+Xk4YzmnWo8uIu1kbsA/dUnMk8Kuib1GX/C/Vz7yTMBe9TB4bpOpWqnTg3g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFi5h6YN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798879897;
+	b=bhUZkb0c13st9lfMhjUzZHWW7eu0Ojautq6PR1YzidUa3Adlg8vWCbfYuNH/PjbR/WGW
+	 bdHbfGTclv23vc/M1i2ftKO7NcRgMFDbPBl17pwU9APQUjENLnC6x/pp3RRQEfNyNwTe7
+	 osWosflMYthc2tbXGDI1V341xKEgLkkrZa0YHY7AmeYAFC5Q5Lds3PewjMwMg+usWSfEG
+	 btCXAVl3wwfQhmcL/WfDH9ICvKpGIaIw0CbIC4p6LYgymQsMXPYmerYMmV1/Kkendic8C
+	 hGeJHQVGahiP6ps9z25eA4AeTq19ENYOMteUxZ1cPGfHLJV14GAjs8Bm1KOHNc0I46A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798879897;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pHj3ni+GwX61Ao+cRWTkB9umaRQzs/Um2/uoAMHNGRY=;
+	b=1yZT5niKbX6l36+LU6pWjAEm3pIE3Yq8kkPe4YSG3Rnr7MajSLOHmNTfmV/Q69gFiTrt
+	 NaYKPoZzN9MDW+JLag2BlDGc13Vu4UWxQnYOvsIQoz9pwsU+uL7OBXREW124aSJpJfYrB
+	 GUNTpCFDzXIAwAP+w5qGVr4cmETWUU6M1uTbBI2Jh5gCve7OEHINHNjpyystPiRDmuUSH
+	 6JWZKkAHfyRQ+G4YYEMX0YdCxfYYYnYiyFGc9hG0wbJYO/3YRZ0FnnvBr+ReBc25jgp5D
+	 XICUodcHAXDZlSrnytL8UN0fUFVsGdk/Mo/5COxSIxj2SsKAtkZCUtyaiEL2yZqvdGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAM3Ut6x;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01738606A690;
-	Sat,  2 Jan 2027 08:47:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B983606A687;
+	Sat,  2 Jan 2027 08:51:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFi5h6YN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798879650;
-	b=s/bYVZt6EJvdU8o8cvxEB3ARG5LyVqkJC4WrbKEiLb6xg11VyBvuWpdTgw9VfFddVFVr
-	 5MeJHz+RvjHnMpj3oq8uZ57aNXwl5WmmW65pL8ij149a9F23XYSzVcjaU/GWVXidLcnMF
-	 kcuy/CMOt0FVxWW7gF7dZaOAfCCW4zqGXd4y3TUIl4VMQy+e6h37mOZY/q6NobnoHxt7g
-	 i7ShwqWuluIws1F7NuGyhax0gHc8930E86JZvQHWILMOOV6bM2w5EFabZZE3gY/xIJGzy
-	 Yve84p4QNxpkJAVGJblaA2qi99XOk88tCmeOnSBPHLPnurv59nuhirSNo7BhLHMdo5g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798879650;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E3x8fipzqon9ZiyBoUeI1aEVYOlF9A/jXDNsR47reuY=;
-	b=RD+IuS76r5IVgmvc9Q06HVPu1It1QJEIfoDruP5ricbJVjAqEwBEQdRxZzodO/mZEfxe
-	 eCTqzCbraGFDN1ppga+h3GL36PnuqeWFpsNefsmvrSJ6XMrKgQq2oNUbAu6UsRIYLjHCl
-	 ZqKCWqFjxlQ9PeAblmGXNWR0SzT8LpothY7iV6C1P0YSont9kp3ouPDdg6L9V8hs3e+Jv
-	 wIYEvjCkrfkTU+VH6Li2yRqO0lPhvdnoPJm3uHJWG6SofCAO36+Z9VQy1ydYYv2XRnr2A
-	 KN60OH5ssKUMn1JFu9o3YVPoJia8Veq+ShNTLNLvWqwkbnO7iuSeqtQtjt5bF1s8v4Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3DC4C1F000D8;
-	Sat,  2 Jan 2027 08:47:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAM3Ut6x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 720C61F000CA;
+	Sat,  2 Jan 2027 08:51:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798879650;
-	bh=E3x8fipzqon9ZiyBoUeI1aEVYOlF9A/jXDNsR47reuY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lFi5h6YNLOlIgMbgPwQL1xRQHaIy7shM2CLsyy/EXX9nG7N2Ef/GENz/5HfRHQ47l
-	 knT/4i351+yw41clVkjxvpvn/BB31X6IY1/LCJ7oAsP1OUoAUlk4Wn2EJPXhAFDa4L
-	 /dUduBCEzCpFPXm/aNSimMdjh8siYyq6Tt+A4EkXMAmJz1JW+XuJDzQfhuTqFqc8/7
-	 w3LCiSzyJZA5/Lj8A8A/24DvQ8HvkdKDTTnIjk5y9TjZjBm7KdwEFTRwrUgIw+PpbH
-	 jGTN5CQWPCo0jnPZlh+JdIdCQw/hmFDLtUF0m6c3YpP9fnNo9ul6cCYZmJyo4RrOKH
-	 hjAOTeowY+zrg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C2029594FA;
-	Sat,  2 Jan 2027 08:47:29 +0000 (UTC)
-From: Emir Faruk Topal via B4 Relay <devnull+topalemirfaruk1.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 11:47:30 +0300
-Subject: [PATCH RESEND 2/2] insert-sys-cert: match System.map symbol names
- exactly
+	s=k20260515; t=1798879896;
+	bh=pHj3ni+GwX61Ao+cRWTkB9umaRQzs/Um2/uoAMHNGRY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LAM3Ut6x01cebCKRQpbzpXoValSRltr2F2YFJViHiuazN6IM9F7oWZsWP43/j5Llt
+	 jcLXdGtKhXe+ppou0H8Hor6cZPGUF3g830eRrXAwE1eaFAFDjVrAohg05NXyNq7E/R
+	 Ws14FBw/iLT+u8s0LqEMGd8+Kzy0upLd1/Q7WWXpR/C5mZcY/UtfNTZDJB64O26hFv
+	 LktV7P66BogUT7SLBW5vFGsGlEH/c1COXxzbXfzC2CxxfPDckixpcSNzQJG1c7sAxn
+	 3hkX5C0bqh12YEQwtOnxlZwX+68XHzP1pBZALmlb24/Qns71I5SbfMVs22dwVxfUbu
+	 CEl4rXuxRwGAA==
+Date: Sat, 2 Jan 2027 09:51:32 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, lumag@kernel.org, Rob Clark <robin.clark@oss.qualcomm.com>, 
+	freedreno@lists.freedesktop.org, konradybcio@kernel.org, linux-arm-msm@vger.kernel.org, 
+	Simona Vetter <simona@ffwll.ch>, Bjorn Andersson <andersson@kernel.org>, abelvesa@kernel.org, 
+	Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>, 
+	dri-devel@lists.freedesktop.org, Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH v9 1/3] dt-bindings: display: msm: mdss-common: describe
+ additional block resets
+Message-ID: <20270102-fanatic-faithful-nuthatch-2f74b1@quoll>
+References: <20261226032022.2058653-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261226032022.2058653-2-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,68 +62,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-insert-sys-cert-fixes-v1-2-3b2a340ace84@gmail.com>
-References: <20270102-insert-sys-cert-fixes-v1-0-3b2a340ace84@gmail.com>
-In-Reply-To: <20270102-insert-sys-cert-fixes-v1-0-3b2a340ace84@gmail.com>
-To: jarkko@kernel.org, zohar@linux.ibm.com, dhowells@redhat.com
-Cc: linux-kernel@vger.kernel.org, keyrings@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798879648; l=1458;
- i=topalemirfaruk1@gmail.com; s=20270102; h=from:subject:message-id;
- bh=hraQredv7nNRPUWm61rr7eoTt4oyCfZztPipedPg884=;
- b=42C2tXkSWmCjUDyE+WWyPteHE1NRbuZus6fP1+7zuSAzrPYEL1nPDpB6fmvAG1OAx4TrRonuT
- R/DSVEs9uJtCGBIfO3aNm/rPKUP4PDeRMp3SaJKykz4ALSKfYlTx8QG
-X-Developer-Key: i=topalemirfaruk1@gmail.com; a=ed25519;
- pk=sJyGqxY2+7IhwfepHMbk+wkQRiIqWUk3jbsPfB4XWlc=
-X-Endpoint-Received: by B4 Relay for topalemirfaruk1@gmail.com/20270102
- with auth_id=2091
-X-Original-From: Emir Faruk Topal <topalemirfaruk1@gmail.com>
-Reply-To: topalemirfaruk1@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261226032022.2058653-2-xiaqinghuan@mail.ustc.edu.cn>
 
-From: Emir Faruk Topal <topalemirfaruk1@gmail.com>
 
-When the ELF symbol table is missing, get_symbol_from_map() finds a
-symbol by searching each System.map line with strstr().  strstr()
-matches a substring, so the name "system_extra_cert" also matches the
-line for "system_extra_cert_used".
+On Sat, 26 Dec 2026 11:20:20 +0800, Qianhui Xu wrote:
+> Some SoCs provide more than one reset for the MDSS hardware block.  On
+> SM8750 the display clock controller exposes a second one,
+> DISP_CC_MDSS_CORE_INT2_BCR, for a second MDSS core domain that dispcc
+> models with its own GDSC (mdss_int2_gdsc) and its own clock family
+> (disp_cc_mdss_mdp1_clk, disp_cc_mdss_ahb1_clk, ...).  Other dispcc
+> drivers also define a second MDSS core reset, but their device trees do
+> not describe it yet and converting them is out of scope for this
+> series; only SM8750 needs it here.
+> 
+> Describe the property as one or two resets in the shared mdss-common
+> schema, then state the count in each platform schema: the other 29
+> consumers set maxItems: 1 and SM8750 sets minItems: 2.  The shared
+> two-entry items list is also the upper bound, so a node listing three
+> resets is rejected while each single-reset platform is limited to one.
+> 
+> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+> ---
+>  .../devicetree/bindings/display/msm/mdss-common.yaml        | 4 +++-
+>  .../devicetree/bindings/display/msm/qcom,eliza-mdss.yaml    | 3 +++
+>  .../devicetree/bindings/display/msm/qcom,glymur-mdss.yaml   | 3 +++
+> [...]
 
-If "system_extra_cert_used" appears first, the certificate symbol is
-resolved to that other symbol.  The reserved size is then computed as
-zero, and insertion fails with "Certificate is larger than the reserved
-area!" even though the certificate fits.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Compare the symbol name at the end of the line instead.  Terminate the
-line at the newline, take the text after the last space, and require an
-exact match.
+Best regards,
+Krzysztof
 
-Fixes: c4c361059585 ("KEYS: Reserve an extra certificate symbol for inserting without recompiling")
-Signed-off-by: Emir Faruk Topal <topalemirfaruk1@gmail.com>
----
- scripts/insert-sys-cert.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/scripts/insert-sys-cert.c b/scripts/insert-sys-cert.c
-index 46c8b9b8d8..ebc4ca8f9c 100644
---- a/scripts/insert-sys-cert.c
-+++ b/scripts/insert-sys-cert.c
-@@ -109,9 +109,11 @@ static void get_symbol_from_map(Elf_Ehdr *hdr, FILE *f, char *name,
- 			err("Missing line ending.\n");
- 			return;
- 		}
--		n = strstr(l, name);
--		if (n)
-+		*p = '\0';
-+		n = strrchr(l, ' ');
-+		if (n && strcmp(n + 1, name) == 0)
- 			break;
-+		n = NULL;
- 	}
- 	if (!n) {
- 		err("Unable to find symbol: %s\n", name);
-
--- 
-2.47.3
 
 
