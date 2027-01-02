@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798853727;
-	b=sqf1sOwNlgXL1RU/Jyi3Gcx/aLqf/gi8xSNSvBEOdGV2HH5Pou5U/KCPoqasoXBHIQ+J
-	 G2EoysQfrlySiDwAlXCEDcD1ehBrUYvZnkEEvsI7m34W79jzo9i9lRu3MoSBQzFHUShiO
-	 Cn/V2zwe1bViGVa9sGfhdkdZLQ/jfJNtK5a1rLfPs6/giz2KGcEUAjKUfwEfVnAXcfz0S
-	 P0E4bOhZbfIsHBEXNKZCIxQTTjbTuWCglAIP6Jmk+khv02SDIPrLOjEx+KjsKoZ75UeVB
-	 jcLlxQFQ4E9RBXNF+7zVZhrwde0/DV/+MoazNhNTX38BXeoKofllkYJ3kQ/ks348xUg==
+	t=1798854901;
+	b=VF3dn3VOiY/ft9AQpAJKZTVynFzvgLokQWmdibPuk0iRLrOp3bE2w58HhmQSFt6TU1+L
+	 U9vriwAnAnO1vaFiIDweNC+bAwOaOqaJwOZ1lPcRr8qioNo4yPNiqWfGKgN5znR3PxEWz
+	 GIJBOB0o8Sbu2URh9XOXDTj+YOcecY1IiZYgJiZwbEwjAxM5v/XFqWYkCDNdjPhNBNicg
+	 1HR8vWuTM+11R9TO10zvOc4TjKTIu3w9kICu9R04Ed00j01moiKTCAYGG+kr2T6Xc8TwS
+	 bA1MyG6HVyi0p8dFA3Sr/NyEv+7H9tEgldnI25tEjj2Rc37W1DDJBnTpRyqtQvtIRSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798853727;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=evZ2/j79h8rtm2dufaK+42xV0zNp0sDbe5rb7fGW8oY=;
-	b=IRijmfL31wEnaslw3Y86V9BvZNXtMF2/Vg2rjyJ/Z53FDGBh50nV1hkpIoP+KhTXHHwx
-	 2zpzPspqTb/uZYuYDRfxicsFxzZjOck3qvzlhntZOeenTepU9UYVTVY//lKDslXdygI3k
-	 Lx6OD6AQaliy7999o/3j0n0aV3ckTfV7D5VksFepUQPtBsLojpCe59iuLjw3q1yymQAHf
-	 yOxaUb+5FaXgzWhHiySuEog69AoZgjhTZaAOSlncbm9dgqikMnxJq/m0kmg27jXpZHe/c
-	 mDcZsq1Yhj6Qh53qWZzJOTVvrnaQ57+4etB9YgOXDUUiLahpt+0YcUKM+55m7M3hsqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798854901;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ExR/S6p838tbjByMTbVfpkzXzr8g3g1XcgGua5gdJ8g=;
+	b=EPhTzNW+g+CWW9MMoVgLDGBqUoQ7obSwStYDU1F/1UBZUij19gEb9TyrkVt2/V6GIXPJ
+	 ngQ4wraQrOiAJ10bqTHfsLPTq+DIdoNJHDiNxQBi+LU5kj0iPbmCVODUp58bJpLClov3Y
+	 nMTbwH7y/qcmpBRQRXtpZMMCaSTAzatm7jkmObMzVnA4kUfFkS29aYN035b0xV7+IGcby
+	 nCmH3tkcS/dmMRgCR805kIbCwwzaSKF3EP2YHn7YK8q1RLpHIo4xSjPZS6mJ08LwQaRBm
+	 EXSbYRfoW83dUWaCSHU9CCxNst/pu6f4aZil7kAw1bIj7C0PhZU4OtxVjOqgYfwbyEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2nRE0oQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Er3UofRj;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB936606A692;
-	Sat,  2 Jan 2027 01:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF3F606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 01:55:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AF3F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2nRE0oQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 020AB1F000D0;
-	Sat,  2 Jan 2027 01:35:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798853727;
-	bh=evZ2/j79h8rtm2dufaK+42xV0zNp0sDbe5rb7fGW8oY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=N2nRE0oQ2roAd/Pe3UxUvDWQrv9HeI1wAK5uGTyGoMpX8hdd7HyGyzPyk03r7LbYt
-	 L/duRYYm+K1VKdxPxmAGni1d/a1vm6U6ksGc3ZINI254CYwGV9wJht0QPvGBsdkaXU
-	 wOBHHJ416Pq3JOImri7e8FZPDbCB7rlMSvrtne0zepVjFBuFgY7l7VZgFSsISV4xN1
-	 S5yIPsvgoQIbqrpsLBx6Vm+GlW5bi+WATr3oumReylCsiyVtQT732OvYV/D6yaEPh+
-	 7vc2qRG7isMWzxBiFdI3EGmlGrWVauKh96y+KZMdQipjePR/xKXb8psngeyTvhg8Gb
-	 ptlaN6bF+bmEQ==
-Subject: Re: [PATCH net v3 2/2] net: fix self-deadlock syncing features to a
- device being registered
-From: netdev-bot+sashiko@kernel.org
-To: eva.kurchatova@virtuozzo.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- sridhar.samudrala@intel.com, sd@queasysnail.net, cratiu@nvidia.com,
- sdf@fomichev.me, faicker.mo@gmail.com, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org
-Date: Sat, 02 Jan 2027 01:35:26 +0000
-Message-ID: <179885372660.2435140.12745169902241421337@kernel.org>
-In-Reply-To: <20261229011252.4163902-3-eva.kurchatova@virtuozzo.com>
-References: <20261229011252.4163902-3-eva.kurchatova@virtuozzo.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Er3UofRj
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso36418235e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 17:55:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1798854899; x=1799459699; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ExR/S6p838tbjByMTbVfpkzXzr8g3g1XcgGua5gdJ8g=;
+        b=Er3UofRj9HL56a1Yj8kamKz5+arv3Ssm7lERdkbloV6c4pC6T2KziOy2QpIMVJvBiu
+         ameJHeF/ehEoN3u3DA/hUB0vMfcIjJUXgZR88z/QN+QH0C9IScsIGFq3ef0DQfuaRvh4
+         zZgE32M9D0NGZYxF+XXVhvzC8062IWcyEr3ex5XfX9hvsMXQlZhMVLwIu3q3xjdBYD0I
+         pcVvkHzSm3BrhD30HLCVfJBhNPkGUlqvNLvebZ7HSb+oL3jCBjSwnOfF4L0r0ggo4H/S
+         vr/C8TEGUO4gU4o1mW7SRuFfaMOx4gdydRCcj39XRt0eXlGoc2R+4WJNjBp6Fs0b3qZF
+         HLWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798854899; x=1799459699;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ExR/S6p838tbjByMTbVfpkzXzr8g3g1XcgGua5gdJ8g=;
+        b=BmF7tfFj2ZklfXoOeFFRo8pftx/+1V+0NxDzaXQ3n99O/8gg1PdHea7SHTbjvwtsaU
+         GkDPtuPVRduaXZ+Ud+cM7j67+s1BKYUrRQtobRY90GbqIxHRpXSWywW6A0l8JULzWXZG
+         9kFZRNbHrNz5HpR1ucCjsYcEbBtYP+0aeq1dg8cr1KP363jzT4D2X+Y+dMZUUpxnxe6k
+         LkUoKs1ijmT+GWLONJZfTlB4zudFHdAA8NFtAGi50GQGifyD9UUL4BNEl9ywkv2hyvcN
+         /oO6u1lflwUDHuzSmXF4e2J5fdEoWiabw+4sIs11PLenhiEduKghDUSXIPrSv6LMo4tu
+         qZTQ==
+X-Forwarded-Encrypted: i=1; AL+hErHK+9XG4hXreReYzF46WGgo7n9JWw2i4f71rXgYGqeS8eDcveykYsCXek3nNy+c0pETMEzCdANdcAaK3Rk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXkZ5SpYPsyYoOaVhQzY7Ig0T6EOEBVzTGuRfEADKg2vyXH/ue
+	S4TYCmjyfOCPR6wTWa+GhF/oPYjj5oV2UzXg/Iliqw15hZCzRXvM4e5BiaZ5MZ8fNCo=
+X-Gm-Gg: AZFdTZeyuhJmDs+r2jmJ7jGToQOpeHYO5i6hagqL82UyNqgdzc06qkFRzlKdo44TuAD
+	Kuac/DSfvl6zqacmTMojUV1zwbI33yMlivf9rdKboYrIb7Bta/yBnhIiYTojn9zf6u538fl2eEc
+	GzyMNeTRU3gssMTqHXGB9zZkxle7coa8xW3BSPNPLFGefKiL0mPLAHv39mZ9LoiaPqU+kOfydLy
+	QxmSUvfEcVozStfPmddZ/kTOdW9mle7B+hYZlcUzYEAtyCpE5BNwpHUFJeuJJBKei9bQ1gO8q4c
+	sEyp1Z1ddTrLsOGn7X1+OgqIr35YapPO07QVL559TazSEVFcColxEDfXjl2+w4sf+ybAA7h6URj
+	9rXEAvdXEopSeWKhFg5MyhD6yXLQqN6dUOZrIsX/kIJJMTmxiQoyiMCWUtVhHjqn85ndbdBubCF
+	NeGuUTe34eG2VUgIpPri7K8ypK8I3+wxiv+fSl8BkLpDzsuM8Z5XNgBD1Rjhg4+oDYnjfKmpkpj
+	QwhWM0ezm11nTtIwmC35XWpZ8gAz3PaZchTtvkWoC3NlkOxJzeKzekYm+vuCKBgkIpExJkoe3y0
+	EcbLxZ65u5IJLuo3+73pkg/55QAar1sIZxq+32T6Up28MNOlmQpkHeFIl9nco1Pq76tgfcEprKT
+	xc/9zPw==
+X-Received: by 2002:a05:600d:82d1:b0:4bd:bcf1:8f7f with SMTP id 5b1f17b1804b1-4bdcf8d60cbmr542872365e9.19.1798854898951;
+        Fri, 01 Jan 2027 17:54:58 -0800 (PST)
+Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm62153934f8f.45.2027.01.01.17.54.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 01 Jan 2027 17:54:58 -0800 (PST)
+Message-ID: <047a0672-cb1e-4a96-80be-e04f2450ccc5@clyso.com>
+Date: Sat, 2 Jan 2027 02:54:52 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,216 +93,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/6] libceph: support CRUSH MSR rules
+To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Alejandro Pacheco <ale@alepacheco.dev>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20270101-libceph-crush-msr-v1-0-6ac953081b7b@uk.ibm.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20270101-libceph-crush-msr-v1-0-6ac953081b7b@uk.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Fri, Jan 01, 2027 at 11:40:24 PM +0000, Alex Ainscow wrote:
+ >  - Against main, the mappings differed after the tunables change,
+ >    because of a Ceph bug, not in this series: main's monitors send
+ >    libceph re-encoded maps, as libceph lacks SERVER_VAMPIRE
+[...]
+ >    Squid,
+ >    Tentacle and Umbrella send libceph the maps as they are.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1 (1)
+Hi Alex,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The mapper works well here, but this part is not limited to main.  On an
+unmodified Tentacle cluster (20.2.5) a client that connects after the
+tunables change gets a full map, and that has no MSR tunables either, as
+your tracker 84096 says.  Only a client that was already connected gets
+them, from the incremental.
 
-New issues:
-- [Medium] The fix leaves one NETDEV_REGISTER delivery site unconverted.
-- [Low] The comments describing the notify-lock list in net/core/dev.c
-  are broader than what the code maintains.
+With this whole series, msr_descents 1, one OSD out, and an EC 4+2 pool
+on an msr_indep rule created after the change (so no pg_temp), 256 objects
+written through krbd with osd_request_timeout=10:
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but a self-
-  deadlock on the same instance lock remains in hv_netvsc.
-- [Low] This problem wasn't introduced by this patch, but
-  net_failover_compute_features() in drivers/net/net_failover.c reads…
+                                     decoded     failed writes
+   connected before the change       1 / 100          0
+   connected after the change      100 / 100         13
 
---
+The 13 objects are all in the 3 PGs (of 64) whose acting primary differs
+between the full map and the cluster.
 
-net: fix self-deadlock syncing features to a device being registered
+libceph can't fix that, but could you correct the cover letter, and the
+changelogs of 2/6 and 5/6, which say that a client with CRUSH_MSR gets
+the tunables?
 
-This commit fixes a hang when an ops locked net_failover primary with LRO is
-registered while the failover device has LRO off. register_netdevice(),
-__dev_change_net_namespace() and failover_existing_slave_register() now put
-the device on the list of devices locked by the notifying context, so
-netdev_sync_lower_features() does not take its instance lock again.
+I have comments on 3/6 and 5/6 too.
 
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index 541aa28b1de78..f602a53d7122e 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -1653,12 +1653,14 @@ void netdev_notify_lock_push(struct netdev_notify_lock *nl,
->  	nl->outer = netdev_notify_locks;
->  	netdev_notify_locks = nl;
->  }
-> +EXPORT_SYMBOL_NS_GPL(netdev_notify_lock_push, "NETDEV_INTERNAL");
+What I tested, on a KASAN and lockdep kernel, 16 OSDs in 4 racks:
 
-[Severity: Low]
-This isn't a runtime bug today, but could the comment on netdev_notify_locks
-in net/core/dev.c be made more precise now that the list has more users?
+- Your mapper against Ceph main's in userspace: about 710,000 mappings on
+   random straw2 maps, with weight sets, with out and partly weighted
+   devices, and with several EMIT blocks: no difference, apart from the
+   43,000 where Ceph's asserts on an empty bucket.
+- 6 million mappings of malformed rules and maps under ASAN and UBSAN: no
+   report.
+- Every PG of 3 EC and 2 replicated pools on MSR rules against osdmaptool
+   in 11 states of a Tentacle cluster (OSDs and a rack out, OSDs down,
+   reweights, primary affinity, a compat weight set): no difference.
+- fio with verify on three krbd images on MSR pools while OSDs and a rack
+   went out and in and OSDs were marked down: no error and no report.
+- Ceph main: set-require-min-compat-client goes up to umbrella with the
+   client connected.
+- A kernel without the series is refused once the map has MSR rules.
 
-    /* Devices locked by the context delivering their notifications, under RTNL */
-    static struct netdev_notify_lock *netdev_notify_locks;
-
-After this patch only NETDEV_FEAT_CHANGE and some NETDEV_REGISTER deliveries
-push the device.
-
-Documentation/networking/netdevices.rst also lists NETDEV_CHANGE,
-NETDEV_CHANGENAME, NETDEV_UP, NETDEV_DOWN and NETDEV_GOING_DOWN as running
-under the instance lock for ops locked devices, and none of those sites push.
-For example, netif_open() does this with no push:
-
-    call_netdevice_notifiers(NETDEV_UP, dev);
-
-In the other direction, failover_existing_slave_register() now pushes a
-device while calling failover_slave_register() directly, without delivering a
-notification.
-
-No current upper was found that recomputes its features from one of the
-uncovered events, but one that did would deadlock in
-netdev_sync_lower_features() despite what the comment says.
-
-Should the comment name the covered events and the direct failover case, or
-should the remaining locked notifier sites maintain the list as well?
-
-[ ... ]
-
-> @@ -11947,7 +11950,9 @@ int register_netdevice(struct net_device *dev)
->  
->  	/* Notify protocols, that a new device appeared. */
->  	netdev_lock_ops(dev);
-> +	netdev_notify_lock_push(&nl, dev);
->  	ret = call_netdevice_notifiers(NETDEV_REGISTER, dev);
-
-[Severity: Medium]
-Does the NETDEV_REGISTER replay in call_netdevice_register_net_notifiers()
-need the same push/pop? That loop, used by register_netdevice_notifier(),
-still only takes the instance lock:
-
-net/core/dev.c:call_netdevice_register_net_notifiers() {
-    ...
-	for_each_netdev(net, dev) {
-		netdev_lock_ops(dev);
-		err = call_netdevice_register_notifiers(nb, dev);
-		netdev_unlock_ops(dev);
-    ...
-}
-
-failover_init() registers failover_notifier through this replay. If the
-replay is what first links an ops locked primary with LRO on to a failover
-device with LRO off, can this chain still hang?
-
-    failover_event()
-      failover_slave_register()
-        net_failover_slave_register()
-          net_failover_compute_features()
-            netdev_change_features(failover_dev)
-              netdev_sync_lower_features(failover_dev, primary)
-                netdev_lock_ops(primary)
-
-netdev_notify_locked(primary) returns false there, so the task would wait on
-a mutex it already holds, with rtnl and pernet_ops_rwsem held.
-
-The window looks narrow, and this path was not reproduced. It needs:
-
-  - virtio_net, failover and the VF driver all built in
-  - the primary registered after failover_existing_slave_register() scanned
-    the namespace, but before failover_init() runs
-  - the LRO states already differing at that point, which is not the default
-
-Would wrapping call_netdevice_register_notifiers() in the replay loop with
-netdev_notify_lock_push()/netdev_notify_lock_pop() close this gap?
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-hv_netvsc still self-deadlock on the same instance lock from this
-notification?
-
-netvsc_netdev_event() handles NETDEV_REGISTER by calling
-netvsc_register_vf(). If the matching synthetic NIC is in a different network
-namespace, the VF is moved synchronously:
-
-drivers/net/hyperv/netvsc_drv.c:netvsc_register_vf() {
-    ...
-	if (!net_eq(dev_net(ndev), dev_net(vf_netdev))) {
-		ret = dev_change_net_namespace(vf_netdev,
-					       dev_net(ndev), "eth%d");
-    ...
-}
-
-For an ops locked VF, that gives:
-
-    register_netdevice(vf)
-      netdev_lock_ops(vf)
-      call_netdevice_notifiers(NETDEV_REGISTER, vf)
-        netvsc_netdev_event()
-          netvsc_register_vf()
-            dev_change_net_namespace(vf)
-              __dev_change_net_namespace(vf)
-                netdev_lock_ops(vf)
-
-The second netdev_lock_ops() is unconditional, so the task would block
-forever with rtnl held. This could happen when the synthetic NIC has been
-moved out of init_net and its VF is then hot-added again.
-
-The notify-lock list is only consulted in netdev_sync_lower_features(), so it
-does not help here. Skipping the lock based on the list would not be enough
-either, because the namespace move drops and retakes the lock and has to send
-NETDEV_UNREGISTER without it.
-
-Could the VF move be deferred to a work item, as netvsc already does with
-vfns_work when the synthetic NIC itself is registered?
-
-> +	netdev_notify_lock_pop(&nl);
->  	netdev_unlock_ops(dev);
->  	ret = notifier_to_errno(ret);
->  	if (ret) {
-
-[ ... ]
-
-> diff --git a/net/core/failover.c b/net/core/failover.c
-> index 4c3894a02cb71..6410247bed763 100644
-> --- a/net/core/failover.c
-> +++ b/net/core/failover.c
-
-[ ... ]
-
-> @@ -224,7 +227,9 @@ failover_existing_slave_register(struct net_device *failover_dev)
->  			continue;
->  		if (ether_addr_equal(failover_dev->perm_addr, dev->perm_addr)) {
->  			netdev_lock_ops(dev);
-> +			netdev_notify_lock_push(&nl, dev);
->  			failover_slave_register(dev);
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but should
-net_failover_compute_features() in drivers/net/net_failover.c use
-rtnl_dereference() for the slave pointers?
-
-It is reached from here through failover_slave_register() and
-net_failover_slave_register() with rtnl held, but with no rcu_read_lock() on
-the path:
-
-drivers/net/net_failover.c:net_failover_compute_features() {
-    ...
-	primary_dev = rcu_dereference(nfo_info->primary_dev);
-    ...
-	standby_dev = rcu_dereference(nfo_info->standby_dev);
-    ...
-}
-
-rcu_dereference() only accepts rcu_read_lock_held(), so a kernel with
-CONFIG_PROVE_RCU can report "suspicious rcu_dereference_check() usage" when a
-slave is registered or unregistered.
-
-The pointers are serialized by rtnl, so this is only an annotation problem.
-The surrounding functions already use rtnl_dereference() for them.
-
-> +			netdev_notify_lock_pop(&nl);
->  			netdev_unlock_ops(dev);
->  		}
->  	}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229011252.4163902-1-eva.kurchatova%40virtuozzo.com
+Thanks,
+Xiubo
