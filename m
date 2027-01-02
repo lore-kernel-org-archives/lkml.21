@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798864772;
-	b=k0onEB35t3hfT+dCzqcadWimCS/kcyjthCUuggY6f78aUsALcQDLMQylVVR28SDGDC/G
-	 UoRaH2ngCP1cRxEC+1RS0ji1xY2rpznzbPfr1FB3Xxk1/67CcpozFiIxWXCCVwShO6dnw
-	 zP8XOUi9RkFDDtTAkjswvKuK5Mro0Hhoc0wzpyaee4nYzpIbaT1pkgyPvIR48ZhckG7dw
-	 GOZPaYbo00pTyC2Ocwcjq3l8IPWmspofQEu+Cvukw23MEPyHOMmO/l4Pjk7oW/0DvxQkR
-	 kDN/9gCw7DWWe6KduGWNpRb+jeQvCgw8zhm/2Op7g7zz40T3UVUwx8I6dyQB93MNXrA==
+	t=1798864778;
+	b=ZQyyoXaoI/Rn6/qL/8eocRaDsGCM+Pno33tjrGi84NrUu27dSwkSHL9clsgbf/EWCfPG
+	 EbdGdkhqdOtaeMFCawdN9IkhVsptet4IGtvOMFfO0ZOV4/EgGl8O6FDTVE2mf7jNR7AHz
+	 16lv+5KMiPVpdSO6UsIB2QhrMaFzt2mnODhAcerzc75fykwCaY9fNtQ7E+ZJEYRPN7BZM
+	 HdG7jUTaqHJhDpOuqlK6UEWSlkFkm51tO/ax8kEZT7c7KNXnH9BKZYrCfFm4v0iD1H+YE
+	 UfhuIjTeO+LEWu0An8y12wWsm9KM2XnVIBW8rqsB/mzGLKG/Z+/FikZ1Foat8/LYmYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798864772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798864778;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LzwWjNGgr3etq85PVh7US7ZBJZKYDlymJcz4KSY2Bho=;
-	b=yFLNTAujyu+tzjzHwxv3X4qrSlcmBu/Zku8zpcniifqbZSMzebCR9pfh5cydklZm+883
-	 wOf5iPkJvBaniUEuJrjRcuYxmuDerAZKeDBPVunL+t8rWHp0PAwkGm47/JzAKgjO+8uRN
-	 kE9d8habIgrcrUyeTOZRh+MDYcZeXBINk0pEy2YtuMh6biCm8Tr2TLS5J7w3WFVyrGXFa
-	 Y9QVWdZUBInq5cEVzU0XeRZZZmcOu6DCFSLYm1KwVe0KHD6cLrLKhm+HPJh+nM67EBIZP
-	 +Bp1cUGHulIZDgamtCOFrm+rPf4stY6+/CTCMz3g7xcoxkk9jpaQO/38MLqSkFnteRw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BQvInx4DLn87mV2xM1w7HvI0Kv5u/x5dQf5BYaQalhk=;
+	b=HmSWk6G92tHx61+Z/dmTMhFkMjDTubHbbNHUjurcMqsp8AD+Jgdp400gxDsIk2jg5FXB
+	 Sw3Xw0JVz7NgZXF7QtpU7k20J4x7FCV/LjNOaEk03O7kry3AFXs5HrnnGsmFZI+uXCpCa
+	 DZcuah9hv0hgnCDOHtHBheHk7zdFOfu3gFt2ggIeryNzlnN9ivj7X10WTvVK29lPszhr6
+	 ei95DJv57XntK0srUxFnAHKgchjy549dc3vO+zu56/1BUBoVa/tF9JW7RAgl3672SYU4O
+	 /etJIuIBkDXXPxtdgQ2+HuC2est1ydLYHjOjLxgcHt7KRwSuG9xCFVsSLUUqSVzUNUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0UiR+XdQ;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Q+/eyr34";
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F290D606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 04:39:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F290D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 030FB606A685
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 04:39:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 030FB606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0UiR+XdQ
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso516544eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 20:39:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+/eyr34
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3282db206d3so181319eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 20:39:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798864771; x=1799469571; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LzwWjNGgr3etq85PVh7US7ZBJZKYDlymJcz4KSY2Bho=;
-        b=0UiR+XdQ1uI9CxUGOLczF+8lU0EwVLa+FhmRxCb6d8LcsCmVFYtBSZdMbl0L6MxZnU
-         CyPM3PhHxpZIZHNaVHSCDiKhU4N7C16/FA5XjV+ND+St3g8/Cf0JKb93NXINzk4YnkV5
-         EKp6SHOC/oc7ZBEr4qzRC5GykBSclLpe1F91S2yOClAUfK4Tg5C/SI1RdC9hLkEomsx4
-         N6ANkxcCyNAswSWcPfck69cOnn6VUyV9LdLiDIOJZjXfJqP0GbcUPymYmICOeVmBzkRo
-         lTwICBMcHGp1kbnw1cGdb7iErsT0atJgLjjQpWTsHyVRNjsKeioTfuSSbqTUhDeOVlmc
-         2iJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798864771; x=1799469571;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798864776; x=1799469576; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LzwWjNGgr3etq85PVh7US7ZBJZKYDlymJcz4KSY2Bho=;
-        b=TVi/7zqvlgYi1FPO+gL60TAkYLC6fpi1epK48OF1k4pJFIZFdesWEvhqHVRszA4NHi
-         28zurMrg1HwUAkFguuJKfmmnqiHM2o+uBcOVyH60KHh+RTAaBZCfzwGt9SiPMvxva9aG
-         DBAHIjdJlAUwSGgp27H/RdDouI1pMuFFhUf2Ws0la7LQLMkaZ8WuVRbom2z/AkaWpGKj
-         l9KfijNaJ5LpSRSQS2tXmWcUhtdUQGgujdSGc5/ZfUv6DmkuU4/VqOpizsgfC8dR0uIw
-         cq/tn6EAmBif2ZOXckUVtkNz4zKJ75nK9muu0Ov3CLW53+FUoAHB8cs5d+SppLZ1GlDj
-         N9Jw==
-X-Forwarded-Encrypted: i=1; AL+hErG8n35QDj+eEJCQTDUs5q484t2O9nGB7RQsUcpcQZ3G93tN+RNsxKrFf8kYuJbjN1rwAKhWz42gbJCOjcw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpdYGgVfGQTnewN/Fzp2QBeSuoLs5lAKPpo521AYS/mu863QuK
-	D3VVnVbjDdB2UpqvPcNSWiR/4GARR078dBDoFknIIxc2jZzkhxUgF7O9
-X-Gm-Gg: AZFdTZd4WmgReZiogqiDmjFlBMiLprUGaVcaWnhuPElyj6qGBwcB9EKaGe5WEVirycy
-	XrQgIhQyGgJ3GlozL9Ro+FzxM35flz+DZY3WU4m4mbW7I+Nejd0ze2/suaT4J7QDM0Fx6FSvud/
-	bpE2k559WM2vS7IcHcg93Q84RT5yzbKZcOeuWZjRgNuhDmoT9l1JHk3HVVj7NggEKCQN6M6ZI+3
-	My7+f6ak49Va0CdHraKNkP+Wt3v/ER3R+Ya6rGzDsIw5TEdcW+ZmK9Vc+NDCgesHblF+FBJOv/e
-	vOTs/jdWj3TYXlbINdU2ZnlL87yNWnC1jR/V1Z/jfpmfmrkKS0mLVVFakB3VBDOSs6VOhsELozW
-	0GQZbIN7qh5I0IkYRaOZqRvYB+m7KZX0YgdxCNHp+c3jzK0mYDCJNm0N4IGejzv0jnYX/LGMF8d
-	WfLJfyY5oAWRVVHtvS5Xjy2hyRLavpGOihHEaNRc7dL4hzElkVQcO39e3pW0rBnOsr1pJDiADkZ
-	wY2IWqF7Y9l//wR0KeZI00d7/zqWltrrELS9jWpouHv8sr2LjfL+WewabKUmAa1+BRWXCvuT33I
-	buzdpmBtQNVScm3PGOlPU/24CkKRzKKfaiM92I9E4GrWtglq/Xqt/uH0dOFb/Z0v/s6zQ2KF/Fi
-	dqVmS4fzBj2qpFTtQL+KXc2QuKnI=
-X-Received: by 2002:a05:7300:3084:b0:386:b3e6:e741 with SMTP id 5a478bee46e88-38b27906c26mr51390823eec.26.1798864771039;
-        Fri, 01 Jan 2027 20:39:31 -0800 (PST)
+        bh=BQvInx4DLn87mV2xM1w7HvI0Kv5u/x5dQf5BYaQalhk=;
+        b=Q+/eyr34dCV36K9sX6GzTLKJA1pYkVMUnrtuABaJ4s+BOiqmhJrz31ba7T297lB01k
+         +bv9YipkQQDT0225hRFJF7Le68Zkr9CyRy8Aw95921x8TsAXCthajUh5XM6+O0YhNL0Z
+         rjqhKlij31WvHm11rE9D1JmnG7lSc8CA4yIrSCPoRLQxHcPR2K5waPm5754Kbz9bdxvS
+         IPkvKZnh1tvbklreEviUlcE6rsVW4JuP0Zl3EyAw770OMeGBTXr5ekWKQUt4iCvzvJ9V
+         aznNw7U/1Gu1Bns0L12VQoewYzEKERk8xebkqfqcayG3LEeGgJtayjMslbxcBFXvbzwk
+         P8Rw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798864776; x=1799469576;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BQvInx4DLn87mV2xM1w7HvI0Kv5u/x5dQf5BYaQalhk=;
+        b=MICtQNO078rXryrcCbqqw8wv187U6CE7amDZkK3nEAoJfxL3RAA8Re1bOH32LzDOH+
+         qUmntWy9rKYV/z/T8n6LFaxODdZoPjniH3dZfBBw7ek1g6TVWlptuvw95xDBVbdj1RHf
+         rfabq1xa9O6d1+8qfwNIX8ojUge5XURROyAKQ0tdNaZvrDF6ZJy6K4+hM1c+c78r5cm3
+         HN0ggPfkx5yBqUGBt9dh9+nKAS43GXh0qUZhSWD5S+e0JgPUoPbptDGQCNj7eck4W7Rq
+         jVz9leijoozGJBnKSBl/MQfTc5PAPtQRKhIfN6xRLkCBEl82eSg64/IgalYSXOUe8W9R
+         8/RQ==
+X-Forwarded-Encrypted: i=1; AL+hErHK6ihonu4awyfgXgiMHFs1/J86MuDLTVxXIOqDFmf7ojFw9UdEcMLnFq9Bf3b7vbg2wsWNGpRkNmPdfuQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCP5r7P9EXV21ShQlPV0PTL2Chgw/dAEeCpR7dRxlcDJu1m/Pj
+	ReDrSlVuc/456DpuSuCxi5YXN8OAOYRSzaJkhLTBil90kzzWPDvUZq1M
+X-Gm-Gg: AZFdTZdQsQl11BwTgHivD8XrMLDNHu6eJm2WXHFGxEpVSZi7WsI0lHUIOTF0ic79+B8
+	T/EEpfJYwSGfCj8HRJvjD7MepTc6wLPFNyvXBYAw0WOdSVhKT/9KbQ6z8cCK6qKNnnzk9xlRAz0
+	4hwK41VtcDhtK03j1JJOyOxuov5Y6Xo5bSowJZqlTiUqdgnulsILMHPvZt7vL+BP1aMQ2OIEREn
+	tzwzuX4gGgcNfuRatCNvaJyuxfTzVkmsTSTF7UOlOdp6dQudJvoz6Cedlue8nUhCynv8vDQx9Aj
+	1L1aCnik4AcOfxihVbZBo7ZfbewtUmj1wsH2hBpj3uOGjzAmOoJEmvvcrwQFpsqkUed8cHmuIjc
+	ugS24qzUzHcu91vtQxOOFugN4ls3Luew7IbuBqkHzxutkqAX4BqkI5xVgiNWob/Xxj4KxoUI75k
+	D3ZfKu57+LyhQ2nRzzFSS/2nxd9BHVjWiCMZ+txrCri+aMiuZ2Iybu1MEX0Yk7SmHnAWO22sr21
+	FXzf95Atu5DQsdAAfltRLwWjFQiD4kcCWbXYUJqnxe5GKEuXTUF7qSK53wEbMHmizDwffscy3qS
+	I7WO+HrHl9uYcfwIvzBcj1E5PDn8M1obLb/kJbWJo992UH9wSoN5D4kbKgz6rFDBUBpk6b0Bn84
+	SJ0x3+LjWRTt42Kj7NQ+PgoMuOG8=
+X-Received: by 2002:a05:7300:434b:b0:38a:7059:7c67 with SMTP id 5a478bee46e88-38b2790a7efmr49482403eec.12.1798864775949;
+        Fri, 01 Jan 2027 20:39:35 -0800 (PST)
 Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm67648468eec.18.2027.01.01.20.39.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm67648468eec.18.2027.01.01.20.39.31
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 20:39:30 -0800 (PST)
+        Fri, 01 Jan 2027 20:39:35 -0800 (PST)
 From: Jingbo Fan <fanjingbo1@gmail.com>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -96,10 +97,12 @@ Cc: John Fastabend <john.fastabend@gmail.com>,
 	bpf@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf 0/2] bpf: Restrict buffer types passed to bpf_dynptr_slice(_rdwr)()
-Date: Sat,  2 Jan 2027 12:39:16 +0800
-Message-Id: <20270102043918.65126-1-fanjingbo1@gmail.com>
+Subject: [PATCH bpf 1/2] bpf: Restrict buffer types passed to bpf_dynptr_slice(_rdwr)()
+Date: Sat,  2 Jan 2027 12:39:17 +0800
+Message-Id: <20270102043918.65126-2-fanjingbo1@gmail.com>
 X-Mailer: git-send-email 2.40.0
+In-Reply-To: <20270102043918.65126-1-fanjingbo1@gmail.com>
+References: <20270102043918.65126-1-fanjingbo1@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,40 +114,183 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series restricts fallback buffer types accepted by
-bpf_dynptr_slice() and bpf_dynptr_slice_rdwr() when the kfunc may
-return the caller-supplied R3 buffer, and adds verifier selftests in
-dynptr_fail.c.
+When a dynptr slice may return the caller-supplied fallback buffer R3
+(skb, xdp, and file dynptrs), bpf_dynptr_slice() and
+bpf_dynptr_slice_rdwr() return a PTR_TO_MEM slice whose verifier state
+associates R0's parent_id solely with the target dynptr's id (plus
+packet invalidation flags for skb/xdp dynptrs).  In check_func_args(),
+check_reg_type() enforces generic memory register compatibility
+(folding PTR_TO_BTF_ID | MEM_ALLOC to PTR_TO_MEM for kfuncs) and
+check_mem_size_reg() enforces access permissions and size bounds on
+R3, but neither checks whether R3 carries an independent lifetime or
+incompatible packet-invalidation tracking.  Note that
+bpf_dynptr_slice() can return R3 for read-only file dynptrs, whereas
+bpf_dynptr_slice_rdwr() returns NULL at runtime for read-only dynptrs.
 
-Patch 1 validates R3 in check_dynptr_slice_buf() and documents the
-restriction in the kfunc comments so buffers with independent
-lifetimes or incompatible packet-invalidation tracking cannot be
-returned through a dynptr slice whose verifier state does not track
-them.  Please consider patch 1 for stable kernels.
+Passing a buffer whose lifetime or invalidation semantics differ from
+the target dynptr allows the returned slice to lose R3's original
+tracking:
 
-Patch 2 adds 9 load-time verifier selftests (6 negative, 3 positive)
-to tools/testing/selftests/bpf/progs/dynptr_fail.c.
+- A ringbuf reservation (PTR_TO_MEM | MEM_RINGBUF) or bpf_obj_new()
+  allocation (PTR_TO_BTF_ID | MEM_ALLOC) can be released via
+  bpf_ringbuf_discard(), bpf_ringbuf_submit(), or bpf_obj_drop() while
+  the returned slice remains usable.
+- A data slice from a different dynptr (such as a ringbuf dynptr or
+  another skb dynptr) has R0's parent_id associated only with the
+  target dynptr, leaving the returned slice usable after the backing
+  dynptr is released or overwritten.
+- A packet pointer or packet slice passed into a non-packet dynptr
+  slice loses packet invalidation tracking if packet data changes.
 
-Verified on bpf/bpf (204d9a62039b) with GCC 15.2.0 and Clang 21.1.8
-W=1 builds (0 warnings), clang -Wall -Werror
--Wno-compare-distinct-pointer-types compilation of dynptr_fail.bpf.o,
-and three before and three after isolated x86_64 QEMU KASAN runs
-executing all 126 dynptr_fail subtests via test_loader.c (120/126
-before, 126/126 after), plus a separate BPF_PROG_TEST_RUN check for
-a paged non-linear skb slice.  Full test_progs and non-x86_64
-architectures were not run.
+Validate R3 in check_dynptr_slice_buf() whenever
+dynptr_slice_may_be_buffer() is true, and document the buffer
+restriction in the kfunc comments.  Permit only NULL, plain
+PTR_TO_STACK/PTR_TO_MAP_VALUE/PTR_TO_BUF/PTR_TO_CTX pointers without a
+separate lifetime ID, packet pointers for packet dynptrs, and
+PTR_TO_MEM buffers with compatible type flags and either no separate
+lifetime ID or a lifetime ID matching the target dynptr (preserving
+slice_buf chaining for slices of the same dynptr).
 
-Jingbo Fan (2):
-  bpf: Restrict buffer types passed to bpf_dynptr_slice(_rdwr)()
-  selftests/bpf: Test buffer types passed to bpf_dynptr_slice(_rdwr)()
+Because a returned slice register tracks only a single parent_id,
+requiring R3's lifetime ID to match the target dynptr conservatively
+rejects passing a slice from one dynptr descriptor as the buffer for a
+second descriptor, even when both descriptors refer to the same skb or
+xdp object; otherwise overwriting or destroying the first descriptor
+would fail to invalidate the derived slice.
 
- kernel/bpf/helpers.c                          |  10 +
- kernel/bpf/verifier.c                         |  70 +++++-
- .../testing/selftests/bpf/progs/dynptr_fail.c | 205 ++++++++++++++++++
- 3 files changed, 274 insertions(+), 11 deletions(-)
+Found by code inspection.  Verified on bpf/bpf (204d9a62039b) with W=1
+builds (GCC 15.2.0 and Clang 21.1.8, 0 warnings) and in a KASAN-enabled
+x86_64 QEMU guest using the dynptr_fail verifier selftest suite
+(126/126 subtests pass after the fix, vs 120/126 before) plus a
+separate runtime BPF_PROG_TEST_RUN check exercising a paged non-linear
+skb slice with a ringbuf fallback buffer.  Full test_progs and
+non-x86_64 builds were not run.
 
+Fixes: 66e3a13e7c2c ("bpf: Add bpf_dynptr_slice and bpf_dynptr_slice_rdwr")
+Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+---
+Please consider this fix for stable kernels.
 
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+ kernel/bpf/helpers.c  | 10 +++++++
+ kernel/bpf/verifier.c | 70 ++++++++++++++++++++++++++++++++++++-------
+ 2 files changed, 69 insertions(+), 11 deletions(-)
+
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index b35b37ca0..8f8678158 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -3199,6 +3199,11 @@ __bpf_kfunc struct task_struct *bpf_task_from_vpid(s32 vpid)
+  * the returned pointer when the program stores to the buffer (helpers and kfuncs
+  * may fill it), or returns from the function that has it.
+  *
++ * Buffers with independent lifetimes (such as ringbuf reservations,
++ * bpf_obj_new() allocations, or slices of a different dynptr) or incompatible
++ * packet-invalidation tracking cannot be passed as buffer__nullable when the
++ * slice may return the buffer.
++ *
+  * Return: NULL if the call failed (eg invalid dynptr), pointer to a read-only
+  * data slice (can be either direct pointer to the data or a pointer to the user
+  * provided buffer, with its contents containing the data, if unable to obtain
+@@ -3291,6 +3296,11 @@ __bpf_kfunc void *bpf_dynptr_slice(const struct bpf_dynptr *p, u64 offset,
+  * the returned pointer, and before the comparison with the buffer, as in the
+  * example above: after it the compiler may use one pointer in place of the other.
+  *
++ * Buffers with independent lifetimes (such as ringbuf reservations,
++ * bpf_obj_new() allocations, or slices of a different dynptr) or incompatible
++ * packet-invalidation tracking cannot be passed as buffer__nullable when the
++ * slice may return the buffer.
++ *
+  * Please also note that in the case of skb and xdp dynptrs, bpf_dynptr_slice_rdwr
+  * does not change the underlying packet data pointers, so a call to
+  * bpf_dynptr_slice_rdwr will not invalidate any ctx->data/data_end pointers in
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 03817f2f7..f4aacb2eb 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -16621,6 +16621,62 @@ bool bpf_obj_free_runs_dtor(const struct btf *btf, u32 btf_id)
+ 					    BPF_GRAPH_ROOT | BPF_KPTR_REF | BPF_KPTR_PERCPU);
+ }
+ 
++static int check_dynptr_slice_buf(struct bpf_verifier_env *env,
++				  struct bpf_call_arg_meta *meta,
++				  struct bpf_reg_state *buf)
++{
++	bool dynptr_is_pkt = meta->dynptr.type == BPF_DYNPTR_TYPE_SKB ||
++			     meta->dynptr.type == BPF_DYNPTR_TYPE_XDP;
++	u32 buf_id;
++
++	if (bpf_register_is_null(buf))
++		return 0;
++
++	buf_id = reg_lifetime_id(env, buf);
++
++	switch (base_type(buf->type)) {
++	case PTR_TO_STACK:
++		if (!(type_flag(buf->type) & ~PTR_MAYBE_NULL) && !buf_id) {
++			meta->slice_buf.frameno = buf->frameno;
++			meta->slice_buf.off = reg_smin(buf);
++			meta->slice_buf.size = reg_smax(buf) - reg_smin(buf) +
++					       meta->arg_constant.value;
++			return 0;
++		}
++		break;
++	case PTR_TO_MAP_VALUE:
++	case PTR_TO_BUF:
++	case PTR_TO_CTX:
++		if (!(type_flag(buf->type) & ~PTR_MAYBE_NULL) && !buf_id)
++			return 0;
++		break;
++	case PTR_TO_PACKET:
++	case PTR_TO_PACKET_META:
++		if (!(type_flag(buf->type) & ~PTR_MAYBE_NULL) &&
++		    dynptr_is_pkt && !buf_id)
++			return 0;
++		break;
++	case PTR_TO_MEM:
++		if ((type_flag(buf->type) &
++		     ~(PTR_MAYBE_NULL | DYNPTR_TYPE_FLAG_MASK)) ||
++		    (reg_is_dynptr_slice_pkt(buf) && !dynptr_is_pkt))
++			break;
++		if (buf_id && buf_id != meta->dynptr.id) {
++			verbose(env, "R3 lifetime does not match dynptr for slice buffer\n");
++			return -EINVAL;
++		}
++		/* a slice is the buffer of the next one */
++		meta->slice_buf = buf->buf;
++		return 0;
++	default:
++		break;
++	}
++
++	verbose(env, "R3 type=%s is not allowed as dynptr slice buffer\n",
++		reg_type_str(env, buf->type));
++	return -EINVAL;
++}
++
+ static int check_kfunc_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
+ 			    int *insn_idx_p)
+ {
+@@ -16934,17 +16990,9 @@ static int check_kfunc_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
+ 	if ((is_kfunc_call(&meta, special_kfunc_list[KF_bpf_dynptr_slice]) ||
+ 	     is_kfunc_call(&meta, special_kfunc_list[KF_bpf_dynptr_slice_rdwr])) &&
+ 	    dynptr_slice_may_be_buffer(meta.dynptr.type)) {
+-		struct bpf_reg_state *buf = &regs[BPF_REG_3];
+-
+-		if (buf->type == PTR_TO_STACK) {
+-			meta.slice_buf.frameno = buf->frameno;
+-			meta.slice_buf.off = reg_smin(buf);
+-			meta.slice_buf.size = reg_smax(buf) - reg_smin(buf) +
+-					      meta.arg_constant.value;
+-		} else if (base_type(buf->type) == PTR_TO_MEM) {
+-			/* a slice is the buffer of the next one */
+-			meta.slice_buf = buf->buf;
+-		}
++		err = check_dynptr_slice_buf(env, &meta, &regs[BPF_REG_3]);
++		if (err)
++			return err;
+ 	}
+ 
+ 	/* bpf_throw() is never called. The frame is cancelled here, see unwind_frame(). */
 -- 
 2.53.0
 
