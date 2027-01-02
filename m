@@ -1,89 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798852706;
-	b=fpnt76bFJ9GOCiSfRFExeM2VGwPg4nfSQwbYHVJovxxrfKy81sV6Qc7LN2Zc3a8OC7KD
-	 iooDdMjTYV6eQYwBBipCVaXNlE/YO1ikLXGR5KF2x1QolmED7zCO0iu+19Sc1Odt5Q50M
-	 fxUqWAlTLuWR5ox3FEemKWHO0bNbpbHGwYNsusCgBqDfT1qNXxyRpNJk5BdcBz4aCQxdf
-	 po75aeREfiPYYefQveZik3mhfqdQalBgqcZlRuB/sa1o/R6Yz4KX2bfwRbWdCXzyowMOl
-	 kGZQIRwgFmVPABkhV5+yQD4Z6Q0aB4OZyBGHEbtRxBTALBgj5Bw5jOWickBQ6jXkF1g==
+	t=1798852857;
+	b=tWYAcmatCWr3zW7TMwjgTy3Uhr4NFqxCQdX+IdFneSWqdr8sleNNznuEyMyg5FjhCaN0
+	 CWaOgVjTy8P/YMOyC3K6PrRcpdtx/bLLD1hP4MMFQNmmNdMcstCztwW0CPMGsQ6O5ebHD
+	 eLbqoSGt3uF+BPbEtBCY7JRrJv9z50g06O4Px2lcjJRtMAQEDebSXufod/wOy4C2Us2eN
+	 OnRveqXCPJ0nnFgbNbvUxLRetV1n70S5mANTGYnJppQF7z8jWDlzMPHRB2lKM06pDYwjY
+	 tkD2st2uxqQEQL8k3cWFwqCfrWgJSEnuj4CJqvV9bdDpmeILai3jGwtodL+PSJx1N4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798852706;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798852857;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kDoAiarOhSYOfMVTvJhg1ztSDvKmrIS1GjKVINf+gWI=;
-	b=wZqMd0P/LwJSntCcLOJQittuRo8ZmFp5wpNO1aZIF2S+QMZbODvKnc8nMCrmXplBt9mJ
-	 3BrZymXwZQmGSswhsE/Ldl0BFGQzwT44kC5JZ44R4PrDqkGHngYK5rpK/98E/Eon+d5Ct
-	 UmVRLoBOwgRXr8iWCNn/gCG5nHxJIjG69WKBLBSCihFaPG8AySx2/E7aXeq0BnB7e8IL6
-	 HclpQyS86kVbtrPZDYthVEwTtv7N5D2VL/0jjibC7XH/7ddXpA/vAquvSqwS4ClZj7AmJ
-	 VNYeRnc3SJ8Oxp2/vKsmYvdz6iaOwgYaIgtoAwy9J3y1qU0j6pNiknVZjvrRa/j8GKA==
+	bh=zrAuQGyAGwqREsT9cfzfiJ+gaomoD+GRKUPAR7gMqDI=;
+	b=ZmwwTHhgrvs4M8OhtYqA6Drz9IA8AFyBk6dNeIAIA9zFSJ59to+q68vLOKm2Y7VtTXR4
+	 z7696st3dYC+7YPgKknpCraZZHBL5MBw992nloTwtS7W9QqkeQrL2V/huLFhA5F8i23IL
+	 haLXLdZQh6rpkY5t4Bj38LOp/8OpKM/L/SZgGxfK7B/F//z6yzm04bkTqBsn45muKMLwM
+	 6kTiTPtVUmpydxBpFC60cA5Q+MSgI3GaO4pJA87M8QpHZxXTwHREUBaiRWO0ypbNQkEcI
+	 fhjgLO8E7VNWLDEAHsAuawd8eVKpLuekOOqJRte/onZLAmxyI8ObYZgpcTrMlDZLOIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=RxnlZeuQ;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4D7606A683
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 01:18:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F4D7606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=mYGiieFI;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4CC59606A31F;
+	Sat,  2 Jan 2027 01:20:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CC59606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=RxnlZeuQ
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f1579078b9so5520645f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 17:18:25 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=mYGiieFI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798852704; x=1799457504; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kDoAiarOhSYOfMVTvJhg1ztSDvKmrIS1GjKVINf+gWI=;
-        b=RxnlZeuQV+a/Rf/fYr3oS2XaiCA9vlG4AtsQKG1HyLW/w0w9YazEe+s8oY+dNKh0Fc
-         52XC5cxYV0SEbNAikQ12uP9L68sDUqdF9lrsNixYLUj6Yow7sUQamE7GxAoQSVTYs/4H
-         XcsNqSBQtBfffSWy0dYe7u7N0rgiwYM6SabtTrByQzAYtbezJfyIxrZ4K1sWJRz62o6a
-         36Z4ShR9bQYvst7LI4l8g/VvME++nV5qxm2CcFy7fWB+Ya8CbWW+IEvUCEbwIvMEB296
-         lsOngKS/UDXkNSZdnCeLzcIHyXhdH4rQuYiSTG9fpZuph1w38bh7w1xpfLk1zZKB79m4
-         McJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798852704; x=1799457504;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kDoAiarOhSYOfMVTvJhg1ztSDvKmrIS1GjKVINf+gWI=;
-        b=oWbUWcWgFwrDKSEaEIgRRREvw2Osv/sLv6SOuObALNL1o8BBM/IqmQDraa1lHtXjzT
-         UOZZXBWnnx0RIKjLKwc1XpxPKjxFHM+B9Q3335ImF1foWAGqBnnFgc+tbn4YV+zudpOt
-         4RDH9TcRdCmrOmBDtr+aeqCBZaWWGHrSbqFD9tC5FwviPxtYTlktiN7guNImAf6m+Q0H
-         DOto2k23adEpq5t+MiglU20jSdblwa6UG6h+2+FAkuoq82vS2e6JgoZkrlS+qJkjdK0V
-         Ea+lkGO0IS5sjcg4owLuoV57WMqpkLQob+0LYOnULaAO7klbcCzCK+tSjyZhvCEWtOjc
-         iypQ==
-X-Forwarded-Encrypted: i=1; AL+hErGzPsR9u9RnWkWJGZw60KzSJs2k+NF/1vzpopdIoE00bzicB9Vd78S1yb7VxLpIM+Q3uLJcJvnbYQnw4tg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpK8zr+rbhKy5YlHH6+ou2WkYoHU+NF2z+W1uKSFG5gxiKILSv
-	ujfsmNte4CaBXQ87NSL2zLWyBOHjEPV0gtUmqMMVNXPBBxXf95rTKfmdoK/Rcg87xxE=
-X-Gm-Gg: AZFdTZcKZ/l9wSJ8kYWepFXzvfFFDtw5Z9ogmcj+Niczzj0agCI33Gy+6k8aIB8N37D
-	g4K94hnR+O1xT04nz2g+Hjcmc5n/uIejTlOwfyduDAlttiNbkLrUTULoTNBKG4GfIlTF219Aj7R
-	8ZxYEvdHycb8vYSa3uIviEZryZW8bagNIWOg3/ZjffxubGM+wfXauAOblmyQEptzZ5JzC5Yn2xb
-	K6Ff/PMZhG3LGi0Hp/wmSd0j4GPAcXfci63JYJxAOwWPyc/NqIXyoBYv0acsI2ipTe6YbPKXs6A
-	nOAE6+JFtkvndt7/GkHoLZb1UDVeyI9rK4IUBzQQoDErnP3y/9VoRDIvzASb3pD5PZkPuGuNsmI
-	F7vp+rpm8I7KFme3a8ZF4vkVT57agXYDR1Ego+T+LJEO0qxZAlprD/fOrPJl7E6RK32tZgqSEin
-	u5PIBU5OiBYlEmXtLAq9B6VjnPulGq0m9KAWO29jjtTcmE8TTT5HftdGd1YPe/qWXxpxbr+9I2I
-	WC9LzO1nO43QtDtPOBrMU1UgYyt7mF5Qnj03uTbC9LYBmTr/QSOl4XIRzfQlYqshWxnKSw9w7Xm
-	XR+0/32R23NdoQUttgnaT68IdUG9aCW+FI8MAk3amiDLJD/zezoFjq0jQhjyiPi5oFltYm92WSV
-	ra6xs
-X-Received: by 2002:a05:6000:3111:b0:4f1:515c:6e98 with SMTP id ffacd0b85a97d-4f1515c7422mr42320602f8f.19.1798852704027;
-        Fri, 01 Jan 2027 17:18:24 -0800 (PST)
-Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef8425c812sm77106615f8f.24.2027.01.01.17.18.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 01 Jan 2027 17:18:23 -0800 (PST)
-Message-ID: <1f8cf520-1169-4005-a8c6-37d6600dccd8@clyso.com>
-Date: Sat, 2 Jan 2027 02:18:17 +0100
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=mYGiieFI26CjoZcc//u2UFzhYu+dxVRnmepnNuJm1DhfBDDpr9xTNbTMCGCD27M0kmF39fJUGs32i
+	 xYKZDWMp1QkLBB4w9kd+/EY7NHhRuqvCgT70GmnaoDnb1lCREg63NxjrfvsDmcXgoGe1EqhhQJ8kd6
+	 Zjb7Ph89jIWdZEhk=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b3850f49dd-69343;
+	Sat, 02 Jan 2027 09:20:52 +0800 (CST)
+X-RM-TRANSID:2ee36b3850f49dd-69343
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b3850f0b86-f2ce6;
+	Sat, 02 Jan 2027 09:20:52 +0800 (CST)
+X-RM-TRANSID:2ee86b3850f0b86-f2ce6
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: Andrea Mayer <andrea.mayer@uniroma2.it>,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	David Lebrun <dlebrun@google.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] seg6: segment GSO packets before L2 encapsulation
+Date: Fri,  1 Jan 2027 17:20:51 -0800
+Message-ID: <20270102012051.87244-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,40 +74,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/6] libceph: advertise SERVER_SQUID and CRUSH_MSR
-To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
- Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Alejandro Pacheco <ale@alepacheco.dev>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20270101-libceph-crush-msr-v1-0-6ac953081b7b@uk.ibm.com>
- <20270101-libceph-crush-msr-v1-5-6ac953081b7b@uk.ibm.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20270101-libceph-crush-msr-v1-5-6ac953081b7b@uk.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Alex,
+The L2ENCAP modes put the received Ethernet frame behind an IPv6 header,
+but GSO has no support for Ethernet in IPv6. GSO packets, which GRO
+creates by default, are dropped on transmit, and TCP through an SRv6
+L2VPN stalls.
 
-On Fri, Jan 01, 2027 at 11:40:29 PM +0000, Alex Ainscow wrote:
- > +	 CEPH_FEATURE_CRUSH_MSR |		\
+Segment the frame before it is encapsulated, and give each segment the
+MAC header.
 
-With this patch but without 6/6, MSR pools can be mapped wrongly against
-Tentacle, even by a client that is connected when the tunables change.
-SERVER_TENTACLE is one of Tentacle's OSDMap::SIGNIFICANT_FEATURES, so the
-monitor re-encodes the incremental for a client without it, and the
-re-encoded CRUSH map has no MSR tunables (tracker 84096 again).
+Found by code review. In a VM, 1.5 s of TCP transfers less than 5 MB
+before and about 2 GB after, the same as with GRO off.
 
-Same test as in my reply to the cover letter, 20.2.5, 256 objects written
-by a client that was connected before msr_descents was set to 1:
+Fixes: 38ee7f2d4756 ("ipv6: sr: add support for encapsulation of L2 frames")
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+Also tested on x86 and arm64 with KASAN and lockdep, emulated e1000e and igb
+NICs, frag list GRO and UDP GRO forwarding. srv6_hl2encap_red_l2vpn_test.sh
+and srv6_hencap_red_l3vpn_test.sh pass.
 
-                 decoded     failed writes
-   up to 5/6   100 / 100         10
-   up to 6/6     1 / 100          0
+The issue was found with the help of an AI coding assistant.
 
-Could you fold 6/6 into this patch, so that a bisect or a partial backport
-doesn't end up here?
+ net/ipv6/seg6_iptunnel.c | 62 ++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 60 insertions(+), 2 deletions(-)
 
-Thanks,
-Xiubo
+diff --git a/net/ipv6/seg6_iptunnel.c b/net/ipv6/seg6_iptunnel.c
+index f5002a26495f..11cc8757b3e1 100644
+--- a/net/ipv6/seg6_iptunnel.c
++++ b/net/ipv6/seg6_iptunnel.c
+@@ -10,6 +10,7 @@
+ #include <linux/skbuff.h>
+ #include <linux/net.h>
+ #include <linux/module.h>
++#include <net/gso.h>
+ #include <net/ip.h>
+ #include <net/ip_tunnels.h>
+ #include <net/lwtunnel.h>
+@@ -589,8 +590,8 @@ static int seg6_input_finish(struct net *net, struct sock *sk,
+ 	return dst_input(skb);
+ }
+ 
+-static int seg6_input_core(struct net *net, struct sock *sk,
+-			   struct sk_buff *skb)
++static int __seg6_input_core(struct net *net, struct sock *sk,
++			     struct sk_buff *skb)
+ {
+ 	struct dst_entry *orig_dst = skb_dst(skb);
+ 	struct dst_entry *dst = NULL;
+@@ -651,6 +652,63 @@ static int seg6_input_core(struct net *net, struct sock *sk,
+ 	return err;
+ }
+ 
++/* There is no GSO for an Ethernet frame in IPv6, so segment the frame before
++ * it is encapsulated.
++ */
++static int seg6_input_l2_gso(struct net *net, struct sock *sk,
++			     struct sk_buff *skb)
++{
++	unsigned int mac_len = skb->mac_len;
++	struct sk_buff *segs, *next;
++	int err, ret = 0;
++
++	err = -EINVAL;
++	if (!skb_mac_header_was_set(skb))
++		goto drop;
++
++	err = skb_cow_head(skb, mac_len);
++	if (err)
++		goto drop;
++
++	/* each segment needs the MAC header */
++	skb_mac_header_rebuild(skb);
++	skb_push(skb, mac_len);
++
++	segs = __skb_gso_segment(skb, NETIF_F_SG, false, 0);
++	if (IS_ERR_OR_NULL(segs)) {
++		kfree_skb_reason(skb, SKB_DROP_REASON_SKB_GSO_SEG);
++		return segs ? PTR_ERR(segs) : -EINVAL;
++	}
++	consume_skb(skb);
++
++	skb_list_walk_safe(segs, skb, next) {
++		skb_mark_not_on_list(skb);
++		skb_pull(skb, mac_len);
++		err = __seg6_input_core(net, sk, skb);
++		if (err && !ret)
++			ret = err;
++	}
++
++	return ret;
++
++drop:
++	kfree_skb(skb);
++	return err;
++}
++
++static int seg6_input_core(struct net *net, struct sock *sk,
++			   struct sk_buff *skb)
++{
++	struct seg6_iptunnel_encap *tinfo;
++
++	tinfo = seg6_encap_lwtunnel(skb_dst(skb)->lwtstate);
++	if (skb_is_gso(skb) && (tinfo->mode == SEG6_IPTUN_MODE_L2ENCAP ||
++				tinfo->mode == SEG6_IPTUN_MODE_L2ENCAP_RED))
++		return seg6_input_l2_gso(net, sk, skb);
++
++	return __seg6_input_core(net, sk, skb);
++}
++
+ static int seg6_input_core_nf(struct net *net, struct sock *sk,
+ 			      struct sk_buff *skb)
+ {
+
+base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
+-- 
+2.43.0
+
+
+
