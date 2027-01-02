@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798872347;
-	b=X4yuBOabwaZiT3wIV4lg5uKKnquIvWd+Xl6c2fFwzvwMefXqaz76tidqgh1Y46Dr+EwO
-	 642zBEe/wLofOYe0t4mLipf+1Rpd9s1nkQrMvtx9K88G/UJ1F0zSOTLoHtcz7MJwWBtZg
-	 ZpHpbXZVIlctRV2KVKAPt11kPPziRbstD46fPqi91gnU49zVpolaWWzGaui0LxkRsbxZ7
-	 HmYRUFHcrJ+kD8Oco2i2E3/fgeHn+J0LXr6Kzv2kfxeqmnCkleVchA7nzi+KKYCTuWnED
-	 4PPk5uNBeMq3S6eDdjLqzHad0+0wrQqg5FuE2zxchP7fmwPpArrVbN2SFGTznp5K16g==
+	t=1798872399;
+	b=3qW0R++ll7qP5PVCUMjVuAydp7H+SSKLexG4XPFxWW09JU6G2REfC6gCnWdgr8Rpmd72
+	 g9riXR15myBc3GwbH4mTp96iY0MgZ6ckH3v/wi60iFLVxDjY0R3TtTTiDT9l//Az017Oz
+	 KvJ7Snjyt0pIMn11EqS+ynUL75oHqFPEf49SNV3vt9Pi0N+Cx8oQyQo0nZ1C/HYvoN9mi
+	 2eXFtysjgnxDV6bJVwNir8tbEpzjzDQr5MshfoPxnekESJWYtaBzcvTzpm49MS+AUJmIG
+	 kWglsai1Yx/F4w4MCc1S2trPsApqI/PZk0R+B9D2Yt4JuzBWNxzOZPcj7GRRo2sgBFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798872347;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject;
-	bh=I64JMD2+o2mBeEtHoFPSHJidjlJtlwKN26oe/5hESyc=;
-	b=qXLiApEXo+7SHRcF1/CL5q6jlGrN7JycsspKZ6lP8p/6tpeJmN8g1filerLF3ElKzVrk
-	 wb8QzA5ANWSYuyuYjKy9rba/XU2PJtpKAUFjmOejav1jz4cTE24IqEtrHeHEnH5pS6aEM
-	 M6nyf+PeRQcVdtke2MchxfXwS/SKtEkk3RoPxGeMLLTfLikjb6fHmA2bs7dYmOKXfixnI
-	 fS5HTKWxH53Z29O7ofZWzIDZUTeMcAivHvvg/dc+nzVCuiI5uD49YJyNXBKrxrz9Guugs
-	 vls8HJR1LDbAX5nwdbp9qQ5E4mqwiJ3OFu9KJ3dhpNoFvL09l4CNs4JH3CWLA+6wwLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798872399;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=XrPrKq+9wqn+5glrkNDaOQZk4B0KEdLixwLn5vq+KiQ=;
+	b=hhJ4RJ/Xoqo0ewMgt1Re3lehAoUMJXAw0klqYaHTPo5SLur00RQvbrjur4SK9Uw5N9VO
+	 gJaFBrCtQd1jkKA6bwLp6iXd3sHB3Z50bugtHkCcIYxRDeGLhi1xSWa7Xvh8AG1mKkdlJ
+	 or/vb5+DKb96/AsE4EsbTRUGb9m9h1mDlGuoN3Vxwl6Mf2h3/iaULLhnk4yqKl+JtmuEW
+	 51MIoInnmJw+O7JC4U62hDFkJMvaEwZcxur3ojn+i0zyl+IjBRvNb0t7YhsRRfLkg8bYa
+	 RbUD4wQ2SsbZGvd7HRmRu40A1UoPhqEonNeK9j8BxPwc6r9nbEjWnfQUlFH0Ae47hMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kWyT3b/W";
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.203
+Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38311606A683
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 06:45:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38311606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kWyT3b/W
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-952863b7614so1444974685a.2
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 22:45:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798872346; x=1799477146; darn=vger.kernel.org;
-        h=subject:content-transfer-encoding:content-type:mime-version
-         :message-id:cc:to:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=I64JMD2+o2mBeEtHoFPSHJidjlJtlwKN26oe/5hESyc=;
-        b=kWyT3b/W/cMkXDbyIwmCwhe4p5nQV6ZliWgon7s1wpl5OyHWxa4lI+MPjJlM+NSXwm
-         epE5bwFES5izOf3cVT2nPSuuWmmaF6fmvIscfRrfbH5e0VYEIF4vqpz/qgiCfNTO5Oe3
-         LIGnCYiUkIuwYNh5a5WdlRxNKeto6GnxgMpA6nIrBGz+tG+OCV2/bQMVePTfEQg5c2ms
-         AwDv2CemsUcTLUQRpo56EN3BB8oUXV5T/I8Pus3qEQniCzGVyYfsp9uJR+Aj1MXdV664
-         gdtjUpraiC2aSrCNeKhe4G4oNHfNjP6fV6qjtK4TivbJ5qMTigxXwzfuhTJofzHnIyWf
-         OS7w==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02128606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 06:46:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02128606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-580350eb90aso1824470b6e.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 22:46:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798872346; x=1799477146;
-        h=subject:content-transfer-encoding:content-type:mime-version
-         :message-id:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=I64JMD2+o2mBeEtHoFPSHJidjlJtlwKN26oe/5hESyc=;
-        b=MCWd6SaMRbybOgOkiZeKBnPAc05x6SU03yjiFy8Xv+69WSXy3vQbrIWQ1F+W7Kg4mE
-         7nhyklQr4LjX7foeU/X9foZ5wmllyaQpUKvg/WipggC5ZJ+AQUltz1akJjRrp/FEE7aR
-         R2YFOIS0IAaVPqE3Vi6LRRL5c1pFLUGMRFTtvhIqYZ22DSYQLPhForZcpsj50oawjKNF
-         cC8S2SPcg6qaPvSCzDeEbofye7y+IekfVwgcKswvv3ychBOdxHku1twbrEB4M+qy/knl
-         aV7RdHmy20R2VS/Or6W2nfCLUHEJfGZqRxl7mkijKQY2k9XOuS2O7FdMu1X518s48KNg
-         a5+g==
-X-Forwarded-Encrypted: i=1; AL+hErFkknYQ+/beKcTG4sJn/m4A0cNXMCyG9MJ/60Ett6VEN9ZtTJQ/hnUxrjcW5REO+dPIebkZ/Q0sUE881eo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7Mh9TJJL7WAjyJORr3/OPyXjpE7PDB19uXBmVIczZ5PCQ7BZg
-	ZPrwk0KLg9w9f1XNWbR5igr54Y/yCuFbzq4JYXPAiKSY4z7Edww8Jaaz
-X-Gm-Gg: AZFdTZfU4OHalTbiMncCA61rFyfkAuIAFQzoi22+y2o0rszlLruJzZunZv36Ept/Pr+
-	5OiEGAHmquy7XjtjwcMXM0zSf67GVtF6B7uoBd2aQmiW6fguoED6dqLb55OeBQKQggu10+nHVQN
-	J+9Esm7p9YgtPbOesM13isDNDUBbzeSIgKYtlUehHJk+C9NI1xrcw6zahOg7ZJ+RxR4Kk2S6ESO
-	cvbV5FVbNRrioJuwhqMhG4Q+aBhvAKZNJH+RLfVqEXSBWxfAH8mqbnSXm7IQUbHdHJlSTIPGqcS
-	iOe6rJlphXy19NPd+oHhNgvXBAtzUF0sa6sX95KOaxX/4M8GlnGRK8PWd7TZUxLY0L87DmfsFw8
-	0jtp2KFQIJinFBnWte1KdLO620W4y/UCM1fmxWZQB2c2DKGhh1pKLYbbA7yLn+MwfEPickLaXmo
-	Mt1TI4rrudXJb+vs2RH+fzg7EqFn1GtMlk4GkBNeCfiiab9N9OplU6sDYAknfBy4/Tek59PbnEX
-	kgYvcsIrKdB2iBk8oOj2XRSViUKO49LFnGDo40Dfi5g066jptiV2++QjxbGt36Sp4bN39LvGru0
-	YxZ2vLFL5PA4JVoEli62BFOWvAMBRoF3l55AUqG4sA==
-X-Received: by 2002:a05:620a:46a7:b0:949:733e:dde5 with SMTP id af79cd13be357-9562c6cc5e3mr6627757185a.66.1798872346071;
-        Fri, 01 Jan 2027 22:45:46 -0800 (PST)
-Received: from fedora ([74.72.148.79])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm3200980785a.26.2027.01.01.22.45.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 22:45:45 -0800 (PST)
-From: Chase Fiore <chasefiore@gmail.com>
-X-Google-Original-From: Chase Fiore <ChaseFiore@gmail.com>
-Date: Sat, 02 Jan 2027 01:45:35 -0500
-To: Hans Verkuil <hverkuil@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-ID: <20270102-vivid-bufsize-ba01f673e031@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1798872398; x=1799477198;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XrPrKq+9wqn+5glrkNDaOQZk4B0KEdLixwLn5vq+KiQ=;
+        b=JD9+65f0MMLzzktULXG4+k3nTKZtibZ+us163Y/Vj/ZNcftr+k+VibIkCpXCz9wmKa
+         08wdaHU4ZjwvCcfuNnfdnCTEJ/cuzpaUnf8Nv/67EFWDbE3mks/oPE3T1EPxhksDmAdr
+         QBFtF9AuJmsMijm1HBcbF0fWtTqa2Gd9oSvLapcCkzZvOo8xqVMGhe9sflyFBLIdUtjy
+         HRyojKm/0psmNBi9QVUgv9jSxcmiYMnsiP+r5rH2N8B8XjT/yoXQOO5a5DrafaDu7hmK
+         L9DjJcTE/H6Nx9TY+qMuo768nCAibJ4rvPrVYQihqoyTxGXtOnWU9NyBadK2cZb3mGve
+         k3Qw==
+X-Forwarded-Encrypted: i=1; AL+hErH9yQ6hHphoJ3e1CfKwlcgkPt3PdOkTN9MrhYxH9fq8Afn1gFbGp9HvLWxB6BmaeG72xDQHyuIupLxtQRk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbeLcUZbEyUHSszo5bKZEaOiqIbqaP4nIDtp9gjmbxRCXg2SCb
+	tHKEBXJZLzgX/NCFvFCIxYNcYUAQGveGF7n4gFwMgyh0y0+j2mFK2sTyHj1HIVHb/YvybhBuUi0
+	UEnaE51MQQ4nnsFdNzXNz07blDNGb8UGFRBi2oXUdSym2pSp/UIWfGx01p9Y=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,105 +58,215 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Subject: [PATCH] media: vivid: fix capture buffer size calculation
+X-Received: by 2002:a05:6808:19a9:b0:583:c1b9:5ae5 with SMTP id
+ 5614622812f47-5899a08c603mr31204505b6e.9.1798872398043; Fri, 01 Jan 2027
+ 22:46:38 -0800 (PST)
+Date: Fri, 01 Jan 2027 22:46:38 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b389d4e.6a70fc7c.20349.00b4.GAE@google.com>
+Subject: [syzbot] [jfs?] KMSAN: uninit-value in sw842_compress (3)
+From: syzbot <syzbot+a611fee16e627d7bf101@syzkaller.appspotmail.com>
+To: davem@davemloft.net, haren@us.ibm.com, herbert@gondor.apana.org.au, 
+	jfs-discussion@lists.sourceforge.net, linux-crypto@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, shaggy@kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-For formats that put several planes in one buffer, tpg_g_line_width()
-divides each plane's bytesperline by its vertical subsampling, drops the
-remainder, and the caller then multiplies the sum by the height.
-vivid_thread_vid_cap() places the planes multiplying first. The buffer
-can therefore be too small for the planes written into it.
+Hello,
 
-Replace tpg_g_line_width() with tpg_g_buffer_size(), which multiplies by
-the height before dividing.
+syzbot found the following issue on:
 
-Fixes: ba01f673e031 ("[media] vivid-tpg: add hor/vert downsampling fields")
-Signed-off-by: Chase Fiore <ChaseFiore@gmail.com>
-Assisted-by: Claude:claude-sonnet-5-6
+HEAD commit:    ec4bfec84a86 Merge tag 'scsi-misc' of git://git.kernel.org..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=10159365580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=c06bae6d9b981ade
+dashboard link: https://syzkaller.appspot.com/bug?extid=a611fee16e627d7bf101
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: i386
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=17d6dfbb580000
+
+AI-generated root cause summary:
+In fs/jfs/jfs_logmgr.c, lmLogInit() allocates a 36-byte `struct lrd lrd` on the
+stack without zero-initializing it, leaving `lrd.aggregate` (4 bytes at offset
+12) and the unused trailing portion of the `lrd.log` union (16 bytes at offset
+20..35) uninitialized. It then calls lmWriteRecord(), which copies the entire
+`LOGRDSIZE` (36 bytes) into the log buffer via memcpy(), and synchronously
+writes that page to the underlying block device with lbmWrite(). In the reported
+trace, the block device is a loop device backed by a shmem file, so the
+uninitialized kernel stack bytes are copied into the shmem folio and
+subsequently read during zswap pageout compression in sw842_compress(),
+triggering KMSAN. The same uninitialized `struct lrd` pattern also exists in
+lmLogSync() and lmLogShutdown() in fs/jfs/jfs_logmgr.c, and in logMOUNT() in
+fs/jfs/jfs_mount.c.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=a611fee16e627d7bf101
+
+AI patch candidate, your feedback is welcome:
+jfs: zero-initialize struct lrd before writing log records
+https://lore.kernel.org/all/8bad5b47-b9c1-4b9c-86bd-77466c46d5c9@mail.kernel.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+a611fee16e627d7bf101@syzkaller.appspotmail.com
+
+loop0: detected capacity change from 0 to 1024
+diRead: diIAGRead returned -5
+=========
+=====================================================
+BUG: KMSAN: uninit-value in check_template lib/842/842_compress.c:393 [inline]
+BUG: KMSAN: uninit-value in process_next lib/842/842_compress.c:456 [inline]
+BUG: KMSAN: uninit-value in sw842_compress+0x1492/0x5020 lib/842/842_compress.c:545
+ check_template lib/842/842_compress.c:393 [inline]
+ process_next lib/842/842_compress.c:456 [inline]
+ sw842_compress+0x1492/0x5020 lib/842/842_compress.c:545
+ crypto842_scompress+0x4e/0x70 crypto/842.c:46
+ scomp_acomp_comp_decomp+0xaf2/0x11b0 include/crypto/internal/scompress.h:-1
+ scomp_acomp_compress+0x33/0x40 crypto/scompress.c:281
+ crypto_acomp_compress+0x598/0xe10 crypto/acompress.c:285
+ zswap_compress mm/zswap.c:922 [inline]
+ zswap_store_page mm/zswap.c:1550 [inline]
+ zswap_store+0x21d9/0x4340 mm/zswap.c:1663
+ swap_writeout+0x720/0x1230 mm/page_io.c:249
+ shmem_writeout+0x1e67/0x23c0 mm/shmem.c:2034
+ pageout mm/vmscan.c:617 [inline]
+ shrink_folio_list+0x58d4/0x9bd0 mm/vmscan.c:1857
+ reclaim_folio_list+0xd8/0x400 mm/vmscan.c:2643
+ reclaim_pages+0x8bc/0xa00 mm/vmscan.c:2680
+ madvise_cold_or_pageout_pte_range+0x3674/0x4490 mm/madvise.c:-1
+ walk_pmd_range mm/pagewalk.c:147 [inline]
+ walk_pud_range mm/pagewalk.c:237 [inline]
+ walk_p4d_range mm/pagewalk.c:278 [inline]
+ walk_pgd_range+0x1b5f/0x42c0 mm/pagewalk.c:319
+ __walk_page_range+0x9be/0xb10 mm/pagewalk.c:427
+ walk_page_range_vma_unsafe mm/pagewalk.c:735 [inline]
+ walk_page_range_vma+0x419/0x460 mm/pagewalk.c:745
+ madvise_vma_behavior+0x6421/0x7f30 mm/madvise.c:-1
+ madvise_walk_vmas+0x924/0x14d0 mm/madvise.c:1788
+ madvise_do_behavior+0x599/0x730 mm/madvise.c:1984
+ do_madvise+0x3f9/0x500 mm/madvise.c:2082
+ __do_sys_madvise mm/madvise.c:2091 [inline]
+ __se_sys_madvise mm/madvise.c:2089 [inline]
+ __ia32_sys_madvise+0xc3/0x140 mm/madvise.c:2089
+ ia32_sys_call+0x2529/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:220
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
+ do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+
+Uninit was stored to memory at:
+ get_next_data lib/842/842_compress.c:412 [inline]
+ sw842_compress+0xad9/0x5020 lib/842/842_compress.c:522
+ crypto842_scompress+0x4e/0x70 crypto/842.c:46
+ scomp_acomp_comp_decomp+0xaf2/0x11b0 include/crypto/internal/scompress.h:-1
+ scomp_acomp_compress+0x33/0x40 crypto/scompress.c:281
+ crypto_acomp_compress+0x598/0xe10 crypto/acompress.c:285
+ zswap_compress mm/zswap.c:922 [inline]
+ zswap_store_page mm/zswap.c:1550 [inline]
+ zswap_store+0x21d9/0x4340 mm/zswap.c:1663
+ swap_writeout+0x720/0x1230 mm/page_io.c:249
+ shmem_writeout+0x1e67/0x23c0 mm/shmem.c:2034
+ pageout mm/vmscan.c:617 [inline]
+ shrink_folio_list+0x58d4/0x9bd0 mm/vmscan.c:1857
+ reclaim_folio_list+0xd8/0x400 mm/vmscan.c:2643
+ reclaim_pages+0x8bc/0xa00 mm/vmscan.c:2680
+ madvise_cold_or_pageout_pte_range+0x3674/0x4490 mm/madvise.c:-1
+ walk_pmd_range mm/pagewalk.c:147 [inline]
+ walk_pud_range mm/pagewalk.c:237 [inline]
+ walk_p4d_range mm/pagewalk.c:278 [inline]
+ walk_pgd_range+0x1b5f/0x42c0 mm/pagewalk.c:319
+ __walk_page_range+0x9be/0xb10 mm/pagewalk.c:427
+ walk_page_range_vma_unsafe mm/pagewalk.c:735 [inline]
+ walk_page_range_vma+0x419/0x460 mm/pagewalk.c:745
+ madvise_vma_behavior+0x6421/0x7f30 mm/madvise.c:-1
+ madvise_walk_vmas+0x924/0x14d0 mm/madvise.c:1788
+ madvise_do_behavior+0x599/0x730 mm/madvise.c:1984
+ do_madvise+0x3f9/0x500 mm/madvise.c:2082
+ __do_sys_madvise mm/madvise.c:2091 [inline]
+ __se_sys_madvise mm/madvise.c:2089 [inline]
+ __ia32_sys_madvise+0xc3/0x140 mm/madvise.c:2089
+ ia32_sys_call+0x2529/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:220
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
+ do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+
+Uninit was stored to memory at:
+ memcpy_from_iter lib/iov_iter.c:86 [inline]
+ iterate_bvec include/linux/iov_iter.h:123 [inline]
+ iterate_and_advance2 include/linux/iov_iter.h:318 [inline]
+ iterate_and_advance include/linux/iov_iter.h:344 [inline]
+ __copy_from_iter lib/iov_iter.c:257 [inline]
+ copy_folio_from_iter_atomic+0xdde/0x3a50 lib/iov_iter.c:487
+ generic_perform_write+0xa5c/0x1250 mm/filemap.c:4444
+ shmem_file_write_iter+0x2b7/0x2f0 mm/shmem.c:3872
+ kiocb_write_iter include/linux/fs.h:2928 [inline]
+ lo_rw_aio+0x134c/0x1a20 drivers/block/loop.c:490
+ do_req_filebacked drivers/block/loop.c:-1 [inline]
+ loop_handle_cmd drivers/block/loop.c:1960 [inline]
+ loop_process_work+0xbb6/0x1830 drivers/block/loop.c:1995
+ loop_rootcg_workfn+0x2b/0x40 drivers/block/loop.c:2026
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
+ worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
+ kthread+0x54b/0x600 kernel/kthread.c:436
+ ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Uninit was stored to memory at:
+ lmWriteRecord+0x12d0/0x1e30 fs/jfs/jfs_logmgr.c:471
+ lmLogInit+0x1fe2/0x2770 fs/jfs/jfs_logmgr.c:1364
+ open_inline_log fs/jfs/jfs_logmgr.c:1173 [inline]
+ lmLogOpen+0xbd2/0x23d0 fs/jfs/jfs_logmgr.c:1067
+ jfs_mount_rw+0xdf/0x9f0 fs/jfs/jfs_mount.c:257
+ jfs_fill_super+0xb00/0x1900 fs/jfs/super.c:542
+ get_tree_bdev_flags+0x6f2/0x930 fs/super.c:2111
+ get_tree_bdev+0x38/0x50 fs/super.c:2134
+ jfs_get_tree+0x35/0x40 fs/jfs/super.c:662
+ vfs_get_tree+0xae/0x5d0 fs/super.c:2171
+ fc_mount fs/namespace.c:1306 [inline]
+ do_new_mount_fc fs/namespace.c:4094 [inline]
+ do_new_mount+0x88a/0x1a60 fs/namespace.c:4170
+ path_mount+0x7a2/0x2150 fs/namespace.c:4521
+ do_mount fs/namespace.c:4534 [inline]
+ __do_sys_mount fs/namespace.c:4761 [inline]
+ __se_sys_mount+0x704/0x7f0 fs/namespace.c:4738
+ __ia32_sys_mount+0xec/0x180 fs/namespace.c:4738
+ ia32_sys_call+0x2ad1/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:22
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
+ do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+
+Local variable lrd created at:
+ lmLogInit+0x41/0x2770 fs/jfs/jfs_logmgr.c:1240
+ open_inline_log fs/jfs/jfs_logmgr.c:1173 [inline]
+ lmLogOpen+0xbd2/0x23d0 fs/jfs/jfs_logmgr.c:1067
+
+CPU: 1 UID: 0 PID: 6151 Comm: syz-executor469 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
+
+
 ---
-Tested on 4282ca8931bb with KASAN.
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/drivers/media/test-drivers/vivid/vivid-vid-cap.c b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-index 147af0f9b..9922d1ce9 100644
---- a/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-+++ b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-@@ -109,15 +109,13 @@ static int vid_cap_queue_setup(struct vb2_queue *vq,
- 		if (*nplanes != buffers)
- 			return -EINVAL;
- 		for (p = 0; p < buffers; p++) {
--			if (sizes[p] < tpg_g_line_width(&dev->tpg, p) * h /
--					dev->fmt_cap->vdownsampling[p] +
-+			if (sizes[p] < tpg_g_buffer_size(&dev->tpg, p, h) +
- 					dev->fmt_cap->data_offset[p])
- 				return -EINVAL;
- 		}
- 	} else {
- 		for (p = 0; p < buffers; p++)
--			sizes[p] = (tpg_g_line_width(&dev->tpg, p) * h) /
--					dev->fmt_cap->vdownsampling[p] +
-+			sizes[p] = tpg_g_buffer_size(&dev->tpg, p, h) +
- 					dev->fmt_cap->data_offset[p];
- 	}
- 
-@@ -151,9 +149,8 @@ static int vid_cap_buf_prepare(struct vb2_buffer *vb)
- 		return -EINVAL;
- 	}
- 	for (p = 0; p < buffers; p++) {
--		size = (tpg_g_line_width(&dev->tpg, p) *
--			dev->fmt_cap_rect.height) /
--			dev->fmt_cap->vdownsampling[p] +
-+		size = tpg_g_buffer_size(&dev->tpg, p,
-+					 dev->fmt_cap_rect.height) +
- 			dev->fmt_cap->data_offset[p];
- 
- 		if (vb2_plane_size(vb, p) < size) {
-@@ -554,8 +551,7 @@ int vivid_g_fmt_vid_cap(struct file *file, void *priv,
- 	for (p = 0; p < mp->num_planes; p++) {
- 		mp->plane_fmt[p].bytesperline = tpg_g_bytesperline(&dev->tpg, p);
- 		mp->plane_fmt[p].sizeimage =
--			(tpg_g_line_width(&dev->tpg, p) * mp->height) /
--			dev->fmt_cap->vdownsampling[p] +
-+			tpg_g_buffer_size(&dev->tpg, p, mp->height) +
- 			dev->fmt_cap->data_offset[p];
- 	}
- 	return 0;
-diff --git a/include/media/tpg/v4l2-tpg.h b/include/media/tpg/v4l2-tpg.h
-index a55088921..98e2b5b17 100644
---- a/include/media/tpg/v4l2-tpg.h
-+++ b/include/media/tpg/v4l2-tpg.h
-@@ -478,19 +478,25 @@ static inline void tpg_s_bytesperline(struct tpg_data *tpg, unsigned plane, unsi
- }
- 
- 
--static inline unsigned tpg_g_line_width(const struct tpg_data *tpg, unsigned plane)
-+/*
-+ * Size of one buffer holding @height lines. The planes of a single-buffer
-+ * format follow each other, each bytesperline * height / vdownsampling bytes
-+ * long, so multiply before dividing: dividing bytesperline first loses bytes
-+ * on every line when it is not a multiple of vdownsampling.
-+ */
-+static inline unsigned tpg_g_buffer_size(const struct tpg_data *tpg,
-+					 unsigned buffer, unsigned height)
- {
--	unsigned w = 0;
-+	unsigned size = 0;
- 	unsigned p;
- 
- 	if (tpg->buffers > 1)
--		return tpg_g_bytesperline(tpg, plane);
--	for (p = 0; p < tpg_g_planes(tpg); p++) {
--		unsigned plane_w = tpg_g_bytesperline(tpg, p);
--
--		w += plane_w / tpg->vdownsampling[p];
--	}
--	return w;
-+		return tpg_g_bytesperline(tpg, buffer) * height /
-+		       tpg->vdownsampling[buffer];
-+	for (p = 0; p < tpg_g_planes(tpg); p++)
-+		size += tpg_g_bytesperline(tpg, p) * height /
-+			tpg->vdownsampling[p];
-+	return size;
- }
- 
- static inline unsigned tpg_calc_line_width(const struct tpg_data *tpg,
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
