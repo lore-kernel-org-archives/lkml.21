@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798885352;
-	b=AMsObXySQwrtso8wjy8dyofFRYdtYsv6IKqMTZEzWc+YD2IBVZn1P7/biaso+PFnbl46
-	 Gl6IDNlWPYKYeJt6EIDZDfUKRFzG7sSGlhaBQf75bBQvabsQBeBNdS2+L97M1g2TzOng6
-	 K5saqOyY91/7n0uOLxJyrV7y7HuyaqXhKzCWrPDsSDfxgBN9HWPFrOnw0OZaFuwBpyImB
-	 VM92LTsjPVXrkTItCvrKeixdPvIVKagfIV29h870OZmuBV3b0n0rwzxdxhrM40ub6lKip
-	 SKd0AAH42gdEwHRSRgvH4gpbXETcFTs/uJvWaUw50dtI4fmho57FMxBfC24Q/HwqZXg==
+	t=1798885392;
+	b=oeMAwYVaAZrjckCtM1tCwFhixZd1t/+5/PEXc6dXBNlxBQs6FG94mKVZbT1GuXcToBpG
+	 2tGT0Piivcw1VQxA0aew3shsJvfcmrJXC8fHsDBIM3LCTOay9ytF9SJC6YJXSXqJlK7+N
+	 zH3u6mftj96sXYhdRzg878Z/ZZFR3wWJiQKpi6M0i4A49V6GRgVpDd8QTWvqu4WPNQegc
+	 6AOLG0Oji0vBTPwu2FYAQATdkCSVXBpk/p9eFaMl/4UgEZ3+W/weOrEvkDqzo9Q2WuqLR
+	 RnTGzCLs4qeuDHXq2CqgiOwORrQ/zdG95mwfHo+0yXFsu73VllRzI+y+UGqjpiBZayg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798885352;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5UDzYZvIFHCXZLwBOCJdFsMjSUJUQXqy8HyHIOob7Ks=;
-	b=JytlCyROGdW2Z9QX6+DYDBIloPYseyYADahD+r0sKueLy3C978wL75vnHRGD8Y2tXkrI
-	 aXP4Y7f0StBsyzD/dypDBIpa2AtIcuigBDydsX+WR4lS/PDAq+aez6Dd66RClR+VJjBpJ
-	 X+seNomSji8YDzikYM5BSL8eCSAIbFqmgn1oabnJZ77a0X9L/EiZSc7PIBxQ4IqQE4dRk
-	 sJSeH4ImzkF5XeGiHGdigyg0I4+qtXPONy4WEoZfCTqM53kX1JgNBv0BD2gO+6nXW/LK8
-	 RVQrpyChYrjKZB5Yp3O5GbB/JixFczmR3wuVRKm1BnKsc1oaXP7Yz9+bylyrd1wk1hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798885392;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=alQTCM6LGP0bgbSyb4D/WZTwWkUkLk+CT17tkYRhL/Q=;
+	b=BUy4+LVloXcIyloBO//0PxIdEu70ypvSe9ZxIAUcJvyyDp6Td56ckUKAD3QYuXvA0XNE
+	 xJzGc0NYQV7dGrbTM00GWJnKGDHiYmpRlPMc5EMsDMH7K24AIm7YAwEFfGoENEQmrj2OL
+	 dOvfLuAoxfLQJOd8Q0Ap6rW3nRX0BjPwYCF8LDbSNP6S78EXikYDNk2zLN7nThhKyeAKE
+	 EqTBaoXkr61glVSnJwOT2Hib5AedEpmHYl8phbQ3fxV7G4x+T6oeNcJLYYimQhvCHcfrI
+	 iO63dZ8DOklkeZ4XL/Ccqx2QIBRfa+gXUJ3lhvCPfurpZMdikXzFMMvUrhBQtwuVJtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASXae8rI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TBR+EaaZ;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8542606A31F;
-	Sat,  2 Jan 2027 10:22:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E53D606A683;
+	Sat,  2 Jan 2027 10:23:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E53D606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASXae8rI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 560701F000C4;
-	Sat,  2 Jan 2027 10:22:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798885352;
-	bh=5UDzYZvIFHCXZLwBOCJdFsMjSUJUQXqy8HyHIOob7Ks=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ASXae8rICI290GxfClvBSC1yc0WW8hwGkzcqwZInRgpkzJydkzP/PMB3zaq3hTlLp
-	 2LLk5S/yeVtsekwKRYXarNFUiq18Ium+xDdBq6ngayRjt4NahUFDF8sLyon20hsxw2
-	 F1PI5xSineP4bcGvWeDQqP2aQc1ihQl6wT1fFRcCcijLp8EqoKUzbSCYl0NQKOx/9K
-	 doj56cW14H88SKK+xnm5KUto97C1ypn2QjVq3cA6UzUGCZBYslNQeNt9ffOqhBAdEt
-	 qSX5MsobCpEGUf++8R7HuzClqfCN5zfdpO+ev/jBKCcGeNbbssbNGGDMB52y7AIYhL
-	 nO+2ibyTaFNkw==
-Date: Sat, 2 Jan 2027 10:22:24 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yu-Ti Kuo <yuti@eastwillow.dev>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, Marc Titinger
- <mtitinger@baylibre.com>
-Subject: Re: [PATCH 3/3] iio: adc: ina2xx: Use regmap_fields for config
-Message-ID: <20270102102224.76fac538@jic23-hlaptop>
-In-Reply-To: <20270101034835.3000344-4-yuti@eastwillow.dev>
-References: <20270101034835.3000344-1-yuti@eastwillow.dev>
-	<20270101034835.3000344-4-yuti@eastwillow.dev>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TBR+EaaZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798885390; x=1830421390;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=alQTCM6LGP0bgbSyb4D/WZTwWkUkLk+CT17tkYRhL/Q=;
+  b=TBR+EaaZfCPs4oj68mLjsYvlEsrreHs51WQsLzAtH6AgPDvsqLHUVB7W
+   tnYv7fBaYyVNTc+wLGEUcBfQxn048Adi6BRyEYL2MqcTjKxX+kz0253iA
+   AFIu/1s3wWjBlloNzW+DxGYJy9lLn6M78lfHZOuuIOi+IVfEp9We4XdWp
+   NXpk8iGxMGnyDwFHR5+SduY2Ie0b8rPpWtgfqxiJBlqA8NQYMajIbBH5A
+   FTdvwwWsP0ZMFFYB8OkJvteu8dV+0PLn2E5tLsD5+SqkCM/3NNfHk7Rhn
+   epaC2kLpWYlpLUtE/Y1PgMsuvtpJM/WUnv8V/jU9+5TsckJ53l59mt5WW
+   A==;
+X-CSE-ConnectionGUID: hQ9db7Z9T46u33bYVrPl0g==
+X-CSE-MsgGUID: wUrGfNlrQAaKpbZSw6CEag==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7641367"
+X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
+   d="scan'208";a="7641367"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 02:23:10 -0800
+X-CSE-ConnectionGUID: S0ioz70sThqR+aTO0MMP1A==
+X-CSE-MsgGUID: 36npvZ7FS2CglNgI7QmghA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
+   d="scan'208";a="21891167"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa010.fm.intel.com with ESMTP; 02 Jan 2027 02:23:09 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjwGQ-000000001EP-0FZ1;
+	Sat, 02 Jan 2027 10:23:06 +0000
+Date: Sat, 2 Jan 2027 11:23:03 +0100
+From: kernel test robot <lkp@intel.com>
+To: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>,
+	jack@suse.cz, amir73il@gmail.com
+Cc: oe-kbuild-all@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] fanotify: replace access_waitq with
+ wait_var_event_state and hash access_list
+Message-ID: <20270102112217.Pct6vPzZ-lkp@intel.com>
+References: <20270101-fanotify-perm-scale-v2-1-9bd268cb6cca@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,157 +84,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20270101-fanotify-perm-scale-v2-1-9bd268cb6cca@gmail.com>
 
-On Fri,  1 Jan 2027 11:48:32 +0800
-Yu-Ti Kuo <yuti@eastwillow.dev> wrote:
+Hi Fedor,
 
-> Replace INA219_DEFAULT_BRNG (1, the hardwaregain denominator) and the
-> hardcoded 16/32 bus voltage range values with INA219_VBUS_RANGE_16V,
-> INA219_VBUS_RANGE_32V, and INA219_DEFAULT_RANGE_VBUS. Userspace
-> hardwaregain input/output stays 1 or 2 unchanged.
-> 
-> Fix the INA226_DEFAULT_IT typo (1110 -> 1100 us) so the default values
-> match INA219_CONFIG_DEFAULT (0x399F) and INA226_CONFIG_DEFAULT (0x4327).
-> 
-> Replace the manual INA2XX_CONFIG bit masks and shifts with per-family
-> reg_field tables in ina2xx_config[], aliasing F_PGA to F_AVG so the
-> arrays stay dense for devm_regmap_field_bulk_alloc().
-> 
-> Update the config setters to call regmap_field_write() before updating
-> chip->* fields so a failed I2C write does not leave stale cached state,
-> and let invalid writes in ina2xx_write_raw() return -EINVAL before
-> touching I2C.
+kernel test robot noticed the following build errors:
 
-I was thinking maybe enabling regcache would be simpler, but perhaps
-it isn't worth it given how few registers this device has.
+[auto build test ERROR on 4282ca8931bb8199f569bb2bb46752b22b6b31f4]
 
-A few minor comments inline.
+url:    https://github.com/intel-lab-lkp/linux/commits/Fedor-Truntsev-via-B4-Relay/fanotify-replace-access_waitq-with-wait_var_event_state-and-hash-access_list/20270101-224209
+base:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+patch link:    https://lore.kernel.org/r/20270101-fanotify-perm-scale-v2-1-9bd268cb6cca%40gmail.com
+patch subject: [PATCH v2] fanotify: replace access_waitq with wait_var_event_state and hash access_list
+config: openrisc-defconfig (https://download.01.org/0day-ci/archive/20270102/20270102112217.Pct6vPzZ-lkp@intel.com/config)
+compiler: or1k-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270102/20270102112217.Pct6vPzZ-lkp@intel.com/reproduce)
 
-> 
-> Allocate chip->fields in ina2xx_probe(), initialize the cached defaults
-> directly instead of calling the setters before ina2xx_init(), and use
-> regmap_field_write(chip->fields[F_MODE], 0) in ina2xx_remove().
-> 
-> Signed-off-by: Yu-Ti Kuo <yuti@eastwillow.dev>
-> ---
-> Compile-tested with ARCH=arm64 W=1 (0 warnings) stacked atop patches
-> 1 and 2 and tested on Orange Pi 5 Plus (RK3588) i2c-5 with TI INA219
-> (0x40), INA226 (0x41), and INA236B (0x48): probe defaults matched
-> 0x399F (532 us) and 0x4327 (1100 us, avg=4), non-default sysfs writes
-> matched CONFIG readbacks, invalid writes returned -EINVAL, and raw
-> plus 4ch+ts buffered capture passed.
-> 
-> Note: this series keeps the existing REGCACHE_NONE configuration, so
-> ina2xx_is_volatile_reg() is intentionally left unchanged.
-> 
->  drivers/iio/adc/ina2xx-adc.c | 212 ++++++++++++++++++-----------------
->  1 file changed, 109 insertions(+), 103 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/ina2xx-adc.c b/drivers/iio/adc/ina2xx-adc.c
-> index c0d6ab8e54a3..6798e91a7ae7 100644
-> --- a/drivers/iio/adc/ina2xx-adc.c
-> +++ b/drivers/iio/adc/ina2xx-adc.c
-> @@ -48,43 +48,30 @@
->  /* settings - depend on use case */
->  #define INA219_CONFIG_DEFAULT           0x399F	/* PGA=1/8, BRNG=32V */
->  #define INA219_DEFAULT_IT		532
-> -#define INA219_DEFAULT_BRNG             1   /* 32V */
-> +#define INA219_VBUS_RANGE_16V           16
-> +#define INA219_VBUS_RANGE_32V           32
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270102112217.Pct6vPzZ-lkp@intel.com/
 
-I'd rename the variable where this is used to include the units
-then just use the values inline.
+All errors (new ones prefixed by >>):
 
-> +#define INA219_DEFAULT_RANGE_VBUS       INA219_VBUS_RANGE_32V
->  #define INA219_DEFAULT_PGA              125 /* 1000/8 */
->  #define INA226_CONFIG_DEFAULT           0x4327
->  #define INA226_DEFAULT_AVG              4
-> -#define INA226_DEFAULT_IT		1110
-> +#define INA226_DEFAULT_IT		1100
+   In file included from fs/notify/fdinfo.c:17:
+   fs/notify/fanotify/fanotify.h: In function 'fanotify_access_hash_bucket':
+>> fs/notify/fanotify/fanotify.h:529:24: error: 'struct fsnotify_group' has no member named 'fanotify_data'; did you mean 'inotify_data'?
+     529 |         return &group->fanotify_data.access_hash[fd &
+         |                        ^~~~~~~~~~~~~
+         |                        inotify_data
 
 
-> @@ -498,7 +513,6 @@ static int ina2xx_write_raw(struct iio_dev *indio_dev,
->  			    int val, int val2, long mask)
->  {
->  	struct ina2xx_chip_info *chip = iio_priv(indio_dev);
-> -	unsigned int config, tmp;
->  	int ret;
->  
->  	if (iio_buffer_enabled(indio_dev))
-> @@ -506,15 +520,9 @@ static int ina2xx_write_raw(struct iio_dev *indio_dev,
->  
->  	mutex_lock(&chip->state_lock);
+vim +529 fs/notify/fanotify/fanotify.h
 
-Switching this to guard(mutex)(&chip->state_lock);
-whilst you are here would allow direct returns an errors 
-and generally simpler code flow.
+   525	
+   526	static inline struct hlist_head *
+   527	fanotify_access_hash_bucket(struct fsnotify_group *group, int fd)
+   528	{
+ > 529		return &group->fanotify_data.access_hash[fd &
+   530							 FANOTIFY_ACCESS_HTABLE_MASK];
+   531	}
+   532	
 
-It would require various if (ret) return ret; to be added but better
-to make it clear where errors are handled than have that if (!ret) dance
-and the end.
-
->  
-> -	ret = regmap_read(chip->regmap, INA2XX_CONFIG, &config);
-> -	if (ret)
-> -		goto err;
-> -
-> -	tmp = config;
-> -
->  	switch (mask) {
->  	case IIO_CHAN_INFO_OVERSAMPLING_RATIO:
-> -		ret = ina226_set_average(chip, val, &tmp);
-> +		ret = ina226_set_average(chip, val);
->  		break;
->  
->  	case IIO_CHAN_INFO_INT_TIME:
-> @@ -522,19 +530,15 @@ static int ina2xx_write_raw(struct iio_dev *indio_dev,
->  		case ina226:
->  		case ina236:
->  			if (chan->address == INA2XX_SHUNT_VOLTAGE)
-> -				ret = ina226_set_int_time_vshunt(chip, val2,
-> -								 &tmp);
-> +				ret = ina226_set_int_time_vshunt(chip, val2);
->  			else
-> -				ret = ina226_set_int_time_vbus(chip, val2,
-> -							       &tmp);
-> +				ret = ina226_set_int_time_vbus(chip, val2);
->  			break;
->  		case ina219:
->  			if (chan->address == INA2XX_SHUNT_VOLTAGE)
-> -				ret = ina219_set_int_time_vshunt(chip, val2,
-> -								 &tmp);
-> +				ret = ina219_set_int_time_vshunt(chip, val2);
->  			else
-> -				ret = ina219_set_int_time_vbus(chip, val2,
-> -							       &tmp);
-> +				ret = ina219_set_int_time_vbus(chip, val2);
->  			break;
->  		default:
->  			ret = -EINVAL;
-> @@ -544,18 +548,15 @@ static int ina2xx_write_raw(struct iio_dev *indio_dev,
->  	case IIO_CHAN_INFO_HARDWAREGAIN:
->  		if (chan->address == INA2XX_SHUNT_VOLTAGE)
->  			ret = ina219_set_vshunt_pga_gain(chip, val * 1000 +
-> -							 val2 / 1000, &tmp);
-> +							 val2 / 1000);
-
-Fine to go longer on this line for readability.
-
->  		else
-> -			ret = ina219_set_vbus_range_denom(chip, val, &tmp);
-> +			ret = ina219_set_vbus_range_denom(chip, val);
->  		break;
->  
->  	default:
->  		ret = -EINVAL;
->  	}
->  
-> -	if (!ret && (tmp != config))
-> -		ret = regmap_write(chip->regmap, INA2XX_CONFIG, tmp);
-> -err:
->  	mutex_unlock(&chip->state_lock);
->  
->  	return ret;
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
