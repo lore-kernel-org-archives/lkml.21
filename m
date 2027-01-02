@@ -1,64 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894959;
-	b=ZdCEvTXQNZy5LwF5Y5OQVVyHYDpg5Qc0sldZWNEr/af6llIHtYmscwOGT4+X4xwuh7/2
-	 KoL/3QT9ZoVgPvpfyBg1IAA4aDtdt83qEgoQCKsyXCpmgmnPxXVRSvPGsnLJyKbhjfRU9
-	 inwWEHR98Z8dViFH1dWD6ikQgD63kfSzVVL/jRYaXZQzXP2NbJqJIvmU5OuoJS/rzhvtR
-	 mHRbIW5w7bmqPFBjNro56aR/KEgPWKKtb+0X8SbWuTem+mX/qHsQVEwrZDDOS8jH5Ug3a
-	 F/SlckM1zP3d+daUxKM6av+izhKr3Kh003zrsVuCV+T0WEH+VhxpVqkNvUpI4akETPQ==
+	t=1798894966;
+	b=1nrW/E+xTCkty7V4hn9IYaL3+kUoB+RjOXeohUq7YiMVdjhS3aRvUttgoIaY5h5EE6oa
+	 jXJk0ejY5+FBrKARueCgtbLs1rDSGGHjeCSd1seG7yIszQvGaMlrtQ8AlSMrkCO2JBSDX
+	 7PzmCFGLSKyuAi0dZDCsd/oviEH2Ii3x1XkjVJZWlNHpI+oC1MwlCrC/2ir1zABxPrYVv
+	 sFrMBfyqVs7O+qq3C3gXTDJw96mJDL2MQF3+EOluschLdcgxkBFB77H2BuP4j0673hAyT
+	 c4Sjd8uHfDbBNuA0CUBDkKItDT9JDiEMdUM9dIDXi6Rr3ZDoBtkF146PJES9sjZrPmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894966;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=QlaT1ERDl0pomjgJg3f51QJAuN0J4eKpZzIuDwat66o=;
-	b=hb05m8BR2RZfPAxPb4D62or7GY3dtfsccDI2RBXZhH/4QUn8BLN4mqdpPbgg74KrerEs
-	 3wvfxxdBm56Oi2U5w19ke8pdbtvX50v7U19KjFvDVEMVmNZXq5TXiVO9nNtw9gmer6CWc
-	 a/wuoEMZ69+BGwocuf/zTSirKoD/DHRsRDQ9l+txsIJfQOt2Ag5e4r5vHV2bjwnw4w5Gr
-	 yXF63/MkOGbrgDYWmZabUFXCAkiUHvVYNL6tmNlwBR3wyOV8Y1XBy4MFpBCrpBiTa+9hV
-	 D9UBBRwYGpgO1v7nTm+TgFx7Ohs0SlhmZ0WjxpyS6ZqzqTJwhjXGupfh5XSsV8UgnMQ==
+	bh=zhyj9x2aEzR6jCUjeaV0smJmcRtHR7ktSnHxAjybN58=;
+	b=JO1vQg7WYZzL2UhnrguAJkbC/T0W+S62PD2heXE8rrSNL8rmRrKnv/qQZK++2X7FUMxF
+	 9++foZKLoPzdLhsu/9okWCbpvKoB1Aj1jY8yj3O7lhZJQeBw2bCM++ovaqlwDRF2xgDca
+	 EFDQfqih1IwKukpcoCMB6htMje3vGQ2+gu/wqdnqjmp/k6nhs89CcDKKVDcSTTHsO2gxZ
+	 4BJj5Yiz6muMJMfk3xE1UucgN7+6faAthr1grF/SSVLTVKfynpTtxJJRGtQAkHPACo4jA
+	 MscSWc/MqISD/twCQIlkvJBmvy+EBm7impFMgA8GqCeXRR+LVCNfbbyRmTxRL9mEFtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wfmi9NPQ;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XWRpZdum;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11566606A684
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 13:02:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11566606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2259606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 13:02:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2259606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wfmi9NPQ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XWRpZdum
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 9F043C63455;
-	Sat,  2 Jan 2027 13:02:36 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 72C811A0334
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 13:02:44 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id AC3CC608CC;
-	Sat,  2 Jan 2027 13:02:37 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0329211550051;
-	Sat, 02 Jan 2027 14:02:34 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 49C02608CC;
+	Sat,  2 Jan 2027 13:02:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D590411550051;
+	Sat, 02 Jan 2027 14:02:41 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798894957; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=QlaT1ERDl0pomjgJg3f51QJAuN0J4eKpZzIuDwat66o=;
-	b=wfmi9NPQYMsbGvA84UFUNibjgW/K+jVbGP9gK84APQdQAlsDtKLPa8njur9kFicO73ZKM6
-	n8KzO0d/IDQUalP/Z6KscN7f+LO6gITc7uIN5BQnoI26tYVXK5tcMMND5h8g2jX74IxkOQ
-	FZvuKH59iz9MR7O7lMYzB6SI+41IyuuN7E8eg567zn6LJFra7mlB9/Gcm5JER60b9jeyth
-	Y1pIfVuGCd1CK9Zo6om7UDMW+gU7YxlOlu4EaeDKGg4g9nuswMFuIT/24X5XJDdGhp1zN5
-	zhfpb2qf6Df8Td1j+nd35Zo3nXBMxbTTLH3rp9XneD/iz0HuE4UOWZpbNyMQPw==
-Date: Sat, 2 Jan 2027 14:02:34 +0100
+	t=1798894963; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=zhyj9x2aEzR6jCUjeaV0smJmcRtHR7ktSnHxAjybN58=;
+	b=XWRpZdum6quZ5jJAhOv9kPiXs/wjufS+AyzZ5RblsJDMGbKf/Lr4XlXpCeXyvgA7G7Kmvv
+	obmPglBjDJkiLWNe3jchmxXUBWeJYXgTTCgoqtOGZSaTwW3ak+AFWYad0TAmk6EfNhbV0d
+	OduLjPYOVar8KpiblNSqty2AUFSyzViuUUyVw7DwQt3lYBShe1sU8w66U5Q2rl1YOA+Tun
+	i22OJlCb3L58+aJkqfNlPK9bpAsBxA5ahIbvSMXHMO/1FD6mOyK+6yjQl5PqlkNoSwmqAE
+	xAqDk1EHOCMXdLj23DIEjZ+Ag9+7Ivj2gg2WSZ+FtqZhlvN7cZGJzPcDtlBJcw==
+Date: Sat, 2 Jan 2027 14:02:41 +0100
 From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: linux-rtc@vger.kernel.org, Rosen Penev <rosenp@gmail.com>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] rtc: stmp3xxx: use devm_platform_ioremap_resource()
-Message-ID: <179889490505.3079238.9669085341843951541.b4-ty@b4>
-References: <20261004221327.416323-1-rosenp@gmail.com>
+To: linux-rtc@vger.kernel.org, Yuehong Wu <wuyuehong@cmss.chinamobile.com>
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] rtc: ab-eoz9: fix negative temperature readings
+Message-ID: <179889490507.3079238.3704031419348021693.b4-ty@b4>
+References: <20261109-rtc-ab-eoz9-neg-temp-v2-1-yuehongwu@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,24 +67,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261004221327.416323-1-rosenp@gmail.com>
+In-Reply-To: <20261109-rtc-ab-eoz9-neg-temp-v2-1-yuehongwu@cmss.chinamobile.com>
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, 04 Oct 2026 15:13:27 -0700, Rosen Penev wrote:
-> Replace the open-coded platform_get_resource() plus devm_ioremap()
-> sequence with a single devm_platform_ioremap_resource() call, which folds
-> the resource lookup and mapping into one step and returns an ERR_PTR on
-> failure, checked with IS_ERR() and propagated via PTR_ERR().
-> 
-> Move the mapping ahead of the devm_kzalloc() so that an error or deferred
-> probe is handled before the rtc_data allocation, avoiding needless work.
+On Mon, 09 Nov 2026 11:50:00 +0800, Yuehong Wu wrote:
+> The temperature register is coded with an offset of ABEOZ953_TEMP_MIN
+> (-60 degrees C), so the driver computes "raw + ABEOZ953_TEMP_MIN".
+> regmap_read() hands the raw value back in an unsigned int, which makes
+> that addition - and the multiplication by 1000 that follows - unsigned as
+> well: -60 becomes 0xffffffc4 and 1000 * (raw - 60) wraps around for every
+> raw value below 60.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] rtc: stmp3xxx: use devm_platform_ioremap_resource()
-      https://git.kernel.org/abelloni/c/447d732cf83e
+[1/1] rtc: ab-eoz9: fix negative temperature readings
+      https://git.kernel.org/abelloni/c/c15986b7e2ed
 
 Best regards,
 
