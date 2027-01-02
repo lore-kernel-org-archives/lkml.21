@@ -1,82 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798862706;
-	b=TLySxPrJp6LEU88/yZdzk6PJzO9Cm4q8dL0tSo1EyWUOnE3kfbuqFSGgDlozTIiGQWC4
-	 YsMP6X0o1o0puC11KfMihLKW3ih1N8wX3HRsNXlnKNwZm10g7Eor0y5ZIwAP9d7A7exKU
-	 AvzcYfqJGAORu5DhyXZ3POZ1PwxKXTJVjN0pMDJbkzoMpkp48sxaLA/DI6WBtL5yzJbvS
-	 zL3L/7+eP19+EEUo0cx2asT8GEid7Q76mBmQQS1GzZiQb6OodTv9NeVZ8GIDZTG5PdEcH
-	 XWXcXBNZIusiNwS1zYU/R7pRcLZXEpcsjUojk9sMO/2MGeMJsSdEAz9zIv6tircXaFQ==
+	t=1798863511;
+	b=qrS+au9i/z0NzrrZydwQshLn1cN6biSK3KnIBJKAkVjgK81rGjKmNaRiNCxDGRVnlOK/
+	 bYIfDZT4QAxBd8a8Rgm8rj8CysTvWZGnBQln+K7mVge/RK/DSOVuptatzjyHx+2dFA9Ac
+	 rij5oroudD0ic5m61V7+tEB20tN+PXMIfJdsz/lOrU4vdjbjjdSkbsv6wblE/Wlv0PbR8
+	 lL81yGmnEbvdOvUooIQJ6VQL83QDc7/BCSHL6yxRjZnWq1RnkFbYkoc6xGN5+i3TnAyfi
+	 YcyM2Sk8DZK7q170R0vmSKGKarqubZK+hi2UBaxPGIyxeHvF++XfDDHs74CAKGtRWMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798862706;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=6pAp+NI384cV1X5CqIqKGPYy2elhyTzCs5ECv0/rPlw=;
-	b=3I4CN6anc2mJfI8o0Wsvx/11/GF/vuXtPr/43ZaSqvy2j3c2TJ44UwWC8FCT31kOAnO7
-	 f6Gss9GQwPfnWnFvCshvamGlQzuumKJA23TSRicEIO8ne6WV60LxgETWn3+PY1+hJmkSp
-	 f5qbSjJ2gwaLd/XAksy2emPrvCET1e0ZjIWZIkDUm2j0S7wjPAZVm94cOnpbWByJGGiW5
-	 pGmno3RpQIImIHtNQf9ScrnJPlYZwiLVezQxybuduaCrgNuEi9KEGtXki95jmGsxxkWXJ
-	 5FuUwrjxzApk3FfutYzFGSGXGd2XDCDXCIY1FHcx3kTd+fjJemmwv6VI8BcI78TpTjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798863511;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ZSkm6TOjdQpkbTyIDLd2nKv7/32G44+N5j7ExipZfuE=;
+	b=TZsjowNrccD97om+ftmouRtELUOkJEKICVBfkou525MA5NKXdyrF9SzLpKmHQcKB/N+C
+	 ixSQE8E+peqM6/TNPLj9286I0iYdffbV2tZ0v0KroiU6MG1R/b1JOpDJedmJC/c4jNlNt
+	 Sjbn4V1gKdHakskvyjeyavHFrqJYFj5BTZJHIPxuyryLRLK7qUCis6IJoae7PMbfIwb58
+	 8Bf0dGxmVnU/W7EBRETMkkX3foLMnIhyaLVG+3rYWsVLdpjvLyDV6I84V1tLqk5/CgGEw
+	 18FrGU/GpOXEpzziBf9WvpHO138jujTxAgBmzf/soFl7BKGhMbLzc+eJFcPoV5hxd4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QimqnLAR;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWjzZ1BW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4857606A31F;
-	Sat,  2 Jan 2027 04:05:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4857606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 36F9E606A31F;
+	Sat,  2 Jan 2027 04:18:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QimqnLAR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798862705; x=1830398705;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=6pAp+NI384cV1X5CqIqKGPYy2elhyTzCs5ECv0/rPlw=;
-  b=QimqnLAR/4IKI4HQd+epui31VeE09XX3Z1Bd+rhIudfPEtP0ocJfbtTu
-   rs5rhzLt2ZNLQepc4jNHMpU7Rypw0U6LGuc/Y5PaQJTEn/id/ezcq8fGf
-   9zgGQOnKujVJBmZb26rOj7N7y4Og31ZidWbdhoG/tmcaaEX0rz3FDXVt7
-   8mfOklChJKnAA2EDAl3JtfW6GsvYQvAzGRluoHOZg7LHxHzvEYyrcxfA/
-   LTIIffu9ko0BVgHHH2mmYBmoMLUyN9tMzQJa9/6a+c8mnuDkuQfC4DJPv
-   cmWAR9/rysCQRHKxmELt6PPd3oPPWDrqUU+WYzBTuT82qDs4sNbJ8FXVH
-   Q==;
-X-CSE-ConnectionGUID: JSqSwA42T3ybDuTBbu91tg==
-X-CSE-MsgGUID: O859jLZgS3y9nqKtq4RCNA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7653987"
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7653987"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 20:05:04 -0800
-X-CSE-ConnectionGUID: Hn/ltYVQSP6cJe6R3mCH+A==
-X-CSE-MsgGUID: K7XkOCJ4SNaiFranwovq8g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="21855212"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 01 Jan 2027 20:05:02 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjqMV-0000000018Z-3yQT;
-	Sat, 02 Jan 2027 04:04:59 +0000
-Date: Sat, 2 Jan 2027 05:04:25 +0100
-From: kernel test robot <lkp@intel.com>
-To: Keqin Zhang <2024302183046@whu.edu.cn>, Lee Jones <lee@kernel.org>,
-	Daniel Thompson <danielt@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>
-Cc: oe-kbuild-all@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] backlight: qcom-wled: disable OVP IRQ outside
- wled->lock
-Message-ID: <20270102045904.Qvm83XAs-lkp@intel.com>
-References: <179881396506.30927.16467473423046714002@whu.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWjzZ1BW
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8B1411F000C4;
+	Sat,  2 Jan 2027 04:18:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798863510;
+	bh=ZSkm6TOjdQpkbTyIDLd2nKv7/32G44+N5j7ExipZfuE=;
+	h=From:To:Cc:Subject:Date;
+	b=ZWjzZ1BWOJmSLmGq7/POzE0z8qc/oQLtWPnskFozEpm/ZRkD8PK4WSj79IIhuAGhV
+	 9RQtyGZp5kJL0laQrZBKkU1tIwuV+XMQ49z+dj0vHPPbIMygWW0KesJMqlBxo5clF+
+	 nJsOscerdTyrNA2eYL28GAI6XRFXycYItHEhgBOzPDNB/7E4/1h0fxUmLNJKlptXzq
+	 w8jufXlhj/aQvfMjfGjGKlLh6ftq/CtZZJlkL8s25SMhRslfcZkCKUjcfJBnCW7EwW
+	 zfm5V22nkCAv0USoUQXhCUkyx93YrzyH+iw4Mxk1v+8E8b8YQk4xrHFW9QM7+K74bF
+	 Po+VNFy/SQXOA==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-integrity@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	keyrings@vger.kernel.org,
+	linux-afs@lists.infradead.org,
+	linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-nvme@lists.infradead.org,
+	linux-s390@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH v11 00/15] KEYS: Drop key_type_dead
+Date: Sat,  2 Jan 2027 06:18:08 +0200
+Message-ID: <20270102041823.1606873-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,67 +102,291 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179881396506.30927.16467473423046714002@whu.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Keqin,
+When a module unregisters a key type, the garbage collector makes several
+passes over the serial tree to find live keys of that type, change their
+type to key_type_dead and destroy their payloads.
 
-kernel test robot noticed the following build warnings:
+Let keys and keyring restrictions pin the module that provides their key
+type. This prevents module unload while the type is in use and removes
+the need for key_type_dead.
 
-[auto build test WARNING on lee-leds/for-leds-next]
-[also build test WARNING on drm-misc/drm-misc-next drm-tip/drm-tip linus/master v7.4]
-[cannot apply to linux-review/Keqin-Zhang/backlight-qcom-wled-use-disable_irq_nosync-for-OVP-IRQ-under-wled-lock/20261222-111719 lee-backlight/for-backlight-next lee-backlight/for-backlight-fixes next-20261229]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Release cached keys before module unload. Where keys can outlive their
+users, move the key type into a separate module so that the keys do not
+pin the client module.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Keqin-Zhang/backlight-qcom-wled-disable-OVP-IRQ-outside-wled-lock/20270101-223245
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/lee/leds.git for-leds-next
-patch link:    https://lore.kernel.org/r/179881396506.30927.16467473423046714002%40whu.edu.cn
-patch subject: [PATCH v2] backlight: qcom-wled: disable OVP IRQ outside wled->lock
-config: m68k-randconfig-r2105-20270102 (https://download.01.org/0day-ci/archive/20270102/20270102045904.Qvm83XAs-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 8.5.0
+CHANGES
+=======
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102045904.Qvm83XAs-lkp@intel.com/
+v11:
+- Replaced the dedicated key_gc workqueue with system_dfl_long_wq, as a
+  serial tree scan can occupy a per-CPU worker for seconds. Dropped the
+  Reviewed-by and Tested-by tags of Guicai Ma from the rewritten patch.
+- Made the keyring_index workqueue unbound.
+- Revoked the authorisation key also after a failed request-key upcall.
+  This replaces the pass over authorisation keys and the two additional
+  RCU barriers in key_gc_flush().
+- Changed key_gc_flush() to collect all requested key types in one pass,
+  starting with the keys already detached by the collector. Dropped the
+  nested keyring teardown and serialized flushes with a single mutex.
+- Placed the allocation and final put counters on separate cache lines
+  and skipped both for permanent key types.
+- Moved the NFSv4 idmap key types into a separate module. The idmap
+  cache now survives the last unmount and is released on module exit.
+- Dropped the calling task's cached idmap key on every NFSv4 server
+  teardown, not only when the client is freed.
+- Fixed an authorisation key reference leak on failure to prepare a
+  legacy idmap upcall.
+- Skipped clearing the SMB caches when neither key type is in use.
+- Removed an unused include from s390/cert_store.
+- Added missing includes to nvme-keyring (kernel test robot).
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/video/backlight/qcom-wled.c:349:1-20: wled_ovp_irq_enable() asserts &wled->enable_lock is held but lacks __must_hold(&wled->enable_lock) or __must_hold_shared(&wled->enable_lock)
+v10:
+- Pinned the module from key_type_lookup() to key_type_put() so that
+  callbacks such as preparse() cannot race with module exit.
+- Moved the GC request flags to a separate cache line and batched
+  counter updates for consecutive keys of the same type.
+- Moved keyring index teardown to a separate workqueue and dropped the
+  GC locks between chunks of the serial tree scan.
+- Reaped the requested key types first in key_gc_flush(). Limited
+  nested keyring teardown to the keyring search depth.
+- Drained request-key authorisation keys and the RCU callbacks that
+  release the target key and credentials after an upcall.
+- Dropped the calling task's cached key before decrementing the NFSv4
+  client or SMB session count. Rechecked the count before flushing.
 
-vim +349 drivers/video/backlight/qcom-wled.c
+v9:
+- Split the quota fix out of the s390 patch and moved both fixes to the
+  start of the series. The quota update now holds a keyring reference
+  to prevent a double refund.
+- Avoided queueing another GC pass when one is already pending.
+- Changed key_gc_flush() to accept multiple key types and serialize
+  flushes per type. It now reaps keyrings first and waits for index
+  cleanup.
+- Limited last-user cache clearing to unloadable NFSv4 and SMB modules
+  and moved GC flushes outside the cache and session mutexes.
+- Distinguished -EPERM from an uninitialized s390 certificate store.
+- Detached the device from Turris signing keys on unbind.
+- Added cleanup of the trusted key type on TEE driver registration
+  failure.
+- Hid key types from lookup until module initialization completes.
+- Flushed pending keys in unregister_key_type().
+- Reserved the former 'D' column in /proc/keys.
 
-   346	
-   347	static void wled_ovp_irq_enable(struct wled *wled, bool enable)
-   348	{
- > 349		lockdep_assert_held(&wled->enable_lock);
-   350	
-   351		if (wled->ovp_irq <= 0)
-   352			return;
-   353	
-   354		if (enable) {
-   355			/*
-   356			 * The hardware generates a storm of spurious OVP
-   357			 * interrupts during soft start operations. So defer
-   358			 * enabling the IRQ for 10ms to ensure that the
-   359			 * soft start is complete.
-   360			 */
-   361			if (!wled->ovp_irq_enabled) {
-   362				wled->ovp_irq_enabled = true;
-   363				schedule_delayed_work(&wled->ovp_work, HZ / 100);
-   364			}
-   365		} else {
-   366			if (wled->ovp_irq_enabled) {
-   367				wled->ovp_irq_enabled = false;
-   368				if (!cancel_delayed_work_sync(&wled->ovp_work))
-   369					disable_irq(wled->ovp_irq);
-   370			}
-   371		}
-   372	}
-   373	
+v8:
+- Updated the series for the switch from assoc_array to rhashtable.
+- Rebased on next-20261210.
+- Updated the keygcbench results.
+- Checked KEY_FLAG_USER_ALIVE before reading keyring restrictions in
+  key_gc_flush() to avoid racing with restriction changes (Guicai Ma).
+- Protected the restriction reference drop on keyring allocation failure
+  with RCU. In unregister_key_type(), wait for outstanding RCU readers
+  before warning about a nonzero key count (Guicai Ma).
+- Unlinked the s390 cert_store keyring from its parent before invalidating
+  it so that GC cannot remove the link first (Anastasia Eskova).
+- Refunded link quota in keyring_gc() when removing invalidated keys
+  (Anastasia Eskova). After 50 invalidations, an empty keyring no longer
+  accounts for an extra 200 bytes.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+v7:
+- Renamed the patch set to "keys: Drop key_type_dead".
+- Dropped the three KEYS: trusted TEE fixes merged in v7.4-rc5.
+- Reordered the dedicated key_gc workqueue (now WQ_PERCPU without
+  WQ_MEM_RECLAIM) and chunked key_garbage_collector() patches to the
+  front of the series.
+- Filtered key_gc_flush() by struct key_type (including keyring
+  restrictions) and serialized flushes in a single bounded pass.
+- Deferred NFSv4 and SMB client last-user cache clearing to work items so
+  client and noreclaim demux paths do not block on synchronize_rcu().
+- Split nvme_tls_psk_key_type into nvme-psk-key.ko, flushed key GC on
+  turris-signing-key release, and moved TEE key-type unregistration to
+  trusted_tee_exit().
+- Hardened rxrpc, s390/cert_store, and KEYS core module reference release
+  and dead-keytype cleanup based on pre-review findings.
+
+v6:
+- Split "KEYS: trusted: TEE: Synchronize session lifetime" into two
+  patches:
+  1. "KEYS: trusted: Update static calls before init"
+  2. "KEYS: trusted: TEE: Synchronize session lifetime"
+  No actual code changes.
+
+v5:
+- Moved TEE session lifetime synchronization before suppression of the
+  sysfs bind attributes.
+- Released conn->key in rxrpc_process_event() on failure of
+  init_connection_security().
+- Updated Documentation/networking/rxrpc.rst to reference
+  net/rxrpc/security.c instead of net/rxrpc/server_key.c.
+- Stored the delay-adjusted reap timestamp in gc->end in
+  key_garbage_collector() instead of recording unadjusted key->expiry and
+  adding key_gc_delay a second time.
+
+v4:
+- Replaced WARN_ON() around fallible keyring_clear() in CIFS idmap and
+  SPNEGO cache-clearing helpers with pr_warn_ratelimited().
+- Moved key garbage collection from the shared events workqueue onto a
+  dedicated WQ_MEM_RECLAIM | WQ_PERCPU workqueue (key_gc), allocated in
+  key_init(), so WQ_MEM_RECLAIM workers (nfsiod/cifsiod) and reclaim paths
+  can flush key GC safely.
+
+v3:
+- Split dns_resolver and rxrpc key types into dedicated provider modules
+  (dns_resolver_key.ko and rxrpc_keys.ko) instead of client refcounting,
+  so cached or retained keys do not pin dns_resolver.ko or rxrpc.ko.
+- Dropped the standalone nvme-keyring fix as it was picked up by the
+  subsystem maintainers.
+- Hardened key_gc_flush() to serialize against chunked key_gc_work
+  continuations, and fixed a restriction module reference leak on failed
+  keyring instantiation.
+
+v2:
+- Adapted the client subsystems to module pinning.
+
+VERSIONS
+========
+
+- v10:
+  https://lore.kernel.org/r/20261221000657.335245-1-jarkko@kernel.org/
+- v9:
+  https://lore.kernel.org/r/20261220200308.2963925-1-jarkko@kernel.org/
+- v8:
+  https://lore.kernel.org/r/20261212225653.4053928-1-jarkko@kernel.org/
+- v7:
+  https://lore.kernel.org/r/20261129170543.2915157-1-jarkko@kernel.org/
+- v6:
+  https://lore.kernel.org/r/20261112040242.247168-1-jarkko@kernel.org/
+- v5:
+  https://lore.kernel.org/r/20261108222719.304712-1-jarkko@kernel.org/
+- v4:
+  https://lore.kernel.org/r/20261107131512.3603168-1-jarkko@kernel.org/
+- v3:
+  https://lore.kernel.org/r/20261105005311.804098-1-jarkko@kernel.org/
+- v2:
+  https://lore.kernel.org/r/20261103030226.2685251-1-jarkko@kernel.org/
+
+Cc: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org
+Cc: linux-cifs@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-nfs@vger.kernel.org
+Cc: linux-nvme@lists.infradead.org
+Cc: linux-s390@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: netdev@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Anna Schumaker <anna@kernel.org>
+Cc: Benjamin Coddington <bcodding@hammerspace.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: David Howells <dhowells@redhat.com>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Keith Busch <kbusch@kernel.org>
+Cc: Marc Dionne <marc.dionne@auristor.com>
+Cc: Marek Behún <kabel@kernel.org>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Sagi Grimberg <sagi@grimberg.me>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Simon Horman <horms@kernel.org>
+Cc: Sumit Garg <sumit.garg@kernel.org>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Trond Myklebust <trondmy@kernel.org>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Willem de Bruijn <willemb@google.com>
+
+Jarkko Sakkinen (15):
+  KEYS: Refund quota for links removed by keyring_gc()
+  rxrpc: Release conn->key when init_connection_security() fails
+  KEYS: Run garbage collection on system_dfl_long_wq
+  KEYS: key_garbage_collector(): process in chunks
+  KEYS: Add key_gc_flush() for draining RCU callbacks
+  dns_resolver: Move the key type into a separate module
+  NFSv4: Move idmap key types into a separate module
+  smb: client: Clear idmap/SPNEGO caches when the last session is
+    unloaded
+  s390/cert_store: Start tracking subsystem keys
+  rxrpc: Move key types to their own module
+  nvme-keyring: Move the PSK key type into a separate module
+  platform/cznic: turris-signing-key: Flush key GC on key release
+  KEYS: trusted: Unregister key type on module exit in TEE backend
+  KEYS: Pin the backing kernel module for a key type
+  KEYS: Remove key_type_dead
+
+ Documentation/networking/dns_resolver.rst   |   8 +-
+ Documentation/networking/rxrpc.rst          |   2 +-
+ Documentation/security/keys/core.rst        |  36 +-
+ arch/s390/kernel/cert_store.c               | 191 ++++----
+ drivers/nvme/common/Kconfig                 |   9 +-
+ drivers/nvme/common/Makefile                |   2 +
+ drivers/nvme/common/keyring.c               |  65 +--
+ drivers/nvme/common/psk_key.c               |  74 +++
+ drivers/platform/cznic/turris-signing-key.c |  24 +-
+ fs/nfs/Makefile                             |   2 +-
+ fs/nfs/nfs4client.c                         |   1 +
+ fs/nfs/nfs4idmap.c                          |  79 +---
+ fs/nfs/nfs4idmap.h                          |  11 +
+ fs/nfs/nfs4idmap_keys.c                     |  72 +++
+ fs/smb/client/cifs_spnego.c                 |   6 +
+ fs/smb/client/cifsacl.c                     |   8 +-
+ fs/smb/client/cifsfs.c                      |   4 +
+ fs/smb/client/cifsproto.h                   |  11 +
+ fs/smb/client/misc.c                        |  58 ++-
+ include/linux/key-type.h                    |  16 +-
+ include/linux/key.h                         |  15 +-
+ include/linux/nvme-keyring.h                |   4 +
+ net/Makefile                                |   4 +-
+ net/dns_resolver/Kconfig                    |  15 +
+ net/dns_resolver/Makefile                   |   4 +-
+ net/dns_resolver/dns_key.c                  |  65 +--
+ net/dns_resolver/dns_query.c                |  64 +++
+ net/dns_resolver/internal.h                 |   7 -
+ net/rxrpc/Kconfig                           |  20 +
+ net/rxrpc/Makefile                          |   7 +-
+ net/rxrpc/af_rxrpc.c                        |  19 +-
+ net/rxrpc/ar-internal.h                     |  53 +--
+ net/rxrpc/conn_event.c                      |   7 +-
+ net/rxrpc/key.c                             | 128 ++---
+ net/rxrpc/proc.c                            |   6 +-
+ net/rxrpc/rxgk.c                            |  69 +--
+ net/rxrpc/rxkad.c                           |  47 --
+ net/rxrpc/security.c                        | 185 ++++++++
+ net/rxrpc/server_key.c                      | 260 ++++++-----
+ security/keys/gc.c                          | 487 ++++++++++++--------
+ security/keys/internal.h                    |  22 +-
+ security/keys/key.c                         | 267 +++++------
+ security/keys/keyring.c                     |  95 ++--
+ security/keys/permission.c                  |   7 +-
+ security/keys/proc.c                        |   2 +-
+ security/keys/request_key.c                 |  21 +-
+ security/keys/trusted-keys/trusted_tee.c    |  30 +-
+ 47 files changed, 1477 insertions(+), 1112 deletions(-)
+ create mode 100644 drivers/nvme/common/psk_key.c
+ create mode 100644 fs/nfs/nfs4idmap_keys.c
+
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+--
+2.47.3
+
