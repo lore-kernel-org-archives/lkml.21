@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798891050;
-	b=fh1z1Fhqd4gA3n2yGkOF3beCvLO88r2U0rYMYxkEDZXQtTZpITR1VXWS0E8gvaVzfkku
-	 cac4kIGF2lGB34ekiLKY/hWaAQvJGc1sTB4UB4+4/MeBatnx3gxVclxsmbFy2lKc15nTu
-	 su7pHPF+DcX43Q0Pc7gDj+pAH1QVNPvw/LVAjI9sT818xMnFCXraJ+Kia3Qdo7grJaLKW
-	 3qUzkjvtVSTvJscVN9NW6pcSjypvc1dLTatfWouKGIr+8S7jDDt3gb6co/UgiPAE6LbOq
-	 rLc3z9D/w1LUz+mDwzubTfv9vnjMly7kTXnIRTkA2kaNyzd7GyLtAL1fQ9pFMSMkUBg==
+	t=1798891057;
+	b=Mu4mkYdkQFjirE4x3ekbczzvkNLuwrIi94xI1VnPp1N+N4P6ymcTVnUROckb10+3IhoD
+	 TcXJ6z2qz5v7njMpNx5N6uWP6HG+RSmCTtBQYEfANKVk8T1BYMkBidoREzOJMzhoe/lZ7
+	 Z6CgvJxaYND4zB5Gng1a84xUgVf3yJV3jFfcDa6qkF6Dh2CYks6gtL8u3zWnBINSmCrLT
+	 vGM4+8jxEi6bJfwlK0ZaqftNe8qSP71aMqFDkzSYBY8VH8/PH9AZWJSyeh9a37/Z4BEb6
+	 BY5fmlyDQ5eFJQd2G3fIEBEM5mixQ3T+EGAdomvd6DxceKqj1xwjANf95BxEqdkEcIQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798891050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798891057;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YRNTpBeA0BEa9IohtlVBnlqBrE5juhGhCEP+YsH7pJI=;
-	b=mjc21gcQaV7ndaiEZdkcceVLuV4NW92BJgwfowyjEmLADn45SD0l1U+whQL5AnrW2tUD
-	 0zjr+1lWj3v7rnCPW328hd3bWspDPpV37wOfMzcQhEjLUzZQWLn52ERRPCpYQ9ta/Q+8x
-	 07Kg5WwJrdn3cSLgd6Z6KiCMG7ZsFYQ2DFqPqL5jo+zAEB1TdGwgafJXNmuGaKjqgNoVk
-	 2pW+RZj+1cXEZjv0oZSrQYj0qQ5kl/LrJYa/DikI5NnxN1kdyxGeVB7eXh7vQxZVSS/nQ
-	 JWhboO3NYDQULoI8RwrWooBhSf66EOeLe014mBDFUe7SWhmbNcfsYutdchwdUwrjOrw==
+	bh=k6QdmYwvHB5eSKt4WnynYutNbswPWtt63Zpu+yLtt38=;
+	b=WIJ4hgacbWhDKo0sc9ccA464mooSD2sWQbggtTvozBoU0qJbjMmhvnX5YqJbxrysvhq3
+	 dtvSMbcmx+zWzksbIhq2yalcI1oIugEH9tb51q6lugsbFJhgde2mFCL6Bo4de+M+FFvt/
+	 CnHBw1QO4lWQ40xnVlIACaUxbg+F/1VeQ+8L4bB8wLMq2ExXJTQ6pIwceYKUTolTd4inR
+	 uA8NkdKseI5CVhhuov4EI2kA3+43xCdaHPcYRu+ZqZlJrrHGcfnY664NdUIsb91EACKIF
+	 +g/Zj/uZhOQ4tKx/CVxy8kyn6mACyfKa6VOclyJ4fgLCC0Un3R1xmViYKXCDttC/7tg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jJWZ/55k";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tw3WXjTD;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAB4606A31F;
-	Sat,  2 Jan 2027 11:57:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEDB1606A698;
+	Sat,  2 Jan 2027 11:57:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJWZ/55k
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tw3WXjTD
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798891050;
-	b=hHosixpsGRtdn2gMIlMqRZWCpd7C0Aj7u40TQyO5NnXsuIFEjfVH1tmRjkMmrukhSsoM
-	 oV4G6e0gJnU7GkJSA/ASC7cbueDsZoKt7Kf0ppHT4DZKDFE/TrtvM7Y99NDIcZF0wai8S
-	 CcDZqEmsL6Ops7jL0wO5gVOAKuCgsqwhIVQnUVBY55mIwynkTwaLDtHF3PUYrShCf7S7s
-	 /lgprOPUYoPqaNOHUZ5TX4pKn2gL/WHpGSPJMzE10DHUtl4mjmbXMkfFMPYY0emTcqieu
-	 fg35fcv5aEXUbBffuRISdnZuvmvvIMecsTjXNL9Kle3WiJxLM8xdrS2TZDQn+UzHdGg==
+	t=1798891057;
+	b=cePIF3Q6Q/FxE42NXFcuzXmb/NrhIBIZFaJLgZNgi4Wi0GS2SwpVWDrXFj+ED7qFURJk
+	 LO5jdiaVhchaMxlyCwnsB9otiELEqdOXwi0UbSuWPOdjgXSe8zwBeuI6A913weofLhN6z
+	 2o/MyunkO/ZsW9/X55kwvBRw1s9VN42DhnTmbBE9iiTFCNRZYHLLxBqpDFLhSqCFM7CPj
+	 d6GmecQPcfCbw3VrttoLTWWqyIE8JEi46RHl1nV1zKWSnmMs+jXbWloGFtUfBYXExywxT
+	 zapF62HULL8ZH75nqk34E6aSSFxyE7hJSFmLwLLFQlS2iboSX4H+zQ8rWDQwkK9xiDg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798891050;
+	c=relaxed/relaxed; t=1798891057;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=YRNTpBeA0BEa9IohtlVBnlqBrE5juhGhCEP+YsH7pJI=;
-	b=kAJaoxEtTZbLmx5x35smQD5IRFba+A3kJi0cezEEqbJN9+snZ7TDk4cGGoOIMWiWVImm
-	 91gDBjhB5tWljwwD9SY5TCAsfEj2nSVd/DvsHUE5Am9ftKAeuBdhx/itU2jxiA9XFmZoV
-	 Ql9L8dxyzV7YIyDTz/oXKRiWvpC8k6gtgqkBcRpUMzl/Al1Gx9jNNXIdmFX8nU+VIrmJy
-	 i6j/Fim8Sq96G55A0vXmttwTUvLv6pFIpxzRGQekTcg6MFH59fkSeP59JK51Do8UnaiV3
-	 0dHqSCIQVqF5PMfVzvXM2OWhRp7NITrn7jq97/a8uS22JP5/lYQ/VziDsl2QiyGtfJQ==
+	bh=k6QdmYwvHB5eSKt4WnynYutNbswPWtt63Zpu+yLtt38=;
+	b=Yxl0LAk1oBhA7i5jxUKEFs3ezk32vbb1/l9L+fpi7UryPe+9Oj3vy60t5jET2bx7llXM
+	 5AYnLYW1q3GQrSCriU4dYsduqEZE9dERSO55nMR5d0eX3dmG02zdYD6w13pXb02uAvfGY
+	 GSI3vYpa/feK7wyRTn6yqd/L6mrMcQXY5b73ttwseb7vk8F+x7Z4xG0sLJr+JQfXTIPOi
+	 eEXwYZbypjBSsRthaJHPW1+KV6uxWVzqDanOUkX0BeSyyZDpE0a6KCXvK4ezwIGpqswTh
+	 sn+q01SWztZQIjoJAxs+f5fDmRlmmf4rL0EnsXwo5xTNS25yvqx5rfiMmRsrF3Zws6Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EA4991F000CA;
-	Sat,  2 Jan 2027 11:57:29 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 040011F000D3;
+	Sat,  2 Jan 2027 11:57:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798891050;
-	bh=YRNTpBeA0BEa9IohtlVBnlqBrE5juhGhCEP+YsH7pJI=;
+	s=k20260515; t=1798891057;
+	bh=k6QdmYwvHB5eSKt4WnynYutNbswPWtt63Zpu+yLtt38=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=jJWZ/55k3LIYMSeeDdJu95B1xu5hYtjN5KjC6Ho11RP/v9G0KOXd/DtXoxQqqPJ+q
-	 4zZ/vQVkNkvkEepSyvw92R+KaSidYeSQsVDT4JggvHISE7PQzCr+6G1anGj0SfjPbv
-	 8YnaIneyekuM64sMiVXia4nVV9p80KmKNnXWCO+O/5q39v5SaAWopbl7eT16gQBCoD
-	 uog8lM6wR2ff0KYnOVNFc+//JXrL4idB0AdQIGzTiI/8Y4qv37vujIqpAYYTYtkcRC
-	 aAz8NnccbBcgN0JDr6hRjzCvlrllsSQ71bdhkHIaUAXdfn2IRZ/csuXS8/EbV8jDLg
-	 xJG7PtAIsH+Lg==
+	b=Tw3WXjTDGLXTXnHKnMd8geBz6ll87kKDJPu6ahANEOkesjShOTgu183f1s0JhvQo7
+	 FaZY+jSNjzzJsHfAtsAFhzHqeA/aMpmRUQCfGdU5y1WGrLFq/sdShCmcbr4I4/uEUX
+	 aPnZSzRtCsrTOIgi2OddGFpDxIor9ChIC+0AP6ICYs37iZa6VxJglxKC3YGB4+n2xf
+	 l8FDqy4XShZpSyT5wU7qi5u5M1wmebiPv+KBZC9cUzfk7bDGcdZzCjzlSwHUI9OLJ5
+	 PWzVgQMyAx2R2krgwF1gW8wB5OJFGW+XjsYvPJAgDyyoPC7CMkkHlYqfg/bt7eooJM
+	 LUboMoNsYKL2A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3DB2359547;
-	Sat,  2 Jan 2027 11:57:29 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 811C959547;
+	Sat,  2 Jan 2027 11:57:36 +0000 (UTC)
 From: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 05:57:29 -0600
-Subject: [PATCH] sched_ext: avoid non-atomic full-mask writes to idle_smts
+Date: Sat, 02 Jan 2027 05:57:37 -0600
+Subject: [PATCH] io_uring: remove stale cacheline alignment from struct
+ io_hash_bucket
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,21 +84,19 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-scx-idle-smt-atomic-v1-1-d868bc2dcf83@gmail.com>
-X-B4-Tracking: v=1; b=H4sIACjmOGsC/x2MQQqAMAzAviI9W9gKOvQr4kFn1YJTWUWE4d8dH
- hNIEihHYYW2SBD5FpVjz2DLAvw67AujTJmBDDljDaH6J6uNUcOFw3UE8WiZamcacjxWkMsz8iz
- Pf+369/0Aiaw2DmUAAAA=
-To: changwoo@igalia.com, tj@kernel.org, void@manifault.com, 
- arighi@nvidia.com
-Cc: mingo@redhat.com, sched-ext@lists.linux.dev, 
- linux-kernel@vger.kernel.org, peterz@infradead.org, 
+Message-Id: <20270102-io-uring-hash-bucket-unalign-v1-1-9b25f9a53f54@gmail.com>
+X-B4-Tracking: v=1; b=H4sIADDmOGsC/x3MwQqEIBCA4VeJOe+ACpXsq0QHs0mHlil0jSB69
+ 6TLD9/lvyBTYsrwbS5IdHDmTSr0pwEfnQRCnqvBKNMrrQzyhiWxBIwuR5yKX+mPRdyPg6C1vrd
+ drW4J6mJPtPD57ofxvh9gBg3YbgAAAA==
+To: axboe@kernel.dk
+Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Fedor Truntsev <ftruncev@gmail.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798891048; l=4396;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798891056; l=1909;
  i=ftruncev@gmail.com; s=20270101; h=from:subject:message-id;
- bh=l5rCys32AuSQM1myjN4bvgccNP189Pc6Fee/Mo7WiMM=;
- b=tWkrGl6CCyG79SOx2l6FlLJyjqUt1LV5PgzJwKAPJ1L0l4lQriRsKcdw/43MWnNUb0Mv7n1nf
- 2i/3gyMAtLNA1mcYC/P+TWn6ooZDiUAxeXGYtN3LHsZ2I1yu7qUoqQj
+ bh=DL6McUPwhdYLNGWysd+A4bLWKa1vZpHz7bJs57s0szg=;
+ b=xt8ZVfst5bcukk7y/8YIyeEBJDHZPVNEca0t13k/QqsaZdbc/KeXctTIbRNrCYL7ICkVcDqJ3
+ bdNOxbNajAYCckxWa9FTcXJhM0VCVew09pgDFZXNMQZHgl0HDzd3jY9
 X-Developer-Key: i=ftruncev@gmail.com; a=ed25519;
  pk=gOiF6ZDBg7UvEnd2gP8u7/MWbBAQrRWPdd7GOrA51t4=
 X-Endpoint-Received: by B4 Relay for ftruncev@gmail.com/20270101 with
@@ -108,124 +107,55 @@ Content-Transfer-Encoding: 7bit
 
 From: Fedor Truntsev <ftruncev@gmail.com>
 
-Both update_builtin_idle() and scx_idle_test_and_clear_cpu() update the
-shared per-node idle_smts cpumask using non-atomic cpumask_or(),
-cpumask_andnot(), and __cpumask_clear_cpu() without holding any lock.
+struct io_hash_bucket contains only a single struct hlist_head pointer
+(8 bytes on 64-bit) and is used exclusively for ctx->cancel_table,
+whose accesses are serialized under ctx->uring_lock rather than
+per-bucket locks.
 
-Because cpumask_or() and cpumask_andnot() run non-atomic
-read-modify-write loops across all BITS_TO_LONGS(nr_cpumask_bits) words
-of idle_smts -- including words where cpu_smt_mask(cpu) has no bits
-set -- this causes two issues on SMT systems:
+The leftover ____cacheline_aligned_in_smp annotation pads each 8-byte
+bucket to a full cacheline (64 bytes on x86_64, 128 bytes on 128-byte
+cacheline architectures), inflating a 256-bucket cancel_table from
+2 KiB to 16 KiB (or 32 KiB) and multiplying cacheline touches by 8x-16x
+during full-table scans (io_poll_file_find(), io_poll_cancel_all(),
+io_poll_remove_all(), and fdinfo).
 
-1. Concurrent updates from unrelated physical cores race non-atomically
-   on shared words (and across words where smt[k] == 0), allowing one
-   CPU's non-atomic writeback of old | 0 or old & ~0 to silently lose
-   an unrelated core's idle_smts update and triggering KCSAN races.
-2. Every idle/busy transition dirties every cacheline of idle_smts
-   regardless of nr_cpu_ids, and update_builtin_idle(cpu, false)
-   rewrites the entire mask even when the first sibling already cleared
-   the core's bits.
+Drop ____cacheline_aligned_in_smp from struct io_hash_bucket so 8
+buckets pack per 64-byte cacheline (verified with pahole: size 64 -> 8
+bytes on x86_64).
 
-Replace the non-atomic full-mask operations with per-sibling
-test-before-write atomic cpumask_set_cpu() / cpumask_clear_cpu()
-helpers, preserving the offline @cpu fallback in scx_idle_clear_smt().
-Unrelated cores' bits and cachelines are never written, lost updates
-across independent cores are eliminated, and waking a second SMT
-sibling becomes a read-only cache hit.
+Tested on Linux 7.4.0 x86_64 KVM (AMD Ryzen 9 7950X, 16 vCPU,
+CONFIG_PROVE_LOCKING=y, 0 warnings) with cq_entries=8192 (256 buckets,
+16 KiB -> 2 KiB) running 99,968 IORING_ASYNC_CANCEL_FD lookups across 3
+interleaved pairs:
 
-Compiled with W=1 (0 new warnings) on Linux 7.4.0 x86_64 with both
-CONFIG_SCHED_SMT=y and CONFIG_SCHED_SMT=n.
+  Before (median): 222.48 ms (2225.5 ns/op)
+  After  (median): 200.05 ms (2001.1 ns/op, -10.1%)
+
+Compiled with W=1 (0 warnings) for both CONFIG_IO_URING=y and
+CONFIG_IO_URING=n.
 
 Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
 ---
- kernel/sched/ext/idle.c | 55 ++++++++++++++++++++++++++++++-------------------
- 1 file changed, 34 insertions(+), 21 deletions(-)
+ include/linux/io_uring_types.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/sched/ext/idle.c b/kernel/sched/ext/idle.c
-index 1e7b26869..eaa3fe509 100644
---- a/kernel/sched/ext/idle.c
-+++ b/kernel/sched/ext/idle.c
-@@ -77,6 +77,35 @@ static int scx_cpu_node_if_enabled(int cpu)
- 	return cpu_to_node(cpu);
- }
+diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
+index 8111b8ea9..5c155c9df 100644
+--- a/include/linux/io_uring_types.h
++++ b/include/linux/io_uring_types.h
+@@ -102,7 +102,7 @@ struct io_file_table {
  
-+static void scx_idle_set_smt(struct cpumask *idle_smts,
-+			     const struct cpumask *smt)
-+{
-+	int i;
-+
-+	for_each_cpu(i, smt) {
-+		if (!cpumask_test_cpu(i, idle_smts))
-+			cpumask_set_cpu(i, idle_smts);
-+	}
-+}
-+
-+static void scx_idle_clear_smt(struct cpumask *idle_smts,
-+			       const struct cpumask *smt, int cpu)
-+{
-+	int i;
-+
-+	for_each_cpu(i, smt) {
-+		if (cpumask_test_cpu(i, idle_smts))
-+			cpumask_clear_cpu(i, idle_smts);
-+	}
-+	/*
-+	 * If offline, @cpu is not its own sibling and scx_pick_idle_cpu() can
-+	 * get caught in an infinite loop as @cpu is never cleared from the
-+	 * idle SMT mask. Ensure that @cpu is eventually cleared.
-+	 */
-+	if (cpumask_test_cpu(cpu, idle_smts))
-+		cpumask_clear_cpu(cpu, idle_smts);
-+}
-+
- static bool scx_idle_test_and_clear_cpu(int cpu)
- {
- 	int node = scx_cpu_node_if_enabled(cpu);
-@@ -87,25 +116,9 @@ static bool scx_idle_test_and_clear_cpu(int cpu)
- 	 * cluster is not wholly idle either way. This also prevents
- 	 * scx_pick_idle_cpu() from getting caught in an infinite loop.
- 	 */
--	if (sched_smt_active()) {
--		const struct cpumask *smt = cpu_smt_mask(cpu);
--		struct cpumask *idle_smts = idle_cpumask(node)->smt;
--
--		/*
--		 * If offline, @cpu is not its own sibling and
--		 * scx_pick_idle_cpu() can get caught in an infinite loop as
--		 * @cpu is never cleared from the idle SMT mask. Ensure that
--		 * @cpu is eventually cleared.
--		 *
--		 * NOTE: Use cpumask_intersects() and cpumask_test_cpu() to
--		 * reduce memory writes, which may help alleviate cache
--		 * coherence pressure.
--		 */
--		if (cpumask_intersects(smt, idle_smts))
--			cpumask_andnot(idle_smts, idle_smts, smt);
--		else if (cpumask_test_cpu(cpu, idle_smts))
--			__cpumask_clear_cpu(cpu, idle_smts);
--	}
-+	if (sched_smt_active())
-+		scx_idle_clear_smt(idle_cpumask(node)->smt,
-+				   cpu_smt_mask(cpu), cpu);
+ struct io_hash_bucket {
+ 	struct hlist_head	list;
+-} ____cacheline_aligned_in_smp;
++};
  
- 	return cpumask_test_and_clear_cpu(cpu, idle_cpus);
- }
-@@ -736,9 +749,9 @@ static void update_builtin_idle(int cpu, bool idle)
- 			 */
- 			if (!cpumask_subset(smt, idle_cpus))
- 				return;
--			cpumask_or(idle_smts, idle_smts, smt);
-+			scx_idle_set_smt(idle_smts, smt);
- 		} else {
--			cpumask_andnot(idle_smts, idle_smts, smt);
-+			scx_idle_clear_smt(idle_smts, smt, cpu);
- 		}
- 	}
- }
+ struct io_hash_table {
+ 	struct io_hash_bucket	*hbs;
 
 ---
 base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
-change-id: 20270102-scx-idle-smt-atomic-1e2670927eb5
+change-id: 20270102-io-uring-hash-bucket-unalign-88c78688c15e
 
 Best regards,
 -- 
