@@ -1,96 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798892074;
-	b=Ni4wElegXA0COuLSmfu0b/dl3tyjgVtOjxQHdF8Ivx6IzwL6/bCtFIR0buEiICIx8bIg
-	 Mar1ep7lNB8Dn5Z7hrnZFpek4+6jCldsnMzI5hrx2FYxmxTqTqjayrjL/qrJM4jD55V3h
-	 7q4K6I7GnjavdZeVovfH11b7s1D2KyaMha1AUuc2sB7v1HVea7dgWr0XUACcMAfg6EJKW
-	 7Oy8XsXhaLIc2YWexTA42HCSer0VnRQIGm6n5Ka/xDNWjtMLv6cBMeY0aZ8wjUceSowas
-	 wDCCV1ixZ1uW0c//GyHf1JF/axGKT2CjPpsNnxLbKZmt72CDUsdyQaApTMj+iaVF8Bg==
+	t=1798892249;
+	b=vD9OQQ+a3cbmvkb24hZTZR/DXrmQ/eSHy5i7v3sc8degoqBU/9kG9lxRg9isUkQ5/CPg
+	 OV+wOKSVF8d34ZGXsfNs2SnUePC9Kf0I5yUUmJVVEJ55N74jPeXoEcvKxqV6n8Ifbk84z
+	 oeIu6RrvZERIGoWs8Fdu5f1J6Nu1i6Pz8e7fAPUhtQrKy5JGdpfGnT73Zg7DzA3KOrLY/
+	 Dpi0n1GCCCGUv3Sje8/QUqNHblbeTaKb3HT9eOUTh3BuktDtOj2KaXfTlUffm1SmrP3yy
+	 tEwt1jGEhNdru59y8vkkKd8VA1M9FzizRLq85M5waCeIBw6FUqlaWHzEjREUOikw2WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798892074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798892249;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GDmSYHWUq+3szfqNzD2M6Ujb5LjLYA14SGAnRvB83YA=;
-	b=4fy5BZMCHIPjYEh+dO+Ghnt+dkt/G9WnpIjbpZQeWWEBy4hDFyoXL4l8/cKrC4GTvrYO
-	 ECl9xK7x/fNSFJJZnwSBIHkPz8Hi4kUyYqg4pEQ9MRViGs5EIcJCHSf+rIZ4VS5uWFcw2
-	 jrTBZJVd2OTz45/pG0RLWfGJO82v+xlQlu27wqci7VA1WpDtM94hCI0xUdlPM0TgvW8Vw
-	 Xf9BHHGzK+qNN44xP3gpAa+M8AZZAXuYhRicH0cMB8+G6NGn50eFZkrDbPnoGAHvzD7Ay
-	 D1C7/PQR2cqYIjMRr7EZbfA+35OnpclmYWjdGT1UxxiCn77o5frov51hTU4TX7mKjlw==
+	bh=TIG/EntDlya3tCOHKgCNIUdn5nZZUo0YJUhFbcuer/U=;
+	b=tZo0eMRwMTJCS8JEXKbBBEb3y/a9RC6K2xpsKD9DP1XRJYdE+DXZ7sTqESrDOJ6PGE9g
+	 I1n2xyuzfRYSvhkJdwdNzVWygk4bdJpalnSaTQyFaARarpcyH+15B4CFtxbLccbS0jBuj
+	 HHPbBjDRl+f69bg7kvYDWETnYHJ/93zC9nje/VCHySm1pQXBNoj8h+/Vqq6/2PR8Uz+PW
+	 4C5a0N8UbcXPvNNATXX8HpG/6XClyaOwJtE65oit8niF3gr3zsP3bK8mYkkraYz2S8CMI
+	 KcPpxacTVamsCj5SHdPGXh+PK+dKUYA5oZnAspwxG8zO7XfaxJ+Z71JSHU54B7zmYmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iagm+gnU;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zpPmdLAZ;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3E22606A683
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 12:14:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3E22606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A97A606A686
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 12:17:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A97A606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iagm+gnU
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso9212457c88.1
-        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 04:14:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zpPmdLAZ
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so608416eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 04:17:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798892073; x=1799496873; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798892248; x=1799497048; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GDmSYHWUq+3szfqNzD2M6Ujb5LjLYA14SGAnRvB83YA=;
-        b=iagm+gnUD0B/MAQ+tsdZrQ9/dScul7DtdYpviFMA4cGN7SMa5CnaON2HTPtm62upUs
-         58aGlF70/bOl5Ku184kHDgmUR/hOR3IafxvROr06NWpK9NwMHyd+MoGwbQcwXC1zo7zu
-         Ykz/1wB9/cTFeT/yNijAfg76DAVxIJr3Z3KlihMWIbXXawrfxNJhTZ/m+98OdkECpimI
-         Z5ZF4O4cTYkzdGBudyWee2IErAK1fRZ6bjg4xEd/TJebqz/tV0FdG6ky0fTrs1WvC7jE
-         +Np4yt8MgDlm6STqrG3rRUbyCn4KM+y+4NVyrmaoGsviTS1uURDelU7dOrVqBhOdMV7e
-         RrkA==
+        bh=TIG/EntDlya3tCOHKgCNIUdn5nZZUo0YJUhFbcuer/U=;
+        b=zpPmdLAZE5scVA+UfdjMijxcMA8icqRa45q3pU18fl2JVb1Ej9If8V5iDgNu+izG1/
+         27ZWiMnGwE2sq9nOoAay1xT6CmJbFsyb73P1Ngmmx+a+LwSjEhStn+YrqIgT+d8VZg0y
+         XpmW/WkngzyaxlMA/JhX93K+RmC/8xi4VvTYN1CDC8AFk+452fqIcKbY7SdhIFVvyvXE
+         pxB4+hNipn6AEJ+WhJDftN3UTM+Y5UnX596OhBV4BtcoEjNnx+fjRV8+oTjLJIRX2Fe+
+         cll/huXJ2ZHqdFKLNi1FkemzF65gLtxuZKVMBbnAq3SUV1NcBLwiwVh17nIc22r5q3W/
+         3BKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798892073; x=1799496873;
+        d=1e100.net; s=20260707; t=1798892248; x=1799497048;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GDmSYHWUq+3szfqNzD2M6Ujb5LjLYA14SGAnRvB83YA=;
-        b=C5INXkwCK+ixLrojhUCbFqqf5AZ8FtVGOtQJqbo6gzkATc5+5lWyG4SjAH2tBmHyBy
-         lWz5kwfW9nAUbjUFEQXq//4WBLucVQ22R2Usu7hW69Zec9oYpPU6E8IW1zH7EWiVkaQd
-         jbBrJgqhNJgV0/hs572y+lyMxWkR6Ieihfmbs4e/ZAMkZr9+7YgfiAN7iPDQf2Sq0M2Y
-         m8Rpsk5PCMxEnbBmQvBJM+/LAts1Qflceoky9JxDvc2Ta8p2WDRSSUKHnlf3UgVcCZ5S
-         0lkUbiFboF/maQi+WglRYR9lPs41Y99+ix25KfdAsrb5UTNwUpjGnRGfKehIG6FxWPOV
-         PLDg==
-X-Forwarded-Encrypted: i=1; AL+hErGaAkVIdCKO0ep6CBetX//4OfdCuwvtV2T0+AUnVicWOJl3weF++GGDibZe2nSWnCijmoqdv8Ch3QWM03I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHO015OUF95LGHiICIS8KiXdTmRhVsGSOXdmqZlQW678uxVzR/7
-	alOliax56tYmLiSkdHYG5v+9sGXeaw2weRWskvUD/n+uYf9RpCp9005U
-X-Gm-Gg: AZFdTZf1HR52LhFguNYjyVp83U4t6McghCdMNhSoNGRXn5RuNZRKz40mhRmVQFpXV2D
-	Ghag2NKGtQaO3kYoo9V0VTuE/TPbyt6C3dPJq9AaTdj56m49Yudyvex6HjLRS9fhJsI7uCUPQaR
-	1WXNji3uwWr6oHrbLMgpl6dWmyxiHubxPBpNdChbWhJ4l3z1citbtRbEXhayDa+gmyWD5Wy8Vi9
-	bJryI9t4M+Mix7dMBuQFxvw6Pu4An3AoRXfhlf+ThbqNF265eFmJYIlRrLicujB6vQ/TpGPdIMR
-	NFYFXEvjK2ShECdS6vI+Obk2a4k0Z7i8VZkoi5dhceMMswalnNFIicKwPad/jhtnc0B38fTMBVU
-	hBWlbFuBVH5VZM/NK8UmpsIz9gCWIQsCdIDWV13yz7CeHqGNM6s3nF+fp3Q3bcjrWFPk/1abf8J
-	e+gQg5MbCUb6hR/zs16H/CfsvIry8OOHPUvqmCGuwPjDTV4AgBXReF/gU7E9fWxCB4LYav7ntYL
-	Ep5npru5nsbTTiXFSnjTQxYEnlRo/Kzc8tL0rrY+17m8UX8GiAACapLFId7H7v9jVc6rbTBsE4A
-	FMHpeRXWJ0tv9kJmekBH5Z+rYJf4cr2kbhbspIjP87miKhOhVKX0/fJktyAPMI4+4KLWQsAGCjy
-	3pLeIxGjy3vs7MfF8
-X-Received: by 2002:a05:701a:cc4c:10b0:1dd:cca0:f921 with SMTP id a92af1059eb24-1ddcca0faaemr13412860c88.21.1798892072797;
-        Sat, 02 Jan 2027 04:14:32 -0800 (PST)
+        bh=TIG/EntDlya3tCOHKgCNIUdn5nZZUo0YJUhFbcuer/U=;
+        b=sBNb+AXeoM0Dro9uU5dFbeBnH1gg8Y/Za+Pu/qMvEDX31vjjKt5FpwjBDYaspMRSJP
+         w8EbXanNkvhbKAuux+X3F2LFfyt4PXwQCzWBFaiTAlxeEWmyuNIwd6Z6nbQ0u1E1ycg1
+         XnzQVbPvLVRNKX1knNVCzpIZpqP41WIbj6n5gqX3hIVUu2mDmHpQGyY831cdOLBe1pOy
+         Zy+9/mF1v4kHL7L7QXqehzdcoGM1mfY055ySR1tMxQnaQ8J5fiINLmOLL6uhCjmWA1cJ
+         Vptj7se9hJ5W/vmS9yt+uY/QWqlc9wqKIjGAztMbIempSk2atvjWM9V4RlR4h09GNsYd
+         Kskg==
+X-Forwarded-Encrypted: i=1; AL+hErH5mfVHdIwxBuWEFXq1SHGhxPiADamYtbrd8zIIj9vX1zmyPoHs2LNhsAv+LppsJ6eDQK/QR/rBXH5DN20=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzPlTtdoIDbZg7Dp9Uo8OYpmOGNTkcrq5x2QYAtxH6IEGilgMT
+	SthkbBKAhaLzXvoXbRss3FBnOVuxxhAI2ThmgYmcjlBAEk5fUh1+WSP8sgmK9Iu0
+X-Gm-Gg: AZFdTZeHmKjIplwtS2sdATCHpSkC56S1Op6Fyc12T9j6GcZ7ey+CEiwY9S4n36kA+Oe
+	GQ3vo4NtWHimMV7FpBeqfb9H54corkGBZdUtp9Ixt1FIXxrlCn5E+exXrMjkys6bm1Uluvzn5Nl
+	VCKtOh+pNK1aHiP9om8BboRINLOifrf1hH3zIetFPxu50RQNkwDp16Sq5e34PFRhMWBKkF7CNjT
+	bQpYTAP7NfcnyRIZOIA1CUTzdXrBHl9dp5L870jxI512HtKa2QG0lPRITMOKabUZiXa796EpAeU
+	90LkgbtOLKwnl0UjPG8xkMsYCsJMN+UmWmLt5KHzfrRUMgBvNauJkS2eI/dDtoO32+iYne6ei4z
+	JGWuiyGrpi85vZSGyzbdJt4Fyh9vPJRNhlCBeJmegCQ8zOh413XzYhfoe83A0yPHfFciHu2ed6M
+	dDIb3e1rJ89Omd0E0hlxihQk6yk9SLGjO0DoUpxrXtcn3c3DumwfHlxhzXIn0b79pZIze66UJHM
+	1fwPiQ6zrfHcTaunnR440xr62Mvta046pceZYuZtIU/EpxXAnbvJRJTsZohmEtJVnVDN2qw0XNA
+	nvXcYWrvDaG55Yln79AcWMMe2Ec8mNgWbU54zA1D0j+yh781uQEXIbEJTRL79QZmvImYIXncViz
+	BHSopO6vLsKP8ZL3pdmzd0FhwewDPj03oxmv29g==
+X-Received: by 2002:a05:7300:6115:b0:38a:4c47:fecc with SMTP id 5a478bee46e88-38b2790c569mr53482680eec.14.1798892248244;
+        Sat, 02 Jan 2027 04:17:28 -0800 (PST)
 Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm120378256c88.12.2027.01.02.04.14.29
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm79944766eec.13.2027.01.02.04.17.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 04:14:32 -0800 (PST)
+        Sat, 02 Jan 2027 04:17:27 -0800 (PST)
 From: Utsav Balar <utsavbalar1231@gmail.com>
-To: Detlev Casanova <detlev.casanova@collabora.com>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Lin Huiyi <xinghui79@qq.com>,
-	linux-media@vger.kernel.org,
+To: Ulf Hansson <ulfh@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	linux-pm@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: rkvdec: vdpu383: Set the address of the last HEVC reference
-Date: Sat,  2 Jan 2027 17:44:26 +0530
-Message-ID: <20270102121418.e2a14ea0484cac43@lapis-mainline>
+Subject: [PATCH] pmdomain: rockchip: Wait for 1 us between polls of a power domain
+Date: Sat,  2 Jan 2027 17:47:22 +0530
+Message-ID: <20270102121714.3e60f76134b803b2@lapis-mainline>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,65 +100,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The decoder has address registers for 16 reference pictures. The driver
-sets the first 15 and leaves the last one at 0.
+The driver polls the status of a power domain with
+readx_poll_timeout_atomic() and passes a timeout of 10 ms and a delay of 0.
+Since commit 7349a69cf312 ("iopoll: Do not use timekeeping in
+read_poll_timeout_atomic()"), that macro adds up the delays instead of
+reading the clock, and counts a round without a delay as 1 ns. The 10 ms
+have become 10 million register reads.
 
-A stream that lost pictures, for example to packet loss, makes the hardware
-read from there. On a PamirAI Lapis One (RK3576) with v7.4, GStreamer
-played a 1080p clip with 8 of its 240 pictures removed. The IOMMU reported
-page faults at address 0, the decoder stopped after 44 interrupts and the
-player never finished:
+On an RK3576 a round takes about 4 us, so it takes 40 seconds until the
+driver reports that a domain did not turn on. I saw this on a PamirAI Lapis
+One, when the supply of the NPU domain could not be enabled during resume:
 
-  rk_iommu 27b00800.iommu: Page fault at 0x0000000000000000 of type read
+  [  766.231389] rockchip-pm-domain [...]: error -ETIMEDOUT: Failed to enable supply
+  [  805.865214] rockchip-pm-domain [...]: failed to get chain status 'nputop', target_on=1, val=0
+  [  845.583515] rockchip-pm-domain [...]: failed to get chain status 'npu0', target_on=1, val=0
+  [  885.303478] rockchip-pm-domain [...]: failed to get chain status 'npu1', target_on=1, val=0
 
-With all 16 addresses set, the clip plays to its end in 2 seconds without a
-fault, and an intact clip after it is still decoded correctly.
+Pass a delay of 1 us, which limits the wait to 10000 rounds. The driver now
+reports the error after about 26 ms per domain, and suspend and resume take
+5 seconds together instead of 124 to 131, without the time asleep.
 
-No picture of the clip has more than 4 references, so the 16th entry is not
-one the stream asks for. It seems to be what the hardware falls back to
-when it does not find a reference.
-
-Set all 16 addresses. get_ref_buf() returns the destination buffer for an
-entry that is not in use, so the fallback now reads valid memory.
-
-Fixes: e3b5b77e3689 ("media: rkvdec: Add HEVC support for the VDPU383 variant")
-Cc: stable@vger.kernel.org
+Fixes: 7349a69cf312 ("iopoll: Do not use timekeeping in read_poll_timeout_atomic()")
 Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
 ---
-With v7.4 the clip hung the decoder in 6 of 6 runs without this patch and
-played to its end in 6 of 6 runs with it. With next-20261229 and KASAN it
-was 3 of 3 and 3 of 3. Both kernels had a few more patches that the board
-needs, none of them for the decoder.
+Tested with next-20261229 and a few patches that the board needs, in three
+cycles of s2idle and three of deep sleep without this patch and with it.
 
-Lin Huiyi's "Fix off-by-one in DPB POC setup" limits the loop for the POC
-fields to 15 entries and names this loop as the model. The two do not
-conflict: the parameter set has 15 POC fields, but there are 16 address
-registers.
-https://lore.kernel.org/all/tencent_686D20895E59693EE0103399340AD321AC09@qq.com/
+The supply could not be enabled because i2c-rk3x does not work in the noirq
+phase. I have a separate fix for that.
 
-Based on media-committers next.
+ drivers/pmdomain/rockchip/pm-domains.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
- .../media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c   | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c
-index 6223b89e2d91..b194781cc11f 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c
-@@ -406,8 +406,11 @@ static void config_registers(struct rkvdec_ctx *ctx,
+diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
+index 44ad85baba05..5c601cf9d150 100644
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -441,7 +441,7 @@ static int rockchip_pmu_set_idle_request(struct rockchip_pm_domain *pd,
+ 	target_ack = idle ? pd_info->ack_mask : 0;
+ 	ret = readx_poll_timeout_atomic(rockchip_pmu_read_ack, pmu, val,
+ 					(val & pd_info->ack_mask) == target_ack,
+-					0, 10000);
++					1, 10000);
+ 	if (ret) {
+ 		dev_err(pmu->dev,
+ 			"failed to get ack on domain '%s', val=0x%x\n",
+@@ -450,7 +450,7 @@ static int rockchip_pmu_set_idle_request(struct rockchip_pm_domain *pd,
+ 	}
  
- 	regs->common.reg016_error_ctrl_set.error_proc_disable = 1;
+ 	ret = readx_poll_timeout_atomic(rockchip_pmu_domain_is_idle, pd,
+-					is_idle, is_idle == idle, 0, 10000);
++					is_idle, is_idle == idle, 1, 10000);
+ 	if (ret) {
+ 		dev_err(pmu->dev,
+ 			"failed to set idle on domain '%s', val=%d\n",
+@@ -563,7 +563,7 @@ static int rockchip_pmu_domain_mem_reset(struct rockchip_pm_domain *pd)
+ 	int ret = 0;
  
--	/* Set ref pic address & poc */
--	for (i = 0; i < ARRAY_SIZE(dec_params->dpb) - 1; i++) {
-+	/*
-+	 * Set ref pic address. No picture uses the last entry, but the hardware
-+	 * has been seen to read from it when a reference is missing.
-+	 */
-+	for (i = 0; i < ARRAY_SIZE(dec_params->dpb); i++) {
- 		struct vb2_buffer *vb_buf = get_ref_buf(ctx, run, i);
- 		dma_addr_t buf_dma;
+ 	ret = readx_poll_timeout_atomic(rockchip_pmu_domain_is_chain_on, pd, is_on,
+-					is_on == true, 0, 10000);
++					is_on == true, 1, 10000);
+ 	if (ret) {
+ 		dev_err(pmu->dev,
+ 			"failed to get chain status '%s', target_on=1, val=%d\n",
+@@ -578,7 +578,7 @@ static int rockchip_pmu_domain_mem_reset(struct rockchip_pm_domain *pd)
+ 	wmb();
  
+ 	ret = readx_poll_timeout_atomic(rockchip_pmu_domain_is_mem_on, pd, is_on,
+-					is_on == false, 0, 10000);
++					is_on == false, 1, 10000);
+ 	if (ret) {
+ 		dev_err(pmu->dev,
+ 			"failed to get mem status '%s', target_on=0, val=%d\n",
+@@ -591,7 +591,7 @@ static int rockchip_pmu_domain_mem_reset(struct rockchip_pm_domain *pd)
+ 	wmb();
+ 
+ 	ret = readx_poll_timeout_atomic(rockchip_pmu_domain_is_mem_on, pd, is_on,
+-					is_on == true, 0, 10000);
++					is_on == true, 1, 10000);
+ 	if (ret) {
+ 		dev_err(pmu->dev,
+ 			"failed to get mem status '%s', target_on=1, val=%d\n",
+@@ -636,7 +636,7 @@ static int rockchip_do_pmu_set_power_domain(struct rockchip_pm_domain *pd,
+ 
+ 
+ 	ret = readx_poll_timeout_atomic(rockchip_pmu_domain_is_on, pd, is_on,
+-					is_on == on, 0, 10000);
++					is_on == on, 1, 10000);
+ 	if (ret) {
+ 		dev_err(pmu->dev, "failed to set domain '%s' %s, val=%d\n",
+ 			genpd->name, on ? "on" : "off", is_on);
 -- 
 2.98.0
 
