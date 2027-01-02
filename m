@@ -1,50 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798855746;
-	b=ryiozyKWGiKADKbi2LkltaPB9245lut8rptcAtEeVoSzQ/Y6/Au0R+/iVCrs3b0+m3jm
-	 OzXHZo3c3grkR1iZbVt4PnSL/4gsRVDIVc16grGfJ6NYYG83rekxLPWKGVdTAI1NY1GOF
-	 40ZnNTrIgL/uDKxEPZ+26m6bfa34Fhj8aD830oUoso/gkhpTgC1/iHmx7OAvjaTBrSaYu
-	 cegaAE/ucB9Sn8Xj2Qp7dS+8LDaQS/dXPn/V9UWYD9nMG4JneWxYbKPplLwApbRojxNk7
-	 akRK6HSbYgTVr+muVBAZ/KWohnHHl1f6NhxHVe09EvKMRk5uNHdAiKR7dIenHIF8uIA==
+	t=1798855863;
+	b=N6GFh4xfOrR37P0pr1IrD0q14sWvOc1z0ta2HHTibGgfGqDgSIY1oMbUFRA0SKCwZwoB
+	 SnpTjE3nQeJhpMsxSROWDA3U3u3Zp6v1jOrDSpoyKesUjMFQFppP1JarTLB3fdBeHFz8G
+	 a93lcBGN1+b+ybup1uhwcHXLVVBGMoN5+EqeWoJbA//DWF9SbgGMvi9A12Ax1ct6Ildcs
+	 7clkhoJ8d4hYbJx+Mk8u4J8/8qhmmLw9vWTV9ABEveVT63fFg6bshlefF2mCHofvzvj6f
+	 Pa7NbZakNUx/Jxkac0P7E5ysb3TjHVHuzK5dXMTEUMFgJa+SqSpYtat15nq4oE2Nluw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798855746;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=Cy3jLFuLOJaJMpBzKTecQh80j+co4m6jq7n5AID9Wbs=;
-	b=rWMerPsoXRRT/1mavy/5a/yzU5Egg3I5VgqpUEfbJNE7j8SNsU/tFNW+diyv9F8GChoY
-	 tBmj3crJ1OqXWZT8Kd33QBhSm58WULSSPlNUbYFWmKJ5/p+Lfdfd2OWdnH9pqYLBTqPnj
-	 ntl6s9mzNLmU3Iz6Zoi9C/m8wN2guThxnAUYyS3t+qnTBuQvkVa7aOKb0NK7Jc0VRQgR1
-	 5Tnan3W7bnxJrXwACQRTug9QNXqlP3yqd7Ud07Ije8KiFvrS60MDAD1udH4FOpaAlP6ap
-	 vSZUVZjLsicYgpuBfl+oh57VxxzitWRbyc1l2g3t/MZuB6Nb1BOKCwheE8OrD+mE4Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798855863;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=gKrGtpFIJtXRLVq5o2JRb3NSBOOhDlpwr7K79b5e4iw=;
+	b=VqLTNWF4qvHvCbvSUQMkY24yLdWmvC8M1/udQAlv9bTdcXwgAGo3gFRy7t302TVYLhDa
+	 +KBKCXUnv9JvaEARN71biF/utAIsC3iQJ6rpARjy1EkxzUSkgi7SyZFUTO2pmOnDviv5X
+	 3YCXL/tNJZwPuK7ye18Ef8ZWVRAN9ZRLN8YpgfkAreFQCUYePU4l4+3+uWNNdxiTH1cXL
+	 3K0ycr4p51nXBaWcDHhfW/kUyRW38JIoGZz6IZXgsvMvsLSukNLdge/FNoIKRqgZmq/9W
+	 UkkSHlsRct/Z36uEhskpkmkjW1/zFODL8zLPJYBOa8v4YomRY3s3QQ1GwrNz3Tw/Pxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AQRhhWYN;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=grFsKG8Y;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205DC606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 02:09:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 205DC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACDC7606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 02:11:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACDC7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AQRhhWYN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=Cy3jLFuLOJaJMpBzKTecQh80j+co4m6jq7n5AID9Wbs=;
-	b=AQRhhWYN4MBowHRkgnMIuxIJDzpZep2+xhU+eWPkffNwO2UYJMrFSH72SexjKP
-	ZeZxu/djpVANc+BRX1UBjuwOnYZ2INBvY2oKqfDmf+RC3iIE0wXaRpDZ83p56Rja
-	Hydd0UOnSCnr+Cv/2BNnCPUdFeivIFDJMzXoXabtHQnqA=
-Received: from [IPV6:2409:8900:1fd7:d05e:9270:2749:f491:97da] (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDnr4QsXDhr4uvaTA--.807S2;
-	Sat, 02 Jan 2027 10:08:44 +0800 (CST)
-Message-ID: <20ff92cc-256c-4f33-9903-bf1c515652fc@163.com>
-Date: Sat, 2 Jan 2027 10:08:44 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=grFsKG8Y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798855862; x=1830391862;
+  h=date:from:to:cc:subject:message-id;
+  bh=gKrGtpFIJtXRLVq5o2JRb3NSBOOhDlpwr7K79b5e4iw=;
+  b=grFsKG8YKtNxwk1VZwYzQ02psuByHBRUeR/NVSTI61pJw8agBVg6RnpB
+   AYzwRUuHAlS5nx4ZpUK4UjQ1YGPFEdu/KYRmgJKQPS2Jifme20fUjNTCN
+   fCHsMm7qnCbkYDRz1hWNunVC1hOvGTaCSN5jbA3EPNeuoFrtGA6cZWW0b
+   bXhaXCWhYW7xmKO3xyAYNVfMkDGCXTeJYKpVWBfW0ViyEnIDwBDfcKafd
+   9PlYv9DWcqNC7U9EIjHvaDsak3OUfn66sFKapuWsyOUxeKwj1g4t7t+bP
+   dfkPHvSOKI2E813jY+8ckDBWJaXheHCCiU+ZOmoRIGmuq8DOr3s7VIy9s
+   g==;
+X-CSE-ConnectionGUID: aqx6W7+OQSi9TkMb9LkMUQ==
+X-CSE-MsgGUID: Hc5VYGMtToevPiW9qxWNWw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7737116"
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="7737116"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 18:11:01 -0800
+X-CSE-ConnectionGUID: yXzulCNiQW6p2Gb+rsYkJw==
+X-CSE-MsgGUID: TnQmzNMnQrK4Yjkg981gpw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="21649232"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa006.fm.intel.com with ESMTP; 01 Jan 2027 18:11:00 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjoa9-0000000016Z-1p7c;
+	Sat, 02 Jan 2027 02:10:57 +0000
+Date: Sat, 02 Jan 2027 03:10:45 +0100
+From: kernel test robot <lkp@intel.com>
+To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: drivers/iio/temperature/max30210.c:166:1-20:
+ max30210_autoconv_get() asserts &st->lock is held but lacks
+ __must_hold(&st->lock) or __must_hold_shared(&st->lock)
+Message-ID: <20270102030028.BYdtvKyO-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,89 +81,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: reject "." and ".." as base names in
- ntfs_stream_path_parse()
-To: Yihuai Zhang <ptilopsis@cuc.edu.cn>, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Baolin Liu <liubaolin@kylinos.cn>, ntfs@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20270101155015.1075266-1-ptilopsis@cuc.edu.cn>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20270101155015.1075266-1-ptilopsis@cuc.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnr4QsXDhr4uvaTA--.807S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAFy8Kw17ZFW8WFy3XryDAwb_yoW5Ar43pr
-	ZrJrn3Kr1xJFyrtwnFka1rtFyrCrZ7Gw4DtFn8K34Ikw4FqFyagF1F9F18X3WvkFy8ZF1D
-	JF4Yq3Z8u34UAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2iiDUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6g0L1Ws4XC3m9QAA3I
 
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 748813403868b568b21f92591a47f24e704f1656 iio: temperature: add support for Analog Devices MAX30210
+date:   4 weeks ago
+config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102030028.BYdtvKyO-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 748813403868 ("iio: temperature: add support for Analog Devices MAX30210")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270102030028.BYdtvKyO-lkp@intel.com/
 
-在 2027/1/1 23:50, Yihuai Zhang 写道:
-> With streams_interface=windows, pathname components such as ".:stream"
-> and "..:stream" are not handled as "." or ".." by the VFS because the
-> final component includes the ":stream" suffix. ntfs_stream_path_parse()
-> currently splits them into a "." or ".." base name and a stream name,
-> leaving lookup or creation to fail later in directory lookup with
-> -ENOENT as if a regular file were missing.
-> 
-> Windows also refuses "." and ".." as named-stream base names as invalid
-> syntax. Reject "." and ".." base names directly in
-> ntfs_stream_path_parse() with -EINVAL using name_is_dot_dotdot(),
-> consistent with other malformed stream path components.
-> 
-> Fixes: 3f11c48d4f94 ("ntfs: add pathname access for named streams")
-> Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
-> ---
-> Split out from the earlier patch per Baolin Liu's suggestion and rebased
-> onto ntfs-next (8f2594c03330):
-> - Prior discussion: https://lore.kernel.org/r/f9410958-427f-4ca9-af61-90d31bc17f45@163.com
-> - Replaced the open-coded dot/dotdot comparison with the VFS helper
->    name_is_dot_dotdot() before populating @path, and updated the function
->    comment accordingly.
-> 
-> An LLM assistant was used to help draft the patch and changelog; all
-> changes were manually reviewed and verified by the author.
-> 
->   fs/ntfs/named_stream.c | 5 ++++-
->   1 file changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ntfs/named_stream.c b/fs/ntfs/named_stream.c
-> index 5b2998f81909..0aae8c692da8 100644
-> --- a/fs/ntfs/named_stream.c
-> +++ b/fs/ntfs/named_stream.c
-> @@ -185,7 +185,8 @@ bool ntfs_stream_unlinked(struct ntfs_inode *base_ni,
->    * @path: receives slices of @qname on success
->    *
->    * Parse the ``file:stream`` form when the Windows pathname interface is
-> - * enabled. This does not convert or validate the component names.
-> + * enabled. Reject "." and ".." as base names; this does not otherwise
-> + * convert or validate the component names.
->    *
->    * Return: 1 if stream syntax was parsed, 0 if streams are disabled or no
->    * stream separator is present, or -EINVAL for malformed syntax.
-> @@ -203,6 +204,8 @@ int ntfs_stream_path_parse(struct ntfs_volume *vol,
->   		return 0;
->   	if (colon == qname->name || colon + 1 == qname->name + qname->len)
->   		return -EINVAL;
-> +	if (name_is_dot_dotdot((const char *)qname->name, colon - qname->name))
-> +		return -EINVAL;
->   	if (memchr(colon + 1, ':', qname->name + qname->len - colon - 1))
->   		return -EINVAL;
->   
+cocci warnings: (new ones prefixed by >>)
+>> drivers/iio/temperature/max30210.c:166:1-20: max30210_autoconv_get() asserts &st->lock is held but lacks __must_hold(&st->lock) or __must_hold_shared(&st->lock)
+>> drivers/iio/temperature/max30210.c:184:1-20: max30210_autoconv_put() asserts &st->lock is held but lacks __must_hold(&st->lock) or __must_hold_shared(&st->lock)
 
-Looks good to me, thanks.
+vim +166 drivers/iio/temperature/max30210.c
 
-Tested on ntfs-next 9687ef0d60ef with streams_interface=windows: 
-open("d/.:s", O_CREAT), open("d/..:s"), open(".:s") and open("..:s") now 
-fail with -EINVAL where they failed with -ENOENT, and streams on "f", 
-".h", "..." and "..x" are still created.
+   160	
+   161	/* Keeps the device sampling autonomously while buffer and/or events need it. */
+   162	static int max30210_autoconv_get(struct max30210_state *st)
+   163	{
+   164		int ret;
+   165	
+ > 166		lockdep_assert_held(&st->lock);
+   167	
+   168		if (st->autoconv_users == 0) {
+   169			ret = regmap_write(st->regmap, MAX30210_TEMP_CONV_REG,
+   170					   MAX30210_TEMPCONV_AUTO | MAX30210_TEMPCONV_CONV_T);
+   171			if (ret)
+   172				return ret;
+   173		}
+   174	
+   175		st->autoconv_users++;
+   176	
+   177		return 0;
+   178	}
+   179	
+   180	static int max30210_autoconv_put(struct max30210_state *st)
+   181	{
+   182		int ret = 0;
+   183	
+ > 184		lockdep_assert_held(&st->lock);
+   185	
+   186		/*
+   187		 * Drop the reference even if the write fails;
+   188		 * a later direct read clears AUTO anyway.
+   189		 */
+   190		if (st->autoconv_users == 1)
+   191			ret = regmap_write(st->regmap, MAX30210_TEMP_CONV_REG, 0);
+   192		if (st->autoconv_users)
+   193			st->autoconv_users--;
+   194	
+   195		return ret;
+   196	}
+   197	
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Tested-by: Baolin Liu <liubaolin@kylinos.cn>
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
