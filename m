@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798870207;
-	b=17NgJQ4A7XY+EU4lvvM6yPes8YGYHdeCKmt7i+HVBt1PIBeTPjo1+4z/DA5fMO+S8et4
-	 YpE+7ZWP8zpR7mE5K31MQbgwWWz8LZWKcJOUFPFGaXdyzU+cftv2qvSjL08ABeQRSJ/NL
-	 1W7pa2rL2VF+025UVl6tbaum49ds2eJMVM0iOEW/BWFz/Bk0lOuA6MywGXZptZfjRgLVB
-	 MIdSbCQRc9i83JrJj2lMXnwJ68nKLQmV+ZIyPX1jXXlOiQndUxU44OHryLi7Grof0D3Bm
-	 YcwnWFCcX9LoiCixCMksdxbCjuyN7Wq6KCZ6IeKZGjV/s+ro/qAIpoaWUFk8kswwsDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798870207;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=c9J7L0wYjMY/8aRWI5jjOspIaP43A3/ZpA0bo0jhw/8=;
-	b=tAHkGJK/cRCTtZKd+aHt/ULUg+6JcRZOZUq/rhK9/ClsQFTEIi6VmCpb4iP6gydkO8kq
-	 XgaUZ3vLyoADaN868vHJLULAiYCeI0sKeYQimORAaju27p6iHfahneY6TnbTGebjM8bRJ
-	 RUhdBQFMw67y0JDpe0NwgSj4Hm18GD/HaGFAOhzQNoVODgAaQQumZdxyqLj5Ue3rqS6uQ
-	 z5soqB72VHpn1VmLIc/nz6jQBVy+hcBDP4abOGcW10eosqGLdSxFcW70mIVkn+fyj2ZAc
-	 Sl6KPwso9HDMygz3eacI0IaG0JPmN3jfJka4ge6EKKOtjqtGpuw9ej4keEAxi02JZyA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TYq7OjuK;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798871059;
+	b=rxQz+TlPOKjN/56gr9hO0BhEa3TPecOEodfStRpEncptBgKsFHIQiAm67sWBKURjtw/E
+	 qs/13DuCyW38M4K4k4ZenuFZdOrSk+rnm7H+PZJuN90PEcWAdDkkVMPEXo/xmIuF68F5W
+	 /g1/R1jzk+hiF5BiFPuWV93GX1qTCEB+4XunNXzZgS9URbiyQwGByD6fnUCrN4ibF7SNn
+	 SavAbCJ9MaFOP3wS+dYic4I0rn/XNo5XZVfw81kKHPc296onmx/ZQ/ZdnFpjtj17HGaLP
+	 axjQZAWSJtYRwJSEPFllVPjDy66Bn5BNcSKVyngTQ1TfAP4vmAgSOebY/0kL66Ons7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798871059;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q5yQM+L2QlcsrCJElA19vzVt4cZFZdXBsEaH2zF64a8=;
+	b=KsY5mNMlyWxaWmGjr6+JBPirDAwF13emy8bfEovPY8W+vKrE9nwy8ffOyrE1PoVgHRZN
+	 2+tJWdffEljEsEPjLuLZ+1uWW4LMVPcEHsBZH6DyyN2lBiORL8o3HIveGFuIbi3RW+rPR
+	 g+7qWrLJXW7hHzdzHpd1uLT7DEcBZYMzRbqvOZSo31TrHaHHRQL5yjQKFqb0teFYV2pqP
+	 QaACNBZb5bGLV3bBVEuAQOFvS7jPx5G4RA/2Zdrm0HT5WdPJnWDIpSrV8rlYXdrbvy/8w
+	 xeEFXlMgXslmwi1ilivz3pjq5/FZYFxPArNbvpRFvTeAPXWRHxKI5HGjLSEeky6cZEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEdKtIB7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D34606A683
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 06:10:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0D34606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC491606A683;
+	Sat,  2 Jan 2027 06:24:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TYq7OjuK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798870206; x=1830406206;
-  h=date:from:to:cc:subject:message-id;
-  bh=c9J7L0wYjMY/8aRWI5jjOspIaP43A3/ZpA0bo0jhw/8=;
-  b=TYq7OjuK26uO1W+l/fOEGtALVS+zBMYX9tUeoToY0nH39STrbg/M+NJR
-   ehsVj0tTQF/ya1ZdsGgWyawstBB/yAatRVrnD6Xopp2qZ+v3SDp3T3lwe
-   H358r6VJnRSy0SFlozzj6vQchQi6KP9WdGL59zhD6yftcqmIeRr3ehnFM
-   thINqvoVTiZcrNlyia8lkDtcPgnDPz38RApAFfIJOBkuexOWh0IkWgRgs
-   6c7t/3EmgS58UhFpQCF1tC0r+LxWs35CV9I5f91bOrgRoqQ1j/7+MrJ+Z
-   o/XMDRwJ1uIymeFTcXvlOMrM1rcoSMXbJlOHjou5aPoi8RnhbSJdXyxUU
-   Q==;
-X-CSE-ConnectionGUID: bdqnDQsFTHClGLBREVl64Q==
-X-CSE-MsgGUID: +XjL7ZLYS9aWR4OcJ6rW7Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7701628"
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7701628"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 22:10:06 -0800
-X-CSE-ConnectionGUID: 2ZqUSs2qRkiyCs7xTEY5Hw==
-X-CSE-MsgGUID: nUTZAztCTJKxqNEp6MbMqA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="21091913"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 01 Jan 2027 22:10:04 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjsJV-0000000019p-28pr;
-	Sat, 02 Jan 2027 06:10:01 +0000
-Date: Sat, 02 Jan 2027 07:09:08 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jiasheng Jiang <jiashengjiangcool@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- David Sterba <dsterba@suse.com>, Boris Burkov <boris@bur.io>
-Subject: fs/btrfs/block-group.c:3765:1-20:
- btrfs_maybe_reset_size_class() asserts &bg->lock is held but lacks
- __must_hold(&bg->lock) or __must_hold_shared(&bg->lock)
-Message-ID: <20270102065831.mzXodPpr-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEdKtIB7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798871058;
+	b=Nnr+hbYTOKLviZAw3q7eIBrrt2FczdF/8Afl4Uba9d0Bl866KOaqUSpQrX4t4RGOMqIu
+	 LlxLnvT7bzMPbOGYQGCgsVuWnga8TfV6KwpCJXqF7NVqu4I8ryHSoPW+6pi50wnSwhpPx
+	 jwKxQ/yhlCrhwqY67M7POWDdqsAoaymo43w/eTNkQrso04frVJgDbNneP7bepo1SlPql8
+	 ltow4WrLxKBHvEPiKezrqIhvhX7x4a7D1Oi7G4WGMi0lFKsAd5+P6GoWUeslEKAVDGLXh
+	 TP7sBsX9FbO37ouJfY6qpnqDAe5bOvOc11d9ME1SBT+g+rS+g3CkpSnIMAZmEGWvdsg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798871058;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q5yQM+L2QlcsrCJElA19vzVt4cZFZdXBsEaH2zF64a8=;
+	b=fAk5bWN5ESLe1Tg8Al94i/41+e3rlTxdhCtOSgBYNdEH+x/1AUa3/CghXFModoHRNoqY
+	 ob+KejLple3r3g0oWMV3hRzw61xbBFhrRYc/DMeaJtS04WZmkyJnQjBx6M/FYWq0o7mR9
+	 ZfqBa3wkHlK1a2G7eE01lxGCF2fRzGQkEj2PLSTEylSIpg/3gay9t1MX4T+roEUX4SWAl
+	 XOmTSqSM4FVHtri10OwTtA/Su7r7wBswyccK+6FRAapK2pGTIxY+P/iSa3ZYM0gVhdumz
+	 FruIM/OYtBZ7B4Ex/Cj/EZUKFY8quWqEo2XHcw9XF/hXWC6494UEEcm8i1fPE+Tn1Bw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3CB931F000C4;
+	Sat,  2 Jan 2027 06:24:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798871058;
+	bh=q5yQM+L2QlcsrCJElA19vzVt4cZFZdXBsEaH2zF64a8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=EEdKtIB7TUmyjtaG/U4HiSqWYhCjlOFEjTxdx9W+eSeqbscpPso+w2mo7vnt5kc4q
+	 1Lrte10k+mqsI3VU5Ud4McMJaDkOlx5YyOVTT5ofgB2T45oI7H2Em7UGkUHT6MrVI9
+	 lkcK/WGw4ZvOyJyQapNC/reVrG4/wlWXNGEpYVV9HC+T89sVZuWJu85+mGN3LUh+nf
+	 I98HSqZ64ZrPl99NOy3dcGhM89ts8lFvHOjuTysfXW/sK5ErVw4EY18owYLWBM+nPm
+	 nXOn3Zqi78jylUmBq/GVztHt2g7RPs4YpPDDXfiVvvZ3LQWB9iQzVcw5DkmXGXH4N/
+	 4WaIAfEewAaQQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BAEDD594A3;
+	Sat,  2 Jan 2027 06:24:17 +0000 (UTC)
+From: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>
+Date: Sat, 02 Jan 2027 00:24:17 -0600
+Subject: [PATCH 1/2] cgroup/cpuset: cache nr_effective_cpus in struct
+ cpuset
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,37 +82,199 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-sched-cpuset-concur-shares-v1-1-efd55f4441c5@gmail.com>
+References: <20270102-sched-cpuset-concur-shares-v1-0-efd55f4441c5@gmail.com>
+In-Reply-To: <20270102-sched-cpuset-concur-shares-v1-0-efd55f4441c5@gmail.com>
+To: tj@kernel.org, peterz@infradead.org, longman@redhat.com, 
+ mingo@redhat.com
+Cc: hannes@cmpxchg.org, mkoutny@suse.com, vincent.guittot@linaro.org, 
+ juri.lelli@redhat.com, linux-kernel@vger.kernel.org, kprateek.nayak@amd.com, 
+ cgroups@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798871056; l=6430;
+ i=ftruncev@gmail.com; s=20270101; h=from:subject:message-id;
+ bh=3gJLmvu2+ioD6WEfFZj9RvLup7hZFSjDM0NUyCBDKQQ=;
+ b=MKwpS4u80HoI9Z0wLW6XltEbGlsViRhW/TgV4dJ8JMftQ8wTrWFxdwsLDXbW6QV0taGgCEK5z
+ bAS6dVi+7dJCxwqzxg0P3I/tmZbttpse/wchqV4mz+zI6vNvjzrSYU3
+X-Developer-Key: i=ftruncev@gmail.com; a=ed25519;
+ pk=gOiF6ZDBg7UvEnd2gP8u7/MWbBAQrRWPdd7GOrA51t4=
+X-Endpoint-Received: by B4 Relay for ftruncev@gmail.com/20270101 with
+ auth_id=2089
+X-Original-From: Fedor Truntsev <ftruncev@gmail.com>
+Reply-To: ftruncev@gmail.com
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 5870ec7c8fe57a8b2c65005e5da5efc054faa3e6 btrfs: reset block group size class when it becomes empty
-date:   11 months ago
-config: riscv-randconfig-r2100-20261230 (https://download.01.org/0day-ci/archive/20270102/20270102065831.mzXodPpr-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+From: Fedor Truntsev <ftruncev@gmail.com>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 5870ec7c8fe5 ("btrfs: reset block group size class when it becomes empty")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102065831.mzXodPpr-lkp@intel.com/
+cpuset_num_cpus() is invoked on the scheduler hot path under rq->lock
+with IRQs disabled via calc_concur_shares() -> tg_cpus() (and also by
+scx_bpf_cgroup_nr_cpus()). Currently, on every call it reads
+num_online_cpus(), chases cs->effective_cpus (an extra offstack heap
+allocation on CONFIG_CPUMASK_OFFSTACK=y server kernels), and executes
+out-of-line cpumask_weight() scanning O(NR_CPUS) bitmap words. Reading
+multi-word cs->effective_cpus without callback_lock also races with
+concurrent cpumask_copy() updates.
 
-cocci warnings: (new ones prefixed by >>)
->> fs/btrfs/block-group.c:3765:1-20: btrfs_maybe_reset_size_class() asserts &bg->lock is held but lacks __must_hold(&bg->lock) or __must_hold_shared(&bg->lock)
-   fs/btrfs/block-group.c:4785:1-20: btrfs_use_block_group_size_class() asserts &bg->lock is held but lacks __must_hold(&bg->lock) or __must_hold_shared(&bg->lock); check prototype
-   fs/btrfs/block-group.c:700:1-20: load_block_group_size_class() asserts &caching_ctl->mutex is held but lacks __must_hold(&caching_ctl->mutex) or __must_hold_shared(&caching_ctl->mutex)
+Cache the effective CPU count in cs->nr_effective_cpus, updated via
+WRITE_ONCE(cs->nr_effective_cpus, cpumask_weight(cs->effective_cpus)) at
+all 11 effective_cpus write sites (9 in cpuset.c and 2 in cpuset-v1.c,
+all holding callback_lock or running during __init). In
+cpuset_num_cpus(), read READ_ONCE(cs->nr_effective_cpus) in O(1) and
+move num_online_cpus() to the fallback path.
 
-vim +3765 fs/btrfs/block-group.c
+Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
+---
+ kernel/cgroup/cpuset-internal.h |  6 ++++++
+ kernel/cgroup/cpuset-v1.c       |  2 ++
+ kernel/cgroup/cpuset.c          | 18 +++++++++++++-----
+ 3 files changed, 21 insertions(+), 5 deletions(-)
 
-  3762	
-  3763	static void btrfs_maybe_reset_size_class(struct btrfs_block_group *bg)
-  3764	{
-> 3765		lockdep_assert_held(&bg->lock);
-  3766		if (btrfs_block_group_should_use_size_class(bg) &&
-  3767		    bg->used == 0 && bg->reserved == 0)
-  3768			bg->size_class = BTRFS_BG_SZ_NONE;
-  3769	}
-  3770	
+diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.h
+index 84a67bfea..780b418c1 100644
+--- a/kernel/cgroup/cpuset-internal.h
++++ b/kernel/cgroup/cpuset-internal.h
+@@ -106,6 +106,7 @@ struct cpuset {
+ 	/* effective CPUs and Memory Nodes allow to tasks */
+ 	cpumask_var_t effective_cpus;
+ 	nodemask_t effective_mems;
++	int nr_effective_cpus;
+ 
+ 	/*
+ 	 * Exclusive CPUs dedicated to current cgroup (default hierarchy only)
+@@ -269,6 +270,11 @@ static inline bool cpuset_is_populated(struct cpuset *cs)
+ 	return cgroup_is_populated(cs->css.cgroup);
+ }
+ 
++static inline void cpuset_update_nr_effective_cpus(struct cpuset *cs)
++{
++	WRITE_ONCE(cs->nr_effective_cpus, cpumask_weight(cs->effective_cpus));
++}
++
+ /**
+  * cpuset_for_each_child - traverse online children of a cpuset
+  * @child_cs: loop cursor pointing to the current child
+diff --git a/kernel/cgroup/cpuset-v1.c b/kernel/cgroup/cpuset-v1.c
+index babea80f3..03e0de279 100644
+--- a/kernel/cgroup/cpuset-v1.c
++++ b/kernel/cgroup/cpuset-v1.c
+@@ -286,6 +286,7 @@ void cpuset1_hotplug_update_tasks(struct cpuset *cs,
+ 	cpuset_callback_lock_irq();
+ 	cpumask_copy(cs->cpus_allowed, new_cpus);
+ 	cpumask_copy(cs->effective_cpus, new_cpus);
++	cpuset_update_nr_effective_cpus(cs);
+ 	cs->mems_allowed = *new_mems;
+ 	cs->effective_mems = *new_mems;
+ 	cpuset_callback_unlock_irq();
+@@ -637,6 +638,7 @@ void cpuset1_online_css(struct cgroup_subsys_state *css)
+ 	cs->effective_mems = parent->mems_allowed;
+ 	cpumask_copy(cs->cpus_allowed, parent->cpus_allowed);
+ 	cpumask_copy(cs->effective_cpus, parent->cpus_allowed);
++	cpuset_update_nr_effective_cpus(cs);
+ 	cpuset_callback_unlock_irq();
+ }
+ 
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 8a27edef4..9ef2b5840 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -1199,6 +1199,7 @@ static void reset_partition_data(struct cpuset *cs)
+ 
+ 	if (!cpumask_and(cs->effective_cpus, parent->effective_cpus, cs->cpus_allowed))
+ 		cpumask_copy(cs->effective_cpus, parent->effective_cpus);
++	cpuset_update_nr_effective_cpus(cs);
+ }
+ 
+ static inline bool is_remote_partition(struct cpuset *cs)
+@@ -1279,6 +1280,7 @@ static void partition_xcpus_add(int new_prs, struct cpuset *parent,
+ 	isolated_cpus_update(new_prs, xcpus);
+ 
+ 	cpumask_andnot(parent->effective_cpus, parent->effective_cpus, xcpus);
++	cpuset_update_nr_effective_cpus(parent);
+ }
+ 
+ /*
+@@ -1309,6 +1311,7 @@ static void partition_xcpus_del(int old_prs, struct cpuset *parent,
+ 
+ 	cpumask_or(parent->effective_cpus, parent->effective_cpus, xcpus);
+ 	cpumask_and(parent->effective_cpus, parent->effective_cpus, cpu_active_mask);
++	cpuset_update_nr_effective_cpus(parent);
+ }
+ 
+ /*
+@@ -2353,6 +2356,7 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
+ 
+ 		spin_lock_irq(&callback_lock);
+ 		cpumask_copy(cp->effective_cpus, tmp->new_cpus);
++		cpuset_update_nr_effective_cpus(cp);
+ 		cp->partition_root_state = new_prs;
+ 		/*
+ 		 * Need to compute effective_xcpus if either exclusive_cpus
+@@ -3703,6 +3707,7 @@ static int cpuset_css_online(struct cgroup_subsys_state *css)
+ 	spin_lock_irq(&callback_lock);
+ 	if (is_in_v2_mode()) {
+ 		cpumask_copy(cs->effective_cpus, parent->effective_cpus);
++		cpuset_update_nr_effective_cpus(cs);
+ 		cs->effective_mems = parent->effective_mems;
+ 	}
+ 	spin_unlock_irq(&callback_lock);
+@@ -3913,6 +3918,7 @@ int __init cpuset_init(void)
+ 	cpumask_setall(top_cpuset.cpus_allowed);
+ 	nodes_setall(top_cpuset.mems_allowed);
+ 	cpumask_setall(top_cpuset.effective_cpus);
++	cpuset_update_nr_effective_cpus(&top_cpuset);
+ 	cpumask_setall(top_cpuset.effective_xcpus);
+ 	cpumask_setall(top_cpuset.exclusive_cpus);
+ 	nodes_setall(top_cpuset.effective_mems);
+@@ -3942,6 +3948,7 @@ hotplug_update_tasks(struct cpuset *cs,
+ 
+ 	spin_lock_irq(&callback_lock);
+ 	cpumask_copy(cs->effective_cpus, new_cpus);
++	cpuset_update_nr_effective_cpus(cs);
+ 	cs->effective_mems = *new_mems;
+ 	spin_unlock_irq(&callback_lock);
+ 
+@@ -4107,6 +4114,7 @@ static void cpuset_handle_hotplug(void)
+ 			}
+ 		}
+ 		cpumask_copy(top_cpuset.effective_cpus, &new_cpus);
++		cpuset_update_nr_effective_cpus(&top_cpuset);
+ 		spin_unlock_irq(&callback_lock);
+ 		/* we don't mess with cpumasks of tasks in top_cpuset */
+ 	}
+@@ -4202,6 +4210,7 @@ void __init cpuset_init_smp(void)
+ 	top_cpuset.old_mems_allowed = top_cpuset.mems_allowed;
+ 
+ 	cpumask_copy(top_cpuset.effective_cpus, cpu_active_mask);
++	cpuset_update_nr_effective_cpus(&top_cpuset);
+ 	top_cpuset.effective_mems = node_states[N_MEMORY];
+ 
+ 	hotplug_node_notifier(cpuset_track_online_nodes, CPUSET_CALLBACK_PRI);
+@@ -4329,17 +4338,16 @@ bool cpuset_cpus_allowed_fallback(struct task_struct *tsk)
+  */
+ int cpuset_num_cpus(struct cgroup *cgrp)
+ {
+-	int nr = num_online_cpus();
+-	struct cpuset *cs;
+-
+ 	if (cpuset_v2()) {
++		struct cpuset *cs;
++
+ 		guard(rcu)();
+ 		cs = css_cs(cgroup_e_css(cgrp, &cpuset_cgrp_subsys));
+ 		if (cs)
+-			nr = cpumask_weight(cs->effective_cpus);
++			return READ_ONCE(cs->nr_effective_cpus);
+ 	}
+ 
+-	return nr;
++	return num_online_cpus();
+ }
+ 
+ void __init cpuset_init_current_mems_allowed(void)
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
+
