@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798884693;
-	b=P0C90IXD8UIeEZ1Lg/AmA9nAMtaxbEO+z8UVJRyDb44+9jZPwBVEtyOCTh/EXko8k+mB
-	 JgA1/0AdSCqAVPa/ZH0Tjqmg3Q4oOLo9T1Z6WoS5S5hOOjwkMFQB3LHI3dtyCbBbESvVx
-	 AdfM9Yl61fSp7SlslEv9iIXdPuh7V37/jP/IGDVhAIWt9jjWpaslMA9smbSbIDMy06UEu
-	 mECMumjevIOWXfbLNA3s83MZEKfrDJGI6IeAr4W+zAR4VdYP4AalwNTfcWQkHtzmWE5EG
-	 wqO//DlpWp3YRKxQbKbi6Zkf9691h3euJq80vmyFbGqTF9VxFwv0R/wylRML0nxxz5g==
+	t=1798884720;
+	b=UwPgmLvrLWzHP0OOeiw3W5ihXXz+5qJvcV1ITeiGn1ZK0R+w58YqFFjD0htVIWdJ65uC
+	 6RzC55ynUSyC4kbPZRq+KJ+qlzSBKG9XUe7HqMeMnM8d1iJGcU8A2g8i3QqLJGKdfy5Kr
+	 J8rhlTVWeJJ6Q+fUgYq6z95oER1AiNBrDVlbrH2ndycEaeAwvYC310unC5piWgZIAYeAw
+	 mQ+5z4swGdWzHyqPpfLKrLNgQ/PLqNyMyy83WWDHFx8O60ad8IqQ3quCBeSwzPBhpbPc3
+	 i+v2XXFiXpClLLgOjEXM5Q33Xs13nMXb3iNx/t18X96l15mseY9i+44/PmxEdKYhH/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798884693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798884720;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=29rYr37tVcZOaAqr/Ant9PtJcZkcdw3KR12VV2mcnjs=;
-	b=DyGtm8/OL/sD+O68wkuVt9Ch0ztE1ejFNPGuEylEMU/4K5vdysddbTJzvrdY/Xz/g45b
-	 iVaxYy2Z1wmnKM3OYQ48GvOh/DNKO8cTQWbXAjfyBFEZQZ26zXQnlYuIVwieZNir2cSh5
-	 zcX+VPRd2AJptgpQhqJgtHnghOnoJm9SGhpSy1GjJw3+a9s7NY7GKxpDe0iBTVk2dKJEt
-	 9R/7tOyz/1w4TlIqP5oK31+ipDxiqrpbHupStwu8e5I6Hml/Oo2EXt+KHEqPY97L9DAyK
-	 AAoFo0V4WEP8MMIfKWuH5S1EuwQVGNIJmwuPMXVunxaBDW/6eF6YXbTxH44/LZOCNLw==
+	bh=NojXYB6FXoj+YkYSZZxk9KF+M/J/Hu0q/pP+ds5kkeA=;
+	b=L+xe+NFmQAJDcS6UwS/yk8LvjImFAGG+SeTQUI+bx4RYAfQ+Kdptv9YbOr+mRKXQcEZu
+	 eWfsG9FyPcpAfEyj3w74WYU88iReLALOewC0U7YTFv3uQUxxg8R/y8lHW9Sg+emCH8F9R
+	 x9jHuYsRtWw4AXMkshJyzvsaDV7w561iABI6m4DIDSmOsk90qjXX6hvE4ZPwqKSi1r/ek
+	 j6qLFiCxtFCABWRzO+o625CvRqyUFrjcyd3XnGm6UnVW6mUAiJJWqYrFypVuQMayN38tf
+	 1nEriUa7RykB2tkr6/xpSV1nccjqHIUH93XtAZ21uSYHhldaaOtDswvjC9rMo98Ef7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RYdQ/3T7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnnSymZl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D03E606A683;
-	Sat,  2 Jan 2027 10:11:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6DE4606A31F;
+	Sat,  2 Jan 2027 10:11:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYdQ/3T7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB4EF1F000D0;
-	Sat,  2 Jan 2027 10:11:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnnSymZl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEA401F000C4;
+	Sat,  2 Jan 2027 10:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798884692;
-	bh=29rYr37tVcZOaAqr/Ant9PtJcZkcdw3KR12VV2mcnjs=;
+	s=k20260515; t=1798884719;
+	bh=NojXYB6FXoj+YkYSZZxk9KF+M/J/Hu0q/pP+ds5kkeA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RYdQ/3T7f97YJ7HSQhA1LoxL+7ynjVg+0+5RlXylJgUteOJiO5TKtDM03dyCY8uC1
-	 fW4XT9n8k2zFyPBqdN3RXrl0pemwSthi7U2DsGLTUB7WiIxr4cOQsb1DO3QIiTwS9Q
-	 peXAL6SX+KBGyTMlzW7iHkJpaOnHfEnSLbKSziGr9fHV9JPi84NdgHeAawMYJ6/aF2
-	 1aFm8pWUDiEBviyuTsptW1OzSeSM0BnYNpoxJdZFtuJLzxmK9j5+ykPEkxRIwpVI5s
-	 KBFZWqyQCARpQhfIlKbTBEZ0uECwp/WrZrGIgSR0c+HhGq1GRW2m8tq952K7OL6+IH
-	 18SnRUY15G/lw==
-Message-ID: <49f1d148-c09f-426a-a8b4-2f95936abb86@kernel.org>
-Date: Sat, 2 Jan 2027 11:11:27 +0100
+	b=UnnSymZlBy9zVKXXH5BgI16wK6SSGAZGEz2Oy5YSqzHkYO2MHVsm/d8vExn+IdKhZ
+	 R9Eel1FEUFQP61VTf7q/wUjwtenMDHVOM9iFlbGbr9rE2ptn5MbeWmBgRYoTY7uTK3
+	 x4oaQqJj/uS0Gj/zvuB8xFUav2wnH+n/MMVpwWO9zt7iGTCUlhRanNYviT882GegVn
+	 lBCPZv8OTmjr2kFT+kj/rlJfRImZCof+I48+EwJk/wScsG0aRrIex+8SYsKqPmevhE
+	 Nd43hWTEOLaSGTfhHSWqHFkMjabwkWN5HrGr+jl9MwoDXY6Zr4SEo+38H+4iBkJKs9
+	 7z9lAQlJB0hig==
+Message-ID: <92bde19c-fbf2-49fd-803b-c0065ff0fa97@kernel.org>
+Date: Sat, 2 Jan 2027 11:11:49 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,17 +52,19 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/8] dt-bindings: timer: mediatek: Add MT6789 system timer
+Subject: Re: [PATCH 4/8] dt-bindings: watchdog: mediatek: Add MT6789 watchdog
 To: Erik Inkinen <erik.inkinen@erikinkinen.fi>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>
+ Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
 Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
  Arseniy Velikanov <me@adomerle.pw>, Conor Dooley <conor+dt@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ linux-watchdog@vger.kernel.org
 References: <20261231-mt6789-initial-v1-0-285a59087049@erikinkinen.fi>
- <20261231-mt6789-initial-v1-3-285a59087049@erikinkinen.fi>
+ <20261231-mt6789-initial-v1-4-285a59087049@erikinkinen.fi>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -108,22 +110,26 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261231-mt6789-initial-v1-3-285a59087049@erikinkinen.fi>
+In-Reply-To: <20261231-mt6789-initial-v1-4-285a59087049@erikinkinen.fi>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 01/01/2027 00:53, Erik Inkinen wrote:
-> The 13 MHz system timer on MT6789 uses the same register layout as
-> MT6765. Document the SoC-specific compatible with the MT6765 fallback.
+> The MT6789 watchdog also controls the connectivity MCU reset. This
+> line sits at bit 12, outside the range of the MT6589 reset controller.
+> 
+> Give MT6789 its own compatible and define the reset ID for the
+> connectivity MCU.
 > 
 > Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 > ---
->  Documentation/devicetree/bindings/timer/mediatek,timer.yaml | 1 +
->  1 file changed, 1 insertion(+)
+>  .../devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml    | 1 +
+>  include/dt-bindings/reset/mediatek,mt6789-wdt.h           | 8 ++++++++
+>  2 files changed, 9 insertions(+)
+>  create mode 100644 include/dt-bindings/reset/mediatek,mt6789-wdt.h
 > 
 
-Please organize your work targetting subsystems correctly. See
-submitting patches.
+Not reviewing any of your remaining patches.
 
 Best regards,
 Krzysztof
