@@ -1,58 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.59.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890426;
-	b=dfuzQnnBC/+IguyKLhfJDsde7w4gVm7ULqDdBTt/g/r6Br9kWyeaerm2NpyGOXIueCob
-	 PqRD9MNYpT5H+elUGXMdBe2DRjwSfHM7ZHcXEQnHJMKJmbyjgZRJOwL9n/eVoNgdKcUfa
-	 L5hoLI8dF7BakdmzOlvlb96djhXNo1wIkTVSlvm89UE242JAZXSM5OceFiNTIsACItdDI
-	 zcl0JGfEbLIAtFdUxw1vY7RuLPbKtw/09VBLCAX2XOMgtk+2RBTslxd3CGoC2dCBIBGZl
-	 5WjxeuaniqCZTpBRIOcbcN3jF8DKgrCCcG4y7Aa4XRmiJZxgEouD2vHeQ9pHuqkZnhg==
+	t=1798890493;
+	b=BL69RV5Fd+RSBDAGgXNSEb3++BkkvfeT2RFvIiUFa9AbRBR4xIMdulL7WYMaoaKdBDWR
+	 pOoD4l6TkJpCQd63Mhtsrg2P0UCYh2CHInIsDjL1a9lppE4OCbSCGBbn0g7xxi92EBOiG
+	 QZxbKfNKXUnx+48qwoqiZfwyir4Rrwpc9XvKqadXIhjdSaNwKmZO4f0VwwaVNlGuCXTOq
+	 I8heKjpxMaMtXGG0gcPK85jzS+cFr6GjqPKSOEfB7naiOyVEst7U8HiD3ev9p1Qj8o2C4
+	 RNGevlrol+804BH1bZVmLVoaNKSiuUQ6EkYYGzcF9qO7bbl/tFZm60Ung8z7ryL31lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890426;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=dN28xuDWAS1Ft6J9um16xhdrB1DTQXYeaTGkvFog77g=;
-	b=dFaq8ZitARTL0HahUcl9NMQBKhagU11UnUFvOWxUGtkVGRGQy0XSyhV+TPMpaat+T1n7
-	 GoOr2malJbxqtfnuwq1HAzZS7RCTV9Sw4gMU0rRURreHRLht2/4YMtp00hSfZWBbLHrAK
-	 so99jcVZTTGyPSDJrEF5B5bjONK+jnq+6e7ve09A7iAOgAvhVKgHKi+olJg2xM7ZePB99
-	 cnEBNjxGZT0aChEgwEfrl820jNAO0YcnGVo09q+qN8sZQ3TPMO8e68BQxHTu1+AdvlfYk
-	 owsEgBVSfxDaNWHEDWK8csv3U155u90MHUStNyGuLybm1d7FRaPHBUitYy45KXVgsBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798890493;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=zS2WbanSxlVh578q5NUeeoPFTKmfoIuf5RMrtie+3pQ=;
+	b=Nzm3b7fgnsHpbTkS8y7n9rLbbH0SFP0CQJ2tBj+Y+XvNwYrJ0h6LQpKDanRdrCGL2mrz
+	 L1SzgKNfo0u6M6eMOb6Q9fFrEjZt2JSDc2NEi/O5//5Azbi/l0pi5uD4oltffJcHzETga
+	 x34dxfmfsACo/yahiq5Iqkqvr9ACHRDwaasZ3hzO7j1LmRQ2HMxSQ3MC0I9McVm3kmDEO
+	 7huUJnTgU1pFufxpAqJQD5YTTjWDReMzBzBu0mJyzUbJogfMSntK5GUtPijChhUxqyBul
+	 i7S0p+gALMu0t31inOvR4mobvPRWf0DpNX5AtqXTig38/y2aEOwA/UnvRdKCSIFDXVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1wt.eu;
-	spf=pass smtp.mailfrom=1wt.eu;
-	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=vXczoKoI;
-	arc=none smtp.remote-ip=51.159.59.229
-Received: from mta1.formilux.org (mta1.formilux.org [51.159.59.229])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UaoFIufS;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C3EC606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 11:47:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C3EC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1wt.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1wt.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CDF3606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 11:48:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CDF3606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=vXczoKoI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1wt.eu; s=mail;
-	t=1798890417; bh=dN28xuDWAS1Ft6J9um16xhdrB1DTQXYeaTGkvFog77g=;
-	h=From:Message-ID:From;
-	b=vXczoKoIo5iJPexmw7+8IaSfjCZNf5OZctOLIj8pt6+PKyLfMCsqhZmxSTfZxntMd
-	 zTPSLx1rdG6N+gNoiMQ8SJMuUPdDZ+lewPdYXW8fKSYHsY2A5J2DWo33o0jrpZBXjo
-	 Dq1bm/V4WUMluooGPlNW5FiFBr+M6Sory2vOTVkI=
-Received: from 1wt.eu (ded1.1wt.eu [163.172.96.212])
-	by mta1.formilux.org (Postfix) with ESMTP id 248A5C06C7;
-	Sat, 02 Jan 2027 12:46:57 +0100 (CET)
-Date: Sat, 2 Jan 2027 12:46:56 +0100
-From: Willy Tarreau <w@1wt.eu>
-To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>
-Cc: linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/6] selftests/nolibc/test_file_stream_wsr: Close the
- file on all error paths
-Message-ID: <azjjsMnlbTDELLy1@1wt.eu>
-References: <20261219-nolibc-test-resource-leaks-v1-0-8152e297c9ab@weissschuh.net>
- <20261219-nolibc-test-resource-leaks-v1-5-8152e297c9ab@weissschuh.net>
- <ayewjWabCw9Vk_dL@1wt.eu>
- <1c5351d6-9293-4e0d-a5d3-457a1c0c314b@message-id.t-8ch.de>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UaoFIufS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798890492; x=1830426492;
+  h=date:from:to:cc:subject:message-id;
+  bh=J+ihzzJZN/RMN5EgyCSs+hiNNCjx8G6WYCnG/Tjej/w=;
+  b=UaoFIufSDrLnCLx7unGM50/iANH5HEAdg8gaed7akypEFUtwMcBjX067
+   gyWz+X1HsXXu68b7VkmQre9ytI77CI+xPR052Djyej7DsFeINJi/4abdg
+   Ouk4XGlTzLL3wL55bmvrLVVbsAzqjFAdsn41hpj3YMzIynz4K/EETYB3P
+   eyFkWvXN5Q7q9GLMjvGFgXYT8x8FFTodD32PKfe3J9BLYfCUVSgIZrFHn
+   xxyY7tysRD+j/N/z4rgDh1Q5EqmgaC0CwcNZLiKpFBa5sJwsRApcQ8CGS
+   sbX053P6o26vqLz0n5/Fbd/e/lkS8RFpkAj4wK5jETyJ6F1ybFxK4q74f
+   g==;
+X-CSE-ConnectionGUID: OmLRqAH1Q4+/QjRyqpLKHQ==
+X-CSE-MsgGUID: mKwVl3e8TVm3LKOq4DI78g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="2453420"
+X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
+   d="scan'208";a="2453420"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 03:48:11 -0800
+X-CSE-ConnectionGUID: Oeb1NgX3SkuwRp/hXWWvxw==
+X-CSE-MsgGUID: trMkEfH6R8K+iRenfIt6cA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
+   d="scan'208";a="21257782"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa005.fm.intel.com with ESMTP; 02 Jan 2027 03:48:10 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjxah-000000001G7-2TDs;
+	Sat, 02 Jan 2027 11:48:07 +0000
+Date: Sat, 02 Jan 2027 12:47:36 +0100
+From: kernel test robot <lkp@intel.com>
+To: Marco Elver <elver@google.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Peter Zijlstra <peterz@infradead.org>
+Subject: lib/test_context-analysis.c:192:1-20: test_mutex_assert()
+ asserts &d->mtx is held but lacks __must_hold(&d->mtx) or
+ __must_hold_shared(&d->mtx)
+Message-ID: <20270102124103.3OVSnYoB-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,101 +81,33 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1c5351d6-9293-4e0d-a5d3-457a1c0c314b@message-id.t-8ch.de>
 
-On Sat, Jan 02, 2027 at 11:58:36AM +0100, Thomas Weiﬂschuh wrote:
-> On 2026-12-20 11:40:13+0100, Willy Tarreau wrote:
-> > On Sat, Dec 19, 2026 at 11:28:06PM +0100, Thomas Weiﬂschuh wrote:
-> > > Avoid leaking the FILE when the test fails.
-> > > 
-> > > Fixes: a5f00be9b3b0 ("tools/nolibc: Add a simple test for writing to a FILE and reading it back")
-> > > Signed-off-by: Thomas Weiﬂschuh <linux@weissschuh.net>
-> > > ---
-> > >  tools/testing/selftests/nolibc/nolibc-test.c | 14 +++++++++-----
-> > >  1 file changed, 9 insertions(+), 5 deletions(-)
-> > > 
-> > > diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
-> > > index b3bdde487c0e..2db25a62cd20 100644
-> > > --- a/tools/testing/selftests/nolibc/nolibc-test.c
-> > > +++ b/tools/testing/selftests/nolibc/nolibc-test.c
-> > > @@ -1040,19 +1040,19 @@ int test_file_stream_wsr(void)
-> > >  	errno = 0;
-> > >  	r = fwrite(dataout, 1, datasz, f);
-> > >  	if (r != datasz)
-> > > -		return -1;
-> > > +		goto err;
-> > >  
-> > >  	/* Attempt to read from the file without rewinding,
-> > >  	 * we should read 0 items.
-> > >  	 */
-> > >  	r = fread(datain, 1, datasz, f);
-> > >  	if (r)
-> > > -		return -1;
-> > > +		goto err;
-> > >  
-> > >  	/* Rewind the file to the start */
-> > >  	r = fseek(f, 0, SEEK_SET);
-> > >  	if (r)
-> > > -		return -1;
-> > > +		goto err;
-> > >  
-> > >  	/* Attempt to read back more than was written to
-> > >  	 * make sure we handle short reads properly.
-> > > @@ -1060,17 +1060,21 @@ int test_file_stream_wsr(void)
-> > >  	 */
-> > >  	r = fread(datain, 1, datasz + 1, f);
-> > >  	if (r != datasz)
-> > > -		return -1;
-> > > +		goto err;
-> > >  
-> > >  	/* Data we read should match the data we just wrote */
-> > >  	if (memcmp(datain, dataout, datasz) != 0)
-> > > -		return -1;
-> > > +		goto err;
-> > >  
-> > >  	r = fclose(f);
-> > >  	if (r)
-> > >  		return -1;
-> > >  
-> > >  	return 0;
-> > > +
-> > > +err:
-> > > +	fclose(f);
-> > > +	return -1;
-> > >  }
-> > 
-> > Yeah the classical trap of the multi-return function. IMHO this one
-> > would be even further served by using a ret variable:
-> 
-> We already have the 'r' variable.
-> 
-> >    int ret = -1;
-> > 
-> >    if (...)
-> >       goto leave;
-> > 
-> >    ...
-> >    ret = 0;
-> > 
-> > leave:
-> >    fclose(f);
-> >    return ret;
-> 
-> This would stop checking the return value of fclose().
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 370f0a345a70fe36d0185abf87c7ee8e70572e06 locking/mutex: Support Clang's context analysis
+date:   12 months ago
+config: s390-randconfig-r2101-20261230 (https://download.01.org/0day-ci/archive/20270102/20270102124103.3OVSnYoB-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
 
-Yeah it was just a simplified sketch, it would obviously be:
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 370f0a345a70 ("locking/mutex: Support Clang's context analysis")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270102124103.3OVSnYoB-lkp@intel.com/
 
-	if (fclose(f) != 0)
-		ret = -1;
+cocci warnings: (new ones prefixed by >>)
+>> lib/test_context-analysis.c:192:1-20: test_mutex_assert() asserts &d->mtx is held but lacks __must_hold(&d->mtx) or __must_hold_shared(&d->mtx)
 
-> I prefer the current structure with the explicit err label a bit more
-> than the 'ret' value coming from the default initialization.
+vim +192 lib/test_context-analysis.c
 
-OK as you like!
+   189	
+   190	static void __used test_mutex_assert(struct test_mutex_data *d)
+   191	{
+ > 192		lockdep_assert_held(&d->mtx);
+   193		d->counter++;
+   194	}
+   195	
 
-thanks,
-Willy
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
