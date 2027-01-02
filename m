@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890625;
-	b=ByHMb1JOC09jDiPsGdZdasXSX0+A4hWjZf15NwujTqJWXx8evqexoEqxWv1kMH/Jm0se
-	 fZEfVgZrIMA67CrusGi/4UsYMosgH/IY3KjrTJcG+YxCW/r3MxM3MDsa/lLYalZhDhcjv
-	 cHgNFLT2McuJqqBviQ1KGF7iO5Qwd4zkAFvyFYfwotzvSz4CvgZ7xSzxA1z4J0colFj+8
-	 SFWEgszVa0YUNemlAIJMDujvFnEs0a4hp+EPGe3qMU9MjSMbyA9mRSox9pzQEdlw/Ortv
-	 fo+yr/LYA1JWZB6wrcDg0fS26qPy1bYgeFWLJu0MPemd3yxVgL4RJntj0sxyeAkcyGw==
+	t=1798890626;
+	b=gawkDnZRcmoiZ+mHwnIwKAtQmfjrscU3LBTEM7psx/wojYif+w0nf/uq9ouOs9OcuyUo
+	 kWIrc0+KeEegg86jGktpmsowtQddHadGMtphanc+whegocTQP99AWcuZ9/0kFHsY1D5vM
+	 sZYSZ8S7XAqWYFzbL/kcqN5nFzq3vvMtLMIV90VPywo2ploB/rhEo+VioL3MKxPEXkmtg
+	 BPyhZI5KiCapa+JMmyRFxTSPivfoGqRpVeEu2z3Tg6AFRJL0eoO57pJBlvPRBqh8fn/r3
+	 vPWXvMwiKOOBX9R4iLmZvDqvU4axCiKc6fAMf/3S85l0YLEHw0dX+M9VejOQFTSmR6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798890626;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=90DAoufa/Hsm/kbfnzL95Ezi2Hp+7g8cNEAIe/8hloc=;
-	b=ZIaFssjWiCwggf9JOBYAUzPwBEmCHp2obvVnkh88JcM3PVInwGyB8d20BVzAYv5IHS/3
-	 m0mhuQW4gclZfLlaFtRAgo8VC598O76nat2LUf5pQYKwlOtITywP9dUHfC6dg4mCR08tA
-	 PQZgqGpXuKBRmdnbGL6WU81yI092cnJuOqf1gdtZVaOEgyzFrmYu8XU6+/pxSbcHor03e
-	 bbreD/AKwWBApkk4N6WyHnmgEn2nCJ+erEjtpyOIKXNQhgK+TYnVL7cChhl5cFMjR5B2g
-	 3wAY/p/yiUb0Vepu/eL1grKJA4XX1lyXLxmUUCNdEv7gPIdMValUFsalsfyhgqa+lmw==
+	bh=8run+DmLaZerZf8eFHGkaDX6jtRH6Tno8l1AI/8ckBc=;
+	b=CflScG+TFNxs8tNg8xpW36nQDB9goSy7tZCgxq2F4O+Fl7IeYFma/igKKIyxeEwRtKtZ
+	 nnKlD+2mcOKoi4Tb7SLZQ++3hkCa4M48qppVpH6QktQdmXvkIt0j2ei5KOohv8aOwfjf4
+	 mmPTibHhDOiYd20oyvLo54eF/YvkKU+9bbWkmjEjB15iBPsSf7VgN8/8U5SxtoP8IbmGk
+	 yMzMXsJ/Hml5M4Dt7iXsYqNcP9yBApOEXp1zQVP3RQ8F+I4FbsIy6GaFbM+TlMsM0VRBj
+	 n4ko5ECkInIqiGCHjM9UlZXkx5OtIeEFKlyXsH0VapT/3qNXi/mATm62cp2xD/9puhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PLdlgSj7;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wI+Gael7;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F61606A688
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 11:50:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07F61606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43CC2606A699
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 11:50:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43CC2606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PLdlgSj7
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5608e3fb864so111080431cf.3
-        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 03:50:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wI+Gael7
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-56225046fb7so54589181cf.3
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 03:50:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798890624; x=1799495424; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798890625; x=1799495425; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=90DAoufa/Hsm/kbfnzL95Ezi2Hp+7g8cNEAIe/8hloc=;
-        b=PLdlgSj78brvxPV8uESfCFDqoBZODDuVvR+NdJGF8cE7JN4+Wja2+U3vt3Kp+SFxip
-         FPCEke/tXNb3FLNCn+Vfej1FrmQeDVVpm/WoDI1RD7S2FRpoMU3eHpH7CiPIZCmtX8an
-         WsNLDK1GFZhubwSF9YvtGTSHBDEb15zs7SijdPLB33kaA2BJWT2IyLCNhImW9JQ4ZJVc
-         ElLKv/5QhH6nkA4ItjD1CUm8AEZF6oGGmnHzBJPidc9ocBBcfEaSwT0jvQEsjHmxbhoo
-         lkYBNQxRlpXAcL7zVbIy1NQFYCSMeWVQkRIJCmj/qvlf+RSDu6QKXeVXHCGMCidD1upV
-         bFjQ==
+        bh=8run+DmLaZerZf8eFHGkaDX6jtRH6Tno8l1AI/8ckBc=;
+        b=wI+Gael7z93BG4gJ8sc52cZtGtnzAnB4DN3ezKZkRF5lpc8am4IB/8wHXqjlNXYgW3
+         H54HxnmNSVISu1Ov5E2uhXzOvT0kxyZ9pNE0+PywEdlVtI/4MGnUdUh1+gitl4scWgRE
+         5Qfr9cTISSqZzAT3hWNNxuUOXRFx1INwNI3QlOEfaUwtvPuj0ddJ+qp37Mp9+n9M2WkX
+         HAmaKsw4LkPmN4WbPn+XQsNhyfBhxlamp4OGDhrQJkRzLw5ybPFdr4OYJfArmwdgEZgd
+         NivcoIQPwQfsHG6woZGFaRQQvjoD+HLB0Kru/wMlPqIGays66UUhMKdyrENQjz+L0S40
+         rkgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798890624; x=1799495424;
+        d=1e100.net; s=20260707; t=1798890625; x=1799495425;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=90DAoufa/Hsm/kbfnzL95Ezi2Hp+7g8cNEAIe/8hloc=;
-        b=RAGHQYBxcPAQ+vdHejKhxHouLm1BJiFEew3vm7r5KIFjf+X/DmnxUQBcFIv3F+o5Us
-         DNuo/bkPoDfh5Am0AZcl/yf9s7HXME1GPgF4n1ElaIrCXYmJ65W4QKsFdN4ifI5R+edc
-         c3Oj0ejKRTfoCDu5PZl9LhnizmuydJjUdQd6zh6mrpRsSNjhG+h3xB5LM+klcmJLsonA
-         wm+c4GJBHUqjjfLR4bKKuoFtTzV5tn8MegdvON0ooibC9yydEf1TXuaGhKSHzaTMMAC0
-         2M0ZLNCZMJZeB1Gk1OrvWZge220VjWzLrVVBhfrlhXohIFYZKMcX2Ph9FcKaYHPO/GIV
-         kt1w==
-X-Forwarded-Encrypted: i=1; AL+hErFZmYLYZSNYCROuL2vseLeJwqDK45K6qD8Imnk4GP4+4wREtk+MCV4twU+jRyq9jpeDa0A2g+T8ETNWZqw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFA+Ii+JzzQs8n6Wt72+qFn4k2tWvccTpV+LHQQejEDqGqK/Xnh
-	hY+sB+iUwrAJhxR+T1udLPZ1a4ow33Jp88j3zW7NHiq//oLmDlBh4gkt
-X-Gm-Gg: AZFdTZeQwnZie8i9aUfAWeNBKtZYr+MnuHCDbiqzVhv+thgBnxGQlSgW6Dcx3bJL/RJ
-	gt7aRspX+8cl6uySmT/nbLqabKUcaJjBOUf3/SdMWEid8NVLn+AqDh2RjyLWnj/uP/StfDRZnli
-	GtSfsseIx+eS1iNWZ/nr0m+OX96UG0UgphzjUf6yiczlcl3P+KxCSmlEEbXsCT38dtUxDFihIpc
-	ikmhqvFLZ5pV76RFO1m/KORpGn510XGSS9z5azv3ZEwePKbbB5Jn9evp2O3lgjpUlqi8S/GkQz+
-	MBlNbws68Pk1zXZgMvpqyeCcCRcPVwEgEvsWEJe8K7EnBDvfuEb5HS9dPlf3Y1tP8mnQZq5Ls0G
-	4CwZOzvslBnCqnittLAe/qKNysdUo0xYFvHUdmen70aaT56RQIM4sQV/WRb8NWZFq5NuxdaubZE
-	mbvLNdFDl6dUk9maCOTwFZY7hEPn1HWhzh0LSXgLYtRk1Ecb04VtDRKJgBCVUjxGWzuzBTnEdm4
-	lStyNz2lg1rcEBFNs9cNJwsBZWLqz5wnL92W3PxORvNNssii8g875VdcqwPWf1SiEPGV+ntxB8z
-	SmvCIEAo50GT+rQiBj5+sYN4ffwAq5HgfB3kV1MbZGRvkzVmU7YMt7ddWina/f801XBlXagpgYq
-	2DYzaA0p7HNC7HKqM+z8v4rXWP6L2eijqAYz9qfYZyHywpJAXbPGTlPB24F93vYkYFbIoB0CPcD
-	U8EMigPI8zFLJ7Q5G/avoDhLUE4P8=
-X-Received: by 2002:a05:622a:1a9b:b0:55e:ce09:a95b with SMTP id d75a77b69052e-5608f462196mr557180461cf.26.1798890623853;
-        Sat, 02 Jan 2027 03:50:23 -0800 (PST)
+        bh=8run+DmLaZerZf8eFHGkaDX6jtRH6Tno8l1AI/8ckBc=;
+        b=EQVUiXyDKu8Tr1Gg1nqsC4+c0GtgfqH3AAGUglapC4h9MRKrSITHpNcs4hVMMkgsuV
+         qR9BcynblKcbFr6NAW8e+rXNYFndtlG71KDv92Frplp9/0f0pET4FZTCqTzpbsgWpBnt
+         /nK9uKRHE1ouGl6PVwZ6U2KjrXOcpVWP+IFwj1VLqtH7ERk9RCfT1U5aFnBtF+fe3nb5
+         Rv/AbXId9rGyif1D1DmLaeUbQrNJYxTcVDsNbZa3fq6Gd+bQV2MtF9UDhrQasF5xxngu
+         gLTDu9ggpuQKBHvJFLezyC0GZx3iDPPhH6P542H8dmIVYDJ/oC3/nJVa0n16AXXpG30T
+         8PqA==
+X-Forwarded-Encrypted: i=1; AL+hErFlA458ltYwL406Uz4ElKuSHc27+RHSVDZKP+MzQ35mf1sQnvIbWo2VuvK1DcXv26DXtRBhJbDNNyIPZiQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGx0b1K1ZKr87fObYbHIJacwb3bL+oXlWHkAaVfBS2KfzC1dJ5U
+	2qzDaVUjVeHXD31OLmz6aTULpBQ1OnYt5q9SST6pZV+ImvfmCR284+ix
+X-Gm-Gg: AZFdTZdv8lrhyY4qY8fGFiB4+rbAO29sJW7fXoeA1um6qSXzzwKwINy4pZmY1mgnWhl
+	tSGJfeOjhTKbKcppCqX8OoeEwlDKaU0bWyvDbvQ66r9uossRp5wVsiz2zjTbGSyjaCnGtY1QLsN
+	Pue9eDWnQII4upeFKe1jbsBD/tQhWp9ttGXhCz+RSWeRX0s4chRaGUf47M6jlTrhUiyBRe1rSOx
+	0B7gZYS/cIRUG7C0ME0xf4iD5iLx2a9Or/ydET4cOemlEAqZczN3PS0wJvyl8CLup67gKLiDCo/
+	X4Y2jYMuxsgQNi7/3Laox5ZfIp0dVlUKvsEKKSkpEJLvxkaBrbR8q/AWG0umPB+HnNNtbIfujN9
+	Y/6keBVdBreUvkbeif1bbjx3620U61w07rhqB/RrvJTYKi+mLcS1BHP9Uh43Cpqfdmr6qygkW6D
+	/ZeHDO6mkX6bD8BghTk7tLOzhrcAihkvczGrPYiAOFOtkthXS2c4IFS92tkt3WAASbm9LrWzj/i
+	ktXj6e3R9gFh3h3qVQqfJLWiBWeSBvCHMFc5lUOboW7y9Jw4CBqi230vJjGFNUSP6Fylqckech1
+	s28G0Wj3EomMeGtBsbos4GF4lLLAuiDo9XZ0spKQBUwkcmfDgOx1sJ/FYlJwLEAnWO/hXj78kgY
+	y8fBVIaJzh1S8LprpNCOZCsBgmKMv+3Ha1asGdKmvLWh/mw4XYnXc+kJeJbz5ILHX1jxquFjm9i
+	QMJ4m3IPyl1dncrACt0Z47AOlouic=
+X-Received: by 2002:ac8:5e4e:0:b0:562:6169:e025 with SMTP id d75a77b69052e-5626169e557mr93270961cf.65.1798890625257;
+        Sat, 02 Jan 2027 03:50:25 -0800 (PST)
 Received: from battlestation.varone.cloud (pool-100-38-106-31.nycmny.fios.verizon.net. [100.38.106.31])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a63b11dsm335777591cf.7.2027.01.02.03.50.22
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a63b11dsm335777591cf.7.2027.01.02.03.50.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 03:50:23 -0800 (PST)
+        Sat, 02 Jan 2027 03:50:25 -0800 (PST)
 From: Richard Varone <rich.varone271@gmail.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com
@@ -87,9 +87,9 @@ Cc: liubaolin12138@163.com,
 	liubaolin@kylinos.cn,
 	ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/3] ntfs: write a new index block before anything leads to it
-Date: Sat,  2 Jan 2027 06:50:17 -0500
-Message-ID: <20270102115019.3681656-2-rich.varone271@gmail.com>
+Subject: [PATCH 3/3] ntfs: return errors of the parent folder from fsync()
+Date: Sat,  2 Jan 2027 06:50:19 -0500
+Message-ID: <20270102115019.3681656-4-rich.varone271@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20270102115019.3681656-1-rich.varone271@gmail.com>
 References: <CAKYAXd8orJfSG4-Snmk-YjRzUrrZeDTB_GmYkJUZfYDGvDQaiA@mail.gmail.com>
@@ -105,129 +105,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If the power fails while a folder gets new files, some files that were in
-it long before, and were safely on disk, may be impossible to open
-afterwards.
+fsync() of a file or folder also writes the index and the mft record of
+its parent folder, because its name is there. fsync() ignored the errors
+of both writes. So it could return success for a name that is not on disk.
 
-When an index block is split, half of its entries move to a new block,
-which is only marked dirty. The way to it begins in the mft record of the
-folder, which is written with another inode, in no fixed order. If the
-record is written first, it leads to a block that is not on disk yet. The
-same can happen when the index root moves to a block.
+Return these errors. If there is more than one error, one of them is
+returned. After such an error fsync() sends no flush to the drive, as
+after its other errors.
 
-Write a new block at the end of the index at once and wait for it. If
-that fails, the create, link, rename or delete that needed the block now
-fails, too. The index is then made shorter again, if that works, so that
-the next try also writes the block at once. The mft record of a refused
-new file can stay behind without a name.
+If an earlier background write of the index failed, the error is returned
+once: by the next fsync() of a file in that folder, if the index is still
+in memory. For this, fsync() now checks the error flags of the index even
+if background writeback has already cleaned it.
 
-Two such failures lose something else (by reading the code). A delete that
-empties an index block can move the name of another file to another block.
-If that needs a new block and the disk refuses it, both names are gone
-from the index. A rename over a file deletes the old file first. If the
-new name then needs a refused block, the old file is gone. Without the
-patches the refused block is lost later, with all names in it, and the
-call that needed it returns success.
+All this also holds for fdatasync(), O_SYNC writes and msync(). The error
+can belong to the name of another file in that folder.
 
-This costs one synchronous write, with the mrec_lock of the folder held,
-each time a new block makes the index longer. Creating 20,000 files in a
-new folder does 868 such writes. At 5 ms per write (simulated) the creates
-took 4.7 to 4.8 s, without the patches 0.2 to 0.3 s. With the writing at
-the end it was 106 to 107 s, without the patches 102 s.
+Not covered, as before:
 
-On a busy slow disk this write can wait for seconds. While the index of a
-large folder went to a disk of 5 MB/s, the longest create in another
-folder took 3.1 to 4.0 s, without the patches 0.1 s. Under another load it
-was 2.5 s, without the patches 1.4 s. All waits that are new were for a
-new index block.
+ - After a refused write, a later fsync() can return success for a name
+   that is not on the disk. A refused index block is not written again.
+ - If a background write of the parent's mft record failed, the next
+   fsync() can still return success.
+ - If the parent has extent mft records, the error of its base record is
+   still lost.
+ - fsync() of a folder does not write the index blocks of the folder
+   itself.
+ - If the parent or its index inode cannot be opened, for example for lack
+   of memory, the mft record of the parent is not written and there is no
+   error.
 
-Not covered:
-
- - A free block inside the index is only marked dirty, as before, because
-   the index on disk may still need its old entries. Old files can still
-   be lost if what leads to it is written first, also if the block was
-   freed long ago.
- - If a later step of the split fails or the parent must be split first,
-   the index stays longer. The next try then takes that block for one that
-   was in use before, and only marks it dirty.
- - The old block can still be written too early after it is cut. The next
-   patch is about that.
- - No flush is sent after the write. A drive with a volatile cache can
-   still put the mft record on disk before the block.
-
-The patches of this series were tested together, on ntfs-next in virtual
-machines (QEMU). In one test the index grew, and the disk was checked when
-the mft record of the folder was written and the index was not. Without
-the patches none of the 300 old files could be found, with them all. This
-patch alone does not stop the loss in the report linked below: 147 of 300
-old files were missing in 2 of 25 copies of the disk, as without it.
+Tested with the whole series in a virtual machine. The disk refused the
+index blocks of a folder. Without the patches fsync() of 9 new files
+returned success 9 times, and none of the 9 names was on disk. With them
+it returned an error each time. It was the same for a new file and a new
+subfolder when the disk refused the mft record of a small folder, which
+has its names there.
 
 An AI assistant (Claude) found this, and wrote the patch, the tests and
 this text.
 
+Fixes: 9c87959601e8 ("ntfs: update file operations")
 Fixes: 0a8ac0c1fa0b ("ntfs: update directory operations")
-Link: https://lore.kernel.org/all/20270101230052.206241-1-rich.varone271@gmail.com/
 Signed-off-by: Richard Varone <rich.varone271@gmail.com>
 ---
- fs/ntfs/index.c | 31 +++++++++++++++++++++++++++++--
- 1 file changed, 29 insertions(+), 2 deletions(-)
+For a parent folder with extent mft records, my separate patch "ntfs: do
+not lose the error of the base mft record" is needed, too.
 
-diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
-index a294fb3491b7..5d4f449cdb44 100644
---- a/fs/ntfs/index.c
-+++ b/fs/ntfs/index.c
-@@ -149,6 +149,33 @@ static int ntfs_ib_write(struct ntfs_index_context *icx, struct index_block *ib)
- 	return 0;
- }
+A later fsync() of a new file can return success when the disk is well
+again after it refused blocks of a split index. In a test 302 of 602
+names, all new ones, were then not on the disk, with and without the
+patches.
+
+Two pending patches go on top of this series with "git am -3", alone and
+together: "ntfs: flush directory index allocation in ntfs_dir_fsync()" and
+"[PATCH v2] ntfs: mark MFT record dirty after root index truncation". The
+result compiles. I have not run it.
+
+ fs/ntfs/dir.c  | 14 ++++++++++----
+ fs/ntfs/file.c |  8 ++++++--
+ 2 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
+index 6106ca727215..dbb91280c9e4 100644
+--- a/fs/ntfs/dir.c
++++ b/fs/ntfs/dir.c
+@@ -1190,7 +1190,7 @@ static int ntfs_dir_fsync(struct file *filp, loff_t start, loff_t end,
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+ 	struct ntfs_attr_search_ctx *ctx;
+ 	struct inode *parent_vi, *ia_vi;
+-	int err, ret;
++	int err, ret = 0;
+ 	struct ntfs_attr na;
  
-+/*
-+ * Write a new block at the end of the index at once: what leads to it can go to
-+ * disk at any time after this.  A block that was in use before has to wait for
-+ * the next writeback, as the index on disk can still need its old entries.
-+ */
-+static int ntfs_ib_write_new(struct ntfs_index_context *icx,
-+			     struct index_block *ib)
-+{
-+	s64 pos = ntfs_ib_vcn_to_pos(icx, le64_to_cpu(ib->index_block_vcn));
-+	int err;
-+
-+	err = ntfs_icx_ia_ensure(icx);
-+	if (err)
-+		return err;
-+
-+	icx->sync_write = pos >= i_size_read(VFS_I(icx->ia_ni));
-+	err = ntfs_ib_write(icx, ib);
-+	/*
-+	 * Take the block off the index, or the next try treats it as one in
-+	 * use.
-+	 */
-+	if (err && icx->sync_write && pos < i_size_read(VFS_I(icx->ia_ni)))
-+		ntfs_attr_truncate(icx->ia_ni, pos);
-+	icx->sync_write = false;
-+	return err;
-+}
-+
- static int ntfs_icx_ib_write(struct ntfs_index_context *icx)
- {
- 	int err;
-@@ -1362,7 +1389,7 @@ static int ntfs_ib_copy_tail(struct ntfs_index_context *icx, struct index_block
- 
- 	dst->index.index_length = cpu_to_le32(tail_size +
- 			le32_to_cpu(dst->index.entries_offset));
--	ret = ntfs_ib_write(icx, dst);
-+	ret = ntfs_ib_write_new(icx, dst);
- 
- 	kvfree(dst);
- 	return ret;
-@@ -1469,7 +1496,7 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
- 		goto clear_bmp;
+ 	ntfs_debug("Entering for inode 0x%llx.", ni->mft_no);
+@@ -1221,9 +1221,13 @@ static int ntfs_dir_fsync(struct file *filp, loff_t start, loff_t end,
+ 			iput(parent_vi);
+ 			continue;
+ 		}
+-		write_inode_now(ia_vi, 1);
++		err = filemap_write_and_wait(ia_vi->i_mapping);
++		if (err && !ret)
++			ret = err;
+ 		iput(ia_vi);
+-		write_inode_now(parent_vi, 1);
++		err = write_inode_now(parent_vi, 1);
++		if (err && !ret)
++			ret = err;
+ 		iput(parent_vi);
  	}
+ 	mutex_unlock(&ni->mrec_lock);
+@@ -1244,7 +1248,9 @@ static int ntfs_dir_fsync(struct file *filp, loff_t start, loff_t end,
+ 		write_inode_now(bmp_vi, !datasync);
+ 		iput(bmp_vi);
+ 	}
+-	ret = __ntfs_write_inode(vi, 1);
++	err = __ntfs_write_inode(vi, 1);
++	if (err && !ret)
++		ret = err;
  
--	ret = ntfs_ib_write(icx, ib);
-+	ret = ntfs_ib_write_new(icx, ib);
- 	if (ret)
- 		goto clear_bmp;
+ 	write_inode_now(vi, !datasync);
  
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 3f304f3d47de..f2fe4a9097f5 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -361,9 +361,13 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
+ 				iput(parent_vi);
+ 				continue;
+ 			}
+-			write_inode_now(ia_vi, 1);
++			err = filemap_write_and_wait(ia_vi->i_mapping);
++			if (err && !ret)
++				ret = err;
+ 			iput(ia_vi);
+-			write_inode_now(parent_vi, 1);
++			err = write_inode_now(parent_vi, 1);
++			if (err && !ret)
++				ret = err;
+ 			iput(parent_vi);
+ 		} else if (ctx->attr->non_resident) {
+ 			struct inode *attr_vi;
 -- 
 2.56.1
 
