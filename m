@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798883257;
-	b=fIMtl7yGr4qsWZY+Ar5OEM5z3RpDqk9J4+h2cogbNABwKxjglvL3D95TnCvFpfECLHKg
-	 +QxZt9nb/X5ZHm68p4NlM5/YSOVH3dshIAqkKAXIN5gorw5bkPdu27uilALI0zfLB8gTZ
-	 0posCDvGOoWminisRTC8jkBWfnNGkqix8ACfwC4zYe13c10j2qbI2J/+VUn2IdExn3Bks
-	 RtA9nK1BnXkMunuozFjlW47S7OLaMHAYkawcWppGc+X7ubFH4w35kahjHaEkHTV2nCZbQ
-	 M2lXQ4TgLTTainmBX3iQ9qtqM3XdiDxzpmb7j/OitAIPmFhBKX5ZYQvGlubkkqiBkEw==
+	t=1798883562;
+	b=kYzzpgoAebi29foGmKO5+HZTZd3waRvak+s6G2ue/hO9LhMAIrIXWW7kzXgVeQ/En25Z
+	 rPteldfUTh3BeqxhWq3EdGfqmbyHSc5tCOfZbVANoy4EUyKrXHgfOVLPUXyxrcTDrVQnX
+	 iK88zXtDatiYDTDYSK51MCbhplsRJNQaQ1oVgCjpE3wmy05S4WZ3yYisV7M4m3l1T8WO8
+	 qPvKY/VRDoE8p435hgDpfVkoc3tsOkGO9c0RuYg4tVqjBqqV6rdbkv4iPBh7mM9DpNA3X
+	 1WBkCXu9zmRm03iqXltorvyOyWsPOnmda63vdjunwYjQnI+q5oEEZK/4Aeq1LVuVsxQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798883257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798883562;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=;
-	b=aMX/lweEa5MEsQqW2O58PTY0j1OGdaD8zYjSc7bciTqeE/NCIZbqJVMbTg17Dq2C0H9m
-	 XUYVo5vLotYrugocYcymd1yg9zR+L4I2f7t1vbYYWoBgND1fdv5ElgOd1gDd65IDgM5TR
-	 MMaPWMX0/qpoDRl7e9h5rSjgl6C0qs4XMDy5yzUxw6oVKyn/3KmqxKx9+h7bsCO56D1X9
-	 hvNW3mTHBqYCuNqu7e/m3v2lV3oWet8dq6QPsArGuWdvFdkUoWu1yYTxOV/1oPmiXV9kh
-	 yBXbLmE/zBe7pSc/u60wnUQ9PvsIqH/dM5DvAiswRHmPruEsFBvCGWiEvhbyNLVOjqg==
+	bh=rJEgrtRqytsh9S9qXiww/aA8qHwY4X5tlvBx21Upu0E=;
+	b=RXCcxChmlb/ogVy6YWcSADjq5MVFp6ebSbxNv6r6j8Tk5bIFZPlOvKizk5vxCeGAzj7W
+	 SWqbc7v+Bnb02MZzIG3hg7GAvusu+EQfv3xSEBKCJiVE7HSGBvg5EC46AC26x5sSbytt5
+	 7glauzEt9J+JnICS9Q6MxzpNmQJ/cyiazIV9/Wd5B7Qrowdn6+kNblH53VNOil92AmtVN
+	 4OtM6VUP3cYOT17MsuYf6emT7bjMwlE4RtIGYPcM/Suw10RVdaW/bvxU35aY/EBrke/vz
+	 18dUPZTwK4b4OhIUCobgq/B0kzxEA8iVvsmio4WZRtiWhttc/YzJIc/NQetQYvN/Vnw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jb010wwP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmL0GMiC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4F3606A31F;
-	Sat,  2 Jan 2027 09:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814A1606A31F;
+	Sat,  2 Jan 2027 09:52:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jb010wwP
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmL0GMiC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798883256;
-	b=XFiMm0rrsMUVtdy8JHbO+qt7CTvMjfAEjYclf7s28opBPwcD+PDqChCzArByQbgK56x7
-	 u9nMzE0xFh1AveuhkM8ZTWKV0t6LqnIVciSQvt/ya3MCJevbYMRllSiwSkNRFVfbL7Qns
-	 Q43DfEE4DJQ7JdZOLKoh/ReECTJtvxK8ePAscxTq1SkTXurqVbsk/XzxqPy9wF4h55NDn
-	 fKrWhb/tBNwbu7G7o7rTYP3kr/T54MWVlqRuWOjueJ7S8g3eYYAb3jP2Hq8ax103CXGmK
-	 lWpSDbRKMiw9yMbrNf1dtODhkljOmAnJ8WYX/sYFn4FRpdvl54IGyPYa+npLjZfKbkQ==
+	t=1798883562;
+	b=OIXjiuuBwSN+occ7QN1+/FjItL0UfgDJKCHZs7rfSGbDFHaDHeeYZG5teNfLaQy9ssRQ
+	 4f+BiHKqaxNruwbiFNbHRDXPgoX24cg+uMOdnh0BkphGgY4fY9NZRs2SATGT7elNNlRh2
+	 tsOsFTA3/OXcXsFP66bqYveskcyiZ3kurbhSAz7HeS/IeaL/3VdmVa+T//dZG2q9Fi/Cm
+	 3Nslyg/Et8WiaXyWSvJqEguhx/YuDsho1iIaLA0yY7aZzCcIdGFb3g7LJv7v47n8ZIZ6o
+	 iajLaaRKAh6Vp6PQp0yeCskLw7HbiF+Y3RhJpEJKvsof3a0MBEt+CqDavpBk3Kj5gKA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798883256;
+	c=relaxed/relaxed; t=1798883562;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=;
-	b=HpN+Fcm1/7dAMT1YoJwVOzSiaQHOM3RFlcLQBGp+Q9VoBZVySQou4rGzJ0Y8+4kTGlrv
-	 Cuf2MgsyPhGEfj9aAEz6fI+0lWqe5RTCxIzKwF/kzDnmWFLRqirG6aDF6EHC67Z9zHocX
-	 RnLPbvD2zOjeq4ENCBtijALT9wl+c8f1Dt+6G7URmZb70YOox9gRVjwRTdpQyUS0M8oyU
-	 9vcIVRVi8BL4yB0mCdZBUJhMh6UADTy8E+FPGF+Mo3pZXSdykBrUC/HlpkmGMozbje7bE
-	 I1Jj/gqZ8Y8b/0F5ciMvnf9Tlkegv1SWsmtkS1dkCcDiG52WzcclzDTLZ0hN2K+Q0iQ==
+	bh=rJEgrtRqytsh9S9qXiww/aA8qHwY4X5tlvBx21Upu0E=;
+	b=T84J4172k/g3A6s4syiatv5F6CQyGRpM30OdA93pUoBjnWRTBtVuysgAk9BoQ4DjqIWV
+	 Pi7LVXLzK9MAzz2pKOAtE4+my/+XXqkhQuuNAGH6BqijNNcj+wNRMQmwqwypyiYW1n3cI
+	 4+xeh3n8RAaNH5niVH8PbFDPLZ5F3BNVLQdPxCd8NBloH4Hx3crI25m9eXEMV+sPVFGzS
+	 VYNse5Z4XFz74EwXF047JhIAI2CPWj1swVE2/uHECYmpQ1Q4VEY15KRPL8latMEhEtu+R
+	 4Lldfe3+SXhIEYIwJiaw5Art0L+82u5XRcBStmDxHRWjeYOtucPEXPk/h+6Dfn1jrhA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 17B961F000C4;
-	Sat,  2 Jan 2027 09:47:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 897311F000C4;
+	Sat,  2 Jan 2027 09:52:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798883256;
-	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=;
+	s=k20260515; t=1798883562;
+	bh=rJEgrtRqytsh9S9qXiww/aA8qHwY4X5tlvBx21Upu0E=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Jb010wwPETJAgweyGw41hG8m7CTGpio5zjwEc3sNVq5hlVNoq25ELtPiA6k3AxORE
-	 UCQcNVeO/TQmuj8WpeGVMB0pA+KbieAlQD9Ja6whNpp4rPi+UDJPsQUDovWbl3Qg4c
-	 +Vi/RBQ3sh1Z2CmAQnjiVPrMhyTVr7G4E4HuM0ocvK71sNaUQR+ehblsbNA7UrAoQG
-	 MMm3Xw8gauOfCJqt9H9husz6218K/bbodMlN787McD9TA2h5YHfoXf/Qz59+ls3XLZ
-	 dssGhwDS1xoE6iHCaH+fsQNaMcYx+CA1XWgenBiacmYM+jg8ttJyIxudm0iYGMc1RP
-	 hiaYNVBUtc1+w==
+	b=SmL0GMiC6SHiODyntEtUAs+KipOTLHvbRbunKykm/afmkWRxIwuPiidF74ltJz6FB
+	 xVDLmOgiC+I4p7hwWoqCCy+vQeq9CATw3XD+xqmkwy8GzwoKKMguH52R3BMFeQqIPd
+	 Vxo7lWgJuK4KOw9plQyatO72SLWaSZvdwLUbo02WS6l5EhHzLVl2DmRZDFHF5uiW2k
+	 9VQIzDHFzW9KaeKoROQqQnCfLKuTxJbbzcl8OiKaIHT/T9ePcumTOvb7xgTD60s2Xs
+	 OSVwuU2lPETwmMHNKg9VnuMu5vBHA06s0sgj3UuxnlhnKjRXfx0FDtdm3632Df48BR
+	 NYzLUggCa/YSA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9F7A059505;
-	Sat,  2 Jan 2027 09:47:35 +0000 (UTC)
-From: Liangchuan Mi via B4 Relay <devnull+dev.miliangchuan.cn@kernel.org>
-Date: Sat, 02 Jan 2027 17:47:32 +0800
-Subject: [PATCH] thermal/drivers/mediatek/lvts: Fix golden temp bit offset
- for MT7987
+	by lkml.kernel.org (Postfix) with ESMTP id 1C4BC59515;
+	Sat,  2 Jan 2027 09:52:41 +0000 (UTC)
+From: Tyler Ross via B4 Relay <devnull+ardentsynapse.vinculumcloud.com@kernel.org>
+Date: Sat, 02 Jan 2027 03:52:30 -0600
+Subject: [PATCH v2] vt: don't draw the cursor of a hidden console
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,112 +83,123 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-mt7987-golden-temp-v1-1-3ccb35602a3b@miliangchuan.cn>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/y2Oy27DIBBFf8Vi3YlgwHaxoqr/UWUxwDilCnZic
- BMpyr+HPFajI9175l5F5iVyFkNzFQv/xxznqYL6aIT/pWnPEENlgRJ7qSRCKr397GE/HwJPUDg
- dAVtGaRi71ihRi8eFx3h5Sn92L86r+2NfHqZ3YuHTWr+VV0w4ygx+TimWoQk0auoCW/K+c4pQW
- WsxGI1kNbuWesNStvqhSpwzPWcOzbau7KRWWK/ReqOttAgKDnFaL9/jGc7sNoG/xO52uwPbXdT
- G+gAAAA==
-X-Change-ID: 20270102-mt7987-golden-temp-25e204e26541
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Frank Wunderlich <frank-w@public-files.de>, 
- Daniel Golle <daniel@makrotopia.org>, Laura Nao <laura.nao@collabora.com>, 
- Liangchuan Mi <dev@miliangchuan.cn>
+Message-Id: <20270102-hidden-console-cursor-v2-1-3f93c3eb456d@vinculumcloud.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0K6tmZaTAiuvIdhQaeDjIHWtLTRk
+ N5dwAO4fMn7768iUmCK4lqtIlDmyN5toE+VwLF3D5JsNxYadAMKlBzZWnISvYt+IokpRB9kX19
+ 6QoBaq0Zs21eggd9H9979OCbzJFz22G6MHBcfPsdxVrv37yMrCdLWgK0xg2mgvWV2mKY04+STP
+ aOfRVdK+QKZ6Q9E1AAAAA==
+X-Change-ID: 20270101-hidden-console-cursor-a34aec003217
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Helge Deller <deller@gmx.de>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Antonino Daplas <adaplas@pol.net>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>, linux-serial@vger.kernel.org, 
+ linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Tyler Ross <ardentsynapse@vinculumcloud.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798883254; l=3602;
- i=dev@miliangchuan.cn; s=20270101; h=from:subject:message-id;
- bh=1Z1pOcOxryIuBp1wiYU19z+rW1aR8aTPqzy5xdZQPac=;
- b=pXi38WaeKFwwxnE+0GCLAPp63oSptcgvpCTL5wTD1BklJr2OnbCJC3G158uKgd2l3HYMzsGa8
- mQhrmoYYBmAAKchfNvSCosmzjlE7L3259V3V8HicNK/hKlvoJqHU0Y3
-X-Developer-Key: i=dev@miliangchuan.cn; a=ed25519;
- pk=+9Yjm0wuDRgNIPif15kZBhzWU2hx206ikhmnzqqKqYI=
-X-Endpoint-Received: by B4 Relay for dev@miliangchuan.cn/20270101 with
- auth_id=2073
-X-Original-From: Liangchuan Mi <dev@miliangchuan.cn>
-Reply-To: dev@miliangchuan.cn
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798883560; l=3467;
+ i=ardentsynapse@vinculumcloud.com; s=20270101; h=from:subject:message-id;
+ bh=EN0vAJ6Sh8W1HhKxGRRG4DH42zb+1vejQ/G3BKhX5is=;
+ b=63T+uAkyMIfWo7ke9z5ZuZ0lApNw/hVNB5uy8uMa3wIoDcCvEqWxuxK3SNAybIcHMPipUnm//
+ fyhjgGqboOVB78vCXOd+HAr+mIZQGXfFL4LmEvCGbhqYHkLVhydSd6v
+X-Developer-Key: i=ardentsynapse@vinculumcloud.com; a=ed25519;
+ pk=T75MVYUwOiAsrzkIcb+Jj/hBrR1Prw3wsypChVg+tjE=
+X-Endpoint-Received: by B4 Relay for
+ ardentsynapse@vinculumcloud.com/20270101 with auth_id=2088
+X-Original-From: Tyler Ross <ardentsynapse@vinculumcloud.com>
+Reply-To: ardentsynapse@vinculumcloud.com
 Content-Transfer-Encoding: 7bit
 
-From: Liangchuan Mi <dev@miliangchuan.cn>
+From: Tyler Ross <ardentsynapse@vinculumcloud.com>
 
-The driver takes the golden temperature from the first 32-bit word of
-the factory calibration data. For MT7987 the bit offset is set to 32,
-which is past the end of that word, as it only has bits 0 to 31. C does
-not define what happens when a 32-bit value is shifted by 32 bits. I
-tested this on my MT7987B and got 0. The driver takes 0 to mean that the
-chip has no calibration data, so it uses the default values instead.
+Setting a font on a background console with KDFONTOP, or writing its
+cursor position through /dev/vcsaN, puts a stray character on the
+visible console. To reproduce: place the cursor of tty3 on a letter,
+switch to tty1 and set a font on tty3. The letter shows up on tty1, at
+the cursor position of tty3, and stays until that cell is redrawn.
 
-I searched online and found that MediaTek's own 5.4 driver reads the
-golden temperature from bits 24 to 31. See the link below for the code.
-Set the offset to 24, the same as for MT7988.
+Both paths call hide_cursor() for a console that may not be visible. To
+hide the cursor, fbcon draws the character below it, without checking
+whether the console is on the screen. The soft cursor has a similar
+problem: its saved character is shared by all consoles, so it can end up
+in the text of the wrong one.
 
-On this MT7987B router the first word is 0x3c000000, so the golden
-temperature value is 60. With an offset of 32, the driver prints "fake
-golden temp=50", which means that it uses the default value. In my tests
-at idle, the CPU reads about 4 degrees Celsius lower with 32 than with
-24, and the 2.5G PHY reads about 3 degrees lower.
+Touch the cursor in hide_cursor() only if the console is visible. Still
+clear the selection in any case, as before.
 
-I tested the latest driver from the thermal tree together with Frank
-Wunderlich's patch for the missing MT7987 fields. It was built as a
-module and loaded on a 6.12 system. It was not tested on a full new
-kernel.
+redraw_screen() relied on hiding the cursor of a console that is no
+longer visible: it changed vc_display_fg first and then called
+hide_cursor() for the old console. With the new check, the soft cursor
+would stay in the text of the old console. Hide the cursor before the
+switch instead.
 
-An AI coding assistant found the bug, drafted the fix and ran the tests.
-I reviewed the fix line by line. I wrote this commit message in Chinese.
-An AI assistant translated it into English, and I checked every line of
-the translation.
+Found by LLM-written console tests in QEMU, which compare the screen
+with a full redraw.
 
-Fixes: 78c24e67d6f8 ("thermal/drivers/mediatek/lvts_thermal: Add mt7987 support")
-Link: https://github.com/mediatek/mtk-openwrt-feeds/blob/01ca3d000fcf588d1ffd22778c64794080cfd26b/21.02/files/target/linux/mediatek/files-5.4/drivers/thermal/mediatek/soc_temp_lvts.c#L1673
-Signed-off-by: Liangchuan Mi <dev@miliangchuan.cn>
+Fixes: 3c0ebc4c07ff ("vt: hide cursor prior to font changes to avoid out-of-bound reads")
+Fixes: 9477e260b7ca ("[PATCH] fbcon: Fix screen artifacts when moving cursor")
+Cc: stable@vger.kernel.org
+Suggested-by: Helge Deller <deller@gmx.de>
+Assisted-by: LLM
+Signed-off-by: Tyler Ross <ardentsynapse@vinculumcloud.com>
 ---
-This patch applies on top of Frank Wunderlich's v2:
-https://lore.kernel.org/r/20260312202433.39092-1-linux@fw-web.de
+Tested in QEMU only (bochs-drm, fbcon), with KASAN and lockdep: font
+changes and /dev/vcsa* on hidden consoles, normal and VT_PROCESS
+switches with the soft cursor, and random console operations. Not tested
+on real hardware or vgacon.
 
-His patch adds the missing conversion callbacks and the number of
-calibration bytes. I tested his patch on my MT7987B router, and the
-driver does not crash. Without it, this change has no benefit on its
-own, and reading the temperature still crashes the kernel.
-
-MediaTek's own 5.4 driver and the OpenWrt patch that adds MT7987 support
-to my 6.12 kernel both read the golden temperature starting from bit 24.
-Mainline has 32, so I believe that it should be 24.
-
-The code that reads the golden temperature is shared by all chips that
-this driver supports. It has not changed in mainline since 6.12, and my
-test already used the latest driver. So I do not expect a different
-result on a newer kernel.
+An LLM wrote the tests and helped with the analysis, the code and the 
+messages. I tried a different fix first, and reviewed this one before 
+sending it.
 ---
- drivers/thermal/mediatek/lvts_thermal.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v2:
+- Check in hide_cursor() instead of in a new function (Helge Deller).
+- Hide the old cursor in redraw_screen() before the switch, so that the
+  soft cursor is still removed from the old console.
+- Now a single patch: the check also covers putconsxy(), which was
+  patch 2 in v1.
+- Link to v1: https://patch.msgid.link/20270101-hidden-console-cursor-v1-0-d30c9bbfb709@vinculumcloud.com
+---
+ drivers/tty/vt/vt.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/mediatek/lvts_thermal.c
-index 5c5c63e65..75c9060a8 100644
---- a/drivers/thermal/mediatek/lvts_thermal.c
-+++ b/drivers/thermal/mediatek/lvts_thermal.c
-@@ -2101,7 +2101,7 @@ static const struct lvts_data mt7987_lvts_ap_data = {
- 	.num_init_cmd	= ARRAY_SIZE(mt7987_init_cmds),
- 	.temp_factor	= LVTS_COEFF_A_MT7987,
- 	.temp_offset	= LVTS_COEFF_B_MT7987,
--	.gt_calib_bit_offset = 32,
-+	.gt_calib_bit_offset = 24,
- 	.def_calibration = 19380,
- 	.num_cal_offsets = LVTS_NUM_CAL_OFFSETS_MT7988,
- 	.ops = &lvts_platform_ops_mt7988,
+diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
+index e949c8474137..1bc100cf34f5 100644
+--- a/drivers/tty/vt/vt.c
++++ b/drivers/tty/vt/vt.c
+@@ -997,8 +997,10 @@ static void hide_cursor(struct vc_data *vc)
+ 	if (vc_is_sel(vc))
+ 		clear_selection();
+ 
+-	vc->vc_sw->con_cursor(vc, false);
+-	hide_softcursor(vc);
++	if (con_is_visible(vc)) {
++		vc->vc_sw->con_cursor(vc, false);
++		hide_softcursor(vc);
++	}
+ }
+ 
+ static void set_cursor(struct vc_data *vc)
+@@ -1089,9 +1091,10 @@ void redraw_screen(struct vc_data *vc, int is_switch)
+ 			return;
+ 		if (!con_is_visible(vc))
+ 			redraw = 1;
++		/* hide_cursor() skips a console that is no longer visible. */
++		hide_cursor(old_vc);
+ 		*vc->vc_display_fg = vc;
+ 		fg_console = vc->vc_num;
+-		hide_cursor(old_vc);
+ 		if (!con_is_visible(old_vc)) {
+ 			save_screen(old_vc);
+ 			set_origin(old_vc);
 
 ---
-base-commit: daf3a6de9acc6b1a219992d432a93eb5a74e0053
-change-id: 20270102-mt7987-golden-temp-25e204e26541
-prerequisite-message-id: <20260312202433.39092-1-linux@fw-web.de>
-prerequisite-patch-id: a32a28633d7ed7de4361993b7cf75d3e4f533a0a
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270101-hidden-console-cursor-a34aec003217
 
 Best regards,
 --  
-Liangchuan Mi <dev@miliangchuan.cn>
+Tyler Ross <ardentsynapse@vinculumcloud.com>
 
 
