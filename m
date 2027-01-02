@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798864940;
-	b=w90Ck7wltiKVQo8ubaN5ag39s6/4Lj1+5nYBh64c86YtCjFYH52kQzUUTT4nz6aBz0fs
-	 eBYceDosHldT5FbhvG0YcBPfCLK3ZozojJT2iVBn/bQAeVa9g3EVTzTC3Fdr1JYndr6Mb
-	 lHJErL1K5B76pIreoj+LnLelVHKj0GHhExjkSDoV6nGScXlHdJ50T4B2aorYWDJhmeY5q
-	 4vZzLx0zp58hS25PmjoVgdlQQtqczzpY7HE2eKkA/v8dPvTqAL4DbfAKBZQKZsA5JzTyc
-	 vaNjrq8XwccN5zRtSEZNhf83aXQgIcRNqLsuddlRhZ+e4sBd1AKugYDTmIAcy3qcRtg==
+	t=1798864943;
+	b=lby7e0r74LQi609VV4hUqJnfz/vUog/UgIY+9u8Le1sS+riWewWr33bY4zIt0qwhBB4T
+	 A12gyVbznIDSoTtMFenprlt3gV6BQ8tUPytkXYTBDKxYIacFLAzutUcSGpZVWOepsPDhw
+	 mDHlUIxaaeQiAbLWii6dsa3nnY9WMYfZBbPeuCF9ZpDP60xPDLCp33raY+OCuAS7ZYBeU
+	 qg4iyGDOgF+bc2Dpb+DAo6G01LP4kZMi5dUwLitqZuCg2lsDn7Yqikcdr0fxy4mKN7EMd
+	 e9VgZZKuTS/pXZHQYZAszZJPcu6j+yvGwVMFISJ2dwwL5Ktk66Dab6RyuUjiKdnah5A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798864940;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NcN05qYfqixiFPWwFcUPYi/CWPUWVeNTZOpkqpfDK+4=;
-	b=BzdZPc5qznbBdZYdK5SkjH6+mtHo0xFSAX/knIWwc60Qm022isJ2dfaN+fa8M+/Cz+s1
-	 0oZeznqdnUg8Ro3OrgyIC+9NETCJ7eSOyIC4p6jWNW751OHf60CG9hJP4WOZS12hezXuV
-	 j/b9RgATmg+fkyDRa90P0QIiAqWGDU7xLaZpZzaOqqqYpCioFKQ4A0cagt0Apv51V7dLt
-	 T7CM/xmN+DwfcJ0EXRAkLa/QVl0KQhkXTp6hIH4jop2f3lkEvvv0NEbk+ga4oibLmNUc4
-	 fMhSFgcAn0mz1B7XxhwV95JNuDuadvU1jkMMh6FZ4mnffq1zzsy6LpFkppLThR4S9QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798864943;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=dF59YDEx9rrQRXhpXGLCKNF3DosiSv2NOz+E/AA4rgs=;
+	b=zUbklalEQ2VCS9pWBbKVZUNy/VGnLKQDjbXFTHCo4VcSHGtdb2IaFVQL6oFrEsFt7aNm
+	 ZPGHOsVOQbDVnJxNalrZqlr5fK6X+uIQ+Bjg0qEUgsdyAndpylTXpB+2EY/03ZtMpR6vU
+	 qUPD4yUwIS5dtvPtixfXTbsZ+RILzRL2AlDhDO7xnDSFDM90CBJkCLSmq1kmaEZZC/SEi
+	 8BV2XtAlWe2zMpZ81FqdQhabYyXb1hW5fZtQVcJ9Cg++Eg5mb9esW6ghYVJKp2ct+nQJ1
+	 bUhisTp1tmrd1jblLRIAJHTxhpd6/yAAFrZEabdSue6ywho+/3uIzejNj8gGwH9YjpQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3FZdr+w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZGmASX2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970A1606A31F;
-	Sat,  2 Jan 2027 04:42:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF9A606A687;
+	Sat,  2 Jan 2027 04:42:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3FZdr+w
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZGmASX2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798864940;
-	b=gs8+uPkzeFITo1UXZOUDS5HPtqaR6ber1DyStNGExmDn4RBJMDUPIQhAzvbv2m1AE+qf
-	 ucRs2OfWGK6TXBZy7ISGuipTdmAR9td5QkOqsA3glom/vQa7xARtGNpV/XfvKwADMZTuA
-	 R5DLxNgFn6KU3+gye82BjEcvxTxbl3/WK/gveIcxzEI6ZNOsOakeNXDLoi5orsvVKl2b4
-	 A1ao3UlJOEEGZy2E3c+ectcjTUYnLaA1/YKDCfeCyHYpaBF2M0qo5rkJulG6ct4LELjN7
-	 xN4s7bAIlHICGSVcvCAVZtGMpcDmNHoQWkGmEhcxarYKrUh17L8KhbsBkK4Pe8FC+Ew==
+	t=1798864942;
+	b=Jp6YsVfWyu0/uZRzhAgef/CPLivUQh2lvizNwgOBZKQ3juiINUxXiIlVXexxVWJPnvNc
+	 pis+u3Ys4DQQ4tpktqOxN0YNDrAhf1YC40EyUBMJvYJ1XUIAk9XVxClWsVXsKa3TMSE9o
+	 R8rkgbTRxfhPMCeo6erldO7nPLU5oOM97xbTeKWODdPspT8X3glmkJBnIowY0hWpHOwHF
+	 GgFZyvTzbh48UWQymvfgQvhwGwH/3uQs9pOCEkpMHEszsFaeyyQGwkT63Hh3VvGSYaPRa
+	 Ym3Ssh78gyiIsnH6KmG3R3jULu+8SCbQFW4RLvvBa25s8fAE7IfA9dDK3h3ckllHC2g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798864940;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=NcN05qYfqixiFPWwFcUPYi/CWPUWVeNTZOpkqpfDK+4=;
-	b=QJnjBwIcTmq78doLpYvR483SmTfErXl1PHEcTgO/0wpxkqYyMsWyK5zY1yA31RtJjcsg
-	 3jaVu2Sdi0ululHPr2cb5shjwKS69QcYp9Bhqwt927deheP5T0oRKETWuIntAmQ/xI/k6
-	 K3n3kgvcLbjSZYdNS0dX+PZC1USx2Y51mZGN1QWXux4N/Hq+cGAocIFKKyOxs8gW0yFL6
-	 V4dpVJyvTVZZ7UbJ1j1K7x+50Iwb0fHvbtJEEv7IE8yj+kNK8G2tBu7Rn86JVNMS8p0uK
-	 vB7JcXa3AFO8u7ekKKuRlnhnsqTfonSqmlFzuQRIalET6gSAoVYOhdDoDS6NmLk4+pw==
+	c=relaxed/relaxed; t=1798864942;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=dF59YDEx9rrQRXhpXGLCKNF3DosiSv2NOz+E/AA4rgs=;
+	b=wsn15V9zWOKxvT3krqJ47aaCmjr0OlD74azArYO++5sipZ+iLmwwg0MAi94a6HX0cNFl
+	 WiBltiwJnzcBujdvlau4i+PEon8prjtP58NFZCE32Z3xD+lQOyPPC3kaLxq8S9bYieLpL
+	 xfYAZueigOMzHgU1NPHr+abdGju9FVjmiZzn2fh2Xkf3ATgmXLcfLf7PZmIdlSGOlcyku
+	 rdzgmi5kE0GfK/YtvixBAwYquPQxPXD9rePrE1eyj8Hg8Y7sM70v2DFoK9fM6L5HhL+I9
+	 4a1aHzLY8dIunLMky9l/yJKxMYt9HQCIgaZCy/0PXhcyl+vazLlZw1djdKYEzzlEQsw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EF4391F000CA;
-	Sat,  2 Jan 2027 04:42:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7DA771F000CA;
+	Sat,  2 Jan 2027 04:42:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798864940;
-	bh=NcN05qYfqixiFPWwFcUPYi/CWPUWVeNTZOpkqpfDK+4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=C3FZdr+wHOrfk5hzRABDfNwgOi53SXZe6UlZVlmY2mYrNH+PR/5s+JM5OZZo35Jpo
-	 simGK1xVCbrOOXwHXA4hbQwdrVHeJSgNT9RrD5r4hLi7oYR+5ZxpGoFXTRSsjjkfTs
-	 bVbhLJQ4TPHaVhPWVO6VOcl4VU5QGmGpV50E+2YeS1ptX92TN4pjq3Pmi+i5mfniyd
-	 ZySqQXfeIGLpy7T9rjbOclfv8jgzATjAxO31qBqVrDfbrYQ3wzhbJYzojvohClakbS
-	 RSfbTRXxVJX3Hkn7cxdNSF8YRcQcQlMTwE54uikb6lAgtQbUT9bqlejfrWYyxa31Pu
-	 k6XKAF6xWluoA==
+	s=k20260515; t=1798864942;
+	bh=dF59YDEx9rrQRXhpXGLCKNF3DosiSv2NOz+E/AA4rgs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JZGmASX2rb92UAMvI2ldk6j2v8MKXRAeZO6GR/Vt1cBHXS+4LOsF2PZPXQys2sy14
+	 jTz/aRn2dMnP568diEkAL49P3NZk2vzWdgJyhz8uh+K5A7/XkgAmUGCQ6OPh3P+W68
+	 lIqAqW288hpYyQpLJ28Gqv05VKLvHa6xMCFKx3ybNMRlNZ94x/0sMfIdsfF+JJI5R9
+	 pT4g6z6pd3HFQtI/RsMMh6fLK1fGlkyUTSzp6HB6JtwTXs0OWMubQ005ZmqdwLc9Wi
+	 S6Gv4B2WI3m5apeqbR/3iRXScCx/i7tQ1sR1AtttvlUJMfF/dLTbyHqTSfUMdqNU2W
+	 SO9godvUazhDw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7CC0D59441;
-	Sat,  2 Jan 2027 04:42:19 +0000 (UTC)
-From: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>
-Date: Fri, 01 Jan 2027 22:42:20 -0600
-Subject: [PATCH v2] btrfs: tree-log: avoid O(n^2) ordered extent scan in
- log_extent_csums()
+	by lkml.kernel.org (Postfix) with ESMTP id 0B3E95946B;
+	Sat,  2 Jan 2027 04:42:22 +0000 (UTC)
+From: Tyler Ross via B4 Relay <devnull+ardentsynapse.vinculumcloud.com@kernel.org>
+Subject: [PATCH 0/2] vt: don't draw cursor on a hidden console
+Date: Fri, 01 Jan 2027 22:41:21 -0600
+Message-Id: <20270101-hidden-console-cursor-v1-0-d30c9bbfb709@vinculumcloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,147 +84,70 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-btrfs-log-csums-cursor-v2-1-4a43204c7876@gmail.com>
-X-B4-Tracking: v=1; b=H4sIACuAOGsC/x3MMQqAMAxA0atIZgO1DkWvIg61jRpQK4mKIN7d4
- viG/x9QEiaFtnhA6GLltGXYsoAw+20i5JgN1lhnKlPhcMiouKQJg56rYjhFk2AzeGpcdHX0EXK
- 8C418/+Ouf98PtClqomgAAAA=
-To: fdmanana@suse.com, dsterba@suse.com
-Cc: linux-kernel@vger.kernel.org, mason@kernel.org, 
- linux-btrfs@vger.kernel.org, Josef Bacik <josef@bacik.io>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798864939; l=4706;
- i=ftruncev@gmail.com; s=20270101; h=from:subject:message-id;
- bh=stRQZyr3MKUeU14Grsw9rfPmq35rtXybKmWwF/xPcFw=;
- b=C09xMRc9kejlIsvR3hPb/f/D0AXhqwbP2K0wTz+iwsZ1gNfrSOedVCW3RjSXk5P5Tg0yklYkh
- xlbgOUIWLASB9tXhIZgFKnSUVmJQ//jdvXESM6uufIE6/GQlPgB8q0W
-X-Developer-Key: i=ftruncev@gmail.com; a=ed25519;
- pk=gOiF6ZDBg7UvEnd2gP8u7/MWbBAQrRWPdd7GOrA51t4=
-X-Endpoint-Received: by B4 Relay for ftruncev@gmail.com/20270101 with
- auth_id=2089
-X-Original-From: Fedor Truntsev <ftruncev@gmail.com>
-Reply-To: ftruncev@gmail.com
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAyA4VcZORtIW2Hgq4iHmkYXkVYSNwZj7
+ 27V43f4/w1cTMXhNGxgsqhrqx3hMABPud4FtXRDpDhSoICTliIVuVVvT0GezZthTscsTJRiGKG
+ 3L5Obrr/v+fK3z9eH8Ps7g33/AAlQDON5AAAA
+X-Change-ID: 20270101-hidden-console-cursor-a34aec003217
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Helge Deller <deller@gmx.de>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Antonino Daplas <adaplas@pol.net>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>, linux-serial@vger.kernel.org, 
+ linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Tyler Ross <ardentsynapse@vinculumcloud.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798864941; l=1609;
+ i=ardentsynapse@vinculumcloud.com; s=20270101; h=from:subject:message-id;
+ bh=O7FydQADo9rFPD/6k4ejXWbZW4ZUR1EkEZ4F3ETVoak=;
+ b=hv89XVszK06dtmylYKwprZERO7Wv0g0YPgkmiWA/0h2fendtpP/I/wvmAOMiyTYHmALKTxirt
+ 1kfsrddUIEpDTqi07Km2Z+wEIyhGPlT1G9Rji4IMDjZcKVaIfmZEced
+X-Developer-Key: i=ardentsynapse@vinculumcloud.com; a=ed25519;
+ pk=T75MVYUwOiAsrzkIcb+Jj/hBrR1Prw3wsypChVg+tjE=
+X-Endpoint-Received: by B4 Relay for
+ ardentsynapse@vinculumcloud.com/20270101 with auth_id=2088
+X-Original-From: Tyler Ross <ardentsynapse@vinculumcloud.com>
+Reply-To: ardentsynapse@vinculumcloud.com
 
-From: Fedor Truntsev <ftruncev@gmail.com>
+Changing the font of a background console, or its cursor position
+through /dev/vcsa*, puts a stray character onto the currently visible
+console. This happens because both call hide_cursor(), even for a
+console that isn't currently on-screen.
 
-On the fast-fsync path, btrfs_get_ordered_extents_for_logging() builds
-ctx->ordered_extents from inode->ordered_tree in strictly ascending,
-non-overlapping file_offset order, and btrfs_log_changed_extents() sorts
-the collected extent_maps (up to SZ_16K) in ascending em->start order
-via list_sort(..., extent_cmp).
+The first patch fixes a regression from August 2026 which first appeared
+in linux kernel v7.3. The second patch fixes a similar issue in
+putconsxy() from 2006.
 
-Despite both lists being sorted in ascending file-offset order,
-log_extent_csums() restarts list_for_each_entry() from the head of
-ctx->ordered_extents for every extent_map, resulting in O(N * M)
-traversal when many ordered extents are pending during fast fsync.
+Steps-to-reproduce with tty1 on screen, and tty3 in the background:
+    - Writing "\033[H123456789\033[1;3H" on /dev/tty3; puts the cursor
+      onto number 3.
+    - Change to any font on tty3 with KDFONTOP (KD_FONT_OP_SET)
+    - The number 3 gets written to tty1, the third column of the first
+      line.
 
-Maintain a two-pointer cursor across calls from
-btrfs_log_changed_extents() -> log_one_extent() -> log_extent_csums(),
-advancing the cursor past entries with ordered_end <= em->start so each
-ordered extent is skipped at most once (O(N + M) total). Entries
-spanning past em_end remain at the cursor for subsequent extent_maps,
-and ctx->ordered_extents itself is left intact for post-loop cleanup.
+Issue was found while testing in QEMU with bochs-drm and fbcon while
+using KASAN and lockdep by comparing the screen with a full redraw. This
+is also how the patches were tested. This wasn't tested on real hardware
+or vgacon.
 
-Compiled with W=1 (0 warnings) and boot-tested on Linux 7.4.0 x86_64 KVM
-with Btrfs fast-fsync stress tests and CONFIG_PROVE_LOCKING=y (0
-warnings).
+An LLM found this issue with console tests it wrote, and drafted a first
+version of the fix and the messages. I rewrote the patches and messages
+by hand, and the LLM then reviewed and tested the result.
 
-Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
 ---
-Changes since v1:
-- Resend via b4 to prevent Gmail line-wrapping of diff hunk headers.
-- Drop obsolete clm@fb.com Cc (replaced with mason@kernel.org).
----
- fs/btrfs/tree-log.c | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+Tyler Ross (2):
+      vt: don't draw cursor on a hidden console on font changes
+      vt: don't draw the cursor on a hidden console in putconsxy()
 
-diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index a27fbee6c..0fd77a95a 100644
---- a/fs/btrfs/tree-log.c
-+++ b/fs/btrfs/tree-log.c
-@@ -5090,7 +5090,8 @@ static int log_csums_from_ordered_extent(struct btrfs_trans_handle *trans,
- static int log_extent_csums(struct btrfs_trans_handle *trans,
- 			    struct btrfs_inode *inode,
- 			    const struct extent_map *em,
--			    struct btrfs_log_ctx *ctx)
-+			    struct btrfs_log_ctx *ctx,
-+			    struct list_head **ordered_cur)
- {
- 	struct btrfs_ordered_extent *ordered;
- 	const u64 em_end = btrfs_extent_map_end(em);
-@@ -5105,12 +5106,19 @@ static int log_extent_csums(struct btrfs_trans_handle *trans,
- 	    em->disk_bytenr == EXTENT_MAP_HOLE)
- 		return 0;
- 
--	list_for_each_entry(ordered, &ctx->ordered_extents, log_list) {
-+	if (*ordered_cur == &ctx->ordered_extents)
-+		goto out_csum_root;
-+
-+	ordered = list_entry(*ordered_cur, struct btrfs_ordered_extent,
-+			     log_list);
-+	list_for_each_entry_from(ordered, &ctx->ordered_extents, log_list) {
- 		const u64 ordered_end = ordered->file_offset + ordered->num_bytes;
- 		int ret;
- 
--		if (ordered_end <= mod_start)
-+		if (ordered_end <= em->start) {
-+			*ordered_cur = ordered->log_list.next;
- 			continue;
-+		}
- 		if (em_end <= ordered->file_offset)
- 			break;
- 
-@@ -5144,6 +5152,7 @@ static int log_extent_csums(struct btrfs_trans_handle *trans,
- 		mod_start = ordered_end;
- 	}
- 
-+out_csum_root:
- 	/* If we're compressed we have to save the entire range of csums. */
- 	if (btrfs_extent_map_is_compressed(em)) {
- 		ASSERT(mod_start == em->start);
-@@ -5161,7 +5170,8 @@ static int log_one_extent(struct btrfs_trans_handle *trans,
- 			  struct btrfs_inode *inode,
- 			  const struct extent_map *em,
- 			  struct btrfs_path *path,
--			  struct btrfs_log_ctx *ctx)
-+			  struct btrfs_log_ctx *ctx,
-+			  struct list_head **ordered_cur)
- {
- 	struct btrfs_drop_extents_args drop_args = { 0 };
- 	struct btrfs_root *log = inode->root->log_root;
-@@ -5198,7 +5208,7 @@ static int log_one_extent(struct btrfs_trans_handle *trans,
- 	btrfs_set_stack_file_extent_ram_bytes(&fi, em->ram_bytes);
- 	btrfs_set_stack_file_extent_compression(&fi, compress_type);
- 
--	ret = log_extent_csums(trans, inode, em, ctx);
-+	ret = log_extent_csums(trans, inode, em, ctx, ordered_cur);
- 	if (ret)
- 		return ret;
- 
-@@ -5387,6 +5397,7 @@ static int btrfs_log_changed_extents(struct btrfs_trans_handle *trans,
- {
- 	struct btrfs_ordered_extent *ordered;
- 	struct btrfs_ordered_extent *tmp;
-+	struct list_head *ordered_cur = ctx->ordered_extents.next;
- 	struct extent_map *em, *n;
- 	LIST_HEAD(extents);
- 	struct extent_map_tree *tree = &inode->extent_tree;
-@@ -5442,7 +5453,7 @@ static int btrfs_log_changed_extents(struct btrfs_trans_handle *trans,
- 
- 		write_unlock(&tree->lock);
- 
--		ret = log_one_extent(trans, inode, em, path, ctx);
-+		ret = log_one_extent(trans, inode, em, path, ctx, &ordered_cur);
- 		write_lock(&tree->lock);
- 		btrfs_clear_em_logging(inode, em);
- 		btrfs_free_extent_map(em);
-
+ drivers/tty/vt/vt.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 ---
 base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
-change-id: 20270101-btrfs-log-csums-cursor-9bae97d73dad
+change-id: 20270101-hidden-console-cursor-a34aec003217
 
 Best regards,
--- 
-Fedor Truntsev <ftruncev@gmail.com>
+--  
+Tyler Ross <ardentsynapse@vinculumcloud.com>
 
 
