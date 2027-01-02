@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894594;
-	b=oG0T3K7N8o+vJB8QrMtKoZ94LWWnTrs/MEx+6s/DF92/NDs8vd+vJHo+gRqtN9AvWclg
-	 GyJoY+aMqwtx+WiLqp3wJMa7CMU05wRUaPZHEGrIs4NS3yoTPSGk4WW0BAESVsKcZeFeb
-	 Qqv8rkYi9y22XkR5nM3A96M/JEn2lyNdmgZLng9vZrWsovompnzcWEpA4FMBOl323Vvrm
-	 8fACMn1pwwMsDJwD9NRsjmc+AIoiiPxgYuKl9I01/Iyyn5lQo0/Ox/gzW60APC74FT3Xx
-	 z8xDWWHp+1YrH3/6IVT1chYsW2jw9qzznFkUpYdzkEY9haeZYED01wCUSmhFim8ur3A==
+	t=1798894611;
+	b=37IHAR/KTosGR/1/G5VBx8e1ob6RVvM8qQGtGIjOALpj0CQ4lpl63bnr16Uohv1VnzIq
+	 z5pfj6MRF7DkpvG8IeiFPW0jjFQ9V2D+JHQ8PHvmqGHzwiEl8T8Ikz/2/Tt3LKYsXZj7p
+	 YfpxJl8ov1vDL9Wrj+y7L69T6f/SKAKKCZUgX35rgFFDe6d7qH3G6fLMzAlmz2pbLptkh
+	 81mR35kfCmPW+2rO/0MHLwVDDftbOHxbC2cC3UVW7JAzzQhju7VhqiRUz0w20hrFyOr+A
+	 zZCOrF/myZekqtZO0vqfbm+3pjuj90j0RjXaTKajCsYUJqKZz5rklu5guF5Uh2dBxyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894611;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=KJAkfC8OMqtcR3Cc1O0DjZY7z+6SyxlqqKr2KuH+EHY=;
-	b=ZJ1c6zMAB1GtnZqc0WDdN3VsCgOb9sbs30gpzsqDZ+62b+LDF6zANBXK14c9hMYIGvHP
-	 d+ZZ4BitjeIlD0SbK44826YCRS8A28L03aOgOn4nzqcfejfb76aCxWGemo8fGQMlqBh8V
-	 UDappWFoNSuJVtL3uXr8qKA5uGp/fVY5WSKPqC/vaTatoysyJyVvRMLqoVV2F+uWQXMGs
-	 FzRigTAJRkgNS33I5SVuE91UKs6HHY9x6nXiwTpH/Gz6RtVNnhmEcPylTJN5LgEENBwOt
-	 zAqNM8LgZMCT7fZyTaNUdWVN8NmnZbDAaZmOGBuvvTaq/MRS53X+yKjGUuJhDjyoOnw==
+	bh=PjzMjjetxfg5FT4eaNCnHmZCdfrG0hC8KM/4kI/VX/A=;
+	b=Bjrd5BTAkpr/BKvPqg/76vkFJqbQxWdSw5gpXCPvqYhF2BAzhsxjheGv7ZIxIreSuu0Z
+	 iK360P5VMsMn4DjIADFYuj54aHbt/8Yf3hG2CSoeRhByXk9pUixzlVcaiQGr8Us1rJCfb
+	 Trgs17LZRTemTvyaC0fs/DAVB/kdsSzraYRvuxlbygmRUcCOpRRVhRJZ2o8RPpCl4y9QL
+	 iUezdCKTgZgfpUSY9jCCSWBm9tC7uFm7lFNtRz1IhPZ20slqBdvkuKHfTIsI0kRiY67dn
+	 IaFDNSNgO3tSuva4uLrn4sWszuGD98n9Cc5DUv8PI+7qmB1Kn4OYwDmOTqFsSlElqcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=elp1+cRx;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aUzHmZsn;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F28606A688;
-	Sat,  2 Jan 2027 12:56:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1F28606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCCB606A31F;
+	Sat,  2 Jan 2027 12:56:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBCCB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=elp1+cRx
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aUzHmZsn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KJ
-	AkfC8OMqtcR3Cc1O0DjZY7z+6SyxlqqKr2KuH+EHY=; b=elp1+cRxLDB2IcngIL
-	Ut1fcRTy8jK9KfLDlBY5ZYZJmRhPA2aBb/8C6EZ19b+pv9d1zkeL4iv4frFYPw1p
-	M1wI+z5o1xIZufS8xukg7Qag717stMJkQEfAQwmbryvONVbem5EoD/IKWuHS/fD5
-	6Pyafh9ui69zWVEBS5TjTuiVY=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Pj
+	zMjjetxfg5FT4eaNCnHmZCdfrG0hC8KM/4kI/VX/A=; b=aUzHmZsnwPp2ADSOVw
+	VqvSMeURdpfL35FNgddwDUtI1QpB6VQssH71blS8m1+tP/rBI5CvdPGgvn8Hy+3t
+	xKXW8uuZXfkrAAcLCpB04lHswvMGrEP7OmFY8HR4ok5R6fETdNMxG+Ap0dkm5cqy
+	X31w/XMM54CsfFHV1k3FyFz18=
 Received: from rog (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3_5m98zhrdM7ITQ--.44517S2;
-	Sat, 02 Jan 2027 20:55:26 +0800 (CST)
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDnD73x8zhradifSQ--.32794S2;
+	Sat, 02 Jan 2027 20:56:18 +0800 (CST)
 From: Wenpeng He <zeknes@163.com>
-To: Shuah Khan <shuah@kernel.org>,
-	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
-	Thomas Gleixner <tglx@linutronix.de>
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-kselftest@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] selftests/perf_events: Avoid hardcoded 4KB page size in mmap test
-Date: Sat,  2 Jan 2027 20:55:18 +0800
-Message-ID: <20270102125518.2188668-1-zeknes@163.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Antti Palosaari <crope@iki.fi>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+3790c7c4b737e5e277a5@syzkaller.appspotmail.com
+Subject: [PATCH] media: dvb-usb-v2: fix NULL frontend dereference in dvb_usb_start_feed()
+Date: Sat,  2 Jan 2027 20:56:10 +0800
+Message-ID: <20270102125610.2191767-1-zeknes@163.com>
 X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -68,267 +62,240 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_5m98zhrdM7ITQ--.44517S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxKw43JFW7GryxGw15ZryftFb_yoWfZr17pa
-	18Wws0kr4jgwn2qw1UXrn8Xa1DXws5ta1DK3sxW3y8C3Z7XFn7ZFs3KF98CFWrtr92qr15
-	JrZ8W3yfA3yDX3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j8BMtUUUUU=
-X-CM-SenderInfo: x2hn0vrv6rljoofrz/xtbC7R4VkGs4876dFAAA3h
+X-CM-TRANSID:_____wDnD73x8zhradifSQ--.32794S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Gr4xWryfuw47tFWxZw4kXrb_yoWfGw1xpr
+	4q9F43tr4UX3Z7Xw4DJwn5Xr98K3Wkta4fKa47Gwn5uF1Sk34fu3WYkrWDtrsYkrWDArsx
+	Zw4UG3s8Cr4UGFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Ul385UUUUU=
+X-CM-SenderInfo: x2hn0vrv6rljoofrz/xtbC7hIinWs48-KbEQAA3b
 
-tools/testing/selftests/perf_events/mmap.c hardcodes RB_SIZE (0x3000),
-AUX_SIZE (0x10000), AUX_OFFS (0x4000), and HOLE_SIZE (0x1000) assuming
-a 4KB page size.
+In dvb_usbv2_adapter_init(), dvb_usbv2_adapter_dvb_init() registers and
+exposes the demux device before dvb_usbv2_adapter_frontend_init() runs
+and sets adap->active_fe = -1. Because struct dvb_usb_device is
+zero-allocated, adap->active_fe is 0 during this window while adap->fe[0]
+is still NULL. If userspace opens the demux device and starts a feed in
+this window, dvb_usb_start_feed() sees adap->active_fe != -1 and passes
+NULL to d->props->get_stream_config() and d->props->streaming_ctrl(),
+causing a NULL pointer dereference (e.g. in
+mxl111sf_get_stream_config_mercury()).
 
-On 16KB-page kernels, mmap() rounds RB_SIZE (12KB) up to a single 16KB
-page, which perf_mmap_rb() accepts as a metadata-only mapping with zero
-data pages. HOLE_SIZE (4KB) also rounds up to 16KB, so the mremap(),
-munmap(), and MAP_FIXED mmap() calls intended to split or shrink the VMA
-operate on the entire single-page mapping and unexpectedly succeed. In
-addition, REGION_AUX_OFFS (2 * 0x3000 = 0x6000) is not aligned to 16KB
-or 64KB pages, and AUX_OFFS (0x4000) is not aligned to 64KB pages.
+In addition, dvb_usb_start_feed() checks adap->active_fe without
+synchronizing against dvb_usb_fe_sleep(), which can set active_fe = -1
+before ADAP_STREAMING is set and cause an out-of-bounds adap->fe[-1]
+access, and dvb_usb_fe_init() leaves active_fe set on error.
 
-Define the buffer, offset, hole, and reservation sizes in pages and
-scale them by sysconf(_SC_PAGESIZE) during fixture setup. This preserves
-the existing layout on 4KB kernels while maintaining (1 + 2^n) ring
-buffer sizing, power-of-two AUX sizing, and page-aligned MAP_FIXED
-offsets on larger page sizes such as 16KB and 64KB.
+Initialize adap->active_fe = -1 and a per-adapter spinlock fe_lock before
+registering the DVB adapter. Serialize active_fe, feed_count, and
+ADAP_INIT/ADAP_SLEEP/ADAP_STREAMING state transitions under fe_lock,
+validate active_fe and adap->fe[active_fe], snapshot the frontend pointer
+while holding fe_lock, and reset active_fe to -1 if dvb_usb_fe_init()
+fails.
 
-Tested on arm64 (16KB pages), where perf_mmap.rb.{remap,unmap,map}
-previously failed and now pass, and on x86_64 (4KB pages) with no
-regressions.
-
-Fixes: 084d2ac4030c ("selftests/perf_events: Add a mmap() correctness test")
+Fixes: e48b2a68617c ("[media] dvb_usb_v2: frontend switching changes")
+Reported-by: syzbot+3790c7c4b737e5e277a5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=3790c7c4b737e5e277a5
 Signed-off-by: Wenpeng He <zeknes@163.com>
 ---
- tools/testing/selftests/perf_events/mmap.c | 93 +++++++++++++---------
- 1 file changed, 55 insertions(+), 38 deletions(-)
+ drivers/media/usb/dvb-usb-v2/dvb_usb.h      |  3 +
+ drivers/media/usb/dvb-usb-v2/dvb_usb_core.c | 64 ++++++++++++++++----
+ 2 files changed, 55 insertions(+), 12 deletions(-)
 
-diff --git a/tools/testing/selftests/perf_events/mmap.c b/tools/testing/selftests/perf_events/mmap.c
-index d1fa8ec..ab4548f 100644
---- a/tools/testing/selftests/perf_events/mmap.c
-+++ b/tools/testing/selftests/perf_events/mmap.c
-@@ -16,15 +16,15 @@
+diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb.h b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
+index ecdc20d4513..27fbd07edb2 100644
+--- a/drivers/media/usb/dvb-usb-v2/dvb_usb.h
++++ b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
+@@ -318,6 +318,7 @@ struct usb_data_stream {
+  * @max_feed_count: maimum feed count device can handle
+  * @active_fe: active frontend
+  * @state_bits: status bits
++ * @fe_lock: protects active_fe, feed_count, and state_bits transitions
+  * @dvb_adap: adapter dvb_adapter
+  * @dmxdev: adapter dmxdev
+  * @demux: adapter software demuxer
+@@ -340,6 +341,8 @@ struct dvb_usb_adapter {
+ #define ADAP_SLEEP               1
+ #define ADAP_STREAMING           2
+ 	unsigned long state_bits;
++	/* protects active_fe, feed_count, and state_bits */
++	spinlock_t fe_lock;
  
- #include "kselftest_harness.h"
- 
--#define RB_SIZE		0x3000
--#define AUX_SIZE	0x10000
--#define AUX_OFFS	0x4000
-+#define RB_PAGES	3
-+#define AUX_PAGES	16
-+#define AUX_OFFS_PAGES	4
- 
--#define HOLE_SIZE	0x1000
-+#define HOLE_PAGES	1
- 
- /* Reserve space for rb, aux with space for shrink-beyond-vma testing. */
--#define REGION_SIZE	(2 * RB_SIZE + 2 * AUX_SIZE)
--#define REGION_AUX_OFFS (2 * RB_SIZE)
-+#define REGION_PAGES		(2 * RB_PAGES + 2 * AUX_PAGES)
-+#define REGION_AUX_OFFS_PAGES	(2 * RB_PAGES)
- 
- #define MAP_BASE	1
- #define MAP_AUX		2
-@@ -36,24 +36,25 @@ FIXTURE(perf_mmap)
- 	int		fd;
- 	void		*ptr;
- 	void		*region;
-+	unsigned long	page_size;
- };
- 
- FIXTURE_VARIANT(perf_mmap)
+ 	/* dvb */
+ 	struct dvb_adapter   dvb_adap;
+diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
+index bd86d250433..ab3798d3d09 100644
+--- a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
++++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
+@@ -243,6 +243,8 @@ static int dvb_usb_start_feed(struct dvb_demux_feed *dvbdmxfeed)
  {
- 	bool		aux;
--	unsigned long	ptr_size;
-+	unsigned long	ptr_pages;
- };
+ 	struct dvb_usb_adapter *adap = dvbdmxfeed->demux->priv;
+ 	struct dvb_usb_device *d = adap_to_d(adap);
++	struct dvb_frontend *fe;
++	bool start_streaming = false;
+ 	int ret = 0;
+ 	struct usb_data_stream_properties stream_props;
+ 	dev_dbg(&d->udev->dev,
+@@ -254,22 +256,33 @@ static int dvb_usb_start_feed(struct dvb_demux_feed *dvbdmxfeed)
+ 	/* wait init is done */
+ 	wait_on_bit(&adap->state_bits, ADAP_INIT, TASK_UNINTERRUPTIBLE);
  
- FIXTURE_VARIANT_ADD(perf_mmap, rb)
- {
- 	.aux = false,
--	.ptr_size = RB_SIZE,
-+	.ptr_pages = RB_PAGES,
- };
- 
- FIXTURE_VARIANT_ADD(perf_mmap, aux)
- {
- 	.aux = true,
--	.ptr_size = AUX_SIZE,
-+	.ptr_pages = AUX_PAGES,
- };
- 
- static bool read_event_type(struct dirent *dent, __u32 *type)
-@@ -80,20 +81,33 @@ FIXTURE_SETUP(perf_mmap)
- 		.exclude_kernel	= 1,
- 		.exclude_hv	= 1,
- 	};
-+	unsigned long region_size, region_aux_offs;
-+	unsigned long rb_size, aux_size, aux_offs;
- 	struct perf_event_attr attr_ok = {};
- 	unsigned int eacces = 0, map = 0;
- 	struct perf_event_mmap_page *rb;
- 	struct dirent *dent;
- 	void *aux, *region;
-+	long page_size;
- 	DIR *dir;
- 
- 	self->ptr = NULL;
- 
-+	page_size = sysconf(_SC_PAGESIZE);
-+	ASSERT_GT(page_size, 0);
+-	if (adap->active_fe == -1)
++	spin_lock(&adap->fe_lock);
++	if (adap->active_fe < 0 || adap->active_fe >= MAX_NO_OF_FE_PER_ADAP ||
++	    !adap->fe[adap->active_fe] ||
++	    (adap->feed_count == 0 && test_bit(ADAP_SLEEP, &adap->state_bits))) {
++		spin_unlock(&adap->fe_lock);
+ 		return -EINVAL;
++	}
 +
-+	self->page_size = page_size;
-+	rb_size = RB_PAGES * self->page_size;
-+	aux_size = AUX_PAGES * self->page_size;
-+	aux_offs = AUX_OFFS_PAGES * self->page_size;
-+	region_size = REGION_PAGES * self->page_size;
-+	region_aux_offs = REGION_AUX_OFFS_PAGES * self->page_size;
-+
- 	dir = opendir(EVENT_SRC_DIR);
- 	if (!dir)
- 		SKIP(return, "perf not available.");
++	fe = adap->fe[adap->active_fe];
  
--	region = mmap(NULL, REGION_SIZE, PROT_NONE, MAP_ANON | MAP_PRIVATE, -1, 0);
-+	region = mmap(NULL, region_size, PROT_NONE, MAP_ANON | MAP_PRIVATE, -1, 0);
- 	ASSERT_NE(region, MAP_FAILED);
- 	self->region = region;
+ 	/* skip feed setup if we are already feeding */
+-	if (adap->feed_count++ > 0)
+-		goto skip_feed_start;
++	if (adap->feed_count++ == 0) {
++		/* set 'streaming' status bit */
++		set_bit(ADAP_STREAMING, &adap->state_bits);
++		start_streaming = true;
++	}
++	spin_unlock(&adap->fe_lock);
  
-@@ -112,7 +126,7 @@ FIXTURE_SETUP(perf_mmap)
- 		}
+-	/* set 'streaming' status bit */
+-	set_bit(ADAP_STREAMING, &adap->state_bits);
++	if (!start_streaming)
++		goto skip_feed_start;
  
- 		// Check whether the event supports mmap()
--		rb = mmap(region, RB_SIZE, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED, fd, 0);
-+		rb = mmap(region, rb_size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED, fd, 0);
- 		if (rb == MAP_FAILED) {
- 			close(fd);
- 			continue;
-@@ -127,22 +141,22 @@ FIXTURE_SETUP(perf_mmap)
- 		if (!variant->aux)
- 			continue;
+ 	/* resolve input and output streaming parameters */
+ 	if (d->props->get_stream_config) {
+ 		memcpy(&stream_props, &adap->props->stream,
+ 				sizeof(struct usb_data_stream_properties));
+-		ret = d->props->get_stream_config(adap->fe[adap->active_fe],
+-				&adap->ts_type, &stream_props);
++		ret = d->props->get_stream_config(fe, &adap->ts_type,
++				&stream_props);
+ 		if (ret)
+ 			dev_err(&d->udev->dev,
+ 					"%s: get_stream_config() failed=%d\n",
+@@ -305,7 +318,7 @@ static int dvb_usb_start_feed(struct dvb_demux_feed *dvbdmxfeed)
  
--		rb->aux_offset = AUX_OFFS;
--		rb->aux_size = AUX_SIZE;
-+		rb->aux_offset = aux_offs;
-+		rb->aux_size = aux_size;
+ 	/* ask device to start streaming */
+ 	if (d->props->streaming_ctrl) {
+-		ret = d->props->streaming_ctrl(adap->fe[adap->active_fe], 1);
++		ret = d->props->streaming_ctrl(fe, 1);
+ 		if (ret)
+ 			dev_err(&d->udev->dev,
+ 					"%s: streaming_ctrl() failed=%d\n",
+@@ -331,6 +344,8 @@ static int dvb_usb_stop_feed(struct dvb_demux_feed *dvbdmxfeed)
+ {
+ 	struct dvb_usb_adapter *adap = dvbdmxfeed->demux->priv;
+ 	struct dvb_usb_device *d = adap_to_d(adap);
++	struct dvb_frontend *fe;
++	bool stop_streaming = false;
+ 	int ret = 0;
+ 	dev_dbg(&d->udev->dev,
+ 			"%s: adap=%d active_fe=%d feed_type=%d setting pid [%s]: %04x (%04d) at index %d\n",
+@@ -338,8 +353,14 @@ static int dvb_usb_stop_feed(struct dvb_demux_feed *dvbdmxfeed)
+ 			adap->pid_filtering ? "yes" : "no", dvbdmxfeed->pid,
+ 			dvbdmxfeed->pid, dvbdmxfeed->index);
  
- 		// Check whether it supports a AUX buffer
--		aux = mmap(region + REGION_AUX_OFFS, AUX_SIZE, PROT_READ | PROT_WRITE,
--			   MAP_SHARED | MAP_FIXED, fd, AUX_OFFS);
-+		aux = mmap(region + region_aux_offs, aux_size, PROT_READ | PROT_WRITE,
-+			   MAP_SHARED | MAP_FIXED, fd, aux_offs);
- 		if (aux == MAP_FAILED) {
--			munmap(rb, RB_SIZE);
-+			munmap(rb, rb_size);
- 			close(fd);
- 			continue;
- 		}
+-	if (adap->active_fe == -1)
++	spin_lock(&adap->fe_lock);
++	if (adap->active_fe < 0 || adap->active_fe >= MAX_NO_OF_FE_PER_ADAP ||
++	    !adap->fe[adap->active_fe] || !adap->feed_count) {
++		spin_unlock(&adap->fe_lock);
+ 		return -EINVAL;
++	}
++	fe = adap->fe[adap->active_fe];
++	spin_unlock(&adap->fe_lock);
  
- 		attr_ok = attr;
- 		map = MAP_AUX;
--		munmap(aux, AUX_SIZE);
--		munmap(rb, RB_SIZE);
-+		munmap(aux, aux_size);
-+		munmap(rb, rb_size);
- 		close(fd);
- 		break;
+ 	/* remove PID from device HW PID filter */
+ 	if (adap->pid_filtering && adap->props->pid_filter) {
+@@ -351,12 +372,17 @@ static int dvb_usb_stop_feed(struct dvb_demux_feed *dvbdmxfeed)
  	}
-@@ -158,7 +172,7 @@ FIXTURE_SETUP(perf_mmap)
- 	self->fd = syscall(SYS_perf_event_open, &attr_ok, 0, -1, -1, 0);
- 	ASSERT_NE(self->fd, -1);
  
--	rb = mmap(region, RB_SIZE, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED, self->fd, 0);
-+	rb = mmap(region, rb_size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED, self->fd, 0);
- 	ASSERT_NE(rb, MAP_FAILED);
+ 	/* we cannot stop streaming until last PID is removed */
+-	if (--adap->feed_count > 0)
++	spin_lock(&adap->fe_lock);
++	if (--adap->feed_count == 0)
++		stop_streaming = true;
++	spin_unlock(&adap->fe_lock);
++
++	if (!stop_streaming)
+ 		goto skip_feed_stop;
  
- 	if (!variant->aux) {
-@@ -169,40 +183,41 @@ FIXTURE_SETUP(perf_mmap)
- 	if (map != MAP_AUX)
- 		SKIP(return, "No AUX event found.");
+ 	/* ask device to stop streaming */
+ 	if (d->props->streaming_ctrl) {
+-		ret = d->props->streaming_ctrl(adap->fe[adap->active_fe], 0);
++		ret = d->props->streaming_ctrl(fe, 0);
+ 		if (ret)
+ 			dev_err(&d->udev->dev,
+ 					"%s: streaming_ctrl() failed=%d\n",
+@@ -376,8 +402,10 @@ static int dvb_usb_stop_feed(struct dvb_demux_feed *dvbdmxfeed)
+ 	usb_urb_killv2(&adap->stream);
  
--	rb->aux_offset = AUX_OFFS;
--	rb->aux_size = AUX_SIZE;
--	aux = mmap(region + REGION_AUX_OFFS, AUX_SIZE, PROT_READ | PROT_WRITE,
--		   MAP_SHARED | MAP_FIXED, self->fd, AUX_OFFS);
-+	rb->aux_offset = aux_offs;
-+	rb->aux_size = aux_size;
-+	aux = mmap(region + region_aux_offs, aux_size, PROT_READ | PROT_WRITE,
-+		   MAP_SHARED | MAP_FIXED, self->fd, aux_offs);
- 	ASSERT_NE(aux, MAP_FAILED);
- 	self->ptr = aux;
- }
+ 	/* clear 'streaming' status bit */
++	spin_lock(&adap->fe_lock);
+ 	clear_bit(ADAP_STREAMING, &adap->state_bits);
+ 	smp_mb__after_atomic();
++	spin_unlock(&adap->fe_lock);
+ 	wake_up_bit(&adap->state_bits, ADAP_STREAMING);
+ skip_feed_stop:
  
- FIXTURE_TEARDOWN(perf_mmap)
- {
--	ASSERT_EQ(munmap(self->region, REGION_SIZE), 0);
-+	ASSERT_EQ(munmap(self->region, REGION_PAGES * self->page_size), 0);
- 	if (self->fd != -1)
- 		ASSERT_EQ(close(self->fd), 0);
- }
+@@ -560,8 +588,10 @@ static int dvb_usb_fe_init(struct dvb_frontend *fe)
+ 			fe->id);
  
- TEST_F(perf_mmap, remap)
- {
-+	unsigned long size = variant->ptr_pages * self->page_size;
-+	unsigned long hole_size = HOLE_PAGES * self->page_size;
- 	void *tmp, *ptr = self->ptr;
--	unsigned long size = variant->ptr_size;
+ 	if (!adap->suspend_resume_active) {
+-		adap->active_fe = fe->id;
++		spin_lock(&adap->fe_lock);
+ 		set_bit(ADAP_INIT, &adap->state_bits);
++		adap->active_fe = fe->id;
++		spin_unlock(&adap->fe_lock);
+ 	}
  
- 	// Test the invalid remaps
--	ASSERT_EQ(mremap(ptr, size, HOLE_SIZE, MREMAP_MAYMOVE), MAP_FAILED);
--	ASSERT_EQ(mremap(ptr + HOLE_SIZE, size, HOLE_SIZE, MREMAP_MAYMOVE), MAP_FAILED);
--	ASSERT_EQ(mremap(ptr + size - HOLE_SIZE, HOLE_SIZE, size, MREMAP_MAYMOVE), MAP_FAILED);
-+	ASSERT_EQ(mremap(ptr, size, hole_size, MREMAP_MAYMOVE), MAP_FAILED);
-+	ASSERT_EQ(mremap(ptr + hole_size, size, hole_size, MREMAP_MAYMOVE), MAP_FAILED);
-+	ASSERT_EQ(mremap(ptr + size - hole_size, hole_size, size, MREMAP_MAYMOVE), MAP_FAILED);
- 	// Shrink the end of the mapping such that we only unmap past end of the VMA,
- 	// which should succeed and poke a hole into the PROT_NONE region
--	ASSERT_NE(mremap(ptr + size - HOLE_SIZE, size, HOLE_SIZE, MREMAP_MAYMOVE), MAP_FAILED);
-+	ASSERT_NE(mremap(ptr + size - hole_size, size, hole_size, MREMAP_MAYMOVE), MAP_FAILED);
+ 	ret = dvb_usbv2_device_power_ctrl(d, 1);
+@@ -581,8 +611,12 @@ static int dvb_usb_fe_init(struct dvb_frontend *fe)
+ 	}
+ err:
+ 	if (!adap->suspend_resume_active) {
++		spin_lock(&adap->fe_lock);
++		if (ret < 0)
++			adap->active_fe = -1;
+ 		clear_bit(ADAP_INIT, &adap->state_bits);
+ 		smp_mb__after_atomic();
++		spin_unlock(&adap->fe_lock);
+ 		wake_up_bit(&adap->state_bits, ADAP_INIT);
+ 	}
  
- 	// Remap the whole buffer to a new address
- 	tmp = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
- 	ASSERT_NE(tmp, MAP_FAILED);
+@@ -599,7 +633,9 @@ static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
+ 			fe->id);
  
- 	// Try splitting offset 1 hole size into VMA, this should fail
--	ASSERT_EQ(mremap(ptr + HOLE_SIZE, size - HOLE_SIZE, size - HOLE_SIZE,
-+	ASSERT_EQ(mremap(ptr + hole_size, size - hole_size, size - hole_size,
- 			 MREMAP_MAYMOVE | MREMAP_FIXED, tmp), MAP_FAILED);
- 	// Remapping the whole thing should succeed fine
- 	ptr = mremap(ptr, size, size, MREMAP_MAYMOVE | MREMAP_FIXED, tmp);
-@@ -212,24 +227,26 @@ TEST_F(perf_mmap, remap)
+ 	if (!adap->suspend_resume_active) {
++		spin_lock(&adap->fe_lock);
+ 		set_bit(ADAP_SLEEP, &adap->state_bits);
++		spin_unlock(&adap->fe_lock);
+ 		wait_on_bit(&adap->state_bits, ADAP_STREAMING,
+ 				TASK_UNINTERRUPTIBLE);
+ 	}
+@@ -620,9 +656,11 @@ static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
  
- TEST_F(perf_mmap, unmap)
- {
--	unsigned long size = variant->ptr_size;
-+	unsigned long size = variant->ptr_pages * self->page_size;
-+	unsigned long hole_size = HOLE_PAGES * self->page_size;
+ err:
+ 	if (!adap->suspend_resume_active) {
++		spin_lock(&adap->fe_lock);
+ 		adap->active_fe = -1;
+ 		clear_bit(ADAP_SLEEP, &adap->state_bits);
+ 		smp_mb__after_atomic();
++		spin_unlock(&adap->fe_lock);
+ 		wake_up_bit(&adap->state_bits, ADAP_SLEEP);
+ 	}
  
- 	// Try to poke holes into the mappings
--	ASSERT_NE(munmap(self->ptr, HOLE_SIZE), 0);
--	ASSERT_NE(munmap(self->ptr + HOLE_SIZE, HOLE_SIZE), 0);
--	ASSERT_NE(munmap(self->ptr + size - HOLE_SIZE, HOLE_SIZE), 0);
-+	ASSERT_NE(munmap(self->ptr, hole_size), 0);
-+	ASSERT_NE(munmap(self->ptr + hole_size, hole_size), 0);
-+	ASSERT_NE(munmap(self->ptr + size - hole_size, hole_size), 0);
- }
+@@ -760,6 +798,8 @@ static int dvb_usbv2_adapter_init(struct dvb_usb_device *d)
+ 		adap = &d->adapter[i];
+ 		adap->id = i;
+ 		adap->props = &d->props->adapter[i];
++		adap->active_fe = -1;
++		spin_lock_init(&adap->fe_lock);
  
- TEST_F(perf_mmap, map)
- {
--	unsigned long size = variant->ptr_size;
-+	unsigned long size = variant->ptr_pages * self->page_size;
-+	unsigned long hole_size = HOLE_PAGES * self->page_size;
- 
- 	// Try to poke holes into the mappings by mapping anonymous memory over it
--	ASSERT_EQ(mmap(self->ptr, HOLE_SIZE, PROT_READ | PROT_WRITE,
-+	ASSERT_EQ(mmap(self->ptr, hole_size, PROT_READ | PROT_WRITE,
- 		       MAP_PRIVATE | MAP_ANON | MAP_FIXED, -1, 0), MAP_FAILED);
--	ASSERT_EQ(mmap(self->ptr + HOLE_SIZE, HOLE_SIZE, PROT_READ | PROT_WRITE,
-+	ASSERT_EQ(mmap(self->ptr + hole_size, hole_size, PROT_READ | PROT_WRITE,
- 		       MAP_PRIVATE | MAP_ANON | MAP_FIXED, -1, 0), MAP_FAILED);
--	ASSERT_EQ(mmap(self->ptr + size - HOLE_SIZE, HOLE_SIZE, PROT_READ | PROT_WRITE,
-+	ASSERT_EQ(mmap(self->ptr + size - hole_size, hole_size, PROT_READ | PROT_WRITE,
- 		       MAP_PRIVATE | MAP_ANON | MAP_FIXED, -1, 0), MAP_FAILED);
- }
- 
+ 		/* speed - when running at FULL speed we need a HW PID filter */
+ 		if (d->udev->speed == USB_SPEED_FULL &&
 -- 
 2.98.0
 
