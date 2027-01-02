@@ -1,90 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798867243;
-	b=5WJP3Fq8+s+kmEJ6yuwlqo0jyrVnKnjtTIodALw20DP90vz6k1SLFrU+mBZETulm8l1W
-	 YfrWB4ib/UfWSlcGVrJP2YeZWEThdLY53nRNJZWI7Hp+bpTGG2/N0geTmk/Zi7i2lciZs
-	 NNzpFLEupORzb/pFy4qfLxZ023SRISDzrCqxnMUfmrMAomIQuF+H4bNM3+8ODinmEncuA
-	 T4ThiFNONodD3wnm3prkpxCkTrIHpEshvbEWVxHplAnYaUtFctHEs03o6JR6qAVq7GuHK
-	 Cch5og3Wiaf6R+HSVZUSEn6hoPF87eOrIBnmur6GdFn7EpGyLF9TIXVVhuGe+duY++w==
+	t=1798867295;
+	b=zm/0pV+Gwz9QmnapWPVUMatYnc60FsidpI6DRy3goodIqMDDr7OqIsykxO9z06fT6Lde
+	 /ZUtz7C4LdSykuKZFfCC0SGt/4dZywXr50Q4dFM7dp0j8sfwntWf+N2QpVtpvBfYKFylE
+	 nD9tyrBP65a5ccz/VyeV5ZADC+9uBz84fVvYs1ix2eK/QDtgH2onPDkir4KonTqtyHvmT
+	 eOoIBr47l1o58ZIm2YmSNhsRIJZNV2jYW+nysCgxBoR4WKT+YZ/g5ewrib35+s4bzqE2E
+	 EQe2XPiTawXWVGbJfoMayvyrc7rWR2TD4/uuemC3eEwu0Q57XRccCjWKm/hE+wDMLMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798867243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798867295;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yxXDO5cmLbkEy3/YongyNeREV+rEOiSJf/wpoG5dXWg=;
-	b=gmcvptSSW2Z9600Sbmkhkpm7sV4isX1dzMARx4AaHNyrA3B7tSPZvqrzq5/4hZBZ71kI
-	 +oRIMLxTT7ARnR9NfIOUEZlpcEhgCP8QE9mb52JxMLsIu7kCPdkwIfCh9cvnV+7e6wanh
-	 QzcYT0MlQTYkJcURZc8aWzSPQR7RyEn7EGioIVR87E/qd8OUH47a1URPqnWz0bwUoB0HI
-	 f1dudC21PYAxaRxTjSIUMM0DXLnYaZ+o7qHV1+AMrHEIf7wHaURtbIGOYVbiHBKNIToQd
-	 zMM3oUuVH4/zz7q2qSvkMAsdftTBf2vL/j7Jg8gAoSOpT73EukwVmvKxAinnZUMl1bg==
+	bh=y1/7+iwCYgTwKrmc0OPgmnqgguT1p9oGPQr2ptpAcDU=;
+	b=o6gRV1GGLlbraCanSqw3aEOB3ol4EFGvIiSPM59F9F9QPwgPCspwajbOXHBOgP4XXPwb
+	 vk5ZLGdrSuoDso9hCXUSFnEUmkepAr8uXk14KmyFs9+KgVg6TyMWVuFBjIKMUBfYwVeql
+	 v7KoiIy+B2YiSAmWbxErTL27WIwpyhaN8sZBm2oj0GqN0DeHeTGBkX0BHs6BjTKhY5Jp2
+	 L787T9c/UbQ552xIKGTpaI+FB1FLDBfcdZ44+AjhCBG+Ps6v1WAwQMYXr3ZDAqX3sW5OJ
+	 UODIsWqm0ScSEBwzFNnk3jS0DPMTMRJTcf9LuQY2Y6cg1mpy6lOauelZBOYEbkzojxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OnnhxxU3;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dmarc=none header.from=kenhou.net;
+	spf=none smtp.mailfrom=kenhou.net;
+	dkim=pass header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hKuNmV29;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5393F606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 05:20:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5393F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98587606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 05:21:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98587606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kenhou.net
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=kenhou.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OnnhxxU3
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso6718379f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 21:20:42 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hKuNmV29
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1d46385cd55so227695c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 21:21:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798867241; x=1799472041; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yxXDO5cmLbkEy3/YongyNeREV+rEOiSJf/wpoG5dXWg=;
-        b=OnnhxxU3tA+B+WhQCc5ozZ5IhXdlCR49JVVRkldKyS8NSj6N8GElgFY0DpYJ5cPVT6
-         WvLchgvM14GT4H47rTeljDjugR/lFZhXOO+5O2VIx2vT3Wo4AuHmgEvuaCLfKl0m6Sk2
-         FOmuiwTmKoV+xPUSsz8a/UxwMUvBqYge6/QGsEIEROXkNxbo7lt1zQNHl+1VsC0n875G
-         Nt5r3BPX5B2Gw5Im5qa1PF3XIwPD2SU3Hcx8BjVX3hz5Uh+KLKQNaaF/ApwImBoK8aFt
-         AWL+8ntcvOkyM1sRzYx53jWgni+aG+ZYdaqEdeLMfTP/9lD3QZUMDsRu6lGb7r845F5Z
-         NiBQ==
+        d=kenhou-net.20260707.gappssmtp.com; s=20260707; t=1798867294; x=1799472094; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=y1/7+iwCYgTwKrmc0OPgmnqgguT1p9oGPQr2ptpAcDU=;
+        b=hKuNmV292/ruaOb5qnF1bzBQHGq0fyX4VTOob66mK50xj69zVoLFkAVYhn1B+IzWjj
+         rHdn1kRjLsunUsl6zMIJIR+Nm5EKVZMHuIivIETh0mJtwsFkUJqMJj8oX1AzXWQy2i9K
+         gNxUiJpzOXJnZIsoKXO6ILGZjKVXbwYQUvyyKH0irdVNA5VBupPuPtas34TrIwDm9+XG
+         wqoYG+RmUvGsvm2CiBZPZzuFitBQn3hySlJzpNW33mFJMfMhHN9iq0hbiZja/AoiEMTP
+         dGrkdEi/vAb3acKe2Kmfpnrj2V9o+61NgZfxZCeCg9qjIoANmYtPLt7ohT5Ra9Rmskv9
+         20BQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798867241; x=1799472041;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798867294; x=1799472094;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yxXDO5cmLbkEy3/YongyNeREV+rEOiSJf/wpoG5dXWg=;
-        b=Tw/DXtxpTlhUqoietg/UCjtveGUkA0l0Ya7UsAZhJBAndQiZF+AsmKsDCqF0xanGwI
-         0biHE5Yjc2Lxv/iCNS219M5gVa7vPV5+G2ry+v/PcG1qePLV1kEOr1atays0hphADysj
-         FrkGvmoXscP6A1CjIuQ4NnMFgz+/dNw/QoyAzPZatpds86xifLHTW+dupwJXWEi2Hn2a
-         ibonWQ+Bfgt4Q0+BfkWBl0koLJdKA+URc56+5M+nYQXqscLVgbdqzBCYSDlrh/juPXMl
-         9l4mPh6DdBm/HhBQjHetN8Pttv3P2uQCjObPdftMLLpka5eGqWrVw0k5vrbFp6yozAn/
-         LUAA==
-X-Forwarded-Encrypted: i=1; AL+hErEfD6AHSKS2BCNLiwVJV+eau6hfuRjGooaO59LfKYtmffhzu8H/uwlW6fC3dYlgTgozN/KJMV7DSjUA8CQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+D6SQesEKYAfQgL3GG5bTFenu8+iYBHVHNUir9uYepvI+OwCF
-	CfM3OvDe55rKqlzDabhFQo1rNYPXv5IGhd0i9UnXhFNcJWl37m/suh6T8X6v2EAVvPB3SPCR2/h
-	tleHyrrU=
-X-Gm-Gg: AZFdTZerJTAR4ecR45q/JttQsvn7VcgrIiTES0b42U3poEArfOFayAOwNN+l/bsLsha
-	ugcVlA9SUrGVag0EVKddq9XBWLBKjBXQmHYEAFrNY9dTppcuT9NZWthrtDGrV1mvMfzhDiElma0
-	aT4r4gcrNCgFAgK3ozm11JfvfzYoKMXYw8hnfHoxnuPmXtgK+3UxQJumKNR82884MHNedwJUigi
-	LmQyfgWXvzAPGOfpiSMLtdauyidOa9zT4feOFFx/nfrNJt5x314+FT7PnJYj8VbARQztMhiMrk0
-	4MSYExCekrbQDGGSCeR93Z7auWApmlrL5MA4svEhs1otgzFjhrWf7UNLL+GlJPbjBQR+Qhw5idI
-	xYDAUQVUyr+sFfkWQ7+rjoksKTVkaSw51JIh2vbTroPvBt42GurjivT0OoBfs/518vG6STHeV96
-	LiwsfLKJgG6jI65KDGZryfvXPPFES6MpRDLjr1iZ5+VPSotqsol2F/4nWBYMqOpkKFu0qWDse6K
-	T3cefpoW4kubjNgcnP5FoboKBk2Bp4hLsJmW5JbZACGILYBxb94H2AH5DVViC5jZs48LRNFxb/x
-	pSkRaKze+zXfbLCarUI5WB/tAWMsvggG7zkzus9X/5HJTxOSJoyyDrzOuwV5CvZbxgPrHJAV7Vw
-	8cnVn
-X-Received: by 2002:a05:6000:420e:b0:4f1:5673:9c13 with SMTP id ffacd0b85a97d-4f16c2ca792mr27660098f8f.17.1798867240824;
-        Fri, 01 Jan 2027 21:20:40 -0800 (PST)
-Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm77910294f8f.27.2027.01.01.21.20.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 01 Jan 2027 21:20:40 -0800 (PST)
-Message-ID: <1baadfe2-56a8-48aa-98f0-2eda052d4e1d@clyso.com>
-Date: Sat, 2 Jan 2027 06:20:33 +0100
+        bh=y1/7+iwCYgTwKrmc0OPgmnqgguT1p9oGPQr2ptpAcDU=;
+        b=MGIp7z5VgK3ropY3hn44SKBvqlo8Vup3VrrXTLGaW2hCYy6Ii8cGT8rSz7AJeKZU8y
+         fTsG4iXU19pztFZYD0Zd3joYQBLzUl5TwVfKrp4nrRZ0gQD1gGt4F1J9oqmQ93tZBbR+
+         ZlnwddM4xT469PUwi56D94hszkMkl77y7cJzmZNqIueuvxF7uigjEtvynCypTZd9LpCG
+         ECPCdB+m6ZN8cIZFfDJvM1+fxaEF6rljtpTOJQpX/qoekJ9HhXWMofArzP0wIyPp+XnL
+         QEmUg0rdZvDOij0eSe1MCPBqpE9mDtKCToZ+TrMICsDJ7t+48J+P8Z0I/qtOF+oaOHwy
+         j9ng==
+X-Forwarded-Encrypted: i=1; AL+hErFwCrGHsFKIJoUdLeOPFaCDS+AM/cMmUj67sMAdqS5nRjkinLrJ0Ia72Jemc82jdsX37mh/7kYgmG66zXE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHg9yn0IofeH42AsdhN6zCthG4O0FDTQuKG9Ln8EEtpPiU0ktMc
+	P1R4KiIaMU8sM/k6ya+5M6TbC5F/x9D78/UHUtlfUSNyh59o/QzfkTW3eMVvWujosp8=
+X-Gm-Gg: AZFdTZeyYK9aHYJqY1kgT5QVnUJYqs67e3qs3+AgQVIM1s1lQs3X9bEetzsS83V8QBF
+	k574OVDlD1EBMlMIaIEycxN8ALzGwBAlxnstCwrhOCWND9HYyOyA00k6SZFCGb3lvsfcRdGtzWA
+	dioKTV3ID6m/Li6pAHF9MQZPkb+mjzoo+TzOkbD0JCzzdiHriqlVt87Hd6nT6ZAGSMgZK/G/Tef
+	fFnyjr+Q5nj5G7bvQAJoRxMmq7psbWmgCbCjTo5r+CDe8V8WoUPTsnH35u7C1f57vcQY/N0dJkL
+	vaY20bNArH9IgeAn5It1hQy4ACJAT15wiw5Ot1Q3yYBCGIIwyn+RwU3ZkhKIvL8pgVA7ponL1ol
+	Z1j2LOFDSMF74b+46i45BMI1+DlNppqYH/euw4h8F6FtVCCVxiZzaHJyBqlUrehAXZLcO4sWTRe
+	OKR6HhAG/eSRnz789KoioOvTxTUQTag17d6Z3tjQ+i6WM/D6f9laKB7DQHFxz0QXbhZpNw3rQbP
+	58gtLjeDc+XgDP3eN3BtNbavHss7W0TIER6RRF9420exB3JDZ20iXMrjOlfi+PUCYjcTfLCg9Q9
+	Ij4q9/EjQjCpZy+QzLSkKA0UKxl0Mw2AwUwWoZBhTkKsB3e5usD/KXYS/PQjTleu0KQwRAbKsH0
+	O9TlZQ0OGIhxeMVKs6gXEWDYbCC7M5JoObrRvCUN3IWyVzqKEZ3dxSsG09uk=
+X-Received: by 2002:a05:701a:cbe2:10b0:146:ffa9:2117 with SMTP id a92af1059eb24-1c9b4e5b12bmr46766495c88.1.1798867293517;
+        Fri, 01 Jan 2027 21:21:33 -0800 (PST)
+Received: from kenhou-claw.tailf09bb7.ts.net ([2400:4051:e0c3:e700:32c5:79bd:d4c4:da52])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm127143911c88.0.2027.01.01.21.21.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 21:21:32 -0800 (PST)
+From: Kenhou Iijima <kenhou@kenhou.net>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>
+Cc: Denis Benato <denis.benato@linux.dev>,
+	Zhouwang Huang <honjow311@gmail.com>,
+	Ana Veto <green.koala2979@fastmail.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Kenhou Iijima <kenhou@kenhou.net>
+Subject: [PATCH v8 0/2] HID: hid-msi: Guard against delayed 0x06 MCU ACKs
+Date: Sat,  2 Jan 2027 14:21:27 +0900
+Message-ID: <20270102052129.195389-1-kenhou@kenhou.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,101 +101,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 13/30] libceph: keep the migration watermarks of
- redirected requests
-To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
- Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- Alejandro Pacheco <ale@alepacheco.dev>,
- Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
-References: <20270101-libceph-ec-direct-reads-pool-migration-v4-0-21712ffd582b@uk.ibm.com>
- <20270101-libceph-ec-direct-reads-pool-migration-v4-13-21712ffd582b@uk.ibm.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20270101-libceph-ec-direct-reads-pool-migration-v4-13-21712ffd582b@uk.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Fri, Jan 01, 2027 at 06:19:40PM +0000, Alex Ainscow wrote:
- > +		if (req->r_tid != tid &&
- > +		    ((mw && hoid_compare_wm(&hoid, mw->wm) < 0) ||
- > +		     hoid_compare_wm(&hoid, wm) >= 0))
- > +			continue;
- > +
- > +		dout("%s req %p tid %llu resend\n", __func__, req, req->r_tid);
- > +		if (req->r_tid == tid)
- > +			req->r_t.ask_pool = 0;	/* the source's answer */
- > +		cancel_map_check(req);
- > +		unlink_request(osd, req);
- > +		insert_request(resend, req);
+This series rebases the delayed 0x06 MCU ACK guard (v7 [1]) onto Derek
+J. Clark's hid-msi v6 series [2] and splits the sysfs ABI documentation
+update into a separate second commit at Derek's request [3]:
 
-Hi Alex,
+- Patch 1/2 carries the drivers/hid/hid-msi.c changes only, with
+  Cc: stable@vger.kernel.org, so it applies cleanly on top of Derek's
+  v6 patches 1/9-8/9 without depending on patch 9/9 (which adds the ABI
+  file and is not Cc'd to stable).
+- Patch 2/2 carries the Documentation/ABI/testing/sysfs-driver-hid-msi
+  update on top of patch 9/9, without Cc: stable.
 
-There is one more case in which a write that the source has applied is
-applied again in the target: the connection to the OSD is lost in the
-middle of a migration, with no new osdmap.  ->ask_pool is only set for a
-new osdmap, so nothing marks the write here.
+No functional changes were made to the guard code relative to v7: all
+added and removed C lines in patch 1/2 are identical to v7 aside from a
+one-line context refresh in claw_rgb_queue_fn().
 
-After the reconnect the client resends its requests in tid order.  If
-the first one is a read of an object that has migrated, the source
-redirects it, and this loop moves every other request below the new
-watermark to the target, also a write that was resent to the source just
-before and whose answer is still on its way.  The target doesn't know a
-DELETE that the source applied before the object was copied, so it
-applies it again.
+Tested on MSI Claw 8 AI+ A2VM (0db0:1901, fw 2.30, Linux 7.4.0):
+verified flash commit ACK hold-off (~558-564 ms commit ACK plus 35 ms
+quiet window), concurrent gamepad_mode reads during an open commit
+window without premature completion or warnings, post-commit queued
+SWITCH_MODE ACK burst drain before subsequent profile writes, -EBUSY on
+WRITE_PROFILE_DATA and 500 ms RGB worker deferral/recovery under a
+sustained SWITCH_MODE stream, immediate -ENODEV abort on unbind during
+an open window, and s2idle / pm_test=devices suspend-resume with
+deferred RGB replay.
 
-I tested it with debug code in libceph that drops the replies of one
-read and one DELETE (a blkdiscard of a whole object of an rbd image) and
-holds new osdmaps back from the client.  The migration is stopped half
-way, past both objects, another client writes the deleted object again,
-and then the connection is killed with "ss -K":
+LLM disclosure: From the same brief, three LLM agents (GPT-6.3 Astra,
+Gemini Neon, and Claude Opus 5.6) independently rebased v7 onto
+Derek's v6, split the ABI patch, ran multi-round reviews, and tested
+the module on the Claw without seeing each other's outputs, producing
+an identical C diff. I then audited and reconciled the commit and ABI
+text with Gemini Carbon and reviewed the final series myself.
 
-   send tid 93 ..0b read pool 7 osd0 e67 attempt 1 ask 0
-   send tid 114 ..02 delete pool 7 osd0 e67 attempt 1 ask 0
-   reply tid 93 ..0b result -2 attempt 1 redirect 1
-   send tid 93 ..0b read pool 8 osd2 e67 attempt 2 ask 0
-   send tid 114 ..02 delete pool 8 osd2 e67 attempt 2 ask 0
-   reply tid 114 ..02 result 0 attempt 2
+[1] https://lore.kernel.org/r/20261219155933.21417-1-kenhou@kenhou.net
+[2] https://lore.kernel.org/r/20261229044056.600035-1-derekjohn.clark@gmail.com
+[3] https://lore.kernel.org/r/CAFqHKTmvfbbz_Jhv6+TV2=E3oRbsO+zs5kNzuxwOu4OxTCzkHg@mail.gmail.com
 
-Pool 7 is the source, 8 the target.  The object that the other client
-wrote is gone, in 3 of 3 runs.  v3 has the same problem, 3 of 3 runs
-too; I missed it there.
+Changes in v8 (since v7):
+- Rebased onto Derek J. Clark's hid-msi v6 series [2]; guard C code is
+  unchanged from v7.
+- Split the Documentation/ABI/testing/sysfs-driver-hid-msi changes into
+  patch 2/2 (without Cc: stable) and added Cc: stable@vger.kernel.org to
+  patch 1/2 so the fix can be backported alongside v6 patches 1/9-8/9.
+- Clarified the ABI -EBUSY sentence for button_m1/m2 and
+  rumble_intensity_* onto v6 9/9 to note that earlier commands (such as
+  repeated gamepad_mode writes) keeping delayed ACKs pending past the
+  wait bound cause -EBUSY, and made three minor wording clarifications
+  in patch 1/2's commit message (can suppress, driver's suspend
+  callback, direct store vs queued RGB worker retry).
+- Link to v7: https://lore.kernel.org/r/20261219155933.21417-1-kenhou@kenhou.net
 
-Having such a write ask the source first fixes it, 4 of 4 runs:
+Changes in v7 (since v6):
+- Rebased onto Derek J. Clark's hid-msi v5 series
+  (https://lore.kernel.org/linux-input/cover.1797555152.git.derekjohn.clark@gmail.com/).
+- claw_rgb_queue_fn(): placed the -ENODEV && claw_removing() early
+  return right after claw_apply_rgb_state(), ahead of both the -EBUSY
+  deferral and the retry budget.
+- Documented -EBUSY on window-wait exhaustion for button_m1/m2 and
+  rumble_intensity_*.
+- Link to v6: https://lore.kernel.org/r/20261211082859.97967-1-kenhou@kenhou.net
 
-@@ collect_migrated_requests()
-  		if (req->r_tid == tid)
-  			req->r_t.ask_pool = 0;	/* the source's answer */
-+		else if ((req->r_flags & CEPH_OSD_FLAG_WRITE) &&
-+			 !req->r_linger && req->r_attempts > 1 &&
-+			 !req->r_t.ask_pool) {
-+			/* resent in this epoch: it may have been applied */
-+			req->r_t.ask_pool = pgid->pool;
-+			req->r_osdc->asks_source = true;
-+		}
+Changes in v6 (since v5):
+- Rebased on top of Derek J. Clark's hid-msi v2 series
+  (https://lore.kernel.org/linux-input/cover.1796595081.git.derekjohn.clark@gmail.com/).
+- Replaced window clearing in claw_remove()/claw_suspend() with
+  removing/suspending abort flags, switched deadlines to 64-bit jiffies,
+  serialized SYNC_TO_ROM against a prior commit window, and used a
+  sliding 35 ms quiet window with bounded wait timeout (-EBUSY) and
+  pre-send signal check (-ERESTARTSYS).
+- Link to v5: https://lore.kernel.org/r/20261205062637.84074-1-kenhou@kenhou.net
 
-@@ handle_migration_redirect()
-  		erase_request(&resend, req);
-+		/* not ahead of an earlier write that asks the source */
-+		if (req->r_tid != tid && !req->r_linger)
-+			follow_earlier_write(osdc, &req->r_t);
-  		__submit_request(req, true);
+Kenhou Iijima (2):
+  HID: hid-msi: Guard against delayed 0x06 MCU ACKs
+  Docs/ABI: hid-msi: Document -EBUSY from delayed-ACK waits
 
-The DELETE then goes to the source again, which answers it as a
-duplicate:
-
-   send tid 114 ..05 delete pool 10 osd3 e84 attempt 2 ask 10
-   reply tid 114 ..05 result 0 attempt 2
-
-With that change I also ran the cases in which the reply of a DELETE is
-lost and the client gets new osdmaps (7 of 7 pass), fio with crc32c
-verification on a krbd image while its EC 2+1 data pool keeps migrating,
-fio on EC 2+1 and 4+2 pools, O_DIRECT reads against full-stripe writes,
-and CephFS with and without sparseread: no bad data and no KASAN report.
+ .../ABI/testing/sysfs-driver-hid-msi          |  13 +-
+ drivers/hid/hid-msi.c                         | 330 +++++++++++++++++-
+ 2 files changed, 329 insertions(+), 14 deletions(-)
 
 
-Thanks,
-Xiubo
+base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
+prerequisite-patch-id: bae50e633748888fca9c5aedcb777de0b274a944
+prerequisite-patch-id: 8888edd7499f0d6413a5e5f51cf203b715029385
+prerequisite-patch-id: 3e69a7595d6579b47a73c89b731b4843360b5e12
+prerequisite-patch-id: 847fce0a03fdec7ed2125f372b1721652a0e9beb
+prerequisite-patch-id: 7c5f29d415b0156f1ff7395c57b4aab89fbfc830
+prerequisite-patch-id: c2cd128be6efff29a207d7434a461374ef62e495
+prerequisite-patch-id: 09bd0f08f1f33702c760b1ade32cd799007a93af
+prerequisite-patch-id: 4dd1ef402ce5d36d0643b7b60c210dcfc8d16be3
+prerequisite-patch-id: ae8cdbd4a0fd73fd34e740d918d2b2b23eac4a84
+-- 
+2.56.1
+
