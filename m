@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798883990;
-	b=AWmbwehNwMknSoeiqbiugPQLXch0dYqs5KDfJNLDAeD/xlHrbEoarOyZq1ZPxThrw/1Q
-	 /Ruk+S0x4yx7bTOWyNiyDkPoMb+Vccm4P+uPQBOWT+hzMnoO7q71dd6WKabq7Ci72P8Zw
-	 wNcsCYQ7wQ5BFlKQfIv1l70YsXmHP3Kj8pqoHy7MRaKue/MDzpvN4TgSNuPdp1t5/Rg3V
-	 Rk47Km7+TREdac+Voq/ZL/DZB0BwKUZpaTA/oGTHn+NJNLgzBr36CsoPvzIxVFizF8kIs
-	 X2sVudXhDCQ1xCCeBvtFw1vCUB9YpBQZRDHwciYZ1qHWm09uKkAotqDyY7ZT51Jm9dg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798883990;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x4W7AAD5eV9ygCHXlPS9Fv32kqlKrPENzPqQogXbQ7g=;
-	b=D4MbjRK1ifhc1yu8ZDvYteDHROSnTm5MrXovDyeQfCpmG3Yyv+KCniYDmHFrpmm+gcjR
-	 2j4Ulb7BrUFDCCjEMbqSNZj8+397lJWjE7PHoYAAlfuCIfIwga2DwTzmRpshaLS9rvTiD
-	 068x8Y7jyUT9o73PCK0cdZbCGRYNRcB3MS9T/zc5to02qRvHUEEXGsNCr1+b2Zzn9zKbQ
-	 ui8X3v64sTbhjuvh3Qx5c4FR0iYwUF3givQrVY806YxM1em2YuQZLhaTboWy1oM5GLOt6
-	 J2lg9P7lOLssGuEM1waTiHBYqHd4WIXsd58mfD5EJnr5njzw69NZcuLeHQbhGuA/U5w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzO7oQ8y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798884062;
+	b=cA2nWyH2use/Ta2Few/xtpwPBA6ALy+FpMCsA7SCVT2D2G9e1FDhmfmNIgcN2beaRIcT
+	 gIJfXTUvCIk7y+th0EX2RvTWZPMl7URwGh8uCNxMws6uJlfeFu71SN4IBp7Ij3lWYwxIE
+	 Ep3EXyo6G+qsHWnqGbu7QFC9uxRAf/goXb7btozwgEBzMwrXqsMkNDrvzMlt/w1bhHyGG
+	 x7jMDaR+y03sKQBCgk2rkVKUD/ejm6QpM5mqEUFxz3F1JA69uGybJR67zWu8KJHAVsT3D
+	 LpbDuqy2LDQb5VX4zmeciuDp7+gMvhNQhZJKJ6XfcVnymPMD7tn0dHQb+iwwTZYXlsA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798884062;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WuoCk4KgMRoIdLBLEyevRXNTuvDtGhf/8qrvaKf3GZ8=;
+	b=MYFz/LQeXQMiA8Op0AMuF5/5AeWlTYrMVsBGjbijFPItyFu+u2VA7KCHnjSPxTCGhvCo
+	 rtlSwPaPVTNZU+WPx939eUmYV/MNXC4/AERyuxpaBINdgjUgrFX8PMS8AxYv0DL8R1lrr
+	 16u/UXPPTYwrGg2fsx5MbRYxYMnZhBhenfEWBqIQjhLplhMZ8XTvXElGIDRrHJwKtiNep
+	 DGs+RvJXGhvSPSNSQd2effR9qqoZBATv1pZ3aGhucisJmOzveY96gY2BEC5IqVeuS6Fb7
+	 WXlAWl96xU1Nmx8X7ne4WGd7lnSwhPOEslqsnxgspQyXKniFTxXnqP90CDkSicNqyhg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGt3UNek;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F0B9606A68A;
-	Sat,  2 Jan 2027 09:59:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D0FA606A683;
+	Sat,  2 Jan 2027 10:01:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzO7oQ8y
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798883990;
-	b=dxHLgcAlyR0XA8pU4Q65rdWO4NxKmCA1KGM0S3W9daA7cAHpVSP8SDH0uVGDNfpww5WZ
-	 dcKy+1bfO9W5q3EUE8N0yKFgQN9ukZ5tOhYLPa9aL2yncnIYCcLsO5T03G1CVlYcScWQQ
-	 TZY3jQhwrbpc2Mm/8XgWegSeDMG2KJvttP+OhaK7ujDA+eYTFMctfcOwaL91iziNbJPSc
-	 KqUCtAq16SmcCh0Q5CoUchzCyp6RiUblJHU/5wFmm51KFTXG9/EY0ngPi2vNEw/ukmYrC
-	 KdSnw9EEC3wC01ptvivgZMpA6OMCVJA9HhZzjpe3YaVHBjMxV71bP03YVEnH6+bKArw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798883990;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x4W7AAD5eV9ygCHXlPS9Fv32kqlKrPENzPqQogXbQ7g=;
-	b=evBXUyTlT7OWqfE1AcLJYlT/hBY5f+9pAf7Xk7/x2dTatUYlUcTp6aaN9eANFc39DHHq
-	 noZsD/jJEeQ9are0dxq3yIenoa7r9sdWQUOn3DMSjl/+xMQGzr/sfNDphx2st1raz9s87
-	 WsR3BcLwr+ESWNQ49Mp1xtRHRHFysqIP8G1Ezh/MNcLssKIOiJkFNfSudnSgYpmXIia7I
-	 qJoR+YyNXm7mOj6rXZ7GTIkAiq2HEnbjQz/3UBhVINxz1GKEk09Ln011yNm9DriGCnr9a
-	 xA1JgXVTsB/GoR5lagW+0zpWAlxTCkPoGwDllTsONY+8lOD0L51mNMk2HebrZfNkcAQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F36C1F000CA;
-	Sat,  2 Jan 2027 09:59:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGt3UNek
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1AA41F000CA;
+	Sat,  2 Jan 2027 10:01:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798883990;
-	bh=x4W7AAD5eV9ygCHXlPS9Fv32kqlKrPENzPqQogXbQ7g=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BzO7oQ8yGb9rESw/FhxUq19zheRI7vK4iFhq5j5SDCM3CcmmwGJrBBHpMp+IdpnHY
-	 mnFE125xK9oo4BCrUa3kvkNrNis1Gg8HBb7RNy3J4MJLPozIhx5D0sf7KMx+Tu7ikZ
-	 Hq1O7SXO6eZ2PK/sJsmBOB+ouQhimzgcQjLAEdEAawqioWwQFezmlHLxL/SuJQj9N3
-	 3aOmyjqMA3+BxxIAQhX8j3Y7/j1AsLlGFZuIcakNtYz44jlDYTT5B+QeFoK/kq/TAx
-	 mZleGlZtNma18zf0jfKTr6i+PKWD3oHLjB7Vo4nuAeC8AcbLgM/jxJ6MCt/KGxSd74
-	 S3etbvDjCgVdw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DE3045951F;
-	Sat,  2 Jan 2027 09:59:48 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 09:59:45 +0000
-Subject: [PATCH net v2 1/3] net: ethernet: mtk_eth_soc: remove offloaded
- flows when their block is unbound
+	s=k20260515; t=1798884061;
+	bh=WuoCk4KgMRoIdLBLEyevRXNTuvDtGhf/8qrvaKf3GZ8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EGt3UNekAyC1sjQIJ0yXOnxyNye3G6QQvPnctoMgE6cZRmqnw7PEH6pVfSufJ59Ag
+	 bt0iKAOXeEKDk8dUBeRgt332AiYyb4YSDXS79+NkjB8BJ4K0nCsl6rsz9qnP9pAutL
+	 e+v2+lO+S0o4qzJnihnJl5XS/QLWeJuFfJK4jMb1m/r8k4pJL1ugNqoiNb6trqD7nP
+	 KN+cuSofOzbvxmrslUgYlaqN/Bz/WCKgqpANOTFY04kphEb1waorczC0+wSelUmw+0
+	 //yoB/LiUl3M4m61eZCSFOGgQohcypbHFs3CIxaGf7Ofpg/+NgN8nGwwmZydeMkBxP
+	 WvmE3IvuZHMKw==
+Date: Sat, 2 Jan 2027 11:00:57 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Rob Herring <robh@kernel.org>, Sean Wang <sean.wang@mediatek.com>, 
+	linux-arm-kernel@lists.infradead.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-mediatek@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH 03/10] dt-bindings: arm: mediatek: Add Volla Phone and
+ Phone X
+Message-ID: <20270102-orthodox-pronghorn-of-honeydew-add6fe@quoll>
+References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
+ <20261231-mt6763-initial-v1-3-5511d03af302@erikinkinen.fi>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,412 +61,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-mtk-ppe-flow-fixes-v2-1-f1dba0cd65bf@gmail.com>
-References: <20270102-mtk-ppe-flow-fixes-v2-0-f1dba0cd65bf@gmail.com>
-In-Reply-To: <20270102-mtk-ppe-flow-fixes-v2-0-f1dba0cd65bf@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- netfilter-devel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798883987; l=13259;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=uuvbwZy4c5hAMZgEBKqW7hNodJvv1a7gm52BDWii/l4=;
- b=WyshNbyoAJZKRz8xLBSl594rMv5Bu5g8OXMORNBXo4/D9eKtpAU7ZrSAQyETjtJBT59Ov4C53
- DIjumhJSXuYA1cSOoEySxBB2I47JmOBjQZLpgYx7Y/UxDNqsRvVkWl3
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261231-mt6763-initial-v1-3-5511d03af302@erikinkinen.fi>
 
-From: Gleb Pesin <dormancygrace@gmail.com>
 
-When a netfilter flowtable with hardware offload is deleted, or the
-ruleset is flushed, the flow block is unbound from the device before
-the flows are torn down. Once the callback is gone the driver is never
-asked to destroy them, so the PPE keeps forwarding the flows from its
-own table and the entries stay in the driver's cookie table.
+On Fri, 01 Jan 2027 01:45:55 +0200, Erik Inkinen wrote:
+> The Volla Phone and the Gigaset GS290 share one ODM design. The Volla
+> Phone X and the Gigaset GX290 share another.
+> 
+> List each Volla model first, followed by its Gigaset counterpart. Use
+> the MT6763 compatible for the MT6763V on both boards.
+> 
+> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+> ---
+>  Documentation/devicetree/bindings/arm/mediatek.yaml | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
 
-The cookie is the address of the flow tuple, which the allocator hands
-out again. A new flow that gets the cookie of a stale entry is rejected
-with -EEXIST and stays on the software path.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-On a Zbtlink Z8102AX (MT7981), 40 re-creations of the flowtable under
-16 bidirectional flows leave 32 bound entries with no flowtable present
-and 130 entries in the cookie table, and 40 more leave 60 and 192. New
-TCP streams on a gigabit link then run at 178 to 189 Mbit/s. The same is
-seen on MT7620 with an out-of-tree PPE port of this driver.
+Best regards,
+Krzysztof
 
-Keep a list of the flows that each block callback installed, and remove
-what is left on it when the callback is released. At that point the
-core can no longer reach the callback, and for a tc block the filters
-have already been destroyed through it, so the tc offload counters stay
-correct. WED registers its own callback and can own flows too, so do
-the same there. Until now it freed its private data on unbind, before
-tc replays the destroy commands.
 
-The release can run after mtk_remove() has switched the clocks off,
-because the netdevs are unregistered later. Do not access the PPE
-registers then. mtk_ppe_stop() has already invalidated the table.
-
-If a flowtable keeps some of this driver's devices and drops the one
-whose callback installed the flows, those flows are removed too and
-fall back to software.
-
-With the change both counts are 0 after the same test and the streams
-run at 939 to 941 Mbit/s. A tc flower rule on a block shared by two
-ports loses in_hw when either port leaves the block, and the driver can
-be unbound with live flows. The WED part is only compile-tested.
-
-This change was written with Claude (claude-fable-5-2, claude-opus-5-6).
-
-Fixes: 502e84e2382d ("net: ethernet: mtk_eth_soc: add flow offloading support")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/ethernet/mediatek/mtk_eth_soc.h     |  14 ++-
- drivers/net/ethernet/mediatek/mtk_ppe.c         |   4 +
- drivers/net/ethernet/mediatek/mtk_ppe.h         |   1 +
- drivers/net/ethernet/mediatek/mtk_ppe_offload.c | 108 ++++++++++++++++++------
- drivers/net/ethernet/mediatek/mtk_wed.c         |  21 +++--
- 5 files changed, 111 insertions(+), 37 deletions(-)
-
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-index 88a9b3b23bea..4db4f7e63197 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-@@ -1512,8 +1512,18 @@ int mtk_gmac_rgmii_path_setup(struct mtk_eth *eth, int mac_id);
- int mtk_eth_offload_init(struct mtk_eth *eth, u8 id);
- int mtk_eth_setup_tc(struct net_device *dev, enum tc_setup_type type,
- 		     void *type_data);
--int mtk_flow_offload_cmd(struct mtk_eth *eth, struct flow_cls_offload *cls,
--			 int ppe_index);
-+
-+/* Embedded in the private data of a flow block callback. Tracks the flows
-+ * which that callback installed.
-+ */
-+struct mtk_flow_block {
-+	struct mtk_eth *eth;
-+	struct hlist_head flows;
-+};
-+
-+int mtk_flow_offload_cmd(struct mtk_flow_block *block,
-+			 struct flow_cls_offload *cls, int ppe_index);
-+void mtk_flow_block_purge(struct mtk_flow_block *block);
- void mtk_flow_offload_cleanup(struct mtk_eth *eth, struct list_head *list);
- void mtk_eth_set_dma_device(struct mtk_eth *eth, struct device *dma_dev);
- 
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
-index c60aac7fcf03..59814a22bd66 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe.c
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
-@@ -129,6 +129,10 @@ static int mtk_mib_entry_read(struct mtk_ppe *ppe, u16 index, u64 *bytes, u64 *p
- 
- static void mtk_ppe_cache_clear(struct mtk_ppe *ppe)
- {
-+	/* On driver removal flows can go away after the clocks are off. */
-+	if (!test_bit(MTK_HW_INIT, &ppe->eth->state))
-+		return;
-+
- 	ppe_set(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_CLEAR);
- 	ppe_clear(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_CLEAR);
- }
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.h b/drivers/net/ethernet/mediatek/mtk_ppe.h
-index ba85e39a155b..1e0abdca1c99 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe.h
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe.h
-@@ -304,6 +304,7 @@ struct mtk_flow_entry {
- 		} l2_data;
- 	};
- 	struct rhash_head node;
-+	struct hlist_node block_node;
- 	unsigned long cookie;
- };
- 
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe_offload.c b/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-index 816fd1cfdc1e..2afc59251f49 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-@@ -273,11 +273,12 @@ mtk_flow_is_valid_idev(const struct mtk_eth *eth, const struct net_device *idev)
- }
- 
- static int
--mtk_flow_offload_replace(struct mtk_eth *eth, struct flow_cls_offload *f,
--			 int ppe_index)
-+mtk_flow_offload_replace(struct mtk_flow_block *block,
-+			 struct flow_cls_offload *f, int ppe_index)
- {
- 	struct flow_rule *rule = flow_cls_offload_flow_rule(f);
- 	struct net_device *idev = NULL, *odev = NULL;
-+	struct mtk_eth *eth = block->eth;
- 	struct flow_action_entry *act;
- 	struct mtk_flow_data data = {};
- 	struct mtk_foe_entry foe;
-@@ -515,6 +516,8 @@ mtk_flow_offload_replace(struct mtk_eth *eth, struct flow_cls_offload *f,
- 	if (err < 0)
- 		goto clear;
- 
-+	hlist_add_head(&entry->block_node, &block->flows);
-+
- 	return 0;
- 
- clear:
-@@ -527,23 +530,42 @@ mtk_flow_offload_replace(struct mtk_eth *eth, struct flow_cls_offload *f,
- }
- 
- static void
--mtk_flow_offload_update_stats(struct mtk_eth *eth, struct flow_cls_offload *f,
-+mtk_flow_offload_update_stats(struct mtk_eth *eth, struct flow_stats *stats,
- 			      struct mtk_flow_entry *entry)
- {
- 	struct mtk_foe_accounting diff;
- 	u32 idle;
- 
-+	/* On driver removal the clocks go off before the flows are gone. */
-+	if (!test_bit(MTK_HW_INIT, &eth->state))
-+		return;
-+
- 	idle = mtk_foe_entry_idle_time(eth->ppe[entry->ppe_index], entry);
--	f->stats.lastused = jiffies - idle * HZ;
-+	stats->lastused = jiffies - idle * HZ;
- 
- 	if (entry->hash != 0xFFFF &&
- 	    mtk_foe_entry_get_mib(eth->ppe[entry->ppe_index], entry->hash,
- 				  &diff)) {
--		f->stats.pkts += diff.packets;
--		f->stats.bytes += diff.bytes;
-+		stats->pkts += diff.packets;
-+		stats->bytes += diff.bytes;
- 	}
- }
- 
-+static void
-+mtk_flow_offload_remove(struct mtk_eth *eth, struct flow_stats *stats,
-+			struct mtk_flow_entry *entry)
-+{
-+	mtk_flow_offload_update_stats(eth, stats, entry);
-+
-+	mtk_foe_entry_clear(eth->ppe[entry->ppe_index], entry);
-+	rhashtable_remove_fast(&eth->flow_table, &entry->node,
-+			       mtk_flow_ht_params);
-+	hlist_del(&entry->block_node);
-+	if (entry->wed_index >= 0)
-+		mtk_wed_flow_remove(entry->wed_index);
-+	kfree(entry);
-+}
-+
- static int
- mtk_flow_offload_destroy(struct mtk_eth *eth, struct flow_cls_offload *f)
- {
-@@ -554,14 +576,7 @@ mtk_flow_offload_destroy(struct mtk_eth *eth, struct flow_cls_offload *f)
- 	if (!entry)
- 		return -ENOENT;
- 
--	mtk_flow_offload_update_stats(eth, f, entry);
--
--	mtk_foe_entry_clear(eth->ppe[entry->ppe_index], entry);
--	rhashtable_remove_fast(&eth->flow_table, &entry->node,
--			       mtk_flow_ht_params);
--	if (entry->wed_index >= 0)
--		mtk_wed_flow_remove(entry->wed_index);
--	kfree(entry);
-+	mtk_flow_offload_remove(eth, &f->stats, entry);
- 
- 	return 0;
- }
-@@ -576,22 +591,23 @@ mtk_flow_offload_stats(struct mtk_eth *eth, struct flow_cls_offload *f)
- 	if (!entry)
- 		return -ENOENT;
- 
--	mtk_flow_offload_update_stats(eth, f, entry);
-+	mtk_flow_offload_update_stats(eth, &f->stats, entry);
- 
- 	return 0;
- }
- 
- static DEFINE_MUTEX(mtk_flow_offload_mutex);
- 
--int mtk_flow_offload_cmd(struct mtk_eth *eth, struct flow_cls_offload *cls,
--			 int ppe_index)
-+int mtk_flow_offload_cmd(struct mtk_flow_block *block,
-+			 struct flow_cls_offload *cls, int ppe_index)
- {
-+	struct mtk_eth *eth = block->eth;
- 	int err;
- 
- 	mutex_lock(&mtk_flow_offload_mutex);
- 	switch (cls->command) {
- 	case FLOW_CLS_REPLACE:
--		err = mtk_flow_offload_replace(eth, cls, ppe_index);
-+		err = mtk_flow_offload_replace(block, cls, ppe_index);
- 		break;
- 	case FLOW_CLS_DESTROY:
- 		err = mtk_flow_offload_destroy(eth, cls);
-@@ -608,24 +624,49 @@ int mtk_flow_offload_cmd(struct mtk_eth *eth, struct flow_cls_offload *cls,
- 	return err;
- }
- 
-+/* Remove the flows that the driver was not asked to destroy. netfilter unbinds
-+ * the block of a flowtable before it tears down the flows. Call this from the
-+ * release callback: nothing can reach the block callback any more, and tc has
-+ * already destroyed its filters.
-+ */
-+void mtk_flow_block_purge(struct mtk_flow_block *block)
-+{
-+	struct mtk_flow_entry *entry;
-+	struct flow_stats stats = {};
-+	struct hlist_node *tmp;
-+
-+	mutex_lock(&mtk_flow_offload_mutex);
-+	hlist_for_each_entry_safe(entry, tmp, &block->flows, block_node)
-+		mtk_flow_offload_remove(block->eth, &stats, entry);
-+	mutex_unlock(&mtk_flow_offload_mutex);
-+}
-+
-+struct mtk_eth_block_priv {
-+	struct mtk_flow_block block;
-+	struct net_device *dev;
-+};
-+
-+static void mtk_eth_block_release(void *cb_priv)
-+{
-+	struct mtk_eth_block_priv *priv = cb_priv;
-+
-+	mtk_flow_block_purge(&priv->block);
-+	kfree(priv);
-+}
-+
- static int
- mtk_eth_setup_tc_block_cb(enum tc_setup_type type, void *type_data, void *cb_priv)
- {
-+	struct mtk_eth_block_priv *priv = cb_priv;
- 	struct flow_cls_offload *cls = type_data;
--	struct net_device *dev = cb_priv;
--	struct mtk_mac *mac;
--	struct mtk_eth *eth;
- 
--	mac = netdev_priv(dev);
--	eth = mac->hw;
--
--	if (!tc_can_offload(dev))
-+	if (!tc_can_offload(priv->dev))
- 		return -EOPNOTSUPP;
- 
- 	if (type != TC_SETUP_CLSFLOWER)
- 		return -EOPNOTSUPP;
- 
--	return mtk_flow_offload_cmd(eth, cls, 0);
-+	return mtk_flow_offload_cmd(&priv->block, cls, 0);
- }
- 
- static int
-@@ -634,6 +675,7 @@ mtk_eth_setup_tc_block(struct net_device *dev, struct flow_block_offload *f)
- 	struct mtk_mac *mac = netdev_priv(dev);
- 	struct mtk_eth *eth = mac->hw;
- 	static LIST_HEAD(block_cb_list);
-+	struct mtk_eth_block_priv *priv;
- 	struct flow_block_cb *block_cb;
- 	flow_setup_cb_t *cb;
- 
-@@ -653,9 +695,19 @@ mtk_eth_setup_tc_block(struct net_device *dev, struct flow_block_offload *f)
- 			flow_block_cb_incref(block_cb);
- 			return 0;
- 		}
--		block_cb = flow_block_cb_alloc(cb, dev, dev, NULL);
--		if (IS_ERR(block_cb))
-+
-+		priv = kzalloc_obj(*priv);
-+		if (!priv)
-+			return -ENOMEM;
-+
-+		priv->block.eth = eth;
-+		priv->dev = dev;
-+		block_cb = flow_block_cb_alloc(cb, dev, priv,
-+					       mtk_eth_block_release);
-+		if (IS_ERR(block_cb)) {
-+			kfree(priv);
- 			return PTR_ERR(block_cb);
-+		}
- 
- 		flow_block_cb_incref(block_cb);
- 		flow_block_cb_add(block_cb, f);
-diff --git a/drivers/net/ethernet/mediatek/mtk_wed.c b/drivers/net/ethernet/mediatek/mtk_wed.c
-index 0f215dd3d2d4..7c04906f9321 100644
---- a/drivers/net/ethernet/mediatek/mtk_wed.c
-+++ b/drivers/net/ethernet/mediatek/mtk_wed.c
-@@ -52,6 +52,7 @@ static struct mtk_wed_hw *hw_list[3];
- static DEFINE_MUTEX(hw_lock);
- 
- struct mtk_wed_flow_block_priv {
-+	struct mtk_flow_block block;
- 	struct mtk_wed_hw *hw;
- 	struct net_device *dev;
- };
-@@ -2701,21 +2702,27 @@ void mtk_wed_flow_remove(int index)
- 	mutex_unlock(&hw_lock);
- }
- 
-+static void mtk_wed_flow_block_release(void *cb_priv)
-+{
-+	struct mtk_wed_flow_block_priv *priv = cb_priv;
-+
-+	mtk_flow_block_purge(&priv->block);
-+	kfree(priv);
-+}
-+
- static int
- mtk_wed_setup_tc_block_cb(enum tc_setup_type type, void *type_data, void *cb_priv)
- {
- 	struct mtk_wed_flow_block_priv *priv = cb_priv;
- 	struct flow_cls_offload *cls = type_data;
--	struct mtk_wed_hw *hw = NULL;
- 
--	if (!priv || !tc_can_offload(priv->dev))
-+	if (!tc_can_offload(priv->dev))
- 		return -EOPNOTSUPP;
- 
- 	if (type != TC_SETUP_CLSFLOWER)
- 		return -EOPNOTSUPP;
- 
--	hw = priv->hw;
--	return mtk_flow_offload_cmd(hw->eth, cls, hw->index);
-+	return mtk_flow_offload_cmd(&priv->block, cls, priv->hw->index);
- }
- 
- static int
-@@ -2749,9 +2756,11 @@ mtk_wed_setup_tc_block(struct mtk_wed_hw *hw, struct net_device *dev,
- 		if (!priv)
- 			return -ENOMEM;
- 
-+		priv->block.eth = eth;
- 		priv->hw = hw;
- 		priv->dev = dev;
--		block_cb = flow_block_cb_alloc(cb, dev, priv, NULL);
-+		block_cb = flow_block_cb_alloc(cb, dev, priv,
-+					       mtk_wed_flow_block_release);
- 		if (IS_ERR(block_cb)) {
- 			kfree(priv);
- 			return PTR_ERR(block_cb);
-@@ -2769,8 +2778,6 @@ mtk_wed_setup_tc_block(struct mtk_wed_hw *hw, struct net_device *dev,
- 		if (!flow_block_cb_decref(block_cb)) {
- 			flow_block_cb_remove(block_cb, f);
- 			list_del(&block_cb->driver_list);
--			kfree(block_cb->cb_priv);
--			block_cb->cb_priv = NULL;
- 		}
- 		return 0;
- 	default:
-
--- 
-2.53.0
 
 
