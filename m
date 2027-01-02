@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.179
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798861386;
-	b=quK/AzeaUnK34BNsE2Gp5hxe3OeRs6PpNT6dGIdzBS2JWAhAwWurRylLFuiB+JejY1HQ
-	 sB1lmBHJ4r+uUR37Lh7dZLBo8URUPfkTOcrKESlDVph5c6ZYbfU8CS1KhZw+BWxxqxNEH
-	 C7cldZ895yQfajxPZdRVoIFqMbvhozMmWRZwzRR1xZUFMgRiwABAG9/6rzrERmFFBGpLm
-	 M/Bmk3/2h75DlfNBqrZz7tD8e1EiOj02ldh9dNGeyyv7VezGttLXCWOd/b6K5eRDJyURP
-	 ov7Wsw6GjeQWaXBGuMAZ8WEycRVlDlptIe636WtobagucqgHrb7vodzrKq3k2X+p65g==
+	t=1798861403;
+	b=eCDBfrHsjMhg+xwclAogKG1XRFUfH6EbWHBOhI73ZYYsHj699mDp0yHEbvP4yXkMTh47
+	 Dxb0YZATP84bZ0pzyPKqc/HTF+JVfoLQenWSHbOl4IVPmztBzXX8kZ/XTt2uNSp/ZUxOf
+	 AwW6BY/HrLwV20i85mEQV0uHT4pxsplKNjujsT6tBOv8VkbL9860UC6y02tm9f6iCL4AD
+	 xwhnfdL4HSu2+R6wLZ9WY4fm7E98ATpUS+aagtPagbUedVwicBUFyYiUuGhg/dQmwGfnQ
+	 UkrXCpWDClJED/bkmWysCvAMUDKWbirVt8PMqxpxzEZSgVavV1vueTOG8UfmOPIARRA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798861386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798861403;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=A4768PoZ6vJVgJEebYuOZ2H96e9oOYIOBRJz9/riZwg=;
-	b=IP71y3D17ojTevyBqK8Y4nLr78K+BMnDaLer3wYh8PgZ5Oqwb1IHj68TflnEcCm9jaNz
-	 GKDrUG+Q7tzQYNHk838qreZ19tQeM4WCDDlZVcAQpDg8UKTOgNMGdKyFCftuLGzp2xt7+
-	 KoKOtD24yjCZZ3M/a2htVyRv73y85yNmS1brQ7v8HOoHSXzUpjCF79HlU52TXGZVL+QhS
-	 gYtO1Hf+68JzpWH1E9k/U9BBzVDnoYjxVXHYTnumGHdKdrb4NOskHcGSHks7OzMXlnpZb
-	 U9vtGdxq2bwxsehFVHvr1XsYEv0ii4YMvD7Zj2YIUWIQwfl0iO79W+9Vj/+4SEONegw==
+	bh=1zeD4pjOL7qQVf0Tk/Hrqb9INXOuGjEbdHr4dah8f1g=;
+	b=uMVbI9Y7yDq2AeUF7slEyBpi+IRZiuPuhVoGra3uqkSltgftDAS7g9RV4JkS82L+d84N
+	 W0FqVi74Zs9Qh6Uc5P3s+nLDwVDGFuNzhgdO3j7l5BUPvp0o1t0kgvPeNOfsKjN8pPFHa
+	 UPZVqlU4XxTY4buLrP+N3kOB9dQVlOsWF3qGnUJQdzoumQHoNbtLGYqUjHILssvwLzD37
+	 R+LAj8co/+q7f1J0W/Vd74lwpNaQY1kwAoicc1fdftGj4W94lc6uzv8Kpm7oiePOidhNz
+	 2Fr+wHUap64wAEUoVY6l1c8yyYNqSsBCvQj6/XqzFJPmPHBVsPSC4yskGJ6PsX7DraQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hFZXRqeg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.179
-Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YYT5quO1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.48
+Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79922606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 03:43:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79922606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120C7606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 03:43:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 120C7606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hFZXRqeg
-Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f35d48c374so296338e0c.3
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 19:43:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798861384; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YYT5quO1
+Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-9a35b8802d8so5314411241.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 19:43:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798861402; cv=none;
         d=google.com; s=arc-20260327;
-        b=QvBZsAN8GfOf1EdR2H+qbCGRkW3tGvZ3PJkCo6W/54qHnwsei3v33osxN5z9akyyYy
-         SRfJglLvQfz3ND7gxBL3iMnkiDeZ5Q3p5KQ8dK9GfQ5RqRU2X51n+t5owIAWOiO8lMlb
-         3zZlPAcfDQJU7KzY9SEQb6V4YjBCBRG6oVtKqeI4FCHs1nlGErMY4tbEtkxyGlXHrxOC
-         rR1Epfeg11sg0ZsWuumMufq8C9/p6QMDbGx4dwXHPWA8isyATJEIVucvcxrbvP/NgC/Z
-         iw92mltB1QFeZCHkwNwYVdwbLS/8lHqVxixHMeod1d023GgziF9IAPXpHlQnkcL60k7Q
-         mF9w==
+        b=nK1LzT6dBRzojvqWyjB8y3AssLCDPAqRconHDXJYxfsIecAP6r/QyEL/4lERlsF6y1
+         r+w7iTntK82Hugzwnvm/RGm6XP5MLozlHZUilcOAkoYq1z3kfTa09wA3q/kH0WxSR+DQ
+         VywNcp4MUDJgSfXGzopujfnkpLdPNT8MC55JSP9Hw6dpnNAtzfFV4jMnuzp2GQJT5YiH
+         CxYBIJCdPvsMLgshIXIFQFJr2OtXYKhMQn5vHsJ4jjZBWxnqjZ9qJmhlm3aL3LLr0EW9
+         LaheidYP7b4grTYvM5I+AcvCKJ8nRRSlgAeGZGNzOxIH87eeNxmCS4cMuEWTYm9a32nV
+         EDKQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=A4768PoZ6vJVgJEebYuOZ2H96e9oOYIOBRJz9/riZwg=;
-        fh=jN1b7iqB1TTc4d4BbDzzJ4nwEz699EdHAOAx6WrZJIk=;
-        b=BN149wrgzYUJHZIc1oxcc+YLqc3Ms6Qi0K0oMOxSr9J7synhFsf5DwyuSFKYsDJA3I
-         1fhevamzQk4OPEniDZe/iBVQ+/IjTrlF9SazqHTR9QF+6INb4NZ+uiHmKH51HBrUn4lY
-         cZAh/3OidAHdDrvQT7W40TFSFB9RW6qjG/3rUUUDuwowUokKa6Q64OOddMsAXJpZ3r8I
-         kv1GW0qXxOOEPP84AMy9OIS4NzDiHT/+e/fPpnCkd1zm+O04OA/VioTaPravXEHgwBIE
-         tjL4hO0lLNyipkmpKWDhJqEVr8XUE1Q42wao4FkG1Be3hvd8EUTLVbA/dCn1T1qYzfJl
-         JxzA==;
+        bh=1zeD4pjOL7qQVf0Tk/Hrqb9INXOuGjEbdHr4dah8f1g=;
+        fh=h2AywUYTBVkS/x0B6Jyqyqox3pj1WHg0iypQsPHePeU=;
+        b=lvf7kPbMZEGKKaL/AS+WR0Yh0tegY5eXnU5NZoVGXW8+6yvwKL6OdD98Mva+4vcix8
+         YhNYUSa2ZYECJhqhWcjm71UvAp7VdNau3o6aNoeyDIpwiWNuax/F0p1DYHpoc9tlLaGH
+         F9xucNasthjy+HqtJZjE/+wmo7ccaxNojGl6UweE6VWnzL78UnsXRjQc1Jr1xEaoup0r
+         vJkejTSKJ2ppOF9s5wOBfzb0JSwCO0voleLgB18u90ESsRLXyydkBVGfZATq8jaROS/j
+         sBzClPZ0UJLNMaB742tMngJT5n51nHmivfCcVcDJfNYK3dME/41KVwfFUglCZHTSDpxF
+         JbLA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798861384; x=1799466184; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798861402; x=1799466202; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A4768PoZ6vJVgJEebYuOZ2H96e9oOYIOBRJz9/riZwg=;
-        b=hFZXRqegHZ1bxXipubJ66Of6XkUayEL6q80/zg4Yt0+jwT9kowXyFfIkLBkJefk7xh
-         5qusEIFLOLdXhnpKqWdh0yohT7rRYxhi7JCbJ2Ae8o/AAHoyYOKdf855M32u/AqgnXBj
-         0dQBowjDnCuCiK4RGbpK/zYBYeRdyavp5+ocVZlYTE2pgkc6ftxlFAlNmfyxGvBSWL8O
-         alNAl7/cpMvTfb6v6fWqlK2VddRf2eQt3MgSDfs70IzLrNjO+E6fjIYitGLGoVou/eyt
-         h/B9Jll2/hOGm94Ugqtg9ZMpBSPkBtGXdcFK1zjRmQVyQtIQrWu4DkPVNKpgjoejDt0j
-         e9ZA==
+        bh=1zeD4pjOL7qQVf0Tk/Hrqb9INXOuGjEbdHr4dah8f1g=;
+        b=YYT5quO1XQvjxzteiVdyrt3rea3tyU9i0K0IgUAvnrAWVf1u9TuKTRwHT23ZVuxq33
+         Sp7BWsle6vd1RXtMnEFumUH4cwLmMxIYfu4xmMEhfjdbKa/Z/thPD7aWkNVwPSyaeZtz
+         k5wWJ+cImsTJem5XVaiT3hNgQI1eFJ2WRrFmouo5g7Pxy+KecGzzKEMDXIgtwsMK7p+R
+         RrVpIJfHkotKYr0HYQgj72vJ08FSp1yEg/t3ROMG4dzl93JY1Prk/Opp5jcSUsX7IRvj
+         sxsrr7R1gcRYI3BgGCdcgPc5VoyiipYepgcRJjsiw7iXuySCbTqx3EGWuQIqIWwoTNtW
+         zJnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798861384; x=1799466184;
+        d=1e100.net; s=20260707; t=1798861402; x=1799466202;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=A4768PoZ6vJVgJEebYuOZ2H96e9oOYIOBRJz9/riZwg=;
-        b=E4eAMaJSxzAPbqCRQzRAuQtCjpCZHG5ZQJIY7XpNrc/T+p9kwIJpJvFV2PilwQaKQt
-         1vwAyB5JLF8WmUoWK/Oc9ANyuW6JX6e8eeSGnuMNmPc0Du7yeohPUFPUnL6DoucABOHx
-         Y9TSdkS6RlWHewS/SdeggHC4ak7tTwt9PCIXpgndLYJ/qMENElT0hJGy6s6+GY13Pbvq
-         VqudmmLHZQQcfbTNWDIFHq2W1SulE7bZWBUf+MwgSAxcbMH7pBdG7iZPyGs02v/zpUrq
-         cfiKeY2NvJSxcuMkt39aJ1uCna1VZOhGJBpOxTpxY9yAvfPRXGkfuPEqyaY3gulZIMDo
-         viEw==
-X-Forwarded-Encrypted: i=1; AL+hErEPlhXh5EtpkHJ4wUcKL8JHlm5+59rquFlz4MpOQ9+4ZQR5QT9yIfGVg5adwyrKeQDqdoWXmkcWqCSXLGY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhbWZf4R7nEgwhVYFT+xDwTdR8iHyinO2ZVFzS4m761sQIzFoB
-	8IpGqWEQPj/wUUHp0gK7ykrptSFE7ss3l/hLzHonj/kA43sLSj0iA4G+LFrNftBxwCkkNTEr/NW
-	KAG01hmvws45rsQ6H1W5l9O3pRgGZ0pM=
-X-Gm-Gg: AZFdTZcMGm+2RP97Ic7inX2/fsekBmQmQW3juIrySx7JWWNsJjaKOhw3bcZ5uyH9FEF
-	ivzzoCqDCE7NFCcnCIV0GYrWvdI8xEVNa4k+HS9iyHRP/6duql5lLIUXGDQDuSTMH9G9G6VbaSF
-	RgKybVLKPcjs2FYti04XvEPfSppUnzkGN9+baN/GmkA9Q1pCD4iO9BeG2QRX52xI3G75SFZK+gi
-	Fs++ZUZQBMo+P9c+2HQcV8tp3wGk496wA9pqrboesCpoovpOSM6YSZOBtY9fFou4ZZCrrpuHArV
-	w933PxO6qyfY3GRkIWXsf1Evqqa6HgnCYWaJTVmA+4EWlpHSkIlr5Fpm29aOXdNT0cgucyTLiao
-	igR1CDxJwVWXoONDrhRea1zOHLmlPuvgqBDjvi0C2BQdY5ILOaf7FRmWtNA==
-X-Received: by 2002:a05:6122:3291:b0:5f1:cb48:3f54 with SMTP id
- 71dfb90a1353d-5f1f4be1722mr10681217e0c.16.1798861384393; Fri, 01 Jan 2027
- 19:43:04 -0800 (PST)
+        bh=1zeD4pjOL7qQVf0Tk/Hrqb9INXOuGjEbdHr4dah8f1g=;
+        b=Mc5AjkWTn6yxBZx/VEPueqfzMl1MgjY6o60U02265VS0UwWch+4bwnht9lEAVyhzzH
+         fdMlbY667MdKNpnWLcFE3brkHTzcmFCpQnu5fV6n8l25kQ1VT1ApusC7RCL8dM1gtox9
+         nJgqJZq0em4lP3qdD5JBRT8myUN8kvi6kKAymeT3CvIDeb9M26yJ+evaRn4GG0h1h1oS
+         ajVQgwSjAogR2xEDMqCKAt1lIkhtHsQS/GBZ1bvTrj9mBw+NJeYIzPvAwtJyN9Pzb77k
+         X958U5orKS/jgVoAzAB1BJWCPwY+J2we1+rzl457XfTSYHCqtXaaJS+EvsZA6yNPNRZ7
+         2FNQ==
+X-Forwarded-Encrypted: i=1; AL+hErHUapzNZ/XvI07ngCEt2yRJfRYjSpFfI3A51WJuhyX5In1nzrIizdEWo1Mhvydbza01l2tXk5Ja051lP6Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWiYad2NTVhr6dnlFZYleM/CII38KUtFzi8pgiM5bGr9Sql10o
+	Jrj1raUldQ4e951Qtuopt9bANHMjJYj6F4NYOG8MDzkFxGUqWo6aienFMo7R20Ex2vj67cJdk8G
+	GvGqvlOhtpUEbfS3GBkETX+zfeA0KDc0=
+X-Gm-Gg: AZFdTZfW5tiid543Xy0LnQhlUgIPdQhi5Bw7y1PAsKkXYFELPzA0kV097XrdasbyOEL
+	RAMV4cFlvLz/SHLrCzg/sUvsNRw6yENG9xucP94ebZomndfElm2S9+8gkUGjhf/eZsm75BqrlZ4
+	3z9shGKKNbiHQmebGVX1F2kY5c+diyPV+vvkszRs0CEtbB2SzCs0qowhbD0dRoUOlykq119w2Ih
+	ls0G+8rs2GAqvJddCQcH2BoRhio6dBvNGREwrYZju+shCBHWLobMjtFyKmFjXFs8WlLqQcknayB
+	5e/BNjndFKVQVzCLICUBPRUIp9TJolcRuasKUEpVwM5HcYL+9AL/tcsJ48QFL/SSkHHIJKwtRR3
+	0majEjqOJYXBmSHMpvnaB+y+X+H/4w2PaR/WAeASUsx6QAHsgH7vVMZn7kg==
+X-Received: by 2002:a05:6122:6603:b0:5f3:5bf8:74f4 with SMTP id
+ 71dfb90a1353d-5f35bf8760cmr1684394e0c.23.1798861401950; Fri, 01 Jan 2027
+ 19:43:21 -0800 (PST)
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 1 Jan 2027 19:43:04 -0800
+ HTTPREST; Fri, 1 Jan 2027 19:43:20 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,120 +104,376 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: Lorem CDMX <ftruncev@gmail.com>
-Date: Fri, 1 Jan 2027 19:43:04 -0800
-X-Gm-Features: Aa3M54qjf72jUjpKMQ3TVY1jzKpRx1WxtT8Yu-EEOoGCmd6nWpsYAy5raA1FBig
-Message-ID: <CAMNKhA4AoWSr-ComQtws-8S7mH_err1AZWacMbPLQcDKaDGQ_g@mail.gmail.com>
-Subject: [PATCH bpf] bpf, rhash: drop broken rhtab_hashfn_long() causing
- -EBUSY and HashDoS
-To: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
-	martin.lau@linux.dev
-Cc: yatsenko@meta.com, eddyz87@gmail.com, song@kernel.org, 
-	yonghong.song@linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Fri, 1 Jan 2027 19:43:20 -0800
+X-Gm-Features: Aa3M54r0A0er8WWnOssmT-lTppbRHxFU-TL0nEmtRPxX53aREoJAarxe7QMDxZQ
+Message-ID: <CAMNKhA60w1ofYAyXJyYRS9JMyOaT-L=Vae+H=9XL0rLGDQDLqQ@mail.gmail.com>
+Subject: [PATCH] fanotify: replace access_waitq with wait_var_event_state and
+ hash access_list
+To: jack@suse.cz, amir73il@gmail.com
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
 From: Fedor Truntsev <ftruncev@gmail.com>
 
-BPF_MAP_TYPE_RHASH specializes key_size == sizeof(long) using
-rhtab_hashfn_long():
+Fanotify permission event handling currently has two O(N^2) bottlenecks
+under concurrent FAN_OPEN_PERM / FAN_OPEN_EXEC_PERM / FAN_ACCESS_PERM /
+FAN_PRE_ACCESS workloads:
 
-    return (u32)(k ^ (k >> 32)) ^ seed;
+1. Every waiting task sleeps non-exclusively on
+   group->fanotify_data.access_waitq, and every single response in
+   finish_permission_event() calls wake_up(&access_waitq), waking all N
+   blocked threads on every response (N*(N-1)/2 spurious wakeups).
+2. process_access_response() linearly walks
+   group->fanotify_data.access_list under group->notification_lock to
+   match event->fd, degrading to O(N^2)
+   when multi-threaded responders answer out of order.
 
-Because rhashtable indexes buckets directly via (hash & (size - 1)) with
-no post-mixing, and enforces RHT_ELASTICITY (16) by rehashing with a new
-random seed, XORing seed after folding breaks both hash distribution and
-rehash recovery:
+Replace access_waitq with per-event wait_var_event_state() /
+wake_up_var(&event->state) using smp_load_acquire() paired with
+smp_store_release() + smp_mb(). Because wake_up_var() hashes only the
+address without dereferencing it, waking after dropping
+notification_lock is UAF-safe even if the waiter immediately frees the
+event. Convert unlocked-read state stores (FAN_EVENT_REPORTED /
+FAN_EVENT_CANCELED) to WRITE_ONCE() for KCSAN hygiene.
 
-1. Single-threaded bpf_get_current_pid_tgid() keys ((u64)tgid << 32 | pid)
-   have pid == tgid, so (k ^ (k >> 32)) == 0 for every single-threaded
-   process. 100% of these keys hash to the exact same bucket regardless
-   of table size or seed.
-2. Aligned kernel pointers (e.g. 64B-4KB aligned addresses within the
-   same 4 GiB range) share (k >> 32) and have zeroed low bits, similarly
-   collapsing into a single bucket.
-3. Because seed is only XORed after folding, changing tbl->hash_rnd
-   during an elasticity rehash is a bijection on bucket indices that
-   preserves every collision identically across all 2^32 seeds. Once a
-   bucket reaches 16 entries, rhashtable triggers repeated futile
-   elasticity rehashes and concurrent bpf_map_update_elem() calls fail
-   with -EBUSY (as well as enabling trivial unkeyed HashDoS).
+For O(1) fd lookup, add a 256-bucket access_hash allocated only for
+FSNOTIFY_PRIO_CONTENT / FSNOTIFY_PRIO_PRE_CONTENT groups when
+CONFIG_FANOTIFY_ACCESS_PERMISSIONS is enabled (zero overhead for normal
+groups), reusing the already-existing unused event->fae.merge_list node
+(zero bytes added to struct fanotify_perm_event). Keep access_list for
+perm_group_watchdog() and fanotify_release(), and pick the tail-most
+matching entry in the hash bucket to preserve FIFO ordering if userspace
+reuses an fd before responding.
 
-Remove rhtab_hashfn_long() and leave .hashfn unset in rhtab_params_long
-(and rhtab_map_alloc()), keeping .key_len = sizeof(long) and
-.obj_cmpfn = rhtab_key_cmp_long. With key_len a compile-time multiple of
-4 and .hashfn == NULL, rht_key_get_hash() still avoids indirect calls by
-constant-folding directly to inlined jhash2(key, sizeof(long) / 4,
-tbl->hash_rnd), matching rhashtable_init()'s slow-path rhashtable_jhash2.
+Tested on Linux 7.4.0 x86_64 KVM (AMD Ryzen 9 7950X, 4 vCPU, LOCKDEP=y,
+0 lockdep warnings) with 256 concurrent threads each performing 4
+FAN_OPEN_PERM opens (1,024 total) answered in LIFO batches:
 
-Tested on Linux 7.4.0 x86_64 KVM (AMD Ryzen 9 7950X, 4 vCPU, LOCKDEP=y)
-creating a BPF_MAP_TYPE_RHASH (key_size=8, value_size=8,
-BPF_F_NO_PREALLOC) and inserting 2,000 keys followed by 2,000 lookups:
+  Before: 656.92 ms
+  After:   66.90 ms (9.82x faster)
 
-  Before:
-    pid_tgid (pid == tgid): ok=361,  ebusy=1639 (first fail #66),
-                            insert=33.16 ms, lookup=5.71 ms (found=361)
-    4KB-aligned kptrs:      ok=406,  ebusy=1594 (first fail #68),
-                            insert=35.81 ms, lookup=5.21 ms (found=406)
-
-  After:
-    pid_tgid (pid == tgid): ok=2000, ebusy=0,
-                            insert=11.98 ms, lookup=5.27 ms (found=2000)
-    4KB-aligned kptrs:      ok=2000, ebusy=0,
-                            insert=8.55 ms,  lookup=5.05 ms (found=2000)
-
-Fixes: 9dcbb5045fe5 ("bpf: Optimize word-sized keys for resizable hashtable")
 Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
 ---
- kernel/bpf/hashtab.c | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ fs/notify/fanotify/fanotify.c      | 19 ++++--
+ fs/notify/fanotify/fanotify.h      | 16 ++++-
+ fs/notify/fanotify/fanotify_user.c | 94 ++++++++++++++++++++++--------
+ include/linux/fsnotify_backend.h   |  3 +-
+ 4 files changed, 102 insertions(+), 30 deletions(-)
 
-diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
-index 5b86366..fddd12a 100644
---- a/kernel/bpf/hashtab.c
-+++ b/kernel/bpf/hashtab.c
-@@ -3026,7 +3026,7 @@ static inline void *rhtab_elem_value(struct
-rhtab_elem *l, u32 key_size)
- 	return l->data + round_up(key_size, 8);
+diff --git a/fs/notify/fanotify/fanotify.c b/fs/notify/fanotify/fanotify.c
+index 5cff942..2b473ff 100644
+--- a/fs/notify/fanotify/fanotify.c
++++ b/fs/notify/fanotify/fanotify.c
+@@ -10,6 +10,7 @@
+ #include <linux/sched/signal.h>
+ #include <linux/types.h>
+ #include <linux/wait.h>
++#include <linux/wait_bit.h>
+ #include <linux/audit.h>
+ #include <linux/sched/mm.h>
+ #include <linux/statfs.h>
+@@ -212,6 +213,15 @@ static int fanotify_merge(struct fsnotify_group *group,
+ 	return 0;
  }
 
--/* Specialize hash function and objcmp for long sized key */
-+/* Specialize key_len and obj_cmpfn for long sized key */
- static __always_inline int rhtab_key_cmp_long(struct
-rhashtable_compare_arg *arg,
- 					      const void *ptr)
++static bool fanotify_perm_event_answered(struct fanotify_perm_event *event)
++{
++	/*
++	 * Pairs with smp_store_release() in finish_permission_event() to
++	 * ensure event->response and event->audit_rule are visible.
++	 */
++	return smp_load_acquire(&event->state) == FAN_EVENT_ANSWERED;
++}
++
+ /*
+  * Wait for response to permission event. The function also takes care of
+  * freeing the permission event (or offloads that in case the wait is canceled
+@@ -227,9 +237,9 @@ static int fanotify_get_response(struct
+fsnotify_group *group,
+
+ 	pr_debug("%s: group=%p event=%p\n", __func__, group, event);
+
+-	ret = wait_event_state(group->fanotify_data.access_waitq,
+-				  event->state == FAN_EVENT_ANSWERED,
+-				  (TASK_KILLABLE|TASK_FREEZABLE));
++	ret = wait_var_event_state(&event->state,
++				   fanotify_perm_event_answered(event),
++				   (TASK_KILLABLE | TASK_FREEZABLE));
+
+ 	/* Signal pending? */
+ 	if (ret < 0) {
+@@ -237,7 +247,7 @@ static int fanotify_get_response(struct
+fsnotify_group *group,
+ 		/* Event reported to userspace and no answer yet? */
+ 		if (event->state == FAN_EVENT_REPORTED) {
+ 			/* Event will get freed once userspace answers to it */
+-			event->state = FAN_EVENT_CANCELED;
++			WRITE_ONCE(event->state, FAN_EVENT_CANCELED);
+ 			spin_unlock(&group->notification_lock);
+ 			return ret;
+ 		}
+@@ -1026,6 +1036,7 @@ static void fanotify_free_group_priv(struct
+fsnotify_group *group)
  {
-@@ -3036,18 +3036,10 @@ static __always_inline int
-rhtab_key_cmp_long(struct rhashtable_compare_arg *arg
- 	return key1 != *(const unsigned long *)key2->data;
+ 	put_user_ns(group->user_ns);
+ 	kfree(group->fanotify_data.merge_hash);
++	kfree(group->fanotify_data.access_hash);
+ 	if (group->fanotify_data.ucounts)
+ 		dec_ucount(group->fanotify_data.ucounts,
+ 			   UCOUNT_FANOTIFY_GROUPS);
+diff --git a/fs/notify/fanotify/fanotify.h b/fs/notify/fanotify/fanotify.h
+index d817a8b..bc96c21 100644
+--- a/fs/notify/fanotify/fanotify.h
++++ b/fs/notify/fanotify/fanotify.h
+@@ -267,7 +267,7 @@ enum fanotify_event_type {
+
+ struct fanotify_event {
+ 	struct fsnotify_event fse;
+-	struct hlist_node merge_list;	/* List for hashed merge */
++	struct hlist_node merge_list;	/* List for hashed merge or access_hash */
+ 	u32 mask;
+ 	struct {
+ 		unsigned int type : FANOTIFY_EVENT_TYPE_BITS;
+@@ -516,6 +516,20 @@ static inline const struct path
+*fanotify_event_path(struct fanotify_event *even
+ #define FANOTIFY_HTABLE_SIZE	(1 << FANOTIFY_HTABLE_BITS)
+ #define FANOTIFY_HTABLE_MASK	(FANOTIFY_HTABLE_SIZE - 1)
+
++/*
++ * Use 256 size hash table to speed up permission response lookup by fd.
++ */
++#define FANOTIFY_ACCESS_HTABLE_BITS	(8)
++#define FANOTIFY_ACCESS_HTABLE_SIZE	BIT(FANOTIFY_ACCESS_HTABLE_BITS)
++#define FANOTIFY_ACCESS_HTABLE_MASK	(FANOTIFY_ACCESS_HTABLE_SIZE - 1)
++
++static inline struct hlist_head *
++fanotify_access_hash_bucket(struct fsnotify_group *group, int fd)
++{
++	return &group->fanotify_data.access_hash[fd &
++						 FANOTIFY_ACCESS_HTABLE_MASK];
++}
++
+ /*
+  * Permission events and overflow event do not get merged - don't hash them.
+  */
+diff --git a/fs/notify/fanotify/fanotify_user.c
+b/fs/notify/fanotify/fanotify_user.c
+index 50ad849..ab96869 100644
+--- a/fs/notify/fanotify/fanotify_user.c
++++ b/fs/notify/fanotify/fanotify_user.c
+@@ -13,6 +13,7 @@
+ #include <linux/syscalls.h>
+ #include <linux/slab.h>
+ #include <linux/types.h>
++#include <linux/wait_bit.h>
+ #include <linux/uaccess.h>
+ #include <linux/uio.h>
+ #include <linux/compat.h>
+@@ -346,7 +347,7 @@ static struct fanotify_event *get_one_event(struct
+fsnotify_group *group,
+ 	 */
+ 	fsnotify_remove_first_event(group);
+ 	if (fanotify_is_perm_event(event->mask))
+-		FANOTIFY_PERM(event)->state = FAN_EVENT_REPORTED;
++		WRITE_ONCE(FANOTIFY_PERM(event)->state, FAN_EVENT_REPORTED);
+ 	if (fanotify_is_hashed_event(event->mask))
+ 		fanotify_unhash_event(group, event);
+ out:
+@@ -401,8 +402,8 @@ static int process_access_response_info(struct
+iov_iter *from,
  }
 
--static __always_inline u32 rhtab_hashfn_long(const void *data, u32
-len, u32 seed)
--{
--	u64 k = *(const unsigned long *)data;
+ /*
+- * Finish processing of permission event by setting it to ANSWERED state and
+- * drop group->notification_lock.
++ * Finish processing of permission event by setting it to ANSWERED state,
++ * dropping group->notification_lock, and waking the waiting task.
+  */
+ static void finish_permission_event(struct fsnotify_group *group,
+ 				    struct fanotify_perm_event *event, u32 response,
+@@ -416,13 +417,25 @@ static void finish_permission_event(struct
+fsnotify_group *group,
+ 	if (response & FAN_INFO)
+ 		memcpy(&event->audit_rule, friar, sizeof(*friar));
+
+-	if (event->state == FAN_EVENT_CANCELED)
++	if (event->state == FAN_EVENT_CANCELED) {
+ 		destroy = true;
+-	else
+-		event->state = FAN_EVENT_ANSWERED;
++	} else {
++		/* Pairs with smp_load_acquire() in fanotify_get_response(). */
++		smp_store_release(&event->state, FAN_EVENT_ANSWERED);
++	}
+ 	spin_unlock(&group->notification_lock);
+-	if (destroy)
++	if (destroy) {
+ 		fsnotify_destroy_event(group, &event->fae.fse);
++	} else {
++		/*
++		 * Pairs with prepare_to_wait_event() + smp_load_acquire() in
++		 * fanotify_get_response(). wake_up_var() hashes &event->state
++		 * without dereferencing it, so it is safe even if the waiter
++		 * observes FAN_EVENT_ANSWERED and frees @event concurrently.
++		 */
++		smp_mb();
++		wake_up_var(&event->state);
++	}
+ }
+
+ static int process_access_response(struct fsnotify_group *group,
+@@ -430,7 +443,7 @@ static int process_access_response(struct
+fsnotify_group *group,
+ 				   struct iov_iter *info,
+ 				   size_t info_len)
+ {
+-	struct fanotify_perm_event *event;
++	struct fanotify_perm_event *event = NULL, *pos;
+ 	int fd = response_struct->fd;
+ 	u32 response = response_struct->response;
+ 	int errno = fanotify_get_response_errno(response);
+@@ -495,15 +508,23 @@ static int process_access_response(struct
+fsnotify_group *group,
+ 	if (fd < 0)
+ 		return -EINVAL;
+
+-	spin_lock(&group->notification_lock);
+-	list_for_each_entry(event, &group->fanotify_data.access_list,
+-			    fae.fse.list) {
+-		if (event->fd != fd)
+-			continue;
++	if (!group->fanotify_data.access_hash)
++		return -ENOENT;
+
++	spin_lock(&group->notification_lock);
++	/*
++	 * Pick the tail-most matching entry to preserve FIFO order if
++	 * userspace closed and reused an fd before responding.
++	 */
++	hlist_for_each_entry(pos, fanotify_access_hash_bucket(group, fd),
++			     fae.merge_list) {
++		if (pos->fd == fd)
++			event = pos;
++	}
++	if (event) {
++		hlist_del_init(&event->fae.merge_list);
+ 		list_del_init(&event->fae.fse.list);
+ 		finish_permission_event(group, event, response, &friar);
+-		wake_up(&group->fanotify_data.access_waitq);
+ 		return ret;
+ 	}
+ 	spin_unlock(&group->notification_lock);
+@@ -1006,16 +1027,23 @@ static ssize_t fanotify_read(struct kiocb
+*iocb, struct iov_iter *to)
+ 		if (!fanotify_is_perm_event(event->mask)) {
+ 			fsnotify_destroy_event(group, &event->fse);
+ 		} else {
+-			if (ret <= 0 || FANOTIFY_PERM(event)->fd < 0) {
++			struct fanotify_perm_event *pevent =
++				FANOTIFY_PERM(event);
++
++			if (ret <= 0 || pevent->fd < 0) {
+ 				spin_lock(&group->notification_lock);
+-				finish_permission_event(group,
+-					FANOTIFY_PERM(event), FAN_DENY, NULL);
+-				wake_up(&group->fanotify_data.access_waitq);
++				finish_permission_event(group, pevent,
++							FAN_DENY, NULL);
+ 			} else {
++				struct hlist_head *bucket =
++					fanotify_access_hash_bucket(group,
++								    pevent->fd);
++
+ 				spin_lock(&group->notification_lock);
+ 				list_add_tail(&event->fse.list,
+-					&group->fanotify_data.access_list);
+-				FANOTIFY_PERM(event)->recv_pid = current->pid;
++					      &group->fanotify_data.access_list);
++				hlist_add_head(&event->merge_list, bucket);
++				pevent->recv_pid = current->pid;
+ 				spin_unlock(&group->notification_lock);
+ 			}
+ 		}
+@@ -1086,6 +1114,7 @@ static int fanotify_release(struct inode
+*ignored, struct file *file)
+
+ 		event = list_first_entry(&group->fanotify_data.access_list,
+ 				struct fanotify_perm_event, fae.fse.list);
++		hlist_del_init(&event->fae.merge_list);
+ 		list_del_init(&event->fae.fse.list);
+ 		finish_permission_event(group, event, FAN_ALLOW, NULL);
+ 		spin_lock(&group->notification_lock);
+@@ -1110,9 +1139,6 @@ static int fanotify_release(struct inode
+*ignored, struct file *file)
+ 	}
+ 	spin_unlock(&group->notification_lock);
+
+-	/* Response for all permission events it set, wakeup waiters */
+-	wake_up(&group->fanotify_data.access_waitq);
 -
--	return (u32)(k ^ (k >> 32)) ^ seed;
--}
--
- static const struct rhashtable_params rhtab_params_long = {
- 	.head_offset = offsetof(struct rhtab_elem, node),
- 	.key_offset  = offsetof(struct rhtab_elem, data),
- 	.key_len     = sizeof(long),
--	.hashfn      = rhtab_hashfn_long,
- 	.obj_cmpfn   = rhtab_key_cmp_long,
- };
+ 	/* matches the fanotify_init->fsnotify_alloc_group */
+ 	fsnotify_destroy_group(group);
 
-@@ -3076,10 +3068,8 @@ static struct bpf_map *rhtab_map_alloc(union
-bpf_attr *attr)
- 	params.nelem_hint = (u32)attr->map_extra;
- 	params.automatic_shrinking = true;
+@@ -1563,6 +1589,20 @@ static struct hlist_head *fanotify_alloc_merge_hash(void)
+ 	return hash;
+ }
 
--	if (rhtab->map.key_size == sizeof(long)) {
--		params.hashfn = rhtab_hashfn_long;
-+	if (rhtab->map.key_size == sizeof(long))
- 		params.obj_cmpfn = rhtab_key_cmp_long;
--	}
++static struct hlist_head *fanotify_alloc_access_hash(void)
++{
++	struct hlist_head *hash;
++
++	hash = kmalloc_array(FANOTIFY_ACCESS_HTABLE_SIZE,
++			     sizeof(struct hlist_head), GFP_KERNEL_ACCOUNT);
++	if (!hash)
++		return NULL;
++
++	__hash_init(hash, FANOTIFY_ACCESS_HTABLE_SIZE);
++
++	return hash;
++}
++
+ DEFINE_CLASS(fsnotify_group,
+ 	     struct fsnotify_group *,
+ 	     if (!IS_ERR_OR_NULL(_T)) fsnotify_destroy_group(_T),
+@@ -1680,7 +1720,6 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int,
+flags, unsigned int, event_f_flags)
+ 	if (force_o_largefile())
+ 		event_f_flags |= O_LARGEFILE;
+ 	group->fanotify_data.f_flags = event_f_flags;
+-	init_waitqueue_head(&group->fanotify_data.access_waitq);
+ 	INIT_LIST_HEAD(&group->fanotify_data.access_list);
+ 	INIT_LIST_HEAD(&group->fanotify_data.perm_grp_list);
+ 	switch (class) {
+@@ -1697,6 +1736,13 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int,
+flags, unsigned int, event_f_flags)
+ 		return -EINVAL;
+ 	}
 
- 	err = rhashtable_init(&rhtab->ht, &params);
- 	if (err)
++	if (IS_ENABLED(CONFIG_FANOTIFY_ACCESS_PERMISSIONS) &&
++	    group->priority != FSNOTIFY_PRIO_NORMAL) {
++		group->fanotify_data.access_hash = fanotify_alloc_access_hash();
++		if (!group->fanotify_data.access_hash)
++			return -ENOMEM;
++	}
++
+ 	BUILD_BUG_ON(!(FANOTIFY_ADMIN_INIT_FLAGS & FAN_UNLIMITED_QUEUE));
+ 	if (flags & FAN_UNLIMITED_QUEUE) {
+ 		group->max_events = UINT_MAX;
+diff --git a/include/linux/fsnotify_backend.h b/include/linux/fsnotify_backend.h
+index 329c64e..38f08dc 100644
+--- a/include/linux/fsnotify_backend.h
++++ b/include/linux/fsnotify_backend.h
+@@ -266,9 +266,10 @@ struct fsnotify_group {
+ 		struct fanotify_group_private_data {
+ 			/* Hash table of events for merge */
+ 			struct hlist_head *merge_hash;
++			/* Hash table of pending permission events by fd */
++			struct hlist_head *access_hash;
+ 			/* allows a group to block waiting for a userspace response */
+ 			struct list_head access_list;
+-			wait_queue_head_t access_waitq;
+ 			int flags;           /* flags from fanotify_init() */
+ 			int f_flags; /* event_f_flags from fanotify_init() */
+ 			struct ucounts *ucounts;
 -- 
 2.54.0 (Apple Git-157)
