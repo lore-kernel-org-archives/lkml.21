@@ -1,77 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798878445;
-	b=j9AdekPOX0H0BoOJTp6wnA49NSvd6i89gVS99oZwlVsapgN+OqKrl7iiooc16cYQxFMg
-	 t/EfEs8eGf4RnCTyixT6A6X3sIw2LCq7d0QQ8D/LjF/yyDgYAdoX+WBcY/r5MwfFrTp+L
-	 plKXzodZRuWFO4ob0XpuM3p0I5mRnwEtfqUoJV9yEWwdDopyDBGwj7PUYnfrcUgl9/Wv0
-	 eWC34tHCs4utf4oJPItRN3SCHsqK6j5bB9VaVGgyHp15UOt5myUQrlgTZs1iy6LezbeKK
-	 d3MWtmCeOixNNjFngvBi/3GlVvWHPKi1foRcaK7AK83vUyghrTNg9ZthqS1YwW0vnzw==
+	t=1798878586;
+	b=432EIWMz+VnEPAPWcZiYEllZ10JDiAwNhNfvcVg9m9nJeTAb3Ll+msaojoC7n9Yv/2A5
+	 IqSIdACymGJPLQGh5+qBapFJ+ZN3uRg53PrTAD0kJjW/hFygubA4X/X9CfZyclksPqzhN
+	 APoNnP94WM0/Z9znOewrOE2mjK5YWicrsLAUiarP3so7BEVraSNRRnsoNbMXJZ/xPxcbN
+	 0ggWHWqtRmCP9Ahk3MxmaVtYc4w5MRJlo2BDjtezmO6cHtljbnP5JdV0azi86JMtEDFNo
+	 mG8s6UNx0e7Tg4CIqwETrPwmyFXos+hD+D7B63TbQu5arIT0ujS3Q5pVvBzf/4GVzDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798878445;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798878586;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=rr433YB3wTOXIJQGaJiJFXMmKxAF1zlbfY/ViRZpaVU=;
-	b=Xjl02Bw2Vb9QPTK70o0qsx3LHl+8z2VJFzlY59O8W4aW+JQPG1FZ+wU6GyMiLhSDOTKU
-	 K2f6LVRSS6K9pTZk8WEmTKCuXo4KLsRORPNSfX7hNHDkoIWVRPxGPx1E6NfchM54H2zwG
-	 aPQQjgNSYy0Cbd97TVMCVIvmImIiGkQGNNmSm6An90l5ME5dluWbeT82diDljrPDBh1vQ
-	 HBHfC04FIsRZjMPPifZM14cCMGL56BKKWAzbQHMfHrHU683TmYK0Q0eo393hFRC2S+cK9
-	 rcm7RB9VOozQGEThtwc3TStI3ovDm7PSxuoysOLN37Oa484mQn3xx3Y+gc3pv3qsV2A==
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5EaQTdsYxE5qJAR7cvcJSCbQr4Pl0nsyCkzcUxbjx8k=;
+	b=v2S7lr4UR+cGN1rznDZJD2ozrwP53YPpe25pCwe2u3nCiYoniai6YcWw5F1EP9aqaow+
+	 z3kG/ScnBmA6V86oi+LybkYnTR/No3IXo9+jPDCKF+9jcmx/iUkL59IZRrznm2opb6wuO
+	 1jgzUUJAB8+TbgYHP3X/nz2Rr21o4fTyXmNacnT9qroMyp8VOWmA3FNMVROK55v2aEASq
+	 wNvqHK1avY1FfQxWLZbW4/BMMN23lTFRvZpBYoAtoq8/f7NCoibJmQ1ztY6GQJgA9FIaY
+	 dIJwSLCzU0oSQ2HLm+J4M/gzYm5ZcdqzayqaGNwIVsjKrRjOLFqfR7jWJrJzszjLoCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=MaABwwuH;
-	arc=none smtp.remote-ip=212.227.17.21
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7ZmDdgk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D25D606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 08:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D25D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B63606A683;
+	Sat,  2 Jan 2027 08:29:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=MaABwwuH
-DKIM2-Signature:  i=1; m=1; t=1798878442;
- mf=PGRlbGxlckBnbXguZGU+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:Nbc2+km5ivp1ej4+POLMQ1UgNUip
-   ghsAtYnly/5kBDqj66y+dVNTSA42ahyMxQxkotN7S88HqStoj0hQZB26e0ROxUtu5YfM8OB6DxD
-   Z0chCiuxnsbJWuifxQJyDsV7we6zyyn+fVaUlF5CDjZk160UmDWekqlLym4opB8c4AAvA5O1SLG
-   hblEgi95OFVhOKXIDgRte/QIowtCgfgFpR5T2MmLuqmXS6tJyZL5K2MNL94VCGwf+rakP5EuqUw
-   DjSR9mSUpo1PjQHX+/e54IudpOUIvBVwwOOAqSZOEnRwDbm2Wi40DngYrsPuE7DzuzLBBHilZHi
-   5qbSl1TSCfYHqQ==;
-Message-Instance:  m=1;
- h=sha256:
-   gZcc/4t9Fr8u0SXGQmllmMYKPnEKeajze5H2Xno88KM=:
-   GfUJvvhxSiPGrIAcTywdx8FRSRhvnWtFRjUuASoRs90=,
-  sha512:
-   RLpkZ7puP+CnQfzhLFPCmHGzDZ6xcBvRe1XydRKPbOuLSRed0LWGB8m4b/fjwftlOLbZYUyh5QtkuFZa7y0+Pw==:
-   eX0C2pj04N8s5m+UzP1KE4UK9DSsHI1p5gqZLQ3U3OSK6YXJSrPum9qzfwayQvf4ex6weKN4UOFVPnRhJKZpyw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1798878431; x=1799483231; i=deller@gmx.de;
-	bh=rr433YB3wTOXIJQGaJiJFXMmKxAF1zlbfY/ViRZpaVU=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=MaABwwuHyjQiYasjKZjBx4a1/PB0GKYpWWAySi2HK/qiRpIiyER5fBiZO9XVCQAk
-	 03115zMea+g8ML8hIDY7FgOw+YD3A3motQdPuBq8RhqSDUkESwx2pXz/zsh2jFtF4
-	 EPGdVXhnC4x2OvjmVCTfu7QCfce12sB8LRbCPtvRqIgnhAEBpOwWquAZk87I7/AHB
-	 L2RQBF7vFvp14L3KjMxLhLbR1I/BlJhgJW9+KjFBTinws7px7zKtvlHDFH1hIecPU
-	 4UWQOEKoDq+y8X2+sb6vbofamvmz2wg4yjKXJvZi4Uwq1EyhW/Np+wBYqOERsPvUP
-	 1RGX6mmQaI3eUAW4mQ==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MEm27-1xVIOr3Afz-00FGzd; Sat, 02
- Jan 2027 09:27:10 +0100
-Message-ID: <e375563d-b3e1-490a-b2b1-3bbbb91c4556@gmx.de>
-Date: Sat, 2 Jan 2027 09:27:08 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7ZmDdgk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B5351F000C4;
+	Sat,  2 Jan 2027 08:29:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798878586;
+	bh=5EaQTdsYxE5qJAR7cvcJSCbQr4Pl0nsyCkzcUxbjx8k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=D7ZmDdgksB8zLZI90bTL2+Bx4aFlmfWYA6yGeu1pgpLHUGvVn0VR9dgYJNygSla5l
+	 niO3YVbGDM381IrtZ51LDDjykzHiK+GO3g94epGzLoEZpuM2PtYOqoFAB7y9Uv0zKV
+	 zzhVMcG4FaOnB0sY0siQg+A5z3y43maPWX/zhkV+5krVptIlycBWFAHHmkjji6xAuS
+	 PKlRiHRWPo4S8IXYIg+bGEuSaFNFtvplNbUCD8/Fdc2b52hpT+vnualy2fyGqlyaMW
+	 uw+7oTFRdEDQZDzrs6aIG/uhpnACMCg057EhG6ZB/fTl33WkJ+ypGdNez2I7ph/2Lc
+	 NXWeLv/2/dRUw==
+Message-ID: <05ca02d5-5c45-4006-81e1-6bdd9787b1d4@kernel.org>
+Date: Sat, 2 Jan 2027 09:29:35 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,255 +52,92 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] vt: don't draw cursor on a hidden console on font
- changes
-To: Tyler Ross <ardentsynapse@vinculumcloud.com>,
- Helge Deller <deller@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Andrew Morton
- <akpm@linux-foundation.org>, Antonino Daplas <adaplas@pol.net>,
- Thomas Zimmermann <tzimmermann@suse.de>, linux-serial@vger.kernel.org,
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <20270101-hidden-console-cursor-v1-0-d30c9bbfb709@vinculumcloud.com>
- <20270101-hidden-console-cursor-v1-1-d30c9bbfb709@vinculumcloud.com>
- <aziIpQXvSy-dWdmk@carbonx1>
- <cf235c76-6478-4ba2-b019-c52e9659db30@app.fastmail.com>
-From: Helge Deller <deller@gmx.de>
+Subject: Re: [PATCH 6/7] arm64: dts: hisilicon: hi3660-hikey960: add USB hub
+ and HS switch
+To: Yating Zhou <tingsyscl@icloud.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Matthias Kaehlcke <mka@chromium.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Wei Xu <xuwei5@hisilicon.com>
+Cc: Michal Simek <michal.simek@amd.com>,
+ Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+ linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261231100313.16933-1-tingsyscl@icloud.com>
+ <20261231100313.16933-7-tingsyscl@icloud.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
-Autocrypt: addr=deller@gmx.de; keydata=
- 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
-In-Reply-To: <cf235c76-6478-4ba2-b019-c52e9659db30@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:uBeTaTWVtGpXWzD+OPJpf3hzV4QAsDkYx9mrohAvseQsQ1GNPDA
- 5e88Bo7Jgdl6JJSA3YSev62Dut4SebLIYi+CR2Iq391ETuwEfMUxoZbe6GmZlMjrLOHd87x
- YRFe2L82DD9q62o6o7dxocsSibrjgxQus13B+eqqqzGqWBtAF1XtB1Y/mwlRNf28FnjM4hF
- +eX14qeRVxLsaSMlPnD9w==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:/xE9lrY0aqc=;0IkRwQAamT8F7EIxF8imYBhOSyF
- PokCuHela/1Jq1S5aug9AV8n6WhoWpW2HPHMQ7vRSPGVff22GwmgDEBsCMLzq1w++mmIEagYM
- 2+nWEy/bbBy3Tl6dDijB2bj2r9FgIzNQK2z5tfs06rDbdrpFa8BpjuXqAcOsjtDzOh857qlb9
- aoE1a01GLq7CJe8ODH3/dA6Wp52ECOSEa6/YP5s0HJG4ql3jEpawjxE6jRUXSzremW+N4mbtt
- diiPnbHNmQzgTszHbIUSK9OxDhp+P6kUzu87wehqta320btQDDbXNsmA9dWznROh02oQsyoea
- 8H5XQ4fsHwLzBx2Nlp1usVbqQe1UeXn94SZmxPAHuVHqyOgCErhGD/t261sB5eLWUowJNjx7J
- rOzQU88GqH8STukExoT+1HrrBQlju29qnq23lkKuxnJYcsaFBOCWuAXKr/7fIl/Hxj+rQOEf0
- yuJAJ3Z0y7ggpugcS+kZazzJuuZgehNVYXRMljNyNOIKks24yzkcfsw+eI0zkAh/9wMU7fYKS
- QYFBtC4UqvU4cTLPuowhx/QCr8vA+TSrd30p9HT1a5o/fHeEcRdXg6tjBezhTDE9r5eFM1xfK
- cwpTRFmd6WAhIP9teixVKUmVZQtz8PIWCtmBy5n7LsD7ESl1kQzRu65L3y7rRvets0v3n1vw6
- kj8TPWmFF33onoHpaSZ4SlaSv0RqUY6I9E34sJAklj+r9f2gHDsAYXrQSAI0TzYQjTETkMiEY
- krGVccYvYssx8G4Dfgj0MejLqgy8G+O1Sre8QdIvW/6yKa+BWbeC2ymSKSDH56kNuPQwNPKBk
- hMBJpmBTNWB5xNWKwPKbsXXbIQw5XSTRwJxsJA13pyvNzarZO/JDurqb8O23nAzgLVbBzZbkE
- C+fQYLHkT+XdTjRJprq+b8h/H+BZy2ciYEknmKf0yqs6bFyLsg49A1vr15jKB0TEVqNZgXJWv
- 5/gB0XsXNwGNgLcCYOpwmbSAsNOt+wm/rp7L5WBinD8QBvymDOpneV0mOVTfTVw4IC04eYs3I
- 3hcM5uEk9j96NaSkzM9FYgm7o+PaeVSdrWXhDw56ceb50k6/oacwsmx5BY9SpszR71Lg88lAK
- 9Pa8Die2A0VVOoEfHzLZApiB+MZF4npejapCwOd9kPSODFYfLJs7s9Qopg07UuSELpb3rsHGs
- oS/AOTP+g3GfdwqzEzsxsLFb9k/BQAERFLiIoQxzDUVIqGUWfQ3OmLdLx8oHo3OSglyuidKJm
- kKbESle3n+X4GpiUvWtiXwrt19XTlQ7wY14Pw3do1QFLw8yurDY+YiK1HhXFxN7eARnH65Jid
- PZqmYyG4RZHXU5geuBgEmPoqJdr+l3I+2NZu/lDd0uq+gR6RgHq/gY4FHsk/fOcSMyYZik6yx
- tuAalE4hYEsVEHIjDxVq2ZkpUzjxx9ORIWo6Lui1GMRLOaWBPTQPZq0j9dzHFmaqYz70O5oWt
- 6WRo0/iWfy2J04rdbnZLjPBGIOo5eT2T8a5bJh6nQxp9XmbtL3m3o6KQGCVTsB4iCqvjSeGo7
- nopV4wFWpL6bat0FFAGMCNDHR45+xlhrbXiTHO/ZNWMSkrJ1P3T7GkFnuKHzZCGAfrsomFqWm
- bWKxQ1XCvFtBa3J0nM0d7CSB2fms+5juIqXXxqm9OO4Ul2w4PlmLf1tMgvxKh7c/KuMRcQnBK
- iRB7qB3tS1oBPoCm+is9MWk0S1kjTpm6SDPKROqJtyB599cAhpZh6v+fuRYSYNmuJxD6H/Gp2
- MX/duStAGLNyUf6hUWnu3EL0+LEyVYOfxiTzLy54p5G4t/6+qemP/83viTG7XJBgj6RDpxfpR
- JwLkWTDIF+p6FGLOStxjg05idJ34rPC7ol83QVnVTX0hMHcyK5Ta8f7bMhnTKdvKKzr5IwopH
- WSqf58oSNQehjE1LQgTIeJEQ5+3M8FpIRz6ENGs1ZKZbIRc6VKGQs28PlYT92LdwNoHcxygxJ
- WcoOPWFu/JAhANiEWtsxTqqFLzZYt8uPVXalrCy660khfmH9R+3NU1B47vegnrs26w5esERC/
- aQslpEwaBlqDVpbXfPLZSZ1oGYL0u7mc9Y0gvWZ5kwGTPnJfJR5U3Nj0nZqLkduLSFFfhQrZD
- 8B6jsS861BYvFaRc4atpf/j/5p5lhQvXlL2cHhFBT4cV/0bRTMI0qElQlMhUqkMRy7N0+Vm/K
- QSF47eYR3U1FnniroUhNR39HYjHcNeSSpxsZKNkF4Pt2YqGHdiywEU3EF6F6N3UdjZppEznwi
- ezZqEKp6dV+2zKiARf9JjFSserNIqtaejDDRCWQXQHi6/tPRBrJjhUVG/uEKm1wAEfvpy8Uzq
- w89GgO2DippcLQ6CW8WjcsuVJqEiWFJS3A0ZFeZV2m48j1ghX3TYeYTCoIPXKdm3SLZUvE7R3
- k9srLrYfLrOtzgrS+BhKmPMAod5eNVXUZhfkqnbzn1EPH4a8Ovp8uXTluNE8ZvlmxJ/DALnZ0
- xnB1IGC6gfjQDRwhk12m5Z1GqiQxpzVw/N4Zd2s4JPR0w64WJcZj0w97etp+dm/89aooi6+8x
- yF/2iDRFp5lvsZE0rYnNaa24PWJiVH8hvz0El7Ya8Uyo07y1iloutwMkg+tcDs301eIs0BddZ
- kEzM4xhNdLgu50qY5n89gsbHwJMhLF2YNCn/yBcrLe4NrrCkZ9bIUe0CSebTIzOcbHcakM35U
- rITNy0AfJkvW+ny6wW3p6uhw3aqgBdTJCbwtU1A4CUfD/lIqzlTmVUW/hhzZHrEU7WF/6q6tc
- nmagRjinM0NiHvPlyj/Tp+/ois3UicfqdvjjxRmonMSAEs5rGoqt0Z+siGDtw36sYamYyxHyT
- 4VHoELuZeiC9NdVmwmx9wHlFiDSE61uQkyhdpPV3u9r68/1ymWZ5EC3ulrQZxQUunr6VG+xsf
- D+Je3F52pJ3JvpuKV2m3L3LAzJGXqSc4DkO1dfoEXFEnLbYKwMmHLK1zbLhLU/zC+x8gxW4vA
- vWTDQZoiWXT6V+VV4Dp7QoaCzPU4o4ro3H+p4GUCKTL5X9WVqDkV+0jAmn9oBOfD/RunYoouw
- nbsYwzr3ItopnTZ1UmmdXiD2iv2ReYVIQoZwFb8owZbBw3KTOU4FbDpoTCSgoHskrFYqb81Nx
- 6BSqtzLW44MbIlHoV+NuCMf0RpfVs5IjppHvw2UXR3dI+MBV7zVJ0K2yJmpD1GM1IoXuetXUf
- 7Yss9kF0Kbtxlu5PvyTCNox3rwJ3QOeyF9cg3Bs59rmyxWMfk45ML0YMKK5hq3lStAHaaAsoS
- 9bA34vTPADvEGAC3LsEeCVse4Jm3ZzmLL+XKUkcZIDzCHmeGnD63IJIOg0VDKaK6gKEUBoj5R
- wI9FXDp8fWKhfECZ/XLNvXWdps4HDDT3GBUCDu7G7PnjY5/0Q9WS4qMX36uaiBzMQZrr7K63A
- 9zTXWGBhAfcFrABNHoazdcHe2PjN3VYJBd4rD8bSTaiftOZ8HPXZ+w8Ei5cEQsB6sSxBhooL4
- wcHbVbrSGik7SaSmIdVjkQl6b/vM/hXQlDre75bRDp40MQAbhtkriwzaQT2ueeahoLGdW397x
- 36YS43W/vf7OkQ2lcoJyiWHLgQLNpFKBPjpl91vJ6w2nt/lBg97V9v1ROf3YsJMlc4NcKmOqr
- WC8PCDA9IzCQIebZry8sS2SA4efIB9RWh643F4Giq+9n3s7KN3zwz8PB72m+gwJx1s7R6C+SG
- QXqwW2ErFOX1lcWkAG2TRkZEjSNCcEfuMX/+Na7xZf9GbO6qY52tSyJWLPFYWHzdX3KgfNAi7
- SQ+LmkTfQU0vy4ep8KW9pzm3tQssHjvIQJ8wH3w5FNJ/P6dSJfKmVlJ5KEtwWhE0HdaZGf9P+
- zGTURtwqHnHc84djCatT7cr0eNvVOLh/kfh4w7ALVFKbpq7MWt0i1di63fiy1i7tcBGkCtDRv
- wBJMTcvDJEiMvcajm1wWRppVZel3fOWoxwdOc3j8OSujeetMM7NpMTcD6sSdMWsSYbsk4eH5v
- L5vuokmuSohXV/dY8rg4zoT/+pjFWVzWlyg9ed9Ol+NXvFQTWjU5CR+6imvpezV3qQ62LvmT9
- xqD/IH/B1BBPmEfbjosc2/G8E7aLcAveNlJxHEAmZ1l9jwmBrEl0qs0YvDhwgH6KPCE96kSGA
- ibjz5T4Ae1W1dEhIdHPi388G5HjkC4ZdJnOVOEwqVLrSFVyEOMmQQ9exFmyhG16tg3Z9Lpn2k
- 7IuS9Q774fjb/iHdPKVxNmgXeMAyyVeLdYo6QKvklBXazSO1eEEWILU5ml3c3vR+kxhm3v02R
- FOOjnXj9rEo2WsUjmb3uvOTX0o/ha8+Wf0vtu0RczQdqKiyZtWFkNnFnN5MgRuh2BqcT2C+U8
- 0rTwwm46WkHp/u/PeWBPapRRe7a2xXjS/+xP9r/7cgm5YMvXKyiGQ8kBC2jvpvyfEnRRfTTtn
- yMKG/QqumNVdINvB135OF+VvK7XVJgxJXoiqBEqg4WMsO6FvNhNX+u8yIwqOBqJ864gv6HbH3
- TKpVTXoQN4wRKxmjATApNg1JXyte7Rpmj4w24+Gla3LjB0n2neqBfjqOht/jlXprjIpsDEG83
- dqrw9dy33brd/HMw+jBqwXFtQZU1lb763LB/CI/Ge6k2MTlJ/jgLHfzHpwFc7uTq1/U0FoXQS
- pgA6gaykvSpNpJL2GMNWhwL/De7sAYfrelMs0qItWfNOTknsnHTC9VVEC37KeMlAOz9oRjkEI
- Jr/aXeFrylDdIJ2sSJTyDLqvAEaFSMbYfpiYCz0s2nz8BD2Cw85fYw80LH2aD7ei+F8FSQtCB
- hth1ODEYKG7mtqt0EXXK4VyuSrEJmA9Bot55bYfH1VdcyX+ZEDuSOMEOkfwaKYe50HYJ3Sa+1
- qIznN7GfzsTJ4+rAB7gKO/X4Cat51ZHLKXHJqMepZEFxs4/j/LcgY9f0qwhXaVpmPyTurcCIN
- rM2JUQA1llenVIBYFt8PtjUVvV30NJK9jwdix7H/SPwaetUpVPjQIw2zCxX88Du54ndW13rjq
- gzewt/EZwtCZqRPB/KnoYaQ94EKUE0vaOWCg+3xn5Q1RJemacCEL5iy/ybpyZdYNkaO2q3I5K
- czqIKuMmHtL+6fK+md2NvRSAhCeSM8E/yWMPEzyujN17QZZYyTmfHDem5Fmks3aZ1VYQnXYd+
- To3KElMWd90nHYwv5qB9ff66vlInCTwGkujf3TOKmsxCAzSacz/+LTIKLQLuuYkMAVylKKcC/
- ukeFB49udHJRE9H17psT39sJ17xec9LIJQ8kAvLo6ocr+6JcOdL0MnBtCUAEluSUUmOyxGgYs
- KvXj0u0NUlJzooJiFwZ8EYS6OM1ihqv8t3YZwbsdiPtRC9X7p3xeASjvAWFQxuYZHGyWTtYQ1
- IwDhKUyTEPXDM7mvgPgQJjzKTckoJ9QxWqqM7gGheSTPLeuf1FjcdJSbYDRYG77R6poEH7V/S
- sKQThAv1WK28hXbTc9VkICiAwrr+pxuxT3klNWw1CJe6FQgzgVy13RXpdX8W0wA84xe0zaqvI
- XGetgiNBG79Kic6FSmLnsei25+KLYVJk1tvz7u77tSb5vDq9ZYIWlt64sJKjsKtYO/LM61Q8l
- xo7DJ987BXq2GzbGjTV/2WkxDM/M8J3ECrTRLqxw+qVVptp7tnRELxKGREmh4LW3ONiGxjv9O
- HC0xeIJlWG8tAwywSiR2TqmCf/JP82HfD1wiEHpPWrc5EmiJeHLC7QddC8rPzW6P3+YL32j6T
- QwkOVlUOXoKmuazEPP+36mb8MM/HxR0RH/yriqTszDVWKLqDaQtB4wQVIM4cJuvl2iL1u6hWM
- PKEhquJ4d2PgWQnR02fvh6h+pd1ZBBFbhVwu4htMaXRl05ujls/ZmuUx4JDeSsBwWeGGWQVJK
- Fejmw2mmOtPiIgc5k6jdDphUuisR+eC1q2R0f+MnebuvPPoeZcgfy/jC33i/hfXk2WlUWdm/5
- 3EfWBlQJiPae4E0pzJ4xLeyoLvJjs81E6yL9lLgK76jMoTCL2W07Nh9CfIJCqQiVvfmjx8EoZ
- jiVqWIi8HNz7m/UuBLHEDAvlKVk5NCWakeZr/01eA2xMkUr56OU/KTOK5Ix1b27IQeHDDZ9YN
- P/EK6MsHBPfDLvf1y+fER0mjKvmd0UTlhzPnyLGofBNldKy9eBXvfSC4cI3b+LkdROqoYSkqS
- Q2FzTSoy1aHZmi67eIMSod7J5lLUWGLZ2ECtiNw5gr3tkUM1z9RFtSaJkO7nxqlOsqnZaLfYT
- HljB6awgZhuDkJr1c8lrTNlCq01E7U81loRp1XHr+MUIF49jzFN34TFWSSTbck37LSpNUxOcd
- yUq+gDNtpSZzMb6GG0LxVUexPI/NWhuPQr3fpcqjx4p58RDo7A0Bz1vhEefoA3MEDh4WnhXNE
- LoDjYrvnGQJO068mdxP/sIBRSoACbr+bzkugNYm72JsudT7qFKAr9Xb0f67XGA6HBZRzhteOG
- jkWu4BSC1doBzKmuYEPm6GQ0UGiYO7s0v8QHHSQcNDLrEXbfWZDmNU3gLYOeoT0L5MB+37gNQ
- YCAOAc01pLVzApqjqkztUTHZ1dDoVl+IdTB68HbSNc/hyTjRzByFYPoeiX3OZh+XwUoxbzeZM
- DVwZG+gBZvWWf5JFA79y7CYJ+M3bPNY+r4OuRI7vIy5huXD9YUHq+mYRntnntP77aM3f2ttnk
- ykMGQtoriVZtSxXrbZrdHNE97H1iMbJAsZnrgtnUVPLmfb6y0HsRD2ZMJT3U81U/NVARA302R
- QpkZ+O9LUtpzbuIQOlCE0fQwHhYE4QfmF2ZJ9hzNJ9ecS85zADDtAw3BQlTA0EOZo2l11DfnB
- 2G+C7ehJKSH7hQmFw3rqC5jkW+AlfmyhdswYki7XFn1EDuC5Soat/IbkbpPNzu0YiJRAWC8F6
- 9Ut4y03y/vvhhO05MYLlhziqNtyblBWi9whDCyCkjlwhuvllkWB58DjT6fK1cDug6/nXj70wh
- +rPcuOx14p7CSfUjpJezLwNQt7rxufxA9kOkil0poPul53yKhexFPoHi/Vl6ewWEir85E/eb2
- b+Hr1f6rnzx8YnXqAUQBt9KgUspDp/dyFlFMtzsAZ225syFmZNl04+aImxyk2hZrcLhBSoms9
- 70y0yCYCy03xI6RfKEEA/D+jI6Y9j9Oo4Sw/3tcP+kPRYvDzv/0UsLTNYbSfkxfC4eL+pwaSi
- e9ZLDxlqG4oFMVsFdfLl7pnDU8vvYs3TrCYbGGhR/iPLeXC3uM+xrJBCA2xtgWOA==
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261231100313.16933-7-tingsyscl@icloud.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 1/2/27 07:44, Tyler Ross wrote:
-> On Sat, 02 Jan 2027 06:18:29 +0100, Helge Deller wrote:
->> Instead of adding a new function, doesn't this patch has the same effec=
-t: ?
->>
->> diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
->> index 58ccb27d7ea2..0094f8d31c3a 100644
->> --- a/drivers/tty/vt/vt.c
->> +++ b/drivers/tty/vt/vt.c
->> @@ -994,8 +994,10 @@ static void hide_cursor(struct vc_data *vc)
->>   	if (vc_is_sel(vc))
->>   		clear_selection();
->>  =20
->> -	vc->vc_sw->con_cursor(vc, false);
->> -	hide_softcursor(vc);
->> +	if (con_is_visible(vc)) {
->> +		vc->vc_sw->con_cursor(vc, false);
->> +		hide_softcursor(vc);
->> +	}
->>   }
->>  =20
->>   static void set_cursor(struct vc_data *vc)
->=20
-> Yes, that's a simpler choice, it also covers the 2nd patch because
-> putconsxy() calls hide_cursor(). I tried exactly that at first, however
-> it breaks a single case: redraw_screen() changes vc_display_fg before it
-> calls hide_cursor(old_vc). The old console already counts as hidden and
-> its soft cursor will stay in the text.
->=20
-> Here's what the LLM says:
-> How it shows with your diff: soft cursor on, and a VT_PROCESS program th=
-at
-> prints before VT_RELDISP. Afterwards the highlighted cell stays on the o=
-ld
-> console, and its character overwrites one on the new console. Mainline
-> handles this case correctly.
->=20
-> Hiding the old cursor before the switch fixes it. Diff below.
->=20
-> What was tested: in QEMU only, font change, /dev/vcsa, normal switch and
-> VT_PROCESS switch. The LLM wrote the tests and helped with the analysis
-> and this diff.
->=20
-> Would you be fine with the moved call, as a single v2 patch?
+On 31/12/2026 11:03, Yating Zhou wrote:
+> Describe the HiKey960 USB board circuitry per the HiKey960 rev A
+> schematics (sheets 17-18):
+> 
+> - Add regulator-typec-vbus (U1701, GPIO_202_VBUS_TYPEC) and wire it to
+>   rt1711h@4e vbus-supply.
+> - Add regulator-usb-hub-vdd (U1802 3.3V LDO, GPIO_046_HUB_VDD33_EN) and
+>   regulator-usb-hub-vdd12 (U1801 always-on 1.2V LDO), and describe the
+>   onboard Microchip USB5734 hub (hub@1 / hub@2) under &dwc3.
+> - Add usb-hs-switch (U1702 onsemi FSUSB30, GPIO_206_USBSW_SEL) between
+>   &dwc3 (port@0) and rt1711h connector port@0 (port@1).
+> - Drop the unused usb_con_ss / dwc3_ss endpoints, since the Type-C
+>   receptacle J1701 has no SuperSpeed pins wired (SoC SS lanes route
+>   directly to USB5734).
+> 
+> Signed-off-by: Yating Zhou <tingsyscl@icloud.com>
 
-Yes.
-
-Helge
+DTS cannot be combined in this patchset and must be split. Don't mix
+patches from independent subsystems when you send something explicitly
+targeting only one subsystem.
+See also: Documentation/devicetree/bindings/submitting-patches.rst
 
 
-> If so, I'll add you to the Suggested-by.
->=20
-> diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
-> index e949c84..1bc100c 100644
-> --- a/drivers/tty/vt/vt.c
-> +++ b/drivers/tty/vt/vt.c
-> @@ -997,8 +997,10 @@ static void hide_cursor(struct vc_data *vc)
->   	if (vc_is_sel(vc))
->   		clear_selection();
->  =20
-> -	vc->vc_sw->con_cursor(vc, false);
-> -	hide_softcursor(vc);
-> +	if (con_is_visible(vc)) {
-> +		vc->vc_sw->con_cursor(vc, false);
-> +		hide_softcursor(vc);
-> +	}
->   }
->  =20
->   static void set_cursor(struct vc_data *vc)
-> @@ -1089,9 +1091,10 @@ void redraw_screen(struct vc_data *vc, int is_swi=
-tch)
->   			return;
->   		if (!con_is_visible(vc))
->   			redraw =3D 1;
-> +		/* hide_cursor() skips a console that is no longer visible. */
-> +		hide_cursor(old_vc);
->   		*vc->vc_display_fg =3D vc;
->   		fg_console =3D vc->vc_num;
-> -		hide_cursor(old_vc);
->   		if (!con_is_visible(old_vc)) {
->   			save_screen(old_vc);
->   			set_origin(old_vc);
-
+Best regards,
+Krzysztof
