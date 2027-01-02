@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798884062;
-	b=cA2nWyH2use/Ta2Few/xtpwPBA6ALy+FpMCsA7SCVT2D2G9e1FDhmfmNIgcN2beaRIcT
-	 gIJfXTUvCIk7y+th0EX2RvTWZPMl7URwGh8uCNxMws6uJlfeFu71SN4IBp7Ij3lWYwxIE
-	 Ep3EXyo6G+qsHWnqGbu7QFC9uxRAf/goXb7btozwgEBzMwrXqsMkNDrvzMlt/w1bhHyGG
-	 x7jMDaR+y03sKQBCgk2rkVKUD/ejm6QpM5mqEUFxz3F1JA69uGybJR67zWu8KJHAVsT3D
-	 LpbDuqy2LDQb5VX4zmeciuDp7+gMvhNQhZJKJ6XfcVnymPMD7tn0dHQb+iwwTZYXlsA==
+	b=ECb4Os6np3WLGIs4gvrm571t0bh/sSgB21hMRDXg7B4eTRtbGd7Iru2TTmpB/3n9SjKf
+	 kKFssRMKhcoMaXinmSd7/h003smn/F1wmguisWuLSxHmioyyl/a6h5PhDzABbxdLCITqn
+	 w0l4RHKC2Kd7153CNt19rMSaGPrhAhVqKewduicGpgu0rf5xAt5sLYigB93fDGiE37iPi
+	 W7c1At6Xw17pIDcxWl6/XSGvdCivdNkslOVJa4YE4FFLG+q9c4nQjw2ihkQD+gXWx203E
+	 YP5W78j76h8NwmZg5tI/pEnr0j6UfwzsOpSLSGQwju1XR7HBjWldsnq33L2NrHlHErg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798884062;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WuoCk4KgMRoIdLBLEyevRXNTuvDtGhf/8qrvaKf3GZ8=;
-	b=MYFz/LQeXQMiA8Op0AMuF5/5AeWlTYrMVsBGjbijFPItyFu+u2VA7KCHnjSPxTCGhvCo
-	 rtlSwPaPVTNZU+WPx939eUmYV/MNXC4/AERyuxpaBINdgjUgrFX8PMS8AxYv0DL8R1lrr
-	 16u/UXPPTYwrGg2fsx5MbRYxYMnZhBhenfEWBqIQjhLplhMZ8XTvXElGIDRrHJwKtiNep
-	 DGs+RvJXGhvSPSNSQd2effR9qqoZBATv1pZ3aGhucisJmOzveY96gY2BEC5IqVeuS6Fb7
-	 WXlAWl96xU1Nmx8X7ne4WGd7lnSwhPOEslqsnxgspQyXKniFTxXnqP90CDkSicNqyhg==
+	bh=eP01fEvQrE0cWtel21JcM/MdJRyYWnLO/IMWYZlU2kU=;
+	b=c2buRFqAdfKJZZKFVVZdj83CyWe7FGyyr9Mp4p3tnKBY5jIjYqfXOrTbDwAU6NT3uiBM
+	 motHDKwZiV3q1HaQWM2UFa0YfIudE2I2Lvno24oohktPB7rgRBKPLkJ21sEzQGlT5KTZq
+	 wHw9FnQ9JGBJ0UUZeAQqFiVWkFrmkOCt549gXPvF8J6AvA1iEpYGY45sjR2WpNj70+bvM
+	 JJkTq35u7qVyyqxYFYutiBobL0h6ORePhBvpaidjkmZm29wLym3uZmqtawz9PouAGaq8t
+	 Oiu7HPRKBrdAZDWK5PpKPWPe9nOIbw/+0mvsxcpd6dFWGjf+kGe8tHd3Q3qItjKEe2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGt3UNek;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz1kjE+v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D0FA606A683;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D074606A31F;
 	Sat,  2 Jan 2027 10:01:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGt3UNek
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1AA41F000CA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz1kjE+v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B56A81F000D1;
 	Sat,  2 Jan 2027 10:01:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798884061;
-	bh=WuoCk4KgMRoIdLBLEyevRXNTuvDtGhf/8qrvaKf3GZ8=;
+	bh=eP01fEvQrE0cWtel21JcM/MdJRyYWnLO/IMWYZlU2kU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EGt3UNekAyC1sjQIJ0yXOnxyNye3G6QQvPnctoMgE6cZRmqnw7PEH6pVfSufJ59Ag
-	 bt0iKAOXeEKDk8dUBeRgt332AiYyb4YSDXS79+NkjB8BJ4K0nCsl6rsz9qnP9pAutL
-	 e+v2+lO+S0o4qzJnihnJl5XS/QLWeJuFfJK4jMb1m/r8k4pJL1ugNqoiNb6trqD7nP
-	 KN+cuSofOzbvxmrslUgYlaqN/Bz/WCKgqpANOTFY04kphEb1waorczC0+wSelUmw+0
-	 //yoB/LiUl3M4m61eZCSFOGgQohcypbHFs3CIxaGf7Ofpg/+NgN8nGwwmZydeMkBxP
-	 WvmE3IvuZHMKw==
+	b=Bz1kjE+vXfGoxBTjNkQE+vX7Va73C1gte0Rj8Lu2IhxzeFeSCOOfFC0jY7X2zNMRU
+	 l2qSwVSgpx19gQwuM/jce5xB+Rzy2MrgLAw1GTHGA1cLoDzMA/3njX36q4rR3l77K0
+	 4BBOD8bq467fC4kQACOEj9Q9Xvkvs17DDMKAH10dxGLzvF1sIMn1/G9zD7fPoL+CZ/
+	 BC8Km0sJno0omvJflqSDYnj7b3hZiP3sKRzOzuDNLAGdE5WXT1nmX7woPi2avRgbtJ
+	 pVeDpRTwT9bkkuoYU06mwmhR/knKwRv6KfFXRj5/bCx8eXJmFwPP6kVO5wx4twa7Fc
+	 fXTcoj37+g4Rw==
 Date: Sat, 2 Jan 2027 11:00:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Sean Wang <sean.wang@mediatek.com>, 
-	linux-arm-kernel@lists.infradead.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	linux-mediatek@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH 03/10] dt-bindings: arm: mediatek: Add Volla Phone and
- Phone X
-Message-ID: <20270102-orthodox-pronghorn-of-honeydew-add6fe@quoll>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, devicetree@vger.kernel.org, 
+	linux-watchdog@vger.kernel.org, Matthias Brugger <matthias.bgg@gmail.com>, 
+	Rob Herring <robh@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH 07/10] dt-bindings: watchdog: mediatek: Add MT6763
+ watchdog
+Message-ID: <20270102-quiet-pompous-toucanet-e16d19@quoll>
 References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
- <20261231-mt6763-initial-v1-3-5511d03af302@erikinkinen.fi>
+ <20261231-mt6763-initial-v1-7-5511d03af302@erikinkinen.fi>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,23 +64,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261231-mt6763-initial-v1-3-5511d03af302@erikinkinen.fi>
+In-Reply-To: <20261231-mt6763-initial-v1-7-5511d03af302@erikinkinen.fi>
 
 
-On Fri, 01 Jan 2027 01:45:55 +0200, Erik Inkinen wrote:
-> The Volla Phone and the Gigaset GS290 share one ODM design. The Volla
-> Phone X and the Gigaset GX290 share another.
+On Fri, 01 Jan 2027 01:45:59 +0200, Erik Inkinen wrote:
+> The MT6763 and MT6768 watchdogs share the same register layout.
+> All twelve subsystem reset IDs select the same non-contiguous bits
+> in SWSYSRST, and neither watchdog needs a write to SWSYSRST_EN.
 > 
-> List each Volla model first, followed by its Gigaset counterpart. Use
-> the MT6763 compatible for the MT6763V on both boards.
+> Use the MT6768 fallback so the existing driver can also provide the
+> subsystem resets on MT6763.
 > 
 > Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 > ---
->  Documentation/devicetree/bindings/arm/mediatek.yaml | 8 ++++++++
->  1 file changed, 8 insertions(+)
 > 
+> The MT6768 fallback selects mt6768_data because MT6763 and MT6768 have
+> identical subsystem reset IDs and SWSYSRST bit assignments. The vendor
+> kernels also use the same registers, request bit and write keys for
+> direct thermal reset [1, 2]. This suggests we can continue to share
+> mt6768_data when we add support for direct thermal reset.
+> 
+> [1] https://github.com/HelloVolla/android_kernel_volla_mt6763/blob/e14904901fe526651e09c85acee63401bc445024/drivers/watchdog/mediatek/wdt/common/wdt_v2/mtk_wdt.h#L114-L129
+> [2] https://github.com/HelloVolla/android_kernel_volla_mt6768/blob/a6c8f07203f4878410226437f7e476a5a16d8c27/drivers/watchdog/mediatek/wdt/common/wdt_v2/mtk_wdt.h#L145-L161
+> 
+>  .../devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml         | 3 +++
+> [...]
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
