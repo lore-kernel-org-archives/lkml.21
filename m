@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798883665;
-	b=FaeJ9r24teaYc+5BKPnWcx7ClBFgk+EY8J9R4AKbmbU9OnD5GSTNf59Zl6UwYBHr9Qmt
-	 gnmr4H5e82bd9mNk3inTYlRM+cw1sG5CCN4l+54CPuCxwce9hRTmh4iwa0VQ0V4d0AtUd
-	 p6TZPlZvbY6uRUwhlNOKa/Z+9+nsEVThJAAfcdafBqOum83db6LbEpsMtih6ftcMJONGj
-	 bjfVq2bkcQe0gXS2fiGLdOg19wdFhu3BX4Ji2R101LnaOMyskywDJi4FwSW1lTu1lL7n+
-	 q/uHSz/DWw/ydz/TNzXJkgSVWzSt7tOannFFSF2wH/FYoya6d6GAp2D9P5gOtH7hLQA==
+	t=1798883777;
+	b=v8htVHMhzFlvDkdNSHWxmO8bGKut0Df4dsnd9QzzIet2oBqpwt988vR6TmSozkv+3wW7
+	 LHgQdsRLxxcvPYoehz9SoqEA8ITxcY/b6vJ/ZiCcf2A4wQTCDMAkNc+6l2AQygQDNMa1/
+	 mfEb++Jg0I9JNv1luUcGyewm7Pn9Or5OeD84ZjTEafQxNdiV5srfGYlEBcjr7Sb3YZV7t
+	 BGZEzleD0vCQPAL9wpGjcdDUcAhqfXvd8Qas/nV0JN7tm6HWpET4vpTnfEWsiwNZhknD6
+	 u3yJ4Jj6MT3d+Qk/zvUpaHD6wKbGL0MYRjk1PAQUmyREqVBBa+2B5oGwvE88XEbI8qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798883665;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=C8IFGDgRr6DH2kVC8ZXV6577+pAQUFpK8ItfwzS9QnE=;
-	b=5UaGXC8fxqRFCR1vPO80gRnkeK0MwbMFQgkEoVJ5wbY/8iuGwtjZHQI49FTJV4UGQ1mv
-	 xusVllNv7lYl/NRDAKL/Yl8Rm6y9hUGHkDmYHV6wu3ISdZk3LW50+/zL/vz10UbU2tzae
-	 DJ0Ld+hAGyTqV1mtMXMYlCpb+er2hfLVwlUlYevVHSMfE56d+kXLfed0P16Xk62fitUMF
-	 X0rTkvUBMjpoiJVvZp7HXHACUiAsh/oZ/QTvuDWSiElZfDifcqEW5uJJlw0/NBu+2uLGh
-	 dZv3YVOcYPoMS7MNBWqLRoL/qW2P5LXgeggBJ13una/zo3heOrdsKcmQLRZhKfCTQAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798883777;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3Whc1ZMFKI7cpzU/tiUtcPHu2s5jaV9nP+EZiLPrS44=;
+	b=YdsBWU7iRU5FWQSEQnXNossx4aeKhBmLCxsJuu5TEuiYgCksNy89uqNiFtKI2E2sAjCQ
+	 VHQWHVotD/RiiMB1StnTlzqplYkE0jn0mloPtiHUAMi3laMsUcrwxsPGOJN1Vrh6ox9Ka
+	 nRTsmNGyuoBFkvW+dUl3/lT56KCJgqe5JWFISoHgU8dGW1u9HekpLo1kezDdEk8UdxGxL
+	 GNLJoLY3whU/VHXMjtQ15AD0nNp6twbBGLiknvaucZeWM7G8F1n3zwr5TsCQLHnNGLNgc
+	 khLYU5SHgRZgH6YMA1HTIBTmh0I6k71rbYNhHyZF/8HAgFGu5dtQUR3CMcfRmKc3RSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MuNaFk4G;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkGfIPp8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01852606A684
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 09:54:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01852606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25FF7606A31F;
+	Sat,  2 Jan 2027 09:56:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MuNaFk4G
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso65200325e9.0
-        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 01:54:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798883663; x=1799488463; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C8IFGDgRr6DH2kVC8ZXV6577+pAQUFpK8ItfwzS9QnE=;
-        b=MuNaFk4GyZXq3xMIYUcyKrkSv3WjJx84FVxjPXy4C3jqNl1KEdIWSJAYP76k8Pof4+
-         bAqSpfV6+EVhdPn8dxE+6pIymh0C7rCirvAkY7z+5qihai52UnLwiOipgwLyAdPxMo1X
-         dwaBtfVW7hTncKVOOdsaRdANxs/q43c4csYUljVRVx7/0KGjHK3VShf8nMAO4Aa/WzzF
-         B+SFC9vS/EANZKWFWEH+XsauNsFLgCjjZCzL7zL1wAhQFvXkJmGuPCQKapy79LtY8Cem
-         alkkEw2Pr+cDTA3dOMxz+y0YNPUVk22xxTSzOmKlduHxy/G/cF2RyADFaWKZRxl/7q5O
-         T+2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798883663; x=1799488463;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C8IFGDgRr6DH2kVC8ZXV6577+pAQUFpK8ItfwzS9QnE=;
-        b=aw0bDBQeK93KLt0ciV7lYN5HuxU9U4YW55k/ulvDmMaotDL9qYmTsqqrA1Z5sJKcBc
-         55pmLTfL/QY8p3B8KJesBBO9RQfuU8Ehse/Qg8Ut1pUEKfnjpwLH/Oq3LGh5+GnCzf/a
-         pvU7MwVv+hVncceIADzLset23v73xXBE+tyJgIKePc5ecNZrn50RJcqLOK1TnOHps0rb
-         pl5aX3B6qEsCoGv0HoZvpnhe/XPJBOQgqn0E/8T+n74YHtsb8351S5BbJPizd2SOyfAa
-         bJCxfve6NlaRmpBZE+ujJTwa5Z4xVtuJOryYV/7rZrs9rD/IPn2eZIW9/1Zx/RQG81yX
-         BqNg==
-X-Forwarded-Encrypted: i=1; AL+hErGq6HqSmptFXqdyXp/vBZx3g78HhiQ1Hjdpu9KF2gYh27jBIjwkSsMTHVe+NJLACZRuMUIivhLqCfPBcHQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmRfg2YH5opL1Q+4nJPagwRPp0dU8vkwpPTTkmQ52+GOpFDjwS
-	oGiix6MBx2g6QVNIdDJzvj+R+1jrJgF2NhPsjF+NwyW6h5LGPSO5dYWL
-X-Gm-Gg: AZFdTZeqJrkdOOvYTCsXXKH2/5umLURqrdA/3wfHgpSnIK6oPH2ogyxR+fsgy+TUxL3
-	sKdVjsl/Hr/z+zYqCmqawuZgQOZyYR7Ya2kBhzADoN2mvCi5j3rJx1ufOb2THfQfRT83TDLF2uh
-	+A5Qt2S1uFWmyqJS285p1wdcH1/VLs9Qm6Sb5EL0X20ixCSuFU9LxGP/Xyh0CJn6es5V1vvj1jT
-	WRtGrzz+fsBDl3H71WI4qUVybFu5IYLlVjH3OcBtXiXBEfRNY+ROcm1WqNm/gYwGm2gl3bgGrpg
-	I+jBQfr9izyU1vAuSRsRWajfMzru0W5aF8mVQ0jVULHazD7enRH/1kXCFrpejP/rT5MPPLlfe7I
-	ADj/J8MkXQfU8TAQf2YRegtJ8ex2t6kf1K/0wGMtVVUhU5my7wqp90PmDEmo/aEOvjYXjBofhtU
-	kwJ2PPzfuWJiC4e6YbXCL7jVOVF6X6PJiDz5EI8rvYA6IgMCoEomlDXpP2P7sO2RwoNK7WrhrIB
-	oBBYtnM9hIomw/5qdYO28CtIiJVlnan3QeQu1QIoJvpDZSeqRINxwSP0PsiVpDvV8oZrYc0t1OT
-	2zSq0Cx/o3OQBz8bEs6tv0+psrpkh0oaj/cVKxvszeSVrSGqx5JREpdXyfj5vIf7ouuKLjqE0oQ
-	UUKTSAw==
-X-Received: by 2002:a05:600c:4f0e:b0:4bd:b4f1:45b4 with SMTP id 5b1f17b1804b1-4bdcf8a18cemr544626505e9.16.1798883663216;
-        Sat, 02 Jan 2027 01:54:23 -0800 (PST)
-Received: from SheldonCooper ([185.4.35.110])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm695225285e9.0.2027.01.02.01.54.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 01:54:22 -0800 (PST)
-From: Victor Carreras <vicajilau@gmail.com>
-To: rafael@kernel.org
-Cc: hdegoede@redhat.com,
-	bhelgaas@google.com,
-	lukas@wunner.de,
-	mika.westerberg@linux.intel.com,
-	lenb@kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] ACPI: x86: Disable wakeup on MSI MS-1592 and MS-1594 dGPU root port
-Date: Sat,  2 Jan 2027 10:52:40 +0100
-Message-ID: <20270102095240.11334-1-vicajilau@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261111063221.14478-1-vicajilau@gmail.com>
-References: <20261024054711.21587-1-vicajilau@gmail.com> <20261111063221.14478-1-vicajilau@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkGfIPp8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B9591F000C4;
+	Sat,  2 Jan 2027 09:56:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798883776;
+	bh=3Whc1ZMFKI7cpzU/tiUtcPHu2s5jaV9nP+EZiLPrS44=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XkGfIPp8yqZRTv801UugEBU75UgTvR3ez9oGMzkVez8VhKsUMro2vckbZySt4SwIA
+	 jhAcm2s1p32f4WnXC/TPKMu0fVKpnGsdLv/xQZeEYQ0QXg2WzSZfUjqObJ4PDmzdYx
+	 jCkBFwqXjtUHAjdIVzIRJYBbf61qt0xfnbxyyoqnPs1Hle0t2Wy9oLATsVo5OCK9ZN
+	 W2G4JRDDjsXRYzqE1WCXX5flaO018GQrCj63LOhCpX1wyRSzm+1sCPWDQEvEfUY5W6
+	 Eq9TPggcZX33s00oDeJ5acqC2foxPL9t8GycMr/+nFsjtzq+tAUNho3V9Mh+ocUwk0
+	 YqEKIfXtxcHaQ==
+Date: Sat, 2 Jan 2027 10:56:12 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Damon Ding <damon.ding@rock-chips.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+	Sandy Huang <hjc@rock-chips.com>, Zhang Yubing <yubing.zhang@rock-chips.com>, 
+	Frank Wang <frank.wang@rock-chips.com>, Sebastian Reichel <sebastian.reichel@collabora.com>, 
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: phy: rockchip: usbdp: Reference
+ common PHY polarity properties
+Message-ID: <20270102-rare-agile-mosquito-e3fe3d@quoll>
+References: <20270102022628.832120-1-damon.ding@rock-chips.com>
+ <20270102022628.832120-2-damon.ding@rock-chips.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,18 +64,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20270102022628.832120-2-damon.ding@rock-chips.com>
 
-Hi Rafael,
+On Sat, Jan 02, 2027 at 10:26:27AM +0800, Damon Ding wrote:
+> Reference phy-common-props.yaml so boards can describe DisplayPort TX
+> lane polarity using the generic tx-polarity and tx-polarity-names
+> properties.
 
-Gentle ping on v3. It addresses the Sashiko feedback on v2 by clearing
-adev->wakeup.flags.valid from an early PCI fixup.
+But why? What exactly in the hardware are you describing? Does your
+hardware simply change the lanes instead?
 
-I retested it today on my MS-1594 without the SSDT workaround: with the
-root port and the dGPU in D3cold, the touchpad keeps working.
+> 
+> Use unevaluatedProperties: false so properties from the referenced
+> schema are accepted while unknown properties remain rejected, and
+> update the example accordingly.
 
-It still applies cleanly on v7.4. Is there anything else you would like
-me to change?
+Don't paste LLM reasoning here.
 
-Thanks,
-Victor
+> 
+> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+> 
+> ---
+> 
+> Changes in v2:
+> - Replace the vendor-specific rockchip,dp-lane-polarity-inverse
+>   property with the generic tx-polarity/tx-polarity-names properties
+>   by referencing phy-common-props.yaml. (Sashiko)
+> - Switch additionalProperties to unevaluatedProperties so properties
+>   provided by the referenced schema are allowed while unknown
+>   properties are still rejected.
+> - Update the example to include phy.h and use
+>   tx-polarity/tx-polarity-names.
+> ---
+>  .../devicetree/bindings/phy/phy-rockchip-usbdp.yaml       | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+> index 89efaf005a7b..5595582b43b6 100644
+> --- a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+> +++ b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+> @@ -10,6 +10,9 @@ maintainers:
+>    - Frank Wang <frank.wang@rock-chips.com>
+>    - Zhang Yubing <yubing.zhang@rock-chips.com>
+>  
+> +allOf:
+> +  - $ref: /schemas/phy/phy-common-props.yaml#
+> +
+>  properties:
+>    compatible:
+>      enum:
+> @@ -147,11 +150,12 @@ required:
+>    - reset-names
+>    - "#phy-cells"
+>  
+> -additionalProperties: false
+> +unevaluatedProperties: false
+
+Your device does not allow rx polarity, so this should stay as was and
+list only applicable properties with :true.
+
+>  
+>  examples:
+>    - |
+>      #include <dt-bindings/clock/rockchip,rk3588-cru.h>
+> +    #include <dt-bindings/phy/phy.h>
+>      #include <dt-bindings/reset/rockchip,rk3588-cru.h>
+>  
+>      usbdp_phy0: phy@fed80000 {
+> @@ -173,4 +177,6 @@ examples:
+>        rockchip,usb-grf = <&usb_grf>;
+>        rockchip,usbdpphy-grf = <&usbdpphy0_grf>;
+>        rockchip,vo-grf = <&vo0_grf>;
+> +      tx-polarity = <PHY_POL_INVERT>;
+> +      tx-polarity-names = "dp";
+>      };
+> -- 
+> 2.34.1
+> 
