@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798857207;
-	b=V3Tqx4qRaMsWF8UB7Wyv/PExqGfR/Mas7dhl8LNTlmMjjqmQWnBfBfPMMRSnm9ptdABt
-	 5Ls3s8NOa4iTBAEDPt7hA6f2g/Ug3EWHRALJ/6RgsIxImtnqemkhuEZ2YwAqKOjy0WF65
-	 5ZU8hDZ2uflBxAc0JTfNBfaZ3y0VBf0CCZgIbqFoneHrgt3JGSlkrsMNrvmQclKaKq1pA
-	 Yld/dcmG+ejSiExKwVJE52kwR7TMp9K+zp7EdHsYKcMeQU2U6cNospe5RwrsG33+oT3/n
-	 2LlJorQOEFtPM6Owie64jmekaKo6JDbVjoS4d82Xw2jO2rsd/zi9e2Mi4QZQKt0VS0w==
+	t=1798857753;
+	b=29AVtzJTk0U++noeNt+/wgDS4wogzCy5NdOwYmATdgvl5gXQ1qFj7D+XtySOuo2bwr+J
+	 N69mKO7o6YSUmFluxWrHDY7PUlksGC+DOBI6eGz9nKdhwsuQP5PMasXRgv+CQmT5hrPN3
+	 WOjfkKaVPAln5gJHFemb5zym2MtgX3Rd4kpHRJjt4tjD1sWtYawFRDFRQ7ck4eR3hTic8
+	 7fgCJDbmyrp1h94bibOYDC30ZOzH+3qtU03ftqbHP60EXlYI4vsJJjejsB/aK/OiOzOQP
+	 Pu59Ea9pVL/W4vuTZyog/iJLXZgPRKmBEeAk82WAmwY1qzo03ROY4orpPuXo+XbrMUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798857207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798857753;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xteHV58rUx2p8dSiLn3NDQVYDPRCGD9ep0jO7KNlvw8=;
-	b=2RYUye+uXi0uv7ZvSsj2268b43PO3s5EGKAaTJp2cx237Gn4HhvHP/TntemobZywd4k4
-	 jITC1o8aHWnPd0j/2pK30EV0eUrDVSvHSF2ZFaDAmKjcIgFx8VldLpbwcAHIdjhdthPit
-	 trG7rP1+aAx9wXIkcP5HA+h5g4ISXqeflCrafGQ+DjrQiwPNISVnWDR3+RK2PRCOKlh5C
-	 BCiSz3EC+xWrJEBiFmUOHTz/gxXuO8DJap9LOEkPcewpx/Y3PJl3XX6misCte3P1nt3kX
-	 +M3TAFv0t06tPBheYAQmJOM3wleSLunDcTE14XIzuoVe1WZnF4djqdJyn1kpZRuGGvw==
+	 Message-ID:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Ki1w49ZupLuQHbVP0X15q93YbERN0M+7bNPTWB0qAjY=;
+	b=sp+bg1EB1DtK1Fc0w9gQQcm1GPIx9I+MoP6fkXyH/P/h2jmdidnIY2nrTj93VA91REKh
+	 X00tql2lRQKga+AMsTNv+coPCJLCghxFGHMVfTLE4//6iHnYr2+KlsOYENh7ME2dP8G9n
+	 MYWNIFn+M/Do5E0B4CysWRFtW9cmUBvhl2RbQbxgjidXPlbugBri3Ot1/nIsM3dNh0Iyv
+	 Jc/oTvm1JCBQXIhipGkSJt0ujv07gugub1q57dON9pV/OeN5vmCdsQl+1CW4H134hak4j
+	 9YGCILcetXK8JIT8Wzn/gRQkQs/G3qIQewRaW/XF4fDftpmCTLSscgiPVH1GdrrtbjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6Hr1tzp;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QzXOc8Xf;
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2302606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 02:33:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2302606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6189C606A31F
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 02:42:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6189C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6Hr1tzp
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f13c94e364so4065827f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 18:33:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QzXOc8Xf
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-926a49d1ac6so16682286d6.3
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 18:42:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798857205; x=1799462005; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xteHV58rUx2p8dSiLn3NDQVYDPRCGD9ep0jO7KNlvw8=;
-        b=h6Hr1tzpVXrTuN9YAWv7YsSc38bY+ZZMZ7mpNa+jwjO3QRkTMC32CYOvXszMqG+rX2
-         L7tkN0iSE0vhbJtsZyd5Ir34s4SXJjHE+z3+dAURvGw8p5EZtqq2fc54XQPx0UuoO1VO
-         yGLq7SQ1dmBfzbEDIXgfTTclIRyA0lcAUVLaQBRL06+6Y1ChA9oZTIO2T7sqW6yYfFkR
-         dcwr9TSRk7DImu0ACbFdCsqjqHoP22w2x56N7wpwa72QlooOFMk8R1hmT/+bum+7/Hwe
-         RAvIC5Mjg/TM49+LlcgjAHt2i69MYqhOGisjliAUV6hV3Sg6ZKZuAU4H1SzUdmdKXr9i
-         RGKQ==
+        d=gmail.com; s=20260707; t=1798857752; x=1799462552; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ki1w49ZupLuQHbVP0X15q93YbERN0M+7bNPTWB0qAjY=;
+        b=QzXOc8Xf5tCgKcUxpU9gHoO15qt3hk62wYwZihI1J6JwKo7vNQf51uGTVVNE2zVQ0j
+         LJNpq0L3dyOAAWV0XKDg6W7ZnqkWl7uiDn94sU1P+nRz9iKpgO8Fdr7BHG5r4KkMHqhi
+         pYVDNLPhKAzR38iIFgUHdGdDC495zzzJEoSuovUbDTKF4llgfjbs7C2+1rp8bthW60Xq
+         ckuxrlDtOB85rLez6FPLic6s97yGeafBb8APYGe/ao3++PJ/zBRuXtMHe7RXxyioBGAq
+         69LHq4ZnV8epMQz/r1mj3wnZKmvlT31yv8x/S8YRoFCFkoHSRgPpd4PhMNMwzlkcfOgc
+         OgVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798857205; x=1799462005;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xteHV58rUx2p8dSiLn3NDQVYDPRCGD9ep0jO7KNlvw8=;
-        b=PQIGsJ3FtzWNV6TQDh38NTYPOd0MG/jATZjjYncDSQJHWMEOzLsBl931ejv8Zi28Ze
-         NKJHPlxmNEpJG4PDJ6/gZaM2jgGKPn1zFbV7hVkK6PpycWX/fRTMCDMC5r9ayTj7Tnfq
-         CbcEr9AGaN+DmZQz/7z6FM91U7k5XVYmqPPcxbMcdq7ct2MbWbyF07NyI+VK0+BIviyh
-         Mp4gDZY4MjMQFHre2hHDLoVZHlGr8E3jOt7t/y+fxiE02XJwqspb72/TYhsHSl5e5S9f
-         rYSoC6QVZCeMlj03FFnhaFNaAqbltWRqa0/M6JmnyYpdNCmGKd/fBdP5z26nMDrL2heI
-         ErsQ==
-X-Forwarded-Encrypted: i=1; AL+hErH0HczK0uymtLHaWD4j36n1KO2YX5ds1dy8BiBAus3HNuRq1cWpzSSgMPyzN7ZYNfVbWuAVbiIYNRiV6Yg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAEfMcQ/lH2PQwjh0F9/MmhUHHVYToepqUmAef1P9T8YnUglRv
-	Xukwvi9HS8ii0+w3MVsldMFftNIOGSOGOocGAfnIdtPJ+eTEkHtpV9X4
-X-Gm-Gg: AZFdTZcLW20+zxeKe/IMjWOkRRgZXam0E6Xrj6xesNVE1aiDdMHqc8uHUX4VmAxBMkV
-	JfsFH7QqeN1bUxF3uDGjSA8oKP+UOJB0nQMteFEgjnRL4fWGVKxgrDwId19beYo9wB74xXAX4in
-	2ijgJ31OlZB4pZ5YT4Zg2jYYeqGDxYyhexqq4kNvCFt38itVepy+KqkdN1x0X7LBf+VY2vZ+ANn
-	SZ8yOZfw9PbjETnvpehShotDaVKLMEg/1yJ2uH7DFmYoLojpzDKbeXtg0YFuVp2W2LvA4+5wCmF
-	c18Gyu2ViurNmai+YfHT4F2uyQEPCO33XfLSzLMib7ueCnFAzZadqnJfunmHgCsPyhZID8E03Dg
-	HUoVA1Hk4N83hoC440RHUSbepHc4XQfYOA/vvF+4L84hpFP4kjeMY1jvv/ukZVr9tHLh8Y+7xFA
-	xJZrIFQ9e87/xqTf8zkszJ1Lh0eiZBuFAKRT3BJx2WrtTrb4V7nJyJ+39fQoLHRKPHGptyH6hWf
-	m/DNIKn+iHymRc/6yOy6mfB4EMogDxD1nL0kIKehskpLWrP1J7r+hIDMUKJ8W9VByZoB/ObshHv
-	lzjakjQbc+wcyKMwxk9+6hTTp41zu1mLGS+0/OMg9UGeFTYfBnE310IS
-X-Received: by 2002:a5d:6f0b:0:b0:4f1:580e:44d7 with SMTP id ffacd0b85a97d-4f1580e4668mr34933478f8f.50.1798857204861;
-        Fri, 01 Jan 2027 18:33:24 -0800 (PST)
-Received: from [10.80.0.99] ([151.49.194.117])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm32779016f8f.22.2027.01.01.18.33.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 01 Jan 2027 18:33:24 -0800 (PST)
-Message-ID: <61399ca2-2fbe-4d0c-bd8f-9464d124898a@gmail.com>
-Date: Sat, 2 Jan 2027 03:33:23 +0100
+        d=1e100.net; s=20260707; t=1798857752; x=1799462552;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ki1w49ZupLuQHbVP0X15q93YbERN0M+7bNPTWB0qAjY=;
+        b=bzD66ERmJR+nPt2CuMdCd/aq2Ja5png4tYh5e3h7XWntcv0aYGeGfqBOn1O6MbTWiR
+         OLxwEUbIo8uMkOQPIsZpQmrzswDLbY1o+nUXkc7mw03uozAgFmAxQrpstFPMa6XmWDgo
+         AdaLxtdxHra/xG5l78aUcffe/Gy/tV0N9skp3707Z+taSlMHn8HoccP/8aubM35c6o6t
+         1uswzu9gxPhpKuy8aF54+wr579hRn1ssAfdrliJJyA6JH149piSyorPs2xIobR9ABUYL
+         ibYOHzKOvLK76ZuIL/pyfBVy3G8SeHt5bmI+poHC9qNPqlXI2HhyBn4b6bQp6zAg9zro
+         T+9w==
+X-Forwarded-Encrypted: i=1; AL+hErEWKt5xE2s5TyxBhlMlPBt6Z9C35XrVCE3YdYV1a4vym6tI0C4mnBwg2O2T0ypnRG7Q3rHcAYcmdBPHyes=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmdIGaPao4Xj7bqkj1b5R1CazETR+RUM7U4rd7QSglYzwzYayA
+	Y/Qg/xxjWOnoadjdQTFAt5uLBs0sn0L9ETAxAhJACL5JHMmOofYPKdeja+/3Vg/onwU=
+X-Gm-Gg: AZFdTZcdXuh0I/o+cQ0ng+hmd6YOZe1zn/HH/3v++tEDYCdnP33UTLgloZrZP0fsR3R
+	1WsHky9rsDW1WQk4Mm+OVUMYBCIQIzFowR7jWQbvou5FS1VMYE0TP9gzlrRs7Zt116z47YsQ+Zk
+	4f0A/uqghxmD7ybIwqDxAJVW30LcICElNiAm4JtyPyoXkh3EYJyde/7dxJDH3Pg2cyow7Gh+uXA
+	2B/yas61OKV/2tbi+9KakU07VL3Wsn7B86Smflg47i9NL59a6pB7d97ELk4SqyaS+tKVzlRimzZ
+	UnIx0KHK0Wiy6dgvm1eE1ORsa/wb4n8ddysD+0L9MR96M24UmcL8c0aELE4klU33YLuQUBMUBDf
+	FNdC9OVpOjNDFwVhnUSYbSe0SfWSaaVM//UQGtWyhdGyu58ubj33EJDhOewPkvDRxpFXJ0KgbJ6
+	3ymoq/wlQskzwvSzpk7hxy1p/zcC7V7kvwWITTRTlr9PEU0bPBXU5cclWnYb/Sr8D8uZzy+VjTG
+	LNP5E04V/qGRMvPXs6EebEwcZK02mRZJxk9jlUcQ0H3pOLuiWtnnvSIFheCk3oKG6aHC/7ea9HJ
+	7lrlPpcbvG+pU4cpV1JHpHBGZrRjVhhp+lvYr2gLLQ==
+X-Received: by 2002:a05:6214:440d:b0:924:8508:be86 with SMTP id 6a1803df08f44-9249fc2d445mr564789576d6.6.1798857752271;
+        Fri, 01 Jan 2027 18:42:32 -0800 (PST)
+Received: from fedora ([74.72.148.79])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef4706csm340847196d6.42.2027.01.01.18.42.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 18:42:31 -0800 (PST)
+Message-ID: <6b386417.1800fd7e.2efff7.7dff@mx.google.com>
+Date: Fri, 01 Jan 2027 21:42:20 -0500
+From: Chase Fiore <chasefiore@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] ALSA: aloop: Constrain the period to the tick of a global timer
+In-Reply-To: <sashiko-outbox-295133@kernel.org>
+References: <20270101205639-aloop-period-9a6685ce811f-0@mail.gmail.com> <20270101205639-aloop-period-9a6685ce811f-2@mail.gmail.com> <sashiko-outbox-295133@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,123 +96,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI: pciehp: Don't add devices while the port is being
- suspended
-To: Hugo Sales <hugo@hsal.es>, Lukas Wunner <lukas@wunner.de>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Mika Westerberg <westeri@kernel.org>,
- Mario Limonciello <superm1@kernel.org>, Marco Sousa <marcomsousa@gmail.com>,
- linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261231-pciehp-no-hotadd-in-suspend-v1-1-f177211a5855@hsal.es>
- <azfaOuiCn2VdvDaE@wunner.de> <656014100.226998.1798851319580@app.mailbox.org>
-Content-Language: en-US
-From: Denis Benato <benato.denis96@gmail.com>
-In-Reply-To: <656014100.226998.1798851319580@app.mailbox.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> Can this [usecs, usecs + 1] period-time window reject previously working
+> configurations on 32-bit kernels?
 
-On 1/2/27 01:55, Hugo Sales wrote:
-> On Fri, Jan 01, 2027 at 05:54:18PM +0100, Lukas Wunner wrote:
->> Does pme_is_native() return false on your system?  Why?
-> It returns true, since _OSC grants PME and hotplug. pciehp adds the card
-> before pciehp_suspend() disables the interrupt
->
->> pciehp_suspend() does not wait for a concurrently running pciehp_isr()
->> and pciehp_ist() to finish, so I guess that could cause de-enumeration
->> and re-enumeration.  If that is happening on your system, a call to
->> synchronize_irq() after disabling interrupt generation should resolve
->> the issue.
-> I think that's too late. The PM core only suspends devices registered
-> before dpm_prepare() finished. In the two kinds of logs of the failure 
-> I have, pciehp had added the GPU before pci_pm_suspend() returned 
-> for the port
->
-> In the first one, the port was runtime suspended with an empty slot.
-> pci_pm_suspend() resumed it, and the presence check in
-> pciehp_runtime_resume() found the GPU:
->
->   240.882549 pcieport 0000:00:01.1: PM: calling pci_pm_suspend
->   240.883899 pcieport 0000:00:01.1: pciehp: Slot(0): Card present
->   241.013394 pci 0000:01:00.0: PM: parent 0000:00:01.1 should not be sleeping
->   241.014185 pcieport 0000:00:01.1: PM: pci_pm_suspend returned 0 after 131610 usecs
->
-> In the second one, pciehp started adding the GPU while user space was
-> being frozen, and registered it after the port was prepared:
->
->   1096.991849 pcieport 0000:00:01.1: pciehp: Slot(0): Card present
->   1096.996585 Freezing user space processes completed
->   1097.227826 pci 0000:01:00.0: PM: parent 0000:00:01.1 should not be sleeping
->   1097.789644 pcieport 0000:00:01.1: PM: calling pci_pm_suspend
->
-> In both cases the GPU got no suspend callbacks, so nothing saved its
-> config space
->
-> You mentioned an AMD erratum to Marco. My laptop is also AMD, but the
-> port isn't Thunderbolt, it's a PCIe slot shared by the internal NVIDIA
-> GPU and an external one (ASUS XG Mobile). I get the same race in QEMU
-> with an emulated root port and e1000e, so I don't think it's specific 
-> to AMD. To hit it reliably in the VM, I added a test module that wakes
-> the port and then delays suspend by 600 ms
+Yes. I ran your example on i386 kernels under KVM, 65536 frames at exactly
+44100 Hz:
 
-Hi all,
+  timer resolution   unpatched   this series   with the 64-bit change
+  1486057984 ns      works       -EINVAL       -EINVAL
+  1486077097 ns      xruns       xruns         works
 
-I stumbled on this while I was looking for something else.
+The cause is the rounding in snd_pcm_timer_resolution_change() that you
+found in patch 1. The last column has the patch for it that I announced
+there, which calculates the period time in 64 bits. The exact value then
+works, and v2 will have that patch in front of this one.
 
+I have to correct my answer on patch 1, though. I wrote that the case of a
+program passing the low 32-bit value is gone with 64-bit arithmetic. It is
+not: such a program works today and stops working, as the first row shows.
+That also goes for common periods, such as 512 frames at 44100 Hz, where
+it gets xruns. I don't know of a program that does this, and the value it
+would have to pass is a rounding error, so I would still fix the
+arithmetic.
 
-Maintainer of pd/x86 asus-related drivers here and I want to say
-that the xg mobile does have ACPI support for hotplug, but for
-some reason it's not hotplugged in linux (I suspect because
-some ACPI signal is lacking some handling but I'm not sure)
-so I hacked the pci rescan into asus-armoury.
+Takashi, Jaroslav, if you would rather not change that value on 32-bit,
+snd-aloop could accept a small difference instead. I will wait for your
+comments before I send v2.
 
-Ideally that would not be necessary, but so far it is.
-
-Maybe the fact that it was pci-scanned-added is useful for this issue. 
-
-If there is someone who can try to understand what's going on
-with that it would be great!
-
-I haven't noticed these "should not be sleeping" on my ROG ally
-with xg mobile, do you need me to check?
-
-
-
-> You also mentioned using direct complete, but portdrv sets
-> DPM_FLAG_NO_DIRECT_COMPLETE, so that it can restore the port's 
-> hotplug settings on resume
->
->> The approach in your patch with multiple flags looks too complicated
->> to me.  If you have the need to change behavior based on whether the
->> system is suspending, the global pm_suspend_target_state variable
->> already tells you that.  No need for a new flag.
-> Agreed, it could be simpler. pm_suspend_target_state has the problem
-> Marco described on resume, and it isn't set for hibernation. I'm still
-> finishing a v2 I'll send tomorrow, which is simpler
->
-> I think the late reset is intentional. bd8c9ba3b1e2 ("PM / suspend:
-> Export pm_suspend_target_state") exports it for drivers that need a
-> different suspend/resume path depending on the state, and the regulator
-> core reads it on resume
->
-> I tried both suggestions in QEMU. With synchronize_irq() the card was
-> still added during suspend, and with the pm_suspend_target_state check it
-> was missing after resume
->
-> is_prepared would fix the first log but not the second, where pciehp
-> checks it before the port is prepared. That needs ->prepare() to wait for
-> the card. The PM core only sets is_prepared after ->prepare() returns, so
-> a card could still get in between the two
->
-> For v2 I'm keeping a single flag. ->prepare() sets it and waits for 
-> a card that is already being added, and ->complete() clears it and
-> calls pciehp_check_presence(). That removes missed_hotadd,
-> prepare_tries and the changes to the resume path. Drivers don't probe
-> before dpm_complete() anyway, so adding the card in ->complete()
-> shouldn't delay much. Does that sound OK to you?
->
-> Marco, thanks for testing!
->
-> Hugo
+Chase
