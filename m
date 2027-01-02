@@ -1,79 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798882243;
-	b=qB5D60sL9yH+XIxtApz8S/4kGU28Fu/LjBpuiSjwVt6RqlsVDz+D0O0y0Mbb8CdlgZb2
-	 KqzqyAILRSMZOvHV7IP3QVhhPzQjsfDiqYjP3nd+SYnpjzysFFPJC5NEErIQPY50SMRUB
-	 2m5xZh+zi7bOhKuWb4lg9Tf7E84qAyIu/QagLjS9tlfueiufgoMgJ0BAZb8KX3kQo8KLY
-	 wpUyiL/zw+zxrwH1W8cxkAuELpSlRVjey5RXcciuQv9WtNXMOtsFIg3pYVJBzwLTQF/g4
-	 90Xi+01JPAROloPci+utbhHmQ/gqkS6yYI9lm71SMKaw0+vSDsd10Dp9JTr8m4/z8Rg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798882243;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BPI9si9tFL13fMQgI6DtR2WzkIvis0QNpCXrVd+Pjj0=;
-	b=UoagqDNPEzP0oTbkhxuFg2JA7BtM7GM9mqcXa2v1Fp3NsJKL27kFT3ju6NY/8TDODQFF
-	 HT8mA3JIFCmNIIfrh1Gmn1/NR2SpTaN/KouuZ5yF+WkfPOs82pXJCCC4oNjfXseoLIHwH
-	 2WSiRMWF4DumvI1RInUWmMRxxcJDbhAEKFBVJvt1rwGtUDnw4G5EHA9rz194lB+dAfaHx
-	 tucqwFm8vE1HcVvxQwUeoYpWJjugV/SNnUe0qO6kmwinPh9lZhgr0Srr9Ess7f074Pp8V
-	 gL2A1GI+c/f0QEX/W7KetpUqT3sRM1lDcr//lvnmACP4UtuS0x2EYpgeLNwFO21JuIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6Ps3V9M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCC7606A31F;
-	Sat,  2 Jan 2027 09:30:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6Ps3V9M
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798882243;
-	b=dCNEdz2Qt2NZKdr9sYCULhC/HwfmFDjlMzB1vir5ey1EH4DA60W1p4AZXfjEUiHj+EEO
-	 DTT5jKpYAzjtiNJJTjBv5rC5LJ3uj8kaJYMbhf7RJS6DoKZIZh5CN3NV2jHiUHl6s5kND
-	 hQIjlEfGVfd1wdbWnp1Jih1ReLy7u0Hn6PPfG64BM202mhA9aQB3LVOPtLXnxLgY6sqRX
-	 bE0pUb/9UvI7BMoVyR0jsevDk7UJElkQRJ46XhZJTsnMSIJ0tu+DXOqFitXbh1X+boZrc
-	 OepB9vpJO90KzhJM716cIx/QR9EBLyNpm60ggEKljCS4p+cu3WNnnnYbtt0BZL1SPEw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798882243;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BPI9si9tFL13fMQgI6DtR2WzkIvis0QNpCXrVd+Pjj0=;
-	b=HpGHXeZ98yZCbLsIrThR8YdEaNomyfVun7BEjn6TJazSFye2xcdL/soMGpPEgHSw0OuH
-	 HhRXbhbPj32It3LRiyh3RtDQ/rLbbnm1wF7UvS428IoA5zT2TMQtAcHK/QkanYoEA7jCO
-	 aZcG3Kq5EKWd9r0dGDHXVhNvxo+Hh0F8L/Yp63p7uCXioOr7TUDQt4OyB+GDvUZAyOLrB
-	 SsgO356dc4XLdCo7u30lT3FLGSbriYT6wbL9cBVxyjVURPo3gwBuPh8wm5UyR4Ul3aUro
-	 a5upMYUFlz5tWpUSvOaJGYlWZqR23pRAmY4mSUmS0bzqml2B6XKjKlVIVOuSQd0LF+g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798882565;
+	b=MqRgVwQSEfu6nBXgd0TptSFSIS4U0F5hZrXKVBe+cJVihgdL+R7B9f8gGvAAJBK4b3rB
+	 7fxqlqMBiQFcPuqUIkyS1CuHCzruAlfz3t/eqBgPbRU3JY3M7uqYeu/AtY8cBhKhHwt2D
+	 uCUNZ7C6QL1b65+1Oh5V6vG00xv/ypeRQ7ett/3UM83/sKE9H50BWXHbJTsTRmeRB6yqg
+	 gjx4iKcRdkrsHcndnSyG13RR4ivUbWXE5nKN+OZWZR0wVnUmcoxLLk+guaBvO9+1D/I1a
+	 ecYaVPcff8R6GnW4IDu4wicUoWKdTT1xZ7gbqYXTMNgZB1b9PDUUWnqFRPSs44zWKzw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798882565;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=DwIaKdvvLgZE3L7uja4/JQ5KTDYM0kHwkeLRQCT8KB4=;
+	b=YWql0ePeyfh/H2QCppoO+/adv4BNQPuMweFeHW50yFiWrD5wqNmo4T/1HaXzC/hZlhAh
+	 2q/im6dafHGtz18rfcfmRyq/k7AfLKmEwZ19dydyZsTs5A9UEOk9vs1oYSF9R62H6vEgB
+	 GVV+OhYKhI09g7gEko/vPjBWFr+KB0qi7I+sUQLU7xT+ZDkal+QGCqM0MSG0cimCLhm5Q
+	 zyJSBtsSsM7y460yAaRUa+gDDC/LYG+jXbQRYB7ki0RvOrgCjHhQW6m9WkcVWGDfLkHua
+	 XEzj9bVqSQXv1lRPDuLJuqqMzDl//+gkeTvYFp1neSChnOwHn53jY0nFUzWhEpr4yJw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xcqDlOE/";
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B8A1B1F000C4;
-	Sat,  2 Jan 2027 09:30:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798882243;
-	bh=BPI9si9tFL13fMQgI6DtR2WzkIvis0QNpCXrVd+Pjj0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=f6Ps3V9MQRm+bQ7dmoYa4mmPLq2AXf63AOCwXgJzutJkrc9XZVKt+FYmIxdBGo66M
-	 GdCrMO5qyKT8qTguF5JAS1siW1kpD0G1E/Ipc/NzMi45tRRFlQb14qVOnOu6AAlSw9
-	 gKSrQVWEphizGS9d+Ik4zoZZ7PjZj08igV9OyERmi1juG9BbIk6HNNYqJxAp2KcN8N
-	 dSxKO9/CoL73xVFIgThvQkxLqEn+OhjgW/xvi4TQZUQ727oPEsvCjm+hbzerEdTwI0
-	 fZVjcYZOo2vFCS1WI0IyKeGBNmyhh4lYzCJUWNwihKqggYAuH/Q22AHt6wPZGDXcQS
-	 bl+3k3XMfbU7Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 19E8B5950D;
-	Sat,  2 Jan 2027 09:30:42 +0000 (UTC)
-From: Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org>
-Date: Sat, 02 Jan 2027 04:30:05 -0500
-Subject: [PATCH] selftests/proc: test EOF, pread(), and write() on
- /proc/self/wchan
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E02A606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 09:36:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E02A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xcqDlOE/
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38431138772so10912360eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 01:36:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798882564; x=1799487364; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DwIaKdvvLgZE3L7uja4/JQ5KTDYM0kHwkeLRQCT8KB4=;
+        b=xcqDlOE/gv3FLzfLK2BH0cYi0SKYdn7raanrHJlTUr/57CLJ+gHCRBVYHRQsdDSbWB
+         rnZQHqcI+6XN90ePerC4avpphT2xxK2Pb9wmvtFFKZ2x28EOhOzXOZROczjtGJawwgHg
+         9DjoE5GtH3jRk2+gHFTxCV0/xnXuYupRSSfdn8doDVku1772UhmWzuPNI1ZQJklthMNr
+         u3AqMWk117HJqRFT07RaUWl82raYXDW9sd8bQvFcTD6skSt+s9j/dBwO8IFVS1/wTC1z
+         jXxZ16jBqxknrFEKOzNeqcqHnNXvcnN0gtnTrtfFuqhnpXT27nfhfNGguhNQkd9XLaHP
+         W/ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798882564; x=1799487364;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DwIaKdvvLgZE3L7uja4/JQ5KTDYM0kHwkeLRQCT8KB4=;
+        b=2j3sjVO81jN0QWilkTMU5VrSqTuZQbGHyHvYxEL8/jStP8bS23AROjbIFnkprTQpcb
+         2UVGJ5UNNC86RptNdEBZnRRje0r+XUJS4nqj+R+yGMucOwHZQqM8HBj5/qL2IGCA4ekl
+         DbAAng3KCVmlnlSDvzT1hxryu9oBTov3+vuDC7nAjDsnosPdMpzJbfGGUJV0CQS++6It
+         225RRmdzO6BPHO3/xRjm+RnIf7ns2E15uuRiqJcMqsBG7IqOfHpeviBz0WE7llOHMdZs
+         S0JOgrTeWXZlsxFI5fCkWnuSffJ26m+ya6CL1dgY9/pc6b1Q99jb3BJOJ+tFlRv+a3vW
+         gyzg==
+X-Forwarded-Encrypted: i=1; AL+hErF6F1uqBwOHlwXloEFmtfhIIDcpsaArHju15IGIMZFR1onnGgjjd22fMeiSGefNLK4/QvIRIHQwvHJ4xz8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQHRolCVqv8yoeyiI71PNXlwTLXxMbPcWMFutnrQqoxavFH/vh
+	wO2E8AK5t111QNAFhsIG2RqLbS2aJ6biuvndxHgohevpnTrIxLm8+bZv9FBckCr4zOM=
+X-Gm-Gg: AZFdTZehz9WW9B7MwXISDkw8kECCJofvf6AXwxukKD/gqCeW7pYzkKA2GfThCPH7xnC
+	CdJ+6HSpUCouVHg0mNeNRpT7Ny0aCZBkQVbXKQIzzQ+VY1POksa7m/yK6YQ7ohWcQ1ycrrr5g3U
+	psUJye87QC+i5ERjhurmskSpuMbSj+hHq229eWKYFgtyVBOpCpACPzMo5Px+YDbrU4CuG1PHugk
+	LEemvf0Yc83Nai11qgdbDZPRgmKZEQiz820c/t0IHdTJa8P9pqe9ZqL5nUCQQ1/nTCrt14VLFj1
+	rmHo2f1KBtUOffrtwixI5ixcOaM28m2tba0Nx+ebLTqdSIPtvJAejBNgEIzwwAEovhwHvwt5M+j
+	z0FFxCt4zNP8S3XH/OfJO10dbb9msTofh+9oEcid4dgQUNgGAxBWy0ksgJOdKLLGSe7+gwbi8LN
+	dGPgr29ZkooRMYp9EYOytTmt01ntlr9mpLeM66XL+9LHeyJaOolmax+mGqR+/qPJAvG3QdrBc7V
+	2/KT0HG5iRBTo3WT18k1N4Qt8S3mrVBAD3KKeWenNCaYxstxCG/wNG9FziZsg7ZB3ju7nDQ61Nk
+	Soyza6rfB+X9qmusw5nH0IaLgunjgk0Sn/pe3adeqd5X1OThQJ76UIJ7weo=
+X-Received: by 2002:a05:7300:434b:b0:38a:d694:e9b1 with SMTP id 5a478bee46e88-38b27905224mr47602978eec.18.1798882564158;
+        Sat, 02 Jan 2027 01:36:04 -0800 (PST)
+Received: from [192.168.1.199] ([167.179.65.117])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm122932105c88.1.2027.01.02.01.36.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 01:36:03 -0800 (PST)
+From: Taiqi Ding <yinshibai114@gmail.com>
+To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
+ linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH v2] md/raid1: return early in raid1_reshape() when delta_disks is zero
+Date: Sat, 02 Jan 2027 09:35:51 -0000
+Message-ID: <179888255117.40900.17257922081288352083@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,78 +97,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-selftests-proc-wchan-v1-1-d23a0151859b@mailum.com>
-X-B4-Tracking: v=1; b=H4sIAJzDOGsC/x2MwQqDQAwFf0VybiAGpNRfEQ+Lvm0DZZWNaEH23
- 117HJiZkxzZ4NQ3J2Xs5rakCu2joekT0htsc2VS0ae0ouz4xg2+Oa95mfi4LYZ2KkG6V4igmq4
- Z0X7/7TCWcgHOob3GZgAAAA==
-X-Change-ID: 20270102-selftests-proc-wchan-e2520a059afe
-To: Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Joseph Morse <still_@mailum.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798882241; l=1500;
- i=still_@mailum.com; h=from:subject:message-id;
- bh=RSvwOgYMYjMelyiDGWMVAgjM+YNwftaJCQ366RDIjnw=;
- b=h0sXs//XarWJkVlGHRNiM4ewnOqz8yBXEirQvJ4B10gLy9bN52QkQai2ULLYuu+mFxdgYHXSr
- c6O0jnFJ5iNA1WKnk5bNTHJ3qlJoMCdEfoTs5hvZ0Bxzhq+DXYCO6oQ
-X-Developer-Key: i=still_@mailum.com; a=ed25519;
- pk=d7bcGc+qnTDxWd1aJoR3V3NFdLQI+2CPCFcfY0+641o=
-X-Endpoint-Received: by B4 Relay for still_@mailum.com/default with
- auth_id=2077
-X-Original-From: Joseph Morse <still_@mailum.com>
-Reply-To: still_@mailum.com
-Content-Transfer-Encoding: 7bit
 
-From: Joseph Morse <still_@mailum.com>
+layout_store() and chunk_size_store() invoke mddev->pers->check_reshape()
+without suspending the array or skipping unchanged values, unlike
+raid_disks_store() and update_array_info().  In raid1_reshape(),
+attempts to change chunk_size, layout, or level are rejected with
+-EINVAL, but writing the existing value passes that check with
+mddev->delta_disks == 0 and still runs the full reshape.
 
-Make proc-self-wchan check that reading past the first byte hits EOF,
-pread() works at offsets 0 and 1, and writing to the read-only fd fails
-instead of stopping after a single read().
+Because get_unqueued_pending() subtracts conf->nr_queued[] from
+conf->nr_pending[], freeze_array(conf, 0) can return while raid1d() is
+still processing queued sync or error r1bios from retry_list or
+bio_end_io_list.  Freeing conf->mirrors and replacing r1bio_pool during
+such a no-op reshape triggers a slab-use-after-free in raid1d().
 
-Signed-off-by: Joseph Morse <still_@mailum.com>
+Return 0 early in raid1_reshape() when mddev->delta_disks is zero,
+since there is no mirror array resize to perform.  Actual disk-count
+reshapes continue through update_raid_disks() with delta_disks != 0.
+
+Fixes: 50ac168a6e0a ("md: merge reconfig and check_reshape methods.")
+Reported-by: syzbot+cca8e7b69dbd337f4e89@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/16173f25-110d-4055-b76c-e8f00b9aef3c@mail.kernel.org/T/
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
 ---
- tools/testing/selftests/proc/proc-self-wchan.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Changes in v2:
+- Return 0 early in raid1_reshape() when mddev->delta_disks is zero
+  instead of checking MD_RECOVERY_RUNNING / MD_RESYNCING_REMOTE,
+  closing both the non-sync error r1bio UAF path and the md-cluster
+  recv_daemon() TOCTOU race pointed out by Sashiko AI review.
+- Remove the inaccurate reference to raid10_check_reshape() from the
+  commit message.
 
-diff --git a/tools/testing/selftests/proc/proc-self-wchan.c b/tools/testing/selftests/proc/proc-self-wchan.c
-index b467b98a457d4809095eb0b8c967d24bc80b0538..ceeb45fd4c1730421c4465babd39f0e2be841bfa 100644
---- a/tools/testing/selftests/proc/proc-self-wchan.c
-+++ b/tools/testing/selftests/proc/proc-self-wchan.c
-@@ -13,6 +13,7 @@
-  * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
-  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-  */
-+#define _XOPEN_SOURCE 500
- #include <sys/types.h>
- #include <sys/stat.h>
- #include <fcntl.h>
-@@ -36,5 +37,18 @@ int main(void)
- 		return 1;
- 	if (buf[0] != '0')
- 		return 1;
-+	if (read(fd, buf, sizeof(buf)) != 0)
-+		return 1;
-+
-+	if (pread(fd, buf, sizeof(buf), 1) != 0)
-+		return 1;
-+	buf[0] = '\0';
-+	if (pread(fd, buf, sizeof(buf), 0) != 1 || buf[0] != '0')
-+		return 1;
-+
-+	if (write(fd, "0", 1) != -1 || errno != EBADF)
-+		return 1;
-+
-+	close(fd);
- 	return 0;
- }
+AI assistance: Antigravity/Gemini assisted with reviewing the v1
+Sashiko feedback, refining the v2 fix and changelog, and verifying
+the patch before and after the change in QEMU x86_64 with the syzbot
+C reproducer.
 
----
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20270102-selftests-proc-wchan-e2520a059afe
+ drivers/md/raid1.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Abra cadabra,
+diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
+index 894efb50c..20adf96ae 100644
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -3313,6 +3313,9 @@ static int raid1_reshape(struct mddev *mddev)
+ 		return -EINVAL;
+ 	}
+ 
++	if (!mddev->delta_disks)
++		return 0;
++
+ 	if (!mddev_is_clustered(mddev))
+ 		md_allow_write(mddev);
+ 
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-Joseph Morse <still_@mailum.com>
-
+2.47.3
 
