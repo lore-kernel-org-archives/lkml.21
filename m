@@ -1,75 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798851330;
-	b=Ao8qUijjy14TPqrOsbsMNTNXL6hHiJo3DKGys+qiELc1a1o5smPvCZOYUhCyhzvECkg5
-	 KBOR/tuNlZwIReQcCGWazEYwE2GMiOJoUi7srD7FuJz6pfCiAxLwYL60mdkVGyYPp4OZC
-	 v03n85dsRtSJmsNsZN1ti9y2NcM2TCn0VpUxh1iJH2NyinZ5VexCDcQWyQrZrNIe5P4HM
-	 sZeX/LMvJ7qmYP2JC7MT119bU4hdwzcDCAgaYTPwuLRjl4IUQeZiB273QAeg9zwLkZCps
-	 GpylHLGLqruCLeBjaboe6++6KCLSzWdM/nIzosf37MAAXGLHhnJH8ynbByuc18yqVhA==
+	t=1798851436;
+	b=r4hoizYdPSy8L8HRQPRwGOeB7u0FVkXb6bkt/7qYezpdOPmlIzvLV0JrQWqtUIlA5sNy
+	 70PqT2r4E9mGNheWYE2O281MsGLJbZRwuyX6eIPnYoGX2suZXCgIuX07vsmpqouzOY9bw
+	 MDWWMepT0I/APBfAR4Aqf6Pjxh2n1P67QTkStOVqu8qlWwvRAFOFVjQQLHf+mESwEUk6G
+	 QiLOEa71sFv73VMuq9wbbXrEja1W75tsnY1gt8D8poqYrtCYR/YNTPRpLaD6Vr8ZIup0g
+	 8WwsqsNEJzv2sw/m7NoIhmeqCP1WDTMHmO8y92EtCEKpKwEarfXwCyQrIWQKBxebjJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798851330;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
-	 X-Originating-Client:X-Rspamd-Queue-Id;
-	bh=TzWQlHy7z5S6Nv/X95sk879EW4VrU4xbbbgbZ5GREBU=;
-	b=uzjTwPS9uI0EASE6sas8+tYfDprrWKn9cV9KjMh4JEsLDaeyuyMrqXgRo5wvPO858FTi
-	 doQBHoSxXIqPmGHY6TAA8Ri/GuGygyuD9sL3tXwpjSx+ROLtzDJ/RPYVH1yPmANPqMCUP
-	 vcnsFLgED3q5NoiCT3d98UVTgw0xjehAScESON79uhP9G7FK+GGTBN/AoMqy6ZT8S3eQm
-	 vZVpSb4DT7mBSTz1Df13ZyKlBZmp0tvjo8NqzM7OPjVcLcoIjLAi55sAiZYGwz4atjmFd
-	 3hcXQry1RkMOPHmifMyWwA23MYzcSkHiD+XC5mE9PKNeTYBSMmBZVh1TANSEBncAYgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798851436;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Date:Message-ID;
+	bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=;
+	b=J/DnWhx74Mt/s3C0PnfLkQ8fUgMQHFRFBIoM5vFhbU1YD26WkTP94k5crkRHds/XK7jv
+	 ZZ3qxmstwwvUDOI6Gpe1JGzWi0yAbJL5BVXOOGvCIxoNUZdatz50UDF12SrV0si3hz+QM
+	 xh8pzD5SbCjKRoN4cUYX8ty1p3Q7tAqvlbNuumg1MBo3abcTks8GvJkLbNJniqtxt7F/R
+	 24W0QC14UBMMN/u/ZGIGXu/BCYDiUqdkEBBCqI7x5KRwB+KstB+VrOH1O5ZQWZEV5Ps+j
+	 7RNvSrQolU1bFg96kQzQMAbbdxaYgHbrdOwxtDp6yOst4YbphUocM6TBtol2k0IFz2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hsal.es;
-	spf=pass smtp.mailfrom=hsal.es;
-	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=lpDB15mE;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qipyj7HH;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F529606A31F;
-	Sat,  2 Jan 2027 00:55:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F529606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64972606A684
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 00:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64972606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=lpDB15mE
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4k1Mfc2QbxzMmCC;
-	Sat, 02 Jan 2027 01:55:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
-	t=1798851320;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TzWQlHy7z5S6Nv/X95sk879EW4VrU4xbbbgbZ5GREBU=;
-	b=lpDB15mE//GcS04bni8UKesX6Ijw3AjaxuFUTBlyAuCdx8FQGa0lgtYhXV/mvF/68MYCYS
-	HmHNt5GtefRGwOfUUFXa02f+xkkdWBACXEglK+2ZiawqzVDDhQ+sbQ4/vV7gfa7oBa6MgK
-	7dbL+5W57O8/bUozjfsDVcQ7wRHGavU1C1tXiz8Q9IWLS8jc8DNJCfOP75yOUv06sQyt6y
-	KyELiZiPL8lM5rUhFznALbcDC67a/mxKEV95RmY9fk3im/PrtI7WjlsRgsyFZX/eKELfH4
-	QdASmjyVwuM6LPalzBQkSQJYG0aJc8wBudxSFHay0lBk0TQ+oBxxsI2XcsWjjw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=hugo@hsal.es
-Date: Sat, 2 Jan 2027 00:55:19 +0000 (WET)
-From: Hugo Sales <hugo@hsal.es>
-To: Lukas Wunner <lukas@wunner.de>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Mika Westerberg <westeri@kernel.org>,
-	Mario Limonciello <superm1@kernel.org>,
-	Marco Sousa <marcomsousa@gmail.com>, linux-pci@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-ID: <656014100.226998.1798851319580@app.mailbox.org>
-In-Reply-To: <azfaOuiCn2VdvDaE@wunner.de>
-References: <20261231-pciehp-no-hotadd-in-suspend-v1-1-f177211a5855@hsal.es>
- <azfaOuiCn2VdvDaE@wunner.de>
-Subject: Re: [PATCH] PCI: pciehp: Don't add devices while the port is being
- suspended
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qipyj7HH
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso6660640f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 16:57:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798851435; x=1799456235; darn=vger.kernel.org;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=;
+        b=Qipyj7HHBUBOzhuKzpxptpGRl3SGiRRgM9pRA3tbGhEcXP5mY9ruMns/qyAS0efUqB
+         gT85VmbxiU7dr4FGGLv97Y80zYONgQirAS4ypXIKNvBPjZbisHC/gHDi1ZPb9mnd5/8K
+         NUVSPuVieZwHNLJVnFZhYhpA7yaQrT7vdZ1No6Cp4eOv/sEALhZ6BgKdX9I/pztOYhWT
+         hBnvKenhzGVijTvf6JXMG3zz3kVKAIYYHSNAEZHfuIEtJO05IIctGpTGdsgC3W1lE7yl
+         iUEjJJi2nSvKb/K7AwyRkDvDOL6OuwxRbysmmWgP8rduixqjF1444eBwNc/g/paAInuY
+         ykOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798851435; x=1799456235;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=;
+        b=X61l8xTvKZMzF/StC4t07ChtAUtfQ3OAgS7gKJf374HL2/ezl6FN0ZMonww2D5Nhx7
+         XIcrOk2PTZP370qo1CMT3vlJ/4NWkS8yVkycefTTg1EzLVRz3FVTkKALivrEgpQ4WBms
+         KpMELcx+E/T2LljfgN4TCqwRSzF+f/pIpt00tssKVdf9x6+d9GcsA4HPr6ROJNNtOHmB
+         92gHTNlaqvZpTfo7MOIR2B2b8Eiu+xjLfSWjzdXDKsKl2T1CejDcr/cCnCUyPigciz24
+         4jJ2XFlR5E33y6PXKZ/Y+hwzG0ct7GSfuT8Uvwqb34pFeB1rc9aykAmtGoVmUbFoxodt
+         dTkQ==
+X-Forwarded-Encrypted: i=1; AL+hErF53S4tlAaQyy4rQdXAPucxbdQxzNmLBSw86vutqhwsMnKfL3l0pV6Ugx8pc1to61+aQPmHypsiu6wlBDQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+fTLf3+4pO7vws6Tv8tDmJQ9Q7lO2KCGtDXTtMFbeQEMMiy0W
+	hWd00PFWwaJos5+Ik15WpgUiMVZtI1Y+c8YT5YSpxbu7byyo5XaYTGff
+X-Gm-Gg: AZFdTZfCWVM+XelsG0/USGTu9hj/NJej9o5gGigPVLewazP2IiDwf25+gYcTLUcf4fo
+	l3WfeAihW1x5pwk/+rjlbnJkyKCGiTcliSK5HOxDOmFnRgUHPS2OyYbUUcct1yW1DVr9QCYL0lR
+	zBmhb3zBdWshG7+c1q6/1qpgzsuqXz0kjAoT4szxZJPsOvyb1pk+IXwOcUcEbOqmivNVLbW4kb+
+	cdNWQUTgLXvNXOFooLozsfO9a4TeInqKnQVioA4NfJpzDJVdaIKLPIp7Mwm00tToD7axRdbHQgn
+	Y+Jr8NbkdQNlviwyPYL/E/+pQIeyLoK0QkTdoJWxzZ6vYLBazwBzEmg3KRn8h7NPJiRLUL++24m
+	MKqdSeAxhY0UqKNGPX0QmYkvEBgEwq2fwXm3mL9XJVjbFAj5xqRMCGTW1MK7+jsAI9WyJ90RqMB
+	vK3aoaYS5aoRUeySO8sSzFpSHLeggfNKTEfa6vqmdOotUjGxkB1N9t0eLCj+Gxpm334AfhH4BfJ
+	Au7T0EWju4Nj4VJKUn34pFQNdSy2kQnRqJLcwDOiRrJ7ipfn61cMrGvqGkyhC6n6doDECvebsvi
+	9dbj1XrETC/qO6MXJTirOrvaZwkXbVi/72foB9PdNZDlterN7tpLmKode7gr06j3qac+qfaGEDG
+	RHYq6jcEdRCcklXO5vQe6zI3NAaOdGWe5VBKh7wyEv3PG8rfMleP2St8QRazo6bYaBxaZ6nIWpE
+	zRNBo9iUF4M9URuducdcMbTEgI+lFZhnWt7CkgnOh7rA/AIE8gnyZRYmzVKD7af0G1XCXaaJvbr
+	bY7WeuhyhQ=
+X-Received: by 2002:a05:6000:4402:b0:493:d5f0:4e68 with SMTP id ffacd0b85a97d-4f00deef6b2mr41771671f8f.36.1798851434617;
+        Fri, 01 Jan 2027 16:57:14 -0800 (PST)
+Received: from localhost (static.85-10-207-145.clients.your-server.de. [85.10.207.145])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm85226326f8f.19.2027.01.01.16.57.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 16:57:13 -0800 (PST)
+From: Gleb Pesin <dormancygrace@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ netfilter-devel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net 0/3] net: ethernet: mtk_eth_soc: fix stale and unbound offloaded flows
+In-Reply-To: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
+References: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,92 +105,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
-X-Mailer: Open-Xchange Mailer v8.54.538
-X-Originating-Client: open-xchange-appsuite
-X-Rspamd-Queue-Id: 4k1Mfc2QbxzMmCC
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Date: Sat, 02 Jan 2027 00:57:11 -0000
+Message-ID: <179885143186.1368188.13283738655713485273@gmail.com>
 
-On Fri, Jan 01, 2027 at 05:54:18PM +0100, Lukas Wunner wrote:
-> Does pme_is_native() return false on your system?  Why?
+Please do not apply this version. Patch 1 removes the flows too early
+for blocks bound by tc: destroying the filters then fails and their
+offload counters stay raised. I will send a v2 after testing it.
 
-It returns true, since _OSC grants PME and hotplug. pciehp adds the card
-before pciehp_suspend() disables the interrupt
-
-> pciehp_suspend() does not wait for a concurrently running pciehp_isr()
-> and pciehp_ist() to finish, so I guess that could cause de-enumeration
-> and re-enumeration.  If that is happening on your system, a call to
-> synchronize_irq() after disabling interrupt generation should resolve
-> the issue.
-
-I think that's too late. The PM core only suspends devices registered
-before dpm_prepare() finished. In the two kinds of logs of the failure 
-I have, pciehp had added the GPU before pci_pm_suspend() returned 
-for the port
-
-In the first one, the port was runtime suspended with an empty slot.
-pci_pm_suspend() resumed it, and the presence check in
-pciehp_runtime_resume() found the GPU:
-
-  240.882549 pcieport 0000:00:01.1: PM: calling pci_pm_suspend
-  240.883899 pcieport 0000:00:01.1: pciehp: Slot(0): Card present
-  241.013394 pci 0000:01:00.0: PM: parent 0000:00:01.1 should not be sleeping
-  241.014185 pcieport 0000:00:01.1: PM: pci_pm_suspend returned 0 after 131610 usecs
-
-In the second one, pciehp started adding the GPU while user space was
-being frozen, and registered it after the port was prepared:
-
-  1096.991849 pcieport 0000:00:01.1: pciehp: Slot(0): Card present
-  1096.996585 Freezing user space processes completed
-  1097.227826 pci 0000:01:00.0: PM: parent 0000:00:01.1 should not be sleeping
-  1097.789644 pcieport 0000:00:01.1: PM: calling pci_pm_suspend
-
-In both cases the GPU got no suspend callbacks, so nothing saved its
-config space
-
-You mentioned an AMD erratum to Marco. My laptop is also AMD, but the
-port isn't Thunderbolt, it's a PCIe slot shared by the internal NVIDIA
-GPU and an external one (ASUS XG Mobile). I get the same race in QEMU
-with an emulated root port and e1000e, so I don't think it's specific 
-to AMD. To hit it reliably in the VM, I added a test module that wakes
-the port and then delays suspend by 600 ms
-
-You also mentioned using direct complete, but portdrv sets
-DPM_FLAG_NO_DIRECT_COMPLETE, so that it can restore the port's 
-hotplug settings on resume
-
-> The approach in your patch with multiple flags looks too complicated
-> to me.  If you have the need to change behavior based on whether the
-> system is suspending, the global pm_suspend_target_state variable
-> already tells you that.  No need for a new flag.
-
-Agreed, it could be simpler. pm_suspend_target_state has the problem
-Marco described on resume, and it isn't set for hibernation. I'm still
-finishing a v2 I'll send tomorrow, which is simpler
-
-I think the late reset is intentional. bd8c9ba3b1e2 ("PM / suspend:
-Export pm_suspend_target_state") exports it for drivers that need a
-different suspend/resume path depending on the state, and the regulator
-core reads it on resume
-
-I tried both suggestions in QEMU. With synchronize_irq() the card was
-still added during suspend, and with the pm_suspend_target_state check it
-was missing after resume
-
-is_prepared would fix the first log but not the second, where pciehp
-checks it before the port is prepared. That needs ->prepare() to wait for
-the card. The PM core only sets is_prepared after ->prepare() returns, so
-a card could still get in between the two
-
-For v2 I'm keeping a single flag. ->prepare() sets it and waits for 
-a card that is already being added, and ->complete() clears it and
-calls pciehp_check_presence(). That removes missed_hotadd,
-prepare_tries and the changes to the resume path. Drivers don't probe
-before dpm_complete() anyway, so adding the card in ->complete()
-shouldn't delay much. Does that sound OK to you?
-
-Marco, thanks for testing!
-
-Hugo
+pw-bot: changes-requested
