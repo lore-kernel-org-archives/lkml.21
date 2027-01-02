@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798852617;
-	b=jFl15pPlAi5F1zPryGsHY0ngLe3xn3sRmc3sKwiLned5AxBudfuX9Kx7yBOUiejsSm97
-	 705zXTMPYT97Y0UdgOO3gnRjamvK/alEbf5M49w+ul8Ytjtp/jnhdHuhYcgS6v/v++Hr0
-	 d8P++zaNFUgUroMtH8rrbYZp6dJlu0HMiuCuZTf5lrb1AgGLRxwPN0CRevvdrNnGl4rV2
-	 BFtoN6dNnjQX1Td+UWmO0AEtCOZ2A7y+kyczMuJ1EFyNUXnAzhmprgiYJRmZrbBKEAjU5
-	 pinHptd3MPoEyQGhGCPI8THISwk/qnl47GlUEt57Pl6SgvCEiREGMQyJj3XouPK9B3Q==
+	t=1798852706;
+	b=fpnt76bFJ9GOCiSfRFExeM2VGwPg4nfSQwbYHVJovxxrfKy81sV6Qc7LN2Zc3a8OC7KD
+	 iooDdMjTYV6eQYwBBipCVaXNlE/YO1ikLXGR5KF2x1QolmED7zCO0iu+19Sc1Odt5Q50M
+	 fxUqWAlTLuWR5ox3FEemKWHO0bNbpbHGwYNsusCgBqDfT1qNXxyRpNJk5BdcBz4aCQxdf
+	 po75aeREfiPYYefQveZik3mhfqdQalBgqcZlRuB/sa1o/R6Yz4KX2bfwRbWdCXzyowMOl
+	 kGZQIRwgFmVPABkhV5+yQD4Z6Q0aB4OZyBGHEbtRxBTALBgj5Bw5jOWickBQ6jXkF1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798852617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798852706;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=jnnrZnGYmPatGVWGDA8y74k+tGxKkUrLmzOCDO3gtX0=;
-	b=2xsL4Y6GsJVgQWTVOZEhmucIQ/BKvlL2u98EqpaNaXuWyru8JBNUAWPTNRfaH3KLnON2
-	 fR6NIHDdLZ+nXcXn2B2CKWOQ++/2Sd26ufgu5XyBp+MO/cEtAYkEXqqf+XDnQnvp73E2R
-	 +e4682yVAvWXGdUbubIN5rY/lTlWz72+uK9GYL7ssl8q+pUVGCSL+bLPtENqkFlqPUQDG
-	 YDo3NfRYZZWW6qAK2Yg+DwKzot8XuQE1URfyXEQmEZ2QaEauPkOYQinuc+mCzsHodSast
-	 rWpE4qauPSAwXoB7uzR241T6uyG8WNd8JYh7N34ohFE7E/9Oa+8npkWmXWmzWO4Xy7Q==
+	bh=kDoAiarOhSYOfMVTvJhg1ztSDvKmrIS1GjKVINf+gWI=;
+	b=wZqMd0P/LwJSntCcLOJQittuRo8ZmFp5wpNO1aZIF2S+QMZbODvKnc8nMCrmXplBt9mJ
+	 3BrZymXwZQmGSswhsE/Ldl0BFGQzwT44kC5JZ44R4PrDqkGHngYK5rpK/98E/Eon+d5Ct
+	 UmVRLoBOwgRXr8iWCNn/gCG5nHxJIjG69WKBLBSCihFaPG8AySx2/E7aXeq0BnB7e8IL6
+	 HclpQyS86kVbtrPZDYthVEwTtv7N5D2VL/0jjibC7XH/7ddXpA/vAquvSqwS4ClZj7AmJ
+	 VNYeRnc3SJ8Oxp2/vKsmYvdz6iaOwgYaIgtoAwy9J3y1qU0j6pNiknVZjvrRa/j8GKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Og+dkHan;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=RxnlZeuQ;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76C6606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 01:16:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C76C6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4D7606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 01:18:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F4D7606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Og+dkHan
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f154008758so4948487f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 17:16:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=RxnlZeuQ
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f1579078b9so5520645f8f.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 17:18:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798852615; x=1799457415; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1798852704; x=1799457504; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jnnrZnGYmPatGVWGDA8y74k+tGxKkUrLmzOCDO3gtX0=;
-        b=Og+dkHanYJvfzAbGx2T9GoTWTQonagI2XdkxrsUnRjNOGp3I3GFDqHKdBJHb5zDqId
-         GUgeOPJ0TMCSnbrELkcC+3m8Aqc+hjDvJ2JugR/MoG7E2olR2EnHNbtPADFGmboPJsco
-         j+nHd5CIlsrbt9UaoyDZmx3V72a1xieSJB/tsE1u3hBOT/R3GbMZRg6lxC1SGL04A9X7
-         fCdoIk+gV9TnUduCULOXGfgdtQzMZbqbz9fyOphGPdU1Z0tIYWwymTy3FUbzFfulECtH
-         +w5uU042BElUoMRlnyb6L8HruFUqlt8Z5m9Ps/NCoXMFvGFHF4rVZPp30iYk/FW4gOlo
-         fXig==
+        bh=kDoAiarOhSYOfMVTvJhg1ztSDvKmrIS1GjKVINf+gWI=;
+        b=RxnlZeuQV+a/Rf/fYr3oS2XaiCA9vlG4AtsQKG1HyLW/w0w9YazEe+s8oY+dNKh0Fc
+         52XC5cxYV0SEbNAikQ12uP9L68sDUqdF9lrsNixYLUj6Yow7sUQamE7GxAoQSVTYs/4H
+         XcsNqSBQtBfffSWy0dYe7u7N0rgiwYM6SabtTrByQzAYtbezJfyIxrZ4K1sWJRz62o6a
+         36Z4ShR9bQYvst7LI4l8g/VvME++nV5qxm2CcFy7fWB+Ya8CbWW+IEvUCEbwIvMEB296
+         lsOngKS/UDXkNSZdnCeLzcIHyXhdH4rQuYiSTG9fpZuph1w38bh7w1xpfLk1zZKB79m4
+         McJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798852615; x=1799457415;
+        d=1e100.net; s=20260707; t=1798852704; x=1799457504;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jnnrZnGYmPatGVWGDA8y74k+tGxKkUrLmzOCDO3gtX0=;
-        b=LjAwPT0Lus2oq6Dxe+esgqL3hdk9/+sY4Fa/s4tXuFbBX9mp3GiuCzFzQUEg2xL0lW
-         DG/vanZWKOZ9rKsnnzG47nijWYRElHxT/7LlVbNJgV0h+wuDg++MMpH2BL5T/fl3nrqn
-         Wjok1ihW8XuauHObFHLWfhmax2Po8AbGJNNIWcR1Nj+oo+1nBj3Lcgjbp4q0WwPNsCLw
-         2lgUJCbVOZvjxr1stIt+bc6q2OcF4/fXsELCZvz1ifH8S5p/n5gwg44MKrlyaRLB2M1G
-         CUXLyn3TPzdWL3S7G3u3NqNFG9ED2UNBvwyeMAplmoRLaaYReFAAsgV/tGWS/Jx7qJRr
-         Tq2Q==
-X-Forwarded-Encrypted: i=1; AL+hErEUPWgSs/OdZY+sxmcTY43/jW6FvuYt8ejA+K/YzG6ChgtcCnwCwPz8Wc5r4iz0mDyO81zSkDBmb6WzhjU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyuIzlpye2M9g3o2ZBm+bor1YPAQK3bZiFMweFv7Qa7Kx66MME
-	RlRaoxVzdu/aRQbzDMQazvF0ZaEywSYdiQ2Hr0+Y2siIsVDiZDiM6EzDP6yz5RShsQ8=
-X-Gm-Gg: AZFdTZeW3kIvL9JD3ep7GKSwGP9WEei/5/wrQwPaOowhhinjwou5PdpWWgTXbEn32z0
-	9v40V4U57fiqVeTo8Q2SBY9Y/uez6h8hRbRSRETUEnzXGTPisq1wRCoLvGcKS7PMtG8j8RwC/tT
-	F+ElV19LY02HNL1WGVfo9JzrHseYL9rdcxWd/Mz8TGRqy1Z5uJZNclPXvU6nvEIZEplIbThbDYz
-	cAhx4ys80wOhsXQ4H2hOSl/AGWnED2FdN5jcdkrpsILTctlqCJ2iGtRu+q1nvdQuP4Xamg/m4rE
-	MWyP7gh0bI8+yYOiIoNuOEz6sf0D+HsR/JUb+B5YUHFocXbla9kGAJTtqgLkC+YR5g/G4idHl9z
-	Ylnux0kX7Qq/ynmknjhaDpdljR9DczBFOOew5RlZuwffVOWhAHocvH/n591xku007jy3Al2XGtI
-	Q6KPOZXO/eMru4YlZsua65mNbFr5aGFV6Ib2katHFep9p4iyqeb4MYshh+cacS/t2IVCziNfNOv
-	LbCyo71jL0w5o32X1wvmQQAuOsdWleDYKA1c/iUUamex9Ml/h5lTxpjAH/RchehIHWw9n3o8NQ3
-	XW99ggViqXIOgNpjhtrx70NnkMbR2sL03DCRmGIl484pFUVT8v9QiXAdfSb5K+yRly+CCfLW9kK
-	sRnteMFhygxP66NqrhLwrHiVTAA==
-X-Received: by 2002:a05:600c:4151:b0:4bd:cd1e:1ab0 with SMTP id 5b1f17b1804b1-4bdcf89aebfmr379965805e9.14.1798852614942;
-        Fri, 01 Jan 2027 17:16:54 -0800 (PST)
+        bh=kDoAiarOhSYOfMVTvJhg1ztSDvKmrIS1GjKVINf+gWI=;
+        b=oWbUWcWgFwrDKSEaEIgRRREvw2Osv/sLv6SOuObALNL1o8BBM/IqmQDraa1lHtXjzT
+         UOZZXBWnnx0RIKjLKwc1XpxPKjxFHM+B9Q3335ImF1foWAGqBnnFgc+tbn4YV+zudpOt
+         4RDH9TcRdCmrOmBDtr+aeqCBZaWWGHrSbqFD9tC5FwviPxtYTlktiN7guNImAf6m+Q0H
+         DOto2k23adEpq5t+MiglU20jSdblwa6UG6h+2+FAkuoq82vS2e6JgoZkrlS+qJkjdK0V
+         Ea+lkGO0IS5sjcg4owLuoV57WMqpkLQob+0LYOnULaAO7klbcCzCK+tSjyZhvCEWtOjc
+         iypQ==
+X-Forwarded-Encrypted: i=1; AL+hErGzPsR9u9RnWkWJGZw60KzSJs2k+NF/1vzpopdIoE00bzicB9Vd78S1yb7VxLpIM+Q3uLJcJvnbYQnw4tg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpK8zr+rbhKy5YlHH6+ou2WkYoHU+NF2z+W1uKSFG5gxiKILSv
+	ujfsmNte4CaBXQ87NSL2zLWyBOHjEPV0gtUmqMMVNXPBBxXf95rTKfmdoK/Rcg87xxE=
+X-Gm-Gg: AZFdTZcKZ/l9wSJ8kYWepFXzvfFFDtw5Z9ogmcj+Niczzj0agCI33Gy+6k8aIB8N37D
+	g4K94hnR+O1xT04nz2g+Hjcmc5n/uIejTlOwfyduDAlttiNbkLrUTULoTNBKG4GfIlTF219Aj7R
+	8ZxYEvdHycb8vYSa3uIviEZryZW8bagNIWOg3/ZjffxubGM+wfXauAOblmyQEptzZ5JzC5Yn2xb
+	K6Ff/PMZhG3LGi0Hp/wmSd0j4GPAcXfci63JYJxAOwWPyc/NqIXyoBYv0acsI2ipTe6YbPKXs6A
+	nOAE6+JFtkvndt7/GkHoLZb1UDVeyI9rK4IUBzQQoDErnP3y/9VoRDIvzASb3pD5PZkPuGuNsmI
+	F7vp+rpm8I7KFme3a8ZF4vkVT57agXYDR1Ego+T+LJEO0qxZAlprD/fOrPJl7E6RK32tZgqSEin
+	u5PIBU5OiBYlEmXtLAq9B6VjnPulGq0m9KAWO29jjtTcmE8TTT5HftdGd1YPe/qWXxpxbr+9I2I
+	WC9LzO1nO43QtDtPOBrMU1UgYyt7mF5Qnj03uTbC9LYBmTr/QSOl4XIRzfQlYqshWxnKSw9w7Xm
+	XR+0/32R23NdoQUttgnaT68IdUG9aCW+FI8MAk3amiDLJD/zezoFjq0jQhjyiPi5oFltYm92WSV
+	ra6xs
+X-Received: by 2002:a05:6000:3111:b0:4f1:515c:6e98 with SMTP id ffacd0b85a97d-4f1515c7422mr42320602f8f.19.1798852704027;
+        Fri, 01 Jan 2027 17:18:24 -0800 (PST)
 Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm900009975e9.12.2027.01.01.17.16.51
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef8425c812sm77106615f8f.24.2027.01.01.17.18.20
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 01 Jan 2027 17:16:54 -0800 (PST)
-Message-ID: <737fdb05-96bb-42c8-a05e-f41c2b03db82@clyso.com>
-Date: Sat, 2 Jan 2027 02:16:48 +0100
+        Fri, 01 Jan 2027 17:18:23 -0800 (PST)
+Message-ID: <1f8cf520-1169-4005-a8c6-37d6600dccd8@clyso.com>
+Date: Sat, 2 Jan 2027 02:18:17 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,42 +94,39 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/6] libceph: support CRUSH MSR rules
+Subject: Re: [PATCH 5/6] libceph: advertise SERVER_SQUID and CRUSH_MSR
 To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
  Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: Alejandro Pacheco <ale@alepacheco.dev>, ceph-devel@vger.kernel.org,
  linux-kernel@vger.kernel.org
 References: <20270101-libceph-crush-msr-v1-0-6ac953081b7b@uk.ibm.com>
- <20270101-libceph-crush-msr-v1-3-6ac953081b7b@uk.ibm.com>
+ <20270101-libceph-crush-msr-v1-5-6ac953081b7b@uk.ibm.com>
 Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20270101-libceph-crush-msr-v1-3-6ac953081b7b@uk.ibm.com>
+In-Reply-To: <20270101-libceph-crush-msr-v1-5-6ac953081b7b@uk.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi Alex,
+Alex,
 
-On Fri, Jan 01, 2027 at 11:40:27 PM +0000, Alex Ainscow wrote:
- > +		num_steps = emit_stepno - start_stepno;
- > +		if (!num_steps || num_steps > CRUSH_MSR_MAX_CHOOSE_STEPS) {
- > +			dprintk("bad number of choose steps %d\n", num_steps);
- > +			return 0;
- > +		}
+On Fri, Jan 01, 2027 at 11:40:29 PM +0000, Alex Ainscow wrote:
+ > +	 CEPH_FEATURE_CRUSH_MSR |		\
 
-The limit is fine, but dprintk() is compiled out, so nothing tells the
-user about it.  With a 17-step rule the cluster maps the pool and librados
-can write to it, while "rbd map" of an image in it just hangs: the request
-is homeless (osd-1) in osdc and the kernel log has nothing after "session
-established".
+With this patch but without 6/6, MSR pools can be mapped wrongly against
+Tentacle, even by a client that is connected when the tunables change.
+SERVER_TENTACLE is one of Tentacle's OSDMap::SIGNIFICANT_FEATURES, so the
+monitor re-encodes the incremental for a client without it, and the
+re-encoded CRUSH map has no MSR tunables (tracker 84096 again).
 
-Could you log it for the too-many-steps case?  I tried
+Same test as in my reply to the cover letter, 20.2.5, 256 objects written
+by a client that was connected before msr_descents was set to 1:
 
-	pr_err_ratelimited("libceph: crush: unsupported number of choose_msr steps %u\n",
-			   num_steps);
+                 decoded     failed writes
+   up to 5/6   100 / 100         10
+   up to 6/6     1 / 100          0
 
-in place of the dprintk(), and the same "rbd map" then logs
-
-   libceph: crush: unsupported number of choose_msr steps 17
+Could you fold 6/6 into this patch, so that a bisect or a partial backport
+doesn't end up here?
 
 Thanks,
 Xiubo
