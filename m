@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798874567;
-	b=Dli4MJu8q2dlzEbinEkqfbQSqfyOQueAl5olm0uVdD96AnotiNpuQSGYv4VA/KF6x3q7
-	 SBJVZ3aTn/JdKcz0pvRWulgwnQ7lwVyQcnrZFdx7weBLu93PMlkGEF+h2Y2U238rrfSIf
-	 +N/1D8yTw8TQM0t3h8D4yC5GRsoAyYn0An9Tl/0Qrh/q76S5WLJ0zvGMBsfnJFsOFeQzX
-	 WNNiGmGeqFJoyNbGw/suMeih64GMfdEaNp6pbYrEyz19RpTXEg9iaF1FENwdDffdzx7SG
-	 Fe3/yBnogKJBZBtDJOrfIPFz27WwhtThKRJOxBMSlkbrSoGPoIktQcTPeKmDrIQV4Tw==
+	t=1798874630;
+	b=PN79WaAhdggBdy6W51ZDREZClqwu0am++y5ZmSKUAsrOVmpaj6Zz1mMEaJcRQFCx3r7z
+	 JEmMhiqozOrVbQ8VNTZ9WDQs1Ih0TLa+SPphgg3WANp5etE0RNAsYE7lfgXXShRSgiYlo
+	 yL2n/T1OA11YhvfTeH8nVfYP/UYrNnVS+Go7JGJhAm33SBPIBgIkIZ4KxMxdSc07z/42H
+	 LlND4LD2sbkafcpBzzhq4fb2RM5cwV6JtVrlODQG16p6ZtfdJsOjRFp0HykhIdfkmdblr
+	 s7DVmPBJ5jGD0mZ6TKYoexQ4IJDKiqy9Le0U1wvHwq1w/+gMWu/TkX8cuCTDRxzVnJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798874567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798874630;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sOVp3J10EFqSMcs9wrErnesbRJoO1faq6a9ZABvwcKE=;
-	b=lefzToeCFGfbjrfMrItDrnqybdExJfQS8RswnpCzzrstmlPmoO+hnmf8o2Gx3IIAWY+l
-	 5mRXTtjjlbCHsIsiUAfXjUuYj/KrQ+ZIQ0tN2hky1PRbXZvoWlHEzlHRAw3wM1xJWqwlD
-	 yLF3UrJPrwLz2vMVdr7r7pF5rZHWi5ysRs7F4yNjdy9Au1WsKNjAiUlzPwNwfimCoyX+F
-	 Jw25s3oSR8xm2Kw0PGSA0LG3acGrECOfrLMWe7o202k2Dezj37rumI0P9a2IzgJMHY1Cm
-	 B8DmH5H0033w9OAwM2O6Hr1XkONfMMusGB7nftcJiZa2H+/FcmqMp6g5H1v8nTFyRMA==
+	bh=bU0SxAJ0KHisWwjMGSH7gfx12WJJniDLixgk8PsMu78=;
+	b=bRoJnKwURX1QqpzZm+Os7+djN+OYn3/+2AafRTW2RILiSy/ZCcvJ5VMCCta0LastQNb6
+	 cfMo7++of4+u72wff5kRonMtX+WeusNrn4u0kvRu9Y7MJ47tm2sk+qoMKFoBmCxnpS7v7
+	 Q6DnsDuIi2a/6kc20KJ+j+b1fHjjRRMndYwI6yjdEXAEwnOJttUlUtLXbhjxgOLnEYb6O
+	 FzdbRBLGbjmratqSFAJkYPV/tfOv3OZUPTLuR1y3Nj0fPmWqWqUYj6bHymeItGbAtOW3R
+	 LV/EXdtOHNU6XS/jkZBBwjC6wo5GDYxExGSjvQtnnwweat1PoQWsY8aZpVNDPrHR2Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnwvgzV6;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GqdLMWbc;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0937606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 07:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0937606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 630C0606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 07:23:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 630C0606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnwvgzV6
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8f2e8c8eadaso2390669b3a.1
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 23:22:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GqdLMWbc
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8f156ce1844so5127932b3a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 23:23:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798874566; x=1799479366; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798874630; x=1799479430; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sOVp3J10EFqSMcs9wrErnesbRJoO1faq6a9ZABvwcKE=;
-        b=qnwvgzV6OjfctRD15uIBcm637CjT1GwM+wd1u0wx3y8nTm+Z6QInTPbgg00sWTBbBZ
-         n63D75T3zvVhlIRuWrb7r7iey8Od/rXwmj9KgP5yJdM+XVr8CPOnPwP53iSdnOoS4mXq
-         rP02rO1tRxXmxm/1jIj8RCipsJWZWW91ofY5VZAWziTOU7p1ZwYVYRw8bFiaWiSA38VT
-         bNOk4TAOQE+qr9IAwzVkXIbnEQY5fYg0oqmSQphukzX3eLDAxM36Cle1d1PmDETactxu
-         ieWNgx1itM3KmLS6z+YljdqdGFfR1Nb2agbk/hgoZNSMmdxfeebVNZoj7qn8cVdyGJGr
-         ZTGQ==
+        bh=bU0SxAJ0KHisWwjMGSH7gfx12WJJniDLixgk8PsMu78=;
+        b=GqdLMWbcwVzFikWPDxE+5BKNNvKcg4uCvzVdIEmWUjQ2n2HAXPJOLiZPxuVkUbbpXr
+         Ndla7xWCgtvkPxifndfps61LlMJu1LBVKnx6LFrmzzzqtXHD3MWKUJO9yNGhoBOL3r9E
+         ALiiHksRecOtvpY1mm5ix7xYBprDg+2FIo43tlRICUaKPcZy86qGf3L1ZQxGNkryi/7F
+         HsRxqqGtNdkl2R/mNuWYdbVnze6G6sBBKfZo2Aedq5XuKJ9V1C4IAo77DpWPFrrT9qCx
+         Wy7fO38/RVhfBbH10eVkKSOyJRrct0FHzJsPvhYLkieRq9mgxljQVUhoDXZhKYGrIjZg
+         We/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798874566; x=1799479366;
+        d=1e100.net; s=20260707; t=1798874630; x=1799479430;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sOVp3J10EFqSMcs9wrErnesbRJoO1faq6a9ZABvwcKE=;
-        b=Ucn63fji6AcLVzlhJ+D0YBp/RxJSe7QmpLH673hHJgz3YwjkSuetZ7AB0iOz+HwkGT
-         QWQxTQv5rh0PrFf/AhI4yaBKSPaeCUZWS08wEoAkNX7DNqBHd+E6+0YFUITr5h1/sT+J
-         4B4mMZwcY8Z3Gn2GAbC8flPXvMq4k5lmySdSw2fiZky9ASBnetL0ok8YxMw9VcoMGHHm
-         OXZV1KKVQq2eFEJEcsvgnma8UxM/IBL4rZRbSWF0BABPzAKM+DKqRSsYJbnIzuCdwUvh
-         Ph4z9KK4WrZrNcFcls5SQn1akkXVBNrneF2VuuQIRiLONn1HTr1tIqdXF1Qfrtt/sOzh
-         IuLA==
-X-Forwarded-Encrypted: i=1; AL+hErH1GRXEZbUjgH1mKHEEildUH62tt0tH/H6uVWlJM2lx86aoF2lAM8cNSWiFwBz5ZqyxBvmPJedvDANLGbg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLa+qO5RpvGta9SxVRFF4ilDRTYIkaQzWnwB5tHeGTMnrSEG/7
-	4fuvcYbgpCuCrSshYPkdugXUdqN7DGs1jKseuKmzDIpVEEzRTS0/fh1e
-X-Gm-Gg: AZFdTZdyH4ZyOpugIsjKeqA8MFRlxv8F0VceBb1d7zRGKn/7deak50h4I9cfjG2DUee
-	LdEpOyNMMKwPQ1OMww8u+Q1chp05CUZwYDR1nr10cPpHryHlzdLyDcESqp4h6a0erQ8xlYtYDxh
-	uqfGJ1UIPVQZ+VytJKddaY3rgVmBmZ4Zhkfd87PJAwwowPVj8q167/w701l1h+IrKnNWRsoq10d
-	0NwhnoK+6+hSXxryXeTk34D469RbWf8w7O/JD+6/IhOxbgP02+z0ssjvPPrhprpxPVreAxdy0B2
-	p6Mvr+egbKFDJEy28RgS7m7wvxnV1hF40pX6ksty2fXY/9iziyBo5pLmsA9rX2wAcLoXqcdOM/N
-	VQv2FT741RLCxSmoHBmLrfOBY1Evcu5GwTvSBtbnp7Yop8Besv1S3jjgwhOs6Ji947elZNWugKy
-	hkABpp5gxoe5+8UZ/qmYTt7/cI4I/DRibOgpryq+hWOT8JfheRqHDZP/uxPPL2BbFXeCEH7roPH
-	5l0he98IUwg1Y09CxWzospurJfGwXMbxD9/4+7p7tUQXvtWq7D8Sag0AiOW+Vwjph8bRwYNafy6
-	XV1ki5zy6Fnf7RLgsnKDB5hX4ThcsXh839JtgHWrTLDzyEZdZ1dR89EAyWvGVcVL62tyl+7V5qu
-	/+GqoblKkGMIMbVCJN67AdqxQJuGE992/Z/FmSeLGfw==
-X-Received: by 2002:a05:6a00:408e:b0:8f2:3ad8:43d8 with SMTP id d2e1a72fcca58-8f274e269f4mr25987020b3a.41.1798874566009;
-        Fri, 01 Jan 2027 23:22:46 -0800 (PST)
+        bh=bU0SxAJ0KHisWwjMGSH7gfx12WJJniDLixgk8PsMu78=;
+        b=1xS/2fSk6a7eSYWFn7bStBPwQON1a7tXL0zrk1NIXGq8HdfZKENRJ2E8a+/gUK70GU
+         UQONwKaILf8WRHymIPlIvvN1TyyqV+CM5sVNhYh+rYU/1H5ZX3tf1tdrekENiZgFJZ/b
+         MCJeouakHytaySZOPhglg/0UMa3XgjIbd1X9jvUd5NDPZ4B5G0rq+3YdHA0pB4frJVmu
+         b2qD2yLmlnFOY5okxn3H4Az7RW0pbF50q4uuXKR9RBfJHIf4xsKMl0J8QcDiAvrPX61/
+         9NWV9j3g/hgSIG1VSUX0Fv1uXXY8g305UhuHC78aqXpNahoBe88c/KaAnK99tXZyzp53
+         T8LQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+t1oEHEjCxm3pvhQ2Tx3UWfp/TXaNHaU1V27du93NRm4KeWuByJT9CFFsY0RZFSmizJdCmxAXzB/BZjc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHx6djN/jFjdGi2D1LcCb9Sm3m7GQx3vj+XJvEWoXd+tjuGRSfJ
+	+ZBtsaZRrPBx9ZJaTKKy5Ss38O1QKABvEYp8/+SyXCUEamaWKvS/S0X78jyiSkHQkW4=
+X-Gm-Gg: AZFdTZfIBwT3wL/oWcG9r2tF5e99HmTmA5D1WgPNjxHOiCcYl+ZIot7nrj+dvvkKIbn
+	dmQDHnPrdIwHDEZuB75zUm+EV4c6+SMPj93qr5fTgk9rG4wIB8FbJriLNfad+oUm3e0eM0VoaTj
+	41olMAIZPajAXUjD9QWgQ3CY5SlP8VNWNmN1vM1oKRBAlf+G1/qTWPi/ilUwoJhe5kxZt21VEMZ
+	+rDD18X6gWjUR9TmdaUYlkB8jtiaYorcQ1NWF//83LOAmB4LiB96ob5yLjn0ZvJFgF3XTYKIP4D
+	o/EHs/abv/S1zxwct7Zz1ZxwafzfcJVuvCPao7OP2kIQsBBfVFZ0rYYJVK9DWgq34JHNy7cMRWp
+	2JdqbdSK++cOSI0aHjr9AZioX1eCyh1XUvMQ+9sA347fDlAq4sg86MJaNZh8jnWnhJgEaqCLlJl
+	TYk41k3zwv2m2ZcmNBtyUL+YxOEJ985TfhR6voRI6V76/0IUMLHrWsqwMLqTgNifWmdZUme3fNO
+	3aIIGk/qJJoysOElOYp6mEGyuPflVoJds4F4nLJFdYqFZl44pNQjuHNACu0HvjvfTPA4l/1BRLI
+	61heWbEHg0LuQpbTPGn82iaVnWU7XGoWIfQalWLMdMqNKbX2gckbK0ApdD2mkn+YkskYmbkSHiL
+	26O5CR3ZfLmbh82baZEuL
+X-Received: by 2002:a17:90b:3c83:b0:3b9:730d:678c with SMTP id 98e67ed59e1d1-3bbbb42112dmr21871347a91.20.1798874629634;
+        Fri, 01 Jan 2027 23:23:49 -0800 (PST)
 Received: from localhost (60-248-16-127.hinet-ip.hinet.net. [60.248.16.127])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b0e0sm29451377b3a.17.2027.01.01.23.22.44
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm64509067a91.5.2027.01.01.23.23.48
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 23:22:45 -0800 (PST)
+        Fri, 01 Jan 2027 23:23:49 -0800 (PST)
 From: Chiachih Wu <wuchiachih@gmail.com>
-To: Jan Kara <jack@suse.cz>
-Cc: linux-fsdevel@vger.kernel.org,
+To: Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: linux-nilfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] udf: detect loops in the extent list of a file
-Date: Sat,  2 Jan 2027 15:22:42 +0800
-Message-Id: <20270102072242.28988-1-wuchiachih@gmail.com>
+Subject: [PATCH] nilfs2: fix endless readahead loop at mount
+Date: Sat,  2 Jan 2027 15:23:46 +0800
+Message-Id: <20270102072346.29074-1-wuchiachih@gmail.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -97,192 +98,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An extent list can continue in an allocation extent. udf_next_aext()
-follows at most UDF_MAX_INDIR_EXTS of them in a row, but this is counted
-for each call. If an allocation extent holds at least one extent and then
-leads back to itself or to an earlier one, each call succeeds, and callers
-which walk to the end of the list never finish. udf_discard_prealloc()
-and udf_insert_aext() do this when a file is extended or written to. The
-task can not be killed and keeps the inode locked.
+When nilfs_search_super_root() finds a log at the start of a segment, it
+reads ahead the next segment. The number of that segment comes from the
+disk and is not checked. If it is so large that the last block of the
+segment is the highest possible sector_t value, the condition of the loop
 
-Commit e614c3e35a66 ("udf: check the unallocated space table when it is
-loaded") detects such a loop in the unallocated space table. Do the same
-for all users of udf_next_aext(): remember an allocation extent in struct
-extent_position, at doubling intervals, and fail if the walk comes back to
-it. This does not limit the length of valid lists. The new fields have to
-be initialized, so clear the positions which were only partly set.
+	while (b <= end)
+		__breadahead(nilfs->ns_bdev, b++, nilfs->ns_blocksize);
+
+is always true. The mount never returns and can not be killed, and the CPU
+is stuck in the kernel.
+
+Skip the readahead if the segment does not exist. It is only an
+optimization, and volumes with such a pointer which can be mounted today
+can still be mounted.
 
 The bug was found by fuzzing with Papora. Claude Opus 5.6, an AI assistant,
 was used to analyze it and to write this fix and changelog.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 050b4142c9f3 ("nilfs2: apply readahead for recovery on mount")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chiachih Wu <wuchiachih@gmail.com>
 ---
-Reproduced, and the fix tested, on mainline at 4282ca8931bb (x86_64 in
-QEMU, 2 CPUs). Not tested on real hardware. A file with 2000 extents
-gives the same content in about the same time without and with the patch.
+Reproduced, and the fix tested, on nilfs2.git for-next at 124a4904ee3a with
+x86_64 in QEMU (2 CPUs). Not tested on real hardware.
 
-xfstests on the same kernel (also in QEMU, 3 GB devices, mkudffs
---media-type=hd), 632 generic tests: 148 pass, 475 do not apply to udf or
-this setup, 7 fail. generic/113 and generic/346 do not finish in this
-emulated setup, and 21 slow tests were left out.
-The results are the same without and with the patch. The volumes were not
-checked after the tests.
+xfstests on the same kernel (also in QEMU, 3 GB devices, default mkfs
+options), 632 generic tests: 174 pass, 422 do not apply to nilfs2 or this
+setup, 35 fail. generic/740 does not finish in this setup, and 21 slow
+tests were left out.
+The results are the same without and with the patch. As there is no fsck
+for nilfs2, the volumes were not checked after the tests.
 
-A reproducer is available on request.
+A reproducer is available for the maintainers on request.
 
- fs/udf/balloc.c |  6 +++---
- fs/udf/inode.c  | 31 +++++++++++++++++++++++++++----
- fs/udf/namei.c  |  2 +-
- fs/udf/super.c  |  2 +-
- fs/udf/udf_i.h  |  3 +++
- 5 files changed, 35 insertions(+), 9 deletions(-)
+ fs/nilfs2/recovery.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/udf/balloc.c b/fs/udf/balloc.c
-index 94baaa8fc7..65740e7386 100644
---- a/fs/udf/balloc.c
-+++ b/fs/udf/balloc.c
-@@ -376,7 +376,7 @@ static void udf_table_free_blocks(struct super_block *sb,
- 	uint32_t start, end;
- 	uint32_t elen;
- 	struct kernel_lb_addr eloc;
--	struct extent_position oepos, epos;
-+	struct extent_position oepos = {}, epos = {};
- 	int8_t etype;
- 	struct udf_inode_info *iinfo;
- 	int ret = 0;
-@@ -507,7 +507,7 @@ static int udf_table_prealloc_blocks(struct super_block *sb,
- 	int alloc_count = 0;
- 	uint32_t elen, adsize;
- 	struct kernel_lb_addr eloc;
--	struct extent_position epos;
-+	struct extent_position epos = {};
- 	int8_t etype = -1;
- 	struct udf_inode_info *iinfo;
- 	int ret = 0;
-@@ -572,7 +572,7 @@ static udf_pblk_t udf_table_new_block(struct super_block *sb,
- 	uint32_t adsize;
- 	uint32_t elen, goal_elen = 0;
- 	struct kernel_lb_addr eloc, goal_eloc;
--	struct extent_position epos, goal_epos;
-+	struct extent_position epos = {}, goal_epos = {};
- 	int8_t etype, goal_etype = 0;
- 	struct udf_inode_info *iinfo = UDF_I(table);
- 	int ret = 0;
-diff --git a/fs/udf/inode.c b/fs/udf/inode.c
-index e9de5560d3..494c5f6085 100644
---- a/fs/udf/inode.c
-+++ b/fs/udf/inode.c
-@@ -735,7 +735,7 @@ static int udf_extend_file(struct inode *inode, loff_t newsize)
- static int inode_getblk(struct inode *inode, struct udf_map_rq *map)
- {
- 	struct kernel_long_ad laarr[EXTENT_MERGE_SIZE];
--	struct extent_position prev_epos, cur_epos, next_epos;
-+	struct extent_position prev_epos = {}, cur_epos, next_epos;
- 	int count = 0, startnum = 0, endnum = 0;
- 	uint32_t elen = 0, tmpelen;
- 	struct kernel_lb_addr eloc, tmpeloc;
-@@ -2050,7 +2050,7 @@ int udf_setup_indirect_aext(struct inode *inode, udf_pblk_t block,
- 	struct super_block *sb = inode->i_sb;
- 	struct buffer_head *bh;
- 	struct allocExtDesc *aed;
--	struct extent_position nepos;
-+	struct extent_position nepos = {};
- 	struct kernel_lb_addr neloc;
- 	int ver, adsize;
- 	int err = 0;
-@@ -2266,6 +2266,24 @@ void udf_write_aext(struct inode *inode, struct extent_position *epos,
-  */
- #define UDF_MAX_INDIR_EXTS 16
- 
-+/*
-+ * An allocation extent of a corrupted file can lead back to an earlier one.
-+ * Compare each one with a marked one, and move the mark when the number of
-+ * allocation extents seen is a power of two. A loop is then always found,
-+ * while a valid list can have any length.
-+ */
-+static bool udf_check_extent_loop(struct extent_position *epos,
-+				  const struct kernel_lb_addr *next)
-+{
-+	if (epos->indirects &&
-+	    epos->mark.logicalBlockNum == next->logicalBlockNum &&
-+	    epos->mark.partitionReferenceNum == next->partitionReferenceNum)
-+		return true;
-+	if (is_power_of_2(++epos->indirects))
-+		epos->mark = *next;
-+	return false;
-+}
-+
- /*
-  * Returns 1 on success, -errno on error, 0 on hit EOF.
-  */
-@@ -2291,6 +2309,12 @@ int udf_next_aext(struct inode *inode, struct extent_position *epos,
- 				inode->i_ino);
- 			return -EFSCORRUPTED;
+diff --git a/fs/nilfs2/recovery.c b/fs/nilfs2/recovery.c
+index f5e0d86abb..986180146d 100644
+--- a/fs/nilfs2/recovery.c
++++ b/fs/nilfs2/recovery.c
+@@ -967,7 +967,7 @@ int nilfs_search_super_root(struct the_nilfs *nilfs,
+ 			goto failed;
  		}
-+		if (udf_check_extent_loop(epos, eloc)) {
-+			udf_err(inode->i_sb,
-+				"loop in the extent list of inode %llu\n",
-+				inode->i_ino);
-+			return -EFSCORRUPTED;
-+		}
  
- 		epos->block = *eloc;
- 		epos->offset = sizeof(struct allocExtDesc);
-@@ -2520,9 +2544,8 @@ int inode_bmap(struct inode *inode, sector_t block, struct extent_position *pos,
- 
- 	iinfo = UDF_I(inode);
- 	if (!udf_read_extent_cache(inode, bcount, &lbcount, pos)) {
--		pos->offset = 0;
-+		memset(pos, 0, sizeof(*pos));
- 		pos->block = iinfo->i_location;
--		pos->bh = NULL;
- 	}
- 	*elen = 0;
- 	do {
-diff --git a/fs/udf/namei.c b/fs/udf/namei.c
-index c6c0f1c55d..ab5ad309e6 100644
---- a/fs/udf/namei.c
-+++ b/fs/udf/namei.c
-@@ -135,7 +135,7 @@ static int udf_expand_dir_adinicb(struct inode *inode, udf_pblk_t *block)
- 	udf_pblk_t newblock;
- 	struct buffer_head *dbh = NULL;
- 	struct kernel_lb_addr eloc;
--	struct extent_position epos;
-+	struct extent_position epos = {};
- 	uint8_t alloctype;
- 	struct udf_inode_info *iinfo = UDF_I(inode);
- 	struct udf_fileident_iter iter;
-diff --git a/fs/udf/super.c b/fs/udf/super.c
-index 075d76bd6c..7e816d2733 100644
---- a/fs/udf/super.c
-+++ b/fs/udf/super.c
-@@ -2631,7 +2631,7 @@ static unsigned int udf_count_free_table(struct super_block *sb,
- 	unsigned int accum = 0;
- 	uint32_t elen;
- 	struct kernel_lb_addr eloc;
--	struct extent_position epos;
-+	struct extent_position epos = {};
- 	int8_t etype;
- 
- 	mutex_lock(&UDF_SB(sb)->s_alloc_mutex);
-diff --git a/fs/udf/udf_i.h b/fs/udf/udf_i.h
-index fdaa88c49c..8f78eddb85 100644
---- a/fs/udf/udf_i.h
-+++ b/fs/udf/udf_i.h
-@@ -6,6 +6,9 @@ struct extent_position {
- 	struct buffer_head *bh;
- 	uint32_t offset;
- 	struct kernel_lb_addr block;
-+	/* Loop detection, see udf_check_extent_loop() */
-+	uint32_t indirects;
-+	struct kernel_lb_addr mark;
- };
- 
- struct udf_ext_cache {
+-		if (pseg_start == seg_start) {
++		if (pseg_start == seg_start && nextnum < nilfs->ns_nsegments) {
+ 			nilfs_get_segment_range(nilfs, nextnum, &b, &end);
+ 			while (b <= end)
+ 				__breadahead(nilfs->ns_bdev, b++,
 
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+base-commit: 124a4904ee3a18a6e98b386d711fa55ecc12c597
 -- 
 2.43.0
 
