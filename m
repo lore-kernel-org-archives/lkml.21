@@ -1,55 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798887527;
-	b=tnJnNscZL4awJBpVIFZQysdpE93JPkJ5KB00AjVzuU8uSMSe+0Fn8oS7loIteNs0T1RD
-	 wU2B7dAyxVzlzx9NG0MC4mPefhHKXW8LtagzSrah7GEBCdlIVm2dy9yxOHHAmoqzaMH3L
-	 4+03SjQwyZrxokMAORCG1ZynJKmJ+7tUzPhQY7Zt/AqpFoDFBLltBs4HCr05Cm5MdOT1Y
-	 cTQ7uULEKLqPtSOFWUur4yNhl7n20W7wsPpOk6fCFBsp28LqBJm26CPeoZ/WduTuDibRa
-	 T9JUyfeoMvzVNp0iaHdzgVoemHXqwEu7mpv1hobjkL/0LhgpGHWWiA6zL6kNZCu/CJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798887527;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=oBPvrAFpyFQthzqioe4+HjikSjo4wHL8FX7rR95ewGM=;
-	b=1X9YbLqnJ+ni8kSRageqzytyS3WXe60PSY7izVVUbTYdGQAWTdiJc9CLLlmu933s6Pst
-	 Ob/WDyi86L4b7VOeI9KEmQyGBBlqzAtBlzWObIIPCsn/I5cboHBJi4eYYcKxje8tYec+g
-	 PLJaX7WVIjIJ0/OZPPDGBJ/0TFwrq4edI/yjc2QnJLjyPb8mu2tHVDbI0e/xu3EI1P+QG
-	 YgZybL9UBQ3C52sSbVw0lTkGRQrYRqcka2MEJJQZH3Yvd1CAYsXDaUFUJIsJIYE4mhUgZ
-	 dYfYR8x0WJ6MJBZI+D/eCHOZu6TmrWVz9F6ClCaqo0E8izq5UVwKQy2jWN0Bip9bdlw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=weissschuh.net;
-	spf=pass smtp.mailfrom=weissschuh.net;
-	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=YS8r5UEv;
-	arc=none smtp.remote-ip=159.69.126.157
-Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798887549;
+	b=gTejaWOr9ORLBfDIh5aUfPeDvW3H4YC3ALCR56cUB8J4yZ1PB0KfKghOajBnl+N834SB
+	 Uilmomepa9Aupg1haMfa+Rt+wa0RDV62AtJu0b9GkmX+EprqcT1yO2tE9zm4lngaiJyXw
+	 P4gFOfifyPDVA6FkxYy8NWcSgKVh6ozhBDQXYVgsSyi2jCyWpZpB3WZdUczIjDN2hHzV7
+	 +aqumOZBMFeifDvXRe9ZeRDyzvpG6TemKWEVQhB4dA4OQFaUT2ARl5iSA+tM5LqsfHfCE
+	 g+botNS7bicosX1otLTgKRvsSAFb1ZBINekEHexiOkS2oMhBBqJFKyYOJYQCiF19Ryw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798887549;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
+	b=i6pnS2R4uq77Fn7AsnMxE+7wF6y/T05oLIqaMLOxTSB2noV81tsasY2qU08nh/Wadea+
+	 kwFpP+GwkybgMSPiyaHGpH6aESWTSu8R7Pl9C1iG7SUXcv8LDtID2tBe0aiPAUVktZawZ
+	 TpG9Rh0JUKmwkmeKl4kgfGmFdsS4c09eeTq56WyGcWu8tfIUFvuKdI6QFxJ4CN+01yseU
+	 QHgQN46kr+MBJ/Py+sspgW8RZn2kXEfc2rugGBBpfJhSPPWL1umOLH/D3SUnRMxlD533y
+	 aEvlmyfy3qBbq21jDweIGnfW13v/bR0HjXTQeQZgAc5C7tAGpD1ao4OUkGk5qiEvkQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=haV41ou2;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="PYXD/Wi7";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB932606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 10:58:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB932606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A0B8606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 10:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A0B8606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=YS8r5UEv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
-	s=mail; t=1798887516;
-	bh=XDuFcDLSy3/Yl7j3Ui3bFYvP+fZog6Hud3sXqKjBtVg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=YS8r5UEvOT0up6kNN+GPXGk+bWEiKgXL4NMYJ5eHMnp4V1HCUUNna5kgOe4rUiWRI
-	 6DMub0fHSfhImTTpH9Xn0DA5ZOUmWZuocebeD6HvWEpCwE1Y2a6AKNjBkCoi3vaFYE
-	 z0wxLaA+RJnBYe4oZzF/yWl+XYBR/UY5e1S0Njvs=
-Date: Sat, 2 Jan 2027 11:58:36 +0100
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
-To: Willy Tarreau <w@1wt.eu>
-Cc: linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/6] selftests/nolibc/test_file_stream_wsr: Close the
- file on all error paths
-Message-ID: <1c5351d6-9293-4e0d-a5d3-457a1c0c314b@message-id.t-8ch.de>
-References: <20261219-nolibc-test-resource-leaks-v1-0-8152e297c9ab@weissschuh.net>
- <20261219-nolibc-test-resource-leaks-v1-5-8152e297c9ab@weissschuh.net>
- <ayewjWabCw9Vk_dL@1wt.eu>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=haV41ou2;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PYXD/Wi7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798887547;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
+	b=haV41ou2nBqGensgJuHyh6NAnO12W9BhX9ANkpLt9GSwoolYAn7uddcPJBSyyIgBIo7KUY
+	iYExjwfG/F78/TQsT69yjLnWMs34tbUJEWQUpHSsWv91dwPavgGvtgMJFfbRDdiRiyigZ1
+	M37wKaoiqCdGRF996Tw1Gioxww2nblU=
+Received: from mail-lj1-f199.google.com (mail-lj1-f199.google.com
+ [209.85.208.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-657-DfSOO2aONnqcQgbT395q6g-1; Sat, 2 Jan 2027 10:59:05 +0000
+X-MC-Unique: DfSOO2aONnqcQgbT395q6g-1
+X-Mimecast-MFC-AGG-ID: DfSOO2aONnqcQgbT395q6g_1798887544
+Received: by mail-lj1-f199.google.com with SMTP id 38308e7fff4ca-3cf6b1a16bcso4437511fa.2
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 02:59:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798887544; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OCh8saruh9mZUi+TevbEYKaidp+Fyzxy9tcj28mB4SlpkkPof4R1fxDaUSP9meozwO
+         cutL74S6kTCgYiQK6wsxEA/hZI9k/z403IuzLqHmzzW+lSw/IgWnu20FNXBpYqrei2Nv
+         wRRXhigLHHi8zLzSxmyXUEBbR+hjH1ShtwLo3nj5qQ9onYV5/f5AC5qOffkExQDJkrPx
+         QgImu0m3U/2CGAtpfV37A+EpFYO+9Bq1gJ5TG3yL2UOxeuoJhu1kQfU6b9DQSZ2vzauw
+         oKchbTsoRt/YuLx5EAS+10Iyqgd2PspWnG4ztShzD+XactWJZj2owzcl3OUXvZfWWk1B
+         Ui0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
+        fh=0TGcnKbIM3BA/2PYZzeD55BiyQc1DscnHFx5ag3/xUU=;
+        b=BcpdHMu2PjM6MD/slyfnFrMsbHivSLkecsFFM8KPDXIU7pu0db9ojzACWGKLBn6HHv
+         RSeKV8vNxh1LmAhUwE8xY3RJN+rxmEAQA+b5XSsKhtQKhJRgYLgCdqS2qsz4NGnjKDu4
+         zPY+1RIMb4QIDLD41n6QVsXmsLvhARj//wH9UuouVkoazJK3eEdWFFSKsF4ziJkHPKr5
+         F5KGxITu7VpMdVa9jv3Q5uCvb+uP/mCNAt2KVHJzGJWVHpvQO40Hdjpyz1y26jbjtYdS
+         EEUk5r7sHsBot5O6YdHrgRxoCimq+5Gz5+1/l2ioZqk3Furt3zPm9CXMbGFvtFqtZiXH
+         dxBw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1798887544; x=1799492344; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
+        b=PYXD/Wi7EMalOZgNJRS/HOJ6EC+W4CYMts26LeG3riRDrOpo6g7rKrSNx/lY6FIYJS
+         hQaMbB9XBgefO9BHzUA2iziWW0oMixmZyh7PuF/tC3ZWAtJvrZYVLSEGqXEHHpSgACVZ
+         WpnyqxSyQ5byDZ6SRyxFmTNgYBaat/h7Hl+OX/qT14K7N0soAAEo/spi10xfcotvZORu
+         nAWezbBO1eWXxLgI+pZdim6GBauQZw0k3XVkOyjHTPuqMj0nBqVMkiin/SBIoH5L9mt8
+         cZyuyw3DwwfAbOeVUnt45bG5Qg/EY0EedpCR4jerN6tLxsEwQ7zHQlDHOoUVscuxgEnp
+         x3hA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798887544; x=1799492344;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
+        b=sGhIqGToDmeZefGTMjaPYPVemJNOp9pFNNZzV+YVX1PHV20SR/uqkcl5dUQd+y6ZGk
+         ySqO11wR+TjziVYVMOISLhw/En7ZI4YVwLOIonYQZeb/Ht3zOOaewYL2aBocsj/vUrpn
+         6QS5HicVzOSZph1tzFL/jQ3rVAvenI9b/JnO0FBiOqxU3BCFhGLjD2XThni/8EK2IYvZ
+         rusO/hl4Wi2KMtkXUc5Q0BaS/jeKVE7BguNdPNp16UDinouvUbsmZjgmgH0N2fvj/fZB
+         rTPRJ7x0MPK1YBDR75JJvX/0UNVxR9za/yGFisDuRADfUcLyAtWDYb6AdIlTE0jd4f6Q
+         jVZw==
+X-Forwarded-Encrypted: i=1; AL+hErHv9J3i/Tc/2KF/DPTOTLcaB5QFJcSucXKLXxDcqh5OgM633fwfTdEevs50Won3/aOzy+Sg1D9b058AhrI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7Yb62AjJWcMF3q/vOS4GZ5Iy3UtyQEijuGKsJIobEIedf1MNb
+	TWALKJ/Ex86oNyNdbFpKjx2PfB8oVNwMdv1jDy4f7Nopj9kXrR3buNU7FWOq9zwmS2rVFiewY1n
+	vMMuMz1SuPDnL3t9G3Jg/Oa3p0Pb/48zgRHK+D/BzCSLIEdIhidGRCI+FudJHfkI0UH4BkNX2OD
+	+WgNqwsr9WejGcGagIqQ7p0qG8H8W+phVNsP3OJ5QUBfbi73yw
+X-Gm-Gg: AZFdTZcat5Xpbj93PDmGDHwmHoyEzORu6PH3hyIzVOugA/lFymMR2wp0Uq4mULwzbzb
+	V1SIyacepjcSa+XxBfQlUpajm/kM3f3IJ7mSBEixdalkvqFjioqX0+3WuwI34SI+PjuzCgIjWAp
+	FVAnkNYxPj3VHr9FrdLjEn9ZOal71IUyU/vbK0+DRZuLLjgXOYeoJqyW00gYK7Rurt/bERcx4aP
+	Lmz2rHnptGSVc2QQuvRckTbx4GBLmSstVmKBqQjlGF02IhZ5677TnKqqlK8lpoCSeOqbXAPsnTZ
+	v4DB2FKSMnKobvt+
+X-Received: by 2002:a05:6512:1103:b0:5c3:ab61:26e8 with SMTP id 2adb3069b0e04-5c5a3ae5d0emr7851847e87.6.1798887544130;
+        Sat, 02 Jan 2027 02:59:04 -0800 (PST)
+X-Received: by 2002:a05:6512:1103:b0:5c3:ab61:26e8 with SMTP id
+ 2adb3069b0e04-5c5a3ae5d0emr7851843e87.6.1798887543743; Sat, 02 Jan 2027
+ 02:59:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,91 +123,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayewjWabCw9Vk_dL@1wt.eu>
+References: <20261230075606.274038-1-xyangxi5@gmail.com>
+In-Reply-To: <20261230075606.274038-1-xyangxi5@gmail.com>
+From: Andreas Gruenbacher <agruenba@redhat.com>
+Date: Sat, 2 Jan 2027 11:58:52 +0100
+X-Gm-Features: Aa3M54ptVsS3ypZ64RlZo6bwfW-shS9VaE3UrO-dpouqCpTDV3pGH-E2x_pqhRA
+Message-ID: <CAHc6FU7Cij8mbzC2aUbT7Ub9-oSXSf+sVFXL-p42JvcS8HZ-tQ@mail.gmail.com>
+Subject: Re: [PATCH] gfs2: Fix double put in the glockfd iterator
+To: Yangxi Xiang <xyangxi5@gmail.com>
+Cc: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 2026-12-20 11:40:13+0100, Willy Tarreau wrote:
-> On Sat, Dec 19, 2026 at 11:28:06PM +0100, Thomas Weißschuh wrote:
-> > Avoid leaking the FILE when the test fails.
-> > 
-> > Fixes: a5f00be9b3b0 ("tools/nolibc: Add a simple test for writing to a FILE and reading it back")
-> > Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
-> > ---
-> >  tools/testing/selftests/nolibc/nolibc-test.c | 14 +++++++++-----
-> >  1 file changed, 9 insertions(+), 5 deletions(-)
-> > 
-> > diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
-> > index b3bdde487c0e..2db25a62cd20 100644
-> > --- a/tools/testing/selftests/nolibc/nolibc-test.c
-> > +++ b/tools/testing/selftests/nolibc/nolibc-test.c
-> > @@ -1040,19 +1040,19 @@ int test_file_stream_wsr(void)
-> >  	errno = 0;
-> >  	r = fwrite(dataout, 1, datasz, f);
-> >  	if (r != datasz)
-> > -		return -1;
-> > +		goto err;
-> >  
-> >  	/* Attempt to read from the file without rewinding,
-> >  	 * we should read 0 items.
-> >  	 */
-> >  	r = fread(datain, 1, datasz, f);
-> >  	if (r)
-> > -		return -1;
-> > +		goto err;
-> >  
-> >  	/* Rewind the file to the start */
-> >  	r = fseek(f, 0, SEEK_SET);
-> >  	if (r)
-> > -		return -1;
-> > +		goto err;
-> >  
-> >  	/* Attempt to read back more than was written to
-> >  	 * make sure we handle short reads properly.
-> > @@ -1060,17 +1060,21 @@ int test_file_stream_wsr(void)
-> >  	 */
-> >  	r = fread(datain, 1, datasz + 1, f);
-> >  	if (r != datasz)
-> > -		return -1;
-> > +		goto err;
-> >  
-> >  	/* Data we read should match the data we just wrote */
-> >  	if (memcmp(datain, dataout, datasz) != 0)
-> > -		return -1;
-> > +		goto err;
-> >  
-> >  	r = fclose(f);
-> >  	if (r)
-> >  		return -1;
-> >  
-> >  	return 0;
-> > +
-> > +err:
-> > +	fclose(f);
-> > +	return -1;
-> >  }
-> 
-> Yeah the classical trap of the multi-return function. IMHO this one
-> would be even further served by using a ret variable:
+On Wed, 30 Dec 2026 at 08:56, Yangxi Xiang <xyangxi5@gmail.com> wrote:
+> seq_read_iter() can stop filling its buffer with the glockfd iterator
+> already pointing at the next file. gfs2_glockfd_seq_stop() drops the
+> file and task references but leaves both pointers in the iterator.
+>
+> On a subsequent read, gfs2_glockfd_seq_start() returns NULL for a
+> nonzero position. seq_read_iter() still calls ->stop(), dropping
+> the same references a second time. This can lead to a use-after-free.
+>
+> Clear i->file and i->task after dropping their references.
+>
+> Fixes: 4480c27ca3ea ("gfs2: Add glockfd debugfs file")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+> ---
+>  fs/gfs2/glock.c | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+>
+> diff --git a/fs/gfs2/glock.c b/fs/gfs2/glock.c
+> index 21b71fe286b7..44bd37c5be8c 100644
+> --- a/fs/gfs2/glock.c
+> +++ b/fs/gfs2/glock.c
+> @@ -2575,10 +2575,14 @@ static void gfs2_glockfd_seq_stop(struct seq_file *seq, void *iter_ptr)
+>  {
+>         struct gfs2_glockfd_iter *i = seq->private;
+>
+> -       if (i->file)
+> +       if (i->file) {
+>                 fput(i->file);
+> -       if (i->task)
+> +               i->file = NULL;
+> +       }
+> +       if (i->task) {
+>                 put_task_struct(i->task);
+> +               i->task = NULL;
+> +       }
+>  }
+>
+>  static void gfs2_glockfd_seq_show_flock(struct seq_file *seq,
+> --
+> 2.34.1
+>
 
-We already have the 'r' variable.
+Applied, thanks.
 
->    int ret = -1;
-> 
->    if (...)
->       goto leave;
-> 
->    ...
->    ret = 0;
-> 
-> leave:
->    fclose(f);
->    return ret;
-
-This would stop checking the return value of fclose().
-I prefer the current structure with the explicit err label a bit more
-than the 'ret' value coming from the default initialization.
-
-
-Thomas
+Andreas
