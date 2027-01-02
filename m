@@ -1,82 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798889667;
-	b=sbH1sf3jEN/VlQgx1mmF+oGl46HN+bdjT7VKEUqUG4JsL76AMklUQuIRqnMdwDUfMIm5
-	 Z3wDQl3TNj0odW966yEMthbFFZqk2I/gDhb238nxD/E1C2pnz2WlhO+J9VwrQxHe/8mQV
-	 uv2RpRQr0KJeY6e9TYSY9Kkwz/3nJ1KZCAZNQ9W0Lz1OznG5KwmefRVCQbCOacl305BUd
-	 0EIVd8tmvyo4V+jJrh6D36Gp0BREhTpodhKVg0baeHxcV0ShH2VaV0rjN537ftcJuIegN
-	 nvBRdmsfawbIkd3nY4ow8sNGsCnfrtEx367lzPoTEp7g00saagr3FBElILSCQtYIEEw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798889667;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=9o70cqjfmJ+ILtoWZJMZhj92oUXzpWYuf4LZOIdoOdY=;
-	b=Ub1MxWZ65YVXrtQO/KMIulVs5r3bHq0AnxSs7Y0uL153e4dlR5DOGF0jKD2Me0zwOYd+
-	 Hb6Z6KB7UR2Nfig29nflUYXUGwiiifoYSP9vrd2jO+rrvAKDtxWEol5Fl7SnA504op7TI
-	 iPifrzKxXyNA0NyGNZOWFH69pEo7WAXKcUYI5sDlqQeYLIEzfkq1SkRhJ3LBl5rMy2Myg
-	 Z9Ljjv+fl5czLuyGnXmW3eOdR3mFjtyAlwITz50Na5msH6ArUWo/9sUeNl9HzIp3n6vap
-	 RkZlfDZfyVRJy7rLSs74yA0IYsvKGSnUB8KSxVMdkIR7ndZ8/j5jhhPEVy4kWf5MyiA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=YOuCkgWL;
-	arc=none smtp.remote-ip=44.246.68.102
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798890325;
+	b=gVv1NaDSvTiUymEhhqqNmYstOYWWQVkRqEYm8v2/sYRuNYTryDmm9lcYdY59WJx4JDPY
+	 VW9TN9CDc0woCIT+j35b1YWHk/YhJBrQJxgIj+xpdjL9MumY/Qfr0D/v8iM3vJH4cQArN
+	 Z86TNSPMVwYeLeqyGJOOd+w7HOntymTvHt8HYpY7HXF8caasKgVMTsfNHHEcRncC8IgAU
+	 mHlfCMQhfu0hZpJVhP804BVqBFb0Yx0XtzQPjn5UUy2a5xc44C8jxcgOQRpnWHoCZo8t2
+	 fFJyLPzhxxTFF6d319/PX/w+hWXpAFJEH2Mp4KdRA6WkfASzIHZlOWHHHNOiw8ipvEQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798890325;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=HiB0d1KSm6kZYxmkrRQBJ/EiAu/ckC2ePXAia2wnRZQ=;
+	b=CmrklLHeBla3yc0gl+Gpwp72V34Ype4M4Cav8JvfudFUbqEBzFRBjaGJv270BbwdS32Z
+	 vJU6OFGXKliS3tu+MaGdlPvXf9I+zCc6ka6Llsou9FwRJJlQ63Yvl7Rz1YmzYM0wisn05
+	 DWLiFwfaqmRRXpAfz1193HkgJDgGC072jcF089wsxx/HeuJ1g2I/zamUXu+RgWVLWnAqL
+	 7lHwWPxYKL59Rxx/ipy4oZgpawaRZ7kfpW5YN7N96g5IGV8ISdjcE/1OC7QuPfUsejEwH
+	 dZY2psYpKcW0aMfF3P6gq8YV2DJ0VHr9b9tYgMgFNwai5cgA79ZuM9HdcnrpOsTwZtw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWwjBLcO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E0A606A31F
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 11:34:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61E0A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF491606A31F;
+	Sat,  2 Jan 2027 11:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=YOuCkgWL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798889667; x=1830425667;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=9o70cqjfmJ+ILtoWZJMZhj92oUXzpWYuf4LZOIdoOdY=;
-  b=YOuCkgWLh0Pue05o3fQS2cZ3dJy7cLtCBoTqu3/TPnAbl5ekatwHMkDI
-   i7kvVShlRPZT64k1iXo6aFDsgvIYpahayTEvfcKPg+OZm5uWzEfWmxvij
-   FUCECfsRg+cPNJyGD3QGb0fG2coXHrhwlwhJMSHlnc86+qH0HSd2qResf
-   khitdgF0/IiH9qIqC5X3memK4CLCHVtCTC1MFmdQITEHRAgUm5XvNeTxt
-   RnI4vJHAwla4LQYBcQVv+a2/a9efyhXftOXuP95E1g7Givk3i3RP3WMdp
-   INKClgHAR6lzMnp47oqYL97Kd0yG6n33P4NW6rKbjDeXZzS/WXoPrEpgZ
-   Q==;
-X-CSE-ConnectionGUID: RckKQI26Th2JKe1fjiMdgA==
-X-CSE-MsgGUID: 1IDKzM6SSBemiLQmqh2Xkw==
-X-IronPort-AV: E=Sophos;i="6.29,142,1794873600"; 
-   d="scan'208";a="38543308"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 11:34:26 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:9626]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.171:2525] with esmtp (Farcaster)
- id 7a1424c9-b1a1-46e3-a498-aed49f8d2225; Sat, 2 Jan 2027 11:34:26 +0000 (UTC)
-X-Farcaster-Flow-ID: 7a1424c9-b1a1-46e3-a498-aed49f8d2225
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Sat, 2 Jan 2027 11:34:26 +0000
-Received: from dev-dsk-siakmun-60002.pdx1.corp.amazon.com (10.191.224.191) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Sat, 2 Jan 2027 11:34:25 +0000
-From: Zhuowen Chen <siakmun@amazon.com>
-To: Marc Zyngier <maz@kernel.org>
-CC: Thomas Gleixner <tglx@kernel.org>, Lorenzo Pieralisi
-	<lpieralisi@kernel.org>, Radu Rendec <radu@rendec.net>, Narayana Murty N
-	<nnmlinux@linux.ibm.com>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>
-Subject: Re: [PATCH] irqchip/gic-v3-its: Release LPIs with unused PCI device MSI domains
-Date: Sat, 2 Jan 2027 11:34:15 +0000
-Message-ID: <20270102113415.95954-1-siakmun@amazon.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <87o6a1fldy.wl-maz@kernel.org>
-References: <20261231012016.76912-1-siakmun@amazon.com> <87o6a1fldy.wl-maz@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWwjBLcO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798890324;
+	b=jtiPwSc2sQPv9OJbH/XDPlYk12e/Tx60rnlr71SBa47cCHmpBs17rk5c9Z0lO+korDLx
+	 /tHgUV1JG64Rm2K33g0ErHiT097Tbht2jdEu9VBBtbf+9pMdsQzQCgM3uBXnhufKZLE9a
+	 YFFxJmn3KSIA4hTH5h+7c8V+1Z5+DBkQl6Vn1Aqgou1mwC5d8lfVGEeqaqRRl48JkO80e
+	 bwwB8+U5ev/Dv9b69GQcyHIjD3IFrMD2PMfkjl1jh8DLQIumSmB3jwgcM8C4VOCVR78Nn
+	 Yy/r4XKCa+6nrgR3Y92PHOLxqCBE359dlcK08ZK7RuN6tPQvERutD1ybLPg4F1f5Z4g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798890324;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=HiB0d1KSm6kZYxmkrRQBJ/EiAu/ckC2ePXAia2wnRZQ=;
+	b=IyPR21Ifg+SVr6t8GnerJCasU8xObUxoTtC8NAIUME6VjTvyTktD0uLH5vdOBOirVvKj
+	 FYG/9DOYCoWYY40ceOYS14mxtgKm03L5ozrpYVb4DwOu0GxY4IMtfgKnYWQZwgB2++MD4
+	 szhb2K8deXTJjS42P//Kasx0t7a1xaEtKJk3Kdeg8m3edKU/uF3lYkwsxpTX/hbpKA9K5
+	 vJg91SIHPiapkewdlOPwjdyXxij8QMQRUGWzqUAEx47T2/2oYFC/2xHhiI6x3GysOce0z
+	 EDc9oin17i+nD2nKxJuSGNsK0iqCVEKGGQO0Y4QivdwFT9j/NKDKPHX33iuAgrLJVnw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 32EA51F000E0;
+	Sat,  2 Jan 2027 11:45:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798890324;
+	bh=HiB0d1KSm6kZYxmkrRQBJ/EiAu/ckC2ePXAia2wnRZQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=PWwjBLcOhclwFQRsGPnjphIq01uRY6prmM50FW9PyGzEWb9pBclSj0zjFLkA+dI3U
+	 b4K2X468O7qOypSftf+ohsaJF60BON2DSFJS7V3Q/u29QgBx1AUuR1Gx+sg7ypwkta
+	 VSlvRBg4L6EpmUGK6vFOIEU3sfxQ4VJHZNZ4UYky9oe1UKoP+V+m76Ml5hOLpzxRrV
+	 g+92zeMdIdFKxVOaBg2PN0N9FBlmTnPU+khf2uuCDoYo0xpxKetygwFuA2yOE0AP/V
+	 ljxq/UAN3OlRFzaB8ncTlSawuDsUvHQdltMcDNNyp1Q9xEoV6gfVtRTiWHJjzZ4je+
+	 ZwJJ2B6WpoY4A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8D0F859553;
+	Sat,  2 Jan 2027 11:45:23 +0000 (UTC)
+From: Emir Faruk Topal via B4 Relay <devnull+topalemirfaruk1.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] insert-sys-cert: fix certificate comparison and
+ System.map lookup
+Date: Sat, 02 Jan 2027 14:45:22 +0300
+Message-Id: <20270102-insert-sys-cert-fixes-v2-0-7dde0f044c1e@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,65 +84,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFLjOGsC/4WNSw6CQBBEr0J6bZv5kICuvIdhMYwNtJFPppFIC
+ Hd3Bg/grl+6XtUGQoFJ4JptEGhh4XGIYE4Z+M4NLSE/IoNRplBaGeQhGjPKKujT0fCHBG1ZXKi
+ 2hvJGQ3SnQMcjqvfqx/Kun+TnVJYSHcs8hvUYXnTK/dtYNCq0tXE2V85Tmd/a3vHr7Mceqn3fv
+ wzav97MAAAA
+X-Change-ID: 20270102-insert-sys-cert-fixes-3879eb32e4f1
+To: zohar@linux.ibm.com, dhowells@redhat.com, jarkko@kernel.org
+Cc: linux-kernel@vger.kernel.org, keyrings@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798890323; l=924;
+ i=topalemirfaruk1@gmail.com; s=20270102; h=from:subject:message-id;
+ bh=OCrEjFZGezdsaJ0tadYvwhmwRZpccstPoWYol/PkoZQ=;
+ b=VFnk7DZglqNOqOi0mk6xTIVqey0FC6vNK5ODAFHKJGWTz0vugPkz6xTL9eJZS5Gj2YVJtxn4t
+ 0w5SIWGHx6gAxxczETBUEIeoaQQwfkxmRlBMuAgZdK6MXXpzqS40+jU
+X-Developer-Key: i=topalemirfaruk1@gmail.com; a=ed25519;
+ pk=sJyGqxY2+7IhwfepHMbk+wkQRiIqWUk3jbsPfB4XWlc=
+X-Endpoint-Received: by B4 Relay for topalemirfaruk1@gmail.com/20270102
+ with auth_id=2091
+X-Original-From: Emir Faruk Topal <topalemirfaruk1@gmail.com>
+Reply-To: topalemirfaruk1@gmail.com
 
-On Thu, 31 Dec 2026 16:46:49 +0000, Marc Zyngier <maz@kernel.org> wrote:
-> > GICv5 allocates LPIs per interrupt and is not affected.
-> 
-> Is there any scheme other than allocating one LPI per interrupt?
+Two fixes for scripts/insert-sys-cert.c:
 
-Sorry, that was badly worded. I meant to say that the GICv5 driver
-allocates an LPI only when the interrupt is allocated. The v3 ITS driver
-reserves LPIs for the whole MSI-X table from the beginning. I will reword
-this in v2.
+- Compare stored and new certificates with memcmp() instead of strncmp(),
+  so DER data containing NUL bytes is compared in full.
+- Match System.map symbol names exactly instead of with strstr(), so
+  system_extra_cert is not confused with system_extra_cert_used.
 
-> > Fixes: 713335b6ee29 ("irqchip/gic-v3-its: Implement .msi_teardown() callback")
-> 
-> How can this Fixes: tag be accurate, given that the quoted commit is
-> not doing anything on its own? It merely introduces a helper that, at
-> that particular point, is unused.
+---
+Changes in v2:
+- Update author and Signed-off-by email address; no code changes.
+v1: https://lore.kernel.org/all/20270102-insert-sys-cert-fixes-v1-0-3b2a340ace84@gmail.com/
 
-The callback is unused at that point, but the same commit also removes the
-code in its_irq_domain_free() which released the LPIs when the last
-interrupt was freed. Since 03c298760ed9, they are released with the domain,
-but PCI/MSI retains that domain when MSI-X is disabled.
+---
+Emir Faruk Topal (2):
+      insert-sys-cert: compare certificates with memcmp()
+      insert-sys-cert: match System.map symbol names exactly
 
-I reproduced the regression in QEMU with 40 vfio-pci functions with a
-2048-entry MSI-X table each. For each function in turn, I enabled four
-vectors and then disabled MSI-X:
+ scripts/insert-sys-cert.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270102-insert-sys-cert-fixes-3879eb32e4f1
 
-  28026cf2dd84 (parent)   all 40 work
-  713335b6ee29            fails from the 29th on
-  with this patch         all 40 work
+Best regards,
+--  
+Emir Faruk Topal <topalemirfaruk1@gmail.com>
 
-So I think the Fixes: tag is correct.
 
-> Irrespective of that, how is that not breaking the nvme issue reported
-> in this commit changelog?
-
-The issue there was that the ITS driver freed the its_device with the last
-LPI, while the MSI domain stayed. As Narayana explained, the MSI core now
-removes the whole per-device domain, which calls .msi_teardown(). A
-subsequent allocation creates a new domain and invokes .msi_prepare()
-again.
-
-I ran the test Narayana suggested with this patch and an nvme device using
-5 MSI-X vectors in QEMU: 200 idle resets, 100 resets with reads running and
-30 driver rebinds. There were no I/O errors and no lockdep or KASAN
-reports, and the device got all 5 vectors each time.
-
-But I do see a downside: Now we free the LPIs when nvme is being reset. If
-another device takes the last ones in between, nvme may get fewer queues,
-or the reset fails without INTx. This is the same as before 713335b6ee29.
-
-It may also trigger the WARN_ON_ONCE in 713335b6ee29 earlier (when MSI is
-disabled), if the number of MSI vectors is not a power of two. Thomas'
-patch [1] avoids that.
-
-Thanks,
-Zhuowen
-
-[1] https://lore.kernel.org/all/87ik14kdrf.ffs@fw13/
