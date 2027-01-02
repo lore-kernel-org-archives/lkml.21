@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798875345;
-	b=mvMzW2oeNv47TmiL3QerMHVFiwzO4P998U/8SYSQrFJ4BIfnxBg3d1JW+LrfDJPzQXuJ
-	 OjCt6JEp+PsWnVQZhDiT5ABKRVwAVGi6uOx3GISdP3xNQS5EJRLepZRzHWIvsbb8vI5ON
-	 AyCLMnZTBxD50ewsXMUjpvTiRqbz2YB+g2/cD5aoxm7ZjAyr52daYoUuKLinG7Ns512IU
-	 dZVKoje8zyPevOVclX5H+RcSIdqQ4sxbPwNHA/yfsRJ93uks+bsvLStQ/iKOrAhDLwBWx
-	 IOo6i9KDKirCfgXjL/ALjBtn1c3rOpUMZKG2e34rcQicCJVlocWyqPMWAYWK+aNcuhg==
+	t=1798875339;
+	b=san4qlkIIbU1M+y+2kVdyMt5uyAiPNn+9LqVY27cskjmihp6pKNbcOBgvFR+D5b4NbM3
+	 qwnu50AxxBgEvD3x20ZuZ1PyITCMHZZrn15sjLCoJX+j+ekJVEZsw+D/QwuHjsAn7Jjqi
+	 19dg8h8tSdw4XzMQPdog1gVyalMwXPxazp23nIzDNeKBc3AlzKiN4K+GsuMF2oCLSxxJI
+	 lzdm3RNOwDd5htWhVzST0sulq7nDlVfg16LNqMRQVYa0WZcSTJUoy72eh9Kz+mQ/5kXGs
+	 Mk6twNQPtwmLJrmoyiGOQGFBTyy1IHgaIfVopHLUWJasE3cI4JgTwvnyNdiMrV1Nj9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798875345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798875339;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pUwwYD3/eDa2+x5b6h17vKj+fY3w5tuKRsGEnhH4FyQ=;
-	b=nL+rQWt3a0iKarIVtz8cL9AeY/nWNcKIwD62kye8+Qy83xDppmpKJQzxcKygqmIlZ7dJ
-	 GqtG+eACCh1OjGn4JSevrpBbIDSHpRco8rwEJDLRkSwE43aWz8pFU5i3Gl4CQtgjCTzOs
-	 CH82f0DzpCLUoUlYNBOC5GJrzJ+urdYh7CSqLf9zWjvcyC4GaU+oSXR6sCF80odycLtQ+
-	 /KCBVR2GGW8Vp1g6fESNkg0zxjhNhcXsBN1d75wHG1e3cSw3j32FyyRepv6yA6mWuEPJx
-	 fHGOCu7Bd7oM8Wz68ksJOXfFmai5kxkqKys/KI9DkLUg7Il9REJRAv9rL2E01vDOI6w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HH+cx2A6hkf+FvljbHRYwGbf4EbnetDi3YlKWR44FMk=;
+	b=TPeXD/l4Hv9EDyCpaxpYOiXLfFAv8mcr272B6tFeF06EWzuuXHZUREn9tm4S12FFPHex
+	 uc6y1jkiu6jHzA4cDsk9iwOiWELdmEHhFkKwZW8xwi4zC0aqGH+YVqoyWZd9neMNVpubb
+	 6JeJc6HHRZ6tuOrRG9V/qQoFS0Goty1LWd327vN6rc67gfCS7jb0aEweXjk2XBOSPZLeJ
+	 cEpMq+Ek6no/QSxvahBbYkjs3NfLgcGfMtZHvGu8o0hCyJgGQwNBWCQ6fMDt8VZ6aK3sB
+	 sHf3kgAYK8YVt22V/ydcVDjg85lK19/p3LgkWpGuOK+f3sTSlc0x8Wa38QbywGTiU3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tle.id.au;
 	spf=none smtp.mailfrom=tle.id.au;
-	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=bO3K5ANZ;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=SOTSoHSK;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0C47606A684
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 07:35:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0C47606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01CEB606A686
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 07:35:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01CEB606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=bO3K5ANZ
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa699ce1cso15834200eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 23:35:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=SOTSoHSK
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33fb4680717so423850eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 23:35:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1798875344; x=1799480144; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pUwwYD3/eDa2+x5b6h17vKj+fY3w5tuKRsGEnhH4FyQ=;
-        b=bO3K5ANZlJRgw+i52/fqJ2i+qpG6QiQJPiFg2NMJTIFT1PmeN8WJ1tfChI7yMSu1o4
-         EvwFZvto17hwPhPO5tyUnWk6q3FnJ8HDnfT5C/HyV7lEUWNdkn9ff9bvVYTGYwbsm+qF
-         4RwtrSe8sRAYD8cZ54Z0DUpe3Ga4V22IdAXvV8B5NWcAuXJ2MnjybZ4ulygsu392/r2P
-         Pt7+vz5b0VbuzbKKEpX1bHhgaJxYrUvIjR8QUhS4zkJ7gYQoASy6Vql3SJfg3biauqNH
-         xjmer5b1EMcJlr+Ozg0I39BxZUhBADhLQoOoGmuH5E0xUI/bvMRqMvCRO7p3J4C8MJy8
-         SyVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798875344; x=1799480144;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=tle.id.au; s=google; t=1798875338; x=1799480138; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pUwwYD3/eDa2+x5b6h17vKj+fY3w5tuKRsGEnhH4FyQ=;
-        b=HrKWd5DdNf/gO+MfKsq3pNj1+CLvQUkzQmAJKghi1hc+jxBdS23AoNKEJKl3nfJtbk
-         U2uR5Fs5DqzWyaaEpOOwJcBPmsJU2oookUbKGih1B+MrdKCLFn5cUlZJpDUtC3dLpTKK
-         exXANY+eTwCdb7k5pfwGdfZ1819QlWa0Z22C4m/Qbij4SDtPo7OED0T4FsPdGqH3ZTcC
-         zaoZvXc2wlPFoTrwnYDS7wkjHFYD+J/IoGMUh+93eKKaA6gTeK8mkl9vsTW2JIy/oZc/
-         x3PSVHCjxOJqNAhA+lKt8GRiTCd7p6+9Qrpg6Noc9ev2ZYYj8iDOPHKaTVGSKZ/h1adl
-         RczA==
-X-Forwarded-Encrypted: i=1; AL+hErH4oqyibvUoyUTN/xB/fI77fkK6aEOXV9cLljPgryT/s6KT8qR9/lGC4pKBOZp44IUu2n59RSBJHxpcVYI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfxzideZEhIP1ewvlcnUdTE+onpZeoHAmybtF1cJeT+8FwNQ2n
-	Ky0fGeq8bUN2pyApGW1P1JN6NSRWHSEk6XX15YGjHSSIOTNfXU2NcqxiO5LApu6KHd0=
-X-Gm-Gg: AZFdTZfQYL8Ziio17fTp1Z4RCOCvrW10kT34HxFI+YJ+DPSXAY4BqrruqDT9zZC5Q1M
-	J6010sfpQIZUoszoVY34OJLQwb3yBf0AUgcemVwNhfl3ARDrKsG2kuDRC2s/rpHFXqp4kcevnaS
-	8IF2iNIotKqsDWmTMjPfXcfhi/YNfbd869ODEpV4mipFFIpVS78oIaxC4DDyOQHVstenjL7Ym3O
-	ShO6Nd0awKTyDIdClQUrRRdF679JLQaX53Z7uhkXygFHdKA9PCngUbefe/oKgeiw4X0dnJyU0Ze
-	lIAReX3wU6aeCva6zUsVLQQ/IWHhWAbVxtUA0uYDY7AYJr6m71bvOW5WLvuZNl5N+/WpzV50B9G
-	xyrQV4ScYwtZQsoy9gsN7YRBKcqXQZ0kJ4OOP+YJiLj0C6t8DsFCy42tnAGjBsDtjvv8QCpEFWN
-	ubS73CxtkYiOGnr8pxJG7a/7mMXhXxG8vobLoUklOV+dV4ib4VE54knljf81sjze8LDdDpqGW9A
-	lGhUT1P582H/L9DnKYb8aWTDNhJa2f7kRJA7cUMxVffRYUouf0zS/gi0Y1wS4jURMKeXbLZJjSG
-	Xt2zb+sb4Jply1d8qzQHV8Wm6EhM/2v8qjvnRtObvXuLxNMYmE5q1Bt3uPAjX5LPOYUDEB+MWLv
-	On+l6xNhBsipjQgEobdKLx7WIllMJSAbqTMa7FvVQCMX2cS2GgzEA7mnDYmt5PUGsJrCx6vnVD6
-	BCvUVcHgbwsAjk2Fs=
-X-Received: by 2002:a05:7300:72c3:b0:38a:b324:3aa8 with SMTP id 5a478bee46e88-38b27839c19mr47944649eec.11.1798875344175;
-        Fri, 01 Jan 2027 23:35:44 -0800 (PST)
+        bh=HH+cx2A6hkf+FvljbHRYwGbf4EbnetDi3YlKWR44FMk=;
+        b=SOTSoHSKbe2+O4v3TeJHWjS/mxffEqnlqjIj7bYntCJ06dRE5OcnSdOiBCOH2WqkrF
+         RYrdwR90/umru4Y8jMird4QcwA8qxysJZ7wAO8qJowR3s5UNvImxRAJ4+Wnsne8OOKCD
+         ZbX0Dho1lS7Jjzy0GUXFbyJd6jXA9jVxIEbLJkv5PuyVHVNa6ogelG/Nh/Jp38ak4Q8g
+         6XDOLBGWHykjn2iYmA8C3xAfuoHbBIDSSjRvRNtvBBDFWu1EO9BvzvmzkanXlQyrUM1P
+         RbnJWz1fMUGryQYf9b96u+ts2mETq/JSqJoFp/EKdY2EzLrmSL3LTLpqeceyaZf7IuEr
+         Ee+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798875338; x=1799480138;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HH+cx2A6hkf+FvljbHRYwGbf4EbnetDi3YlKWR44FMk=;
+        b=aXin6XDnlg5vThk9Qw2IlxiJmV+HcEXv934x14j3Pfq0tGB0hMSNrXWpswHdWRFxGv
+         0BBj56IRC4MFUeFU3jwtVGmjxO3DoLNPcu6k4OA0LhiHpOqrxxFzqe4GK1qQhWjJb21H
+         UtYi8hVewxDWXkWDuE4qRGknMkKB0Scwh1r0AQz4nc82U3fNzdW2mXofR2fZdORS16ZR
+         P47ctQpneYOvWVkWgOVwIS0aF9zvUkWs5yplc/NkI1pHJ8Jj50CR14MUeoESnRQdOhqR
+         RI2L1qyVb1APc+WjBZLbjAKE9Xn+eyAVgFtrnkV1tZrmOlMz+TW0rsGA3mu0ph63aup4
+         eEMg==
+X-Forwarded-Encrypted: i=1; AL+hErHt05TU8XXS8EQ0jAzOuq+oKzBH+jxHuWuwRpSb0+y3PhySS9jzXER31sIDSLOMhQYyeDbDxMIH5ZVlSBQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESBCrgxud4+r3aW1fLbCwhRBcV+kjiyqErkfOGQNCbkk+SUpkk
+	S+Fxz+989ljwr9x+U3rlS4CV+1yaSlTn6PK6oY5v5HXpICgvpveGGL4G2RwJcL02ZMU=
+X-Gm-Gg: AZFdTZdTaHnxtZJk5CghmpIghxYcwZmGljaQUj0/Wtujx1wwcY+tEVsfNbIl+gFdckf
+	T901+oePL0jiFZR7nLO7a2JBZ1kF3+QROBUqOY+7drmr59b/Ty72JaOU22/ylGzcKPXKKkIFByk
+	PzaL4Z5b38ZnC8YKyH+OhtA4jzV/WUgvGNkhLFopjmEsHkyf4O9qbyzT7Pxjr3Pw9BJEMkIpeI/
+	faY1RfC9NviWVACedY8p/2UGFSgKhCRPrUzNE6OPA2jt2nhFEKK7zQnEyTmnf4KppvQuoEn0X7P
+	eG0zCJcqoT+Vmr3qsvJlcLox7ySIyWfD8AhLK/kBqffJNpdZuEzC3H6w7hnSwXswOsTZcDRzQgO
+	EEv1HyEHVXH4V1hjwP01gF58JFqC5HKfy2u5HYoHoR1y8JZ/CirO4+jsNUV1zzoASUKFs3YP7u2
+	AuYdK+NIcFUMX2WR6y81PiwoE3s+DBvx+gsQZWuWKU1KPcIUzs3kY0ldtHwaAC1gOEE7oa4G92i
+	T6X28bs0ioXjf3/q3BTlWKf3Cfac7Zql9ObBipY+wJFjsC5CftBRtTRY6N/dm3qfbmJTGIxfUbS
+	/c2m+OT559YGTDUN7UP62b5/lQwYC1dliWAoTwuEM+LUD60WjEkH18XYzuTQ6plL2WRVaddHM9I
+	RAsKwQl4cf/j3pNLL+pQDDN6H13mCWruEmLhYp2HC5P9mnZIrvLG0skJa7vfryKCZpC9DsEV78N
+	LmboQuwtE3YNi38FoU
+X-Received: by 2002:a05:7300:3b1a:b0:376:5b99:a816 with SMTP id 5a478bee46e88-38d7240d562mr18586503eec.3.1798875337842;
+        Fri, 01 Jan 2027 23:35:37 -0800 (PST)
 Received: from MacBookPro.lan (2403-4800-34cf-9200-20fc-6b41-4b2f-ea98.sta.dodo.net.au. [2403:4800:34cf:9200:20fc:6b41:4b2f:ea98])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm90123891eec.8.2027.01.01.23.35.38
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm90123891eec.8.2027.01.01.23.35.31
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 23:35:43 -0800 (PST)
+        Fri, 01 Jan 2027 23:35:37 -0800 (PST)
 From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
 To: linuxppc-dev@lists.ozlabs.org
 Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
@@ -99,12 +98,10 @@ Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-Subject: [PATCH 1/2] mm: Let an architecture provide kernel_page_present() on its own
-Date: Sat,  2 Jan 2027 18:35:25 +1100
-Message-ID: <20270102073526.32191-2-8@tle.id.au>
+Subject: [PATCH 0/2] powerpc/64s: No KFENCE reports from creating a hibernation image
+Date: Sat,  2 Jan 2027 18:35:24 +1100
+Message-ID: <20270102073526.32191-1-8@tle.id.au>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20270102073526.32191-1-8@tle.id.au>
-References: <20270102073526.32191-1-8@tle.id.au>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,81 +114,49 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kernel_page_present() tells the hibernation snapshot whether a page can
-be read through the direct map. An architecture can only provide it by
-selecting ARCH_HAS_SET_DIRECT_MAP; without that it is a stub that
-returns true.
+With KFENCE enabled, creating a hibernation image on 64-bit Book3S gives
+a KFENCE report for every protected page of the pool: about 290 for one
+image in QEMU, and 488 on a POWER9 machine. The snapshot asks
+kernel_page_present() before it reads a page, and on powerpc that is a
+stub which says yes.
 
-KFENCE takes pages out of the direct map on architectures that do not
-have ARCH_HAS_SET_DIRECT_MAP, and the snapshot then reads them, faults,
-and gets a KFENCE report for each. Selecting the option for that brings
-in more than the answer to the question: vm_reset_perms() starts to
-call set_direct_map_invalid_noflush() and
-set_direct_map_default_noflush(), and SECRETMEM gets built.
+Patch 1 lets an architecture provide kernel_page_present() without
+selecting ARCH_HAS_SET_DIRECT_MAP, which brings in more than the answer
+to that question. It touches include/linux/set_memory.h and a comment
+in kernel/power/snapshot.c, and changes nothing for an architecture
+that does not use it.
 
-Let an architecture define kernel_page_present() without the option,
-the way can_set_direct_map() can be overridden with it.
+Patch 2 provides the function on 64-bit Book3S, from the kernel page
+table under radix and from the slot array that KFENCE keeps under hash.
 
-The comment at safe_copy_page() said that the stub is what is used
-without CONFIG_DEBUG_PAGEALLOC, which has not been so for a while; say
-what decides it now.
+An earlier version of this that I had prepared, and not posted, selected
+ARCH_HAS_SET_DIRECT_MAP for powerpc instead. This is the smaller change.
+If the hook in patch 1 is not wanted, the message of patch 2 names the
+alternative I can see.
 
-hibernate_map_page() maps a page that is not present with
-debug_pagealloc_map_pages() when the option is not selected, which does
-nothing unless debug_pagealloc is on. So an architecture that does this
-must only report pages as not present that the snapshot does not copy,
-which is the case for reserved pages. Say so where the stub is.
+It is on powerpc/next at 18aa406c518c and applies without anything
+else. The tests were made on top of
 
-Only an architecture with ARCH_HAS_SET_MEMORY can do it, since that is
-what has asm/set_memory.h included.
+  [PATCH 0/6] powerpc/swsusp: Resume from hibernation in a radix pseries guest
+  20261222230445.35663-1-8@tle.id.au
 
-Signed-off-by: Trung Lê <8@tle.id.au>
----
- include/linux/set_memory.h | 9 +++++++++
- kernel/power/snapshot.c    | 6 +++---
- 2 files changed, 12 insertions(+), 3 deletions(-)
+and of PowerNV hibernation patches that are not posted yet, because
+that is where I can hibernate a machine. The message of patch 2 has the
+numbers.
 
-diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
-index 27c32fbabfec..37bfda7aed47 100644
---- a/include/linux/set_memory.h
-+++ b/include/linux/set_memory.h
-@@ -134,10 +134,19 @@ static inline int set_direct_map_default_noflush(struct page *page,
- 	return 0;
- }
- 
-+/*
-+ * An architecture that takes pages out of the direct map without
-+ * ARCH_HAS_SET_DIRECT_MAP, for KFENCE for example, can provide this. The
-+ * hibernation snapshot cannot map a page for it then, so the pages that it
-+ * reports as not present must be ones that the snapshot does not copy, such
-+ * as reserved pages.
-+ */
-+#ifndef kernel_page_present
- static inline bool kernel_page_present(struct page *page)
- {
- 	return true;
- }
-+#endif
- #else /* CONFIG_ARCH_HAS_SET_DIRECT_MAP */
- /*
-  * Some architectures, e.g. ARM64 can disable direct map modifications at
-diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
-index d5dba0e50b2e..a34466f3cad4 100644
---- a/kernel/power/snapshot.c
-+++ b/kernel/power/snapshot.c
-@@ -1444,9 +1444,9 @@ static inline bool do_copy_page(long *dst, long *src)
-  * safe_copy_page - Copy a page in a safe way.
-  *
-  * Check if the page we are going to copy is marked as present in the kernel
-- * page tables. This always is the case if CONFIG_DEBUG_PAGEALLOC or
-- * CONFIG_ARCH_HAS_SET_DIRECT_MAP is not set. In that case kernel_page_present()
-- * always returns 'true'. Returns true if the page was entirely composed of
-+ * page tables. kernel_page_present() always returns 'true' unless
-+ * CONFIG_ARCH_HAS_SET_DIRECT_MAP is set or the architecture provides its
-+ * own. Returns true if the page was entirely composed of
-  * zeros, otherwise it will return false.
-  */
- static bool safe_copy_page(void *dst, struct page *s_page)
+Trung Lê (2):
+  mm: Let an architecture provide kernel_page_present() on its own
+  powerpc/64s: Tell the hibernation snapshot which pages KFENCE has
+    unmapped
+
+ arch/powerpc/include/asm/set_memory.h |  9 +++++++++
+ arch/powerpc/mm/book3s64/hash_utils.c | 24 ++++++++++++++++++++++++
+ arch/powerpc/mm/mmu_decl.h            |  1 +
+ arch/powerpc/mm/pageattr.c            | 20 ++++++++++++++++++++
+ include/linux/set_memory.h            |  9 +++++++++
+ kernel/power/snapshot.c               |  6 +++---
+ 6 files changed, 66 insertions(+), 3 deletions(-)
+
 -- 
 2.98.0
 
