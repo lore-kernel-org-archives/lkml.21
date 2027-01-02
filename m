@@ -1,99 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798861403;
-	b=zj/QdHoC9FCPLjEJbVk7LKOnra7yE9UJTIW1173tplF6Sz1ABExMyNU4yL8HKqip3f3H
-	 pvnJJ1mshJlRS6H+hi92DtcUalQ1NKgZWElr1ca9HKoLyM3x/YNdq6EFDXQMSD/cbgAiM
-	 nHTxwE+tJvxayLWEdQMoSzJbpdEc98r7ZAWOFfJJJHAK9RhBZORdE7sRB910IBidnVtCI
-	 2Xsfo/Gm7PQiOBN3/o4HjAe+4tLo7RaH1dZqq4BmMtouzYVEsboN2JhF2g4hfDfomXsKn
-	 7sZIwHvt8kcVZ2GkrF9De/FPB4tgti0rn3mXROvnX07uVgrdhnNgdAnZi7oLeIon2bQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798861403;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798862466;
+	b=EZvWvb2CzX/J7QK1JgQr9EuG0Bl3WGAF2asvMgSjtv1e06LyN1GPdHIKS7pFFnCuTCmy
+	 yHgDf8FQVf9Gve25X1pObHu+n+UcohbLyaw6DivFtKQVQhgD42Q0w/3EKP9Xkwo8/7re8
+	 XU55K0a72pDBXO1fz3Vb2d71bE0EyUhCkA/Xdhka76rlBG2objNvoIn7YzaYOrgiezTXF
+	 UGBughYhJSLPutDczDn+bnil/47TeZLDsmVcUXAvhESSCc1XE2dBS6kLBMGFpUJ96TMI8
+	 PkD1qOXrtQJz7LeiZF4cMUlzi2iqTlAPPU7Sq3EruDaIUowHiWsgf6lnNy50/LkKL0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798862466;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=A1YAl3r1eB+2vEWIFAtCLmnf6vqYO+i7GMhy+rmDFbM=;
-	b=DzDO0VRxbEJZpKVe4c/TRn2jKimFs5kTk8VmnHMs+6r/JlURxyXZl+ftNEcsP1NsxG9a
-	 D6SPeB1da7v1zEf7NFvDf1taUJIGXmGTsUdVgMi/e22nrgp6tAOcSuwMqyWrcmhlItm+F
-	 pajVj1q0sTKvnASxiisYn7eO3OHmq33KAY/6geluuevx8bTzxPsCKkG6WDQXAahGXDM1g
-	 NEzIrJfH67ZiZAeVzi1iNZ7lQOWwX21BzkuqEzkgDOWVmIPnSVk35n7o+lw+C/htWvstg
-	 u54cM6oymrnx1OcxDA8T6TwkwHMSjL08cn0PR9nSTSQa1JcBcG3h6+xrNKj080oc6uw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 Date:From:To:Cc:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject;
+	bh=oMArP5i6YujeWlWh1KEXT/s4D5OAhvbGVir1C37631A=;
+	b=B/VzxNzDXjCu34oCfUzj4trV/Lq/a7qxffopSG4sarVp1H0AuZI061j+VGXDUJvnbYUl
+	 OyqeD+T9WJuEXYWH2yOjdwuPECL9ZudPzjRlXRtn11dKiH/ovrrrWUx6ujE62fO79gq7M
+	 0NNnGi/v6Jj8lfYHHXJOjg3zJSbIpF4pAoQZlvfcNU0vu8jDxCajSE/HWFzHirBcPxRFF
+	 1ykEbHf5njGZXxx8p7CZ67GD5lzsfDa5RxYlO3QQUA9kRKYMmsssHKzD1KMxeFQNPHfPg
+	 5mwgBqgTD8rGnukl11vax34Ir3RDFSIkMD9mmMKI13wl8mEzPr+0oTVP5IrNtJA4SNA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTf2k8YQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.41
-Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ME9y0hWc;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474AE606A684
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 03:43:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474AE606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B77606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 04:01:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7B77606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTf2k8YQ
-Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7dd7e1487c8so2609876137.1
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 19:43:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798861402; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oMAITZOukaaSbkypjjPfMtzkOGe1aTzGVdSccG+M9njG0SqTq6Lo1P52f7gzcu1x4w
-         9HU1Fp/3d6x6+xVW3K2g9AQpwgF+gvjMA/qdSCwmBBQJx9+1PI4qn8RCEW9QRf5csYJn
-         dOcsKkLZ2H5MnbIsLaZJAvYN5VYjO8V+0Fl1Es0OU7tbVBZzL8yFfmc942mFHoVT8T67
-         URlnqwvBnEN4KSjPdTzbTN9DW2Gno9IN5ttD4JTLLb1UdQ/LX7WvE/odPmM+lznHOiJX
-         eujbQy7/qKFUTbHXQBkCwwO0Dvz1wsfbMYMdOubUDo04IuiLyJVs8Safqvyy/MJrZYYG
-         qrXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=A1YAl3r1eB+2vEWIFAtCLmnf6vqYO+i7GMhy+rmDFbM=;
-        fh=S/kFDIqqAhvb4DaYPCm1QFT0+L996wmFtM2s8Ua2+Q4=;
-        b=POUdR5viN6rTCQAatJsJp0DA6GifpZLRiHbu8pXUYGHm2PMbreoeXm7BI2FhMDBEaQ
-         kPpja/1PmfzGFzJTD8tdrSXQtokt0V8tJob09x0KcvfvvfWf9AbmUZsaoGgjtCBWoHbc
-         dST5XcoX6/vCCjXoAVVDng/MhT1imbYLEpiSrtJSHw40Cusj28XbyKC1KmG4bMds6fmo
-         MsgC4XR0JB9eKQuO7VPA3THOW/l1wrxdIeF/YLZ2qc/6X9caM51pc8D5azzfEYIPgcFQ
-         UXtv2fzikvUvGZj/MD6Bgr5mR6fOtGFGs6SEuQpG73ZjpMeCOKjDL9aAH7q9mFPC4k9Z
-         XwqQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ME9y0hWc
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-93a40a9a01aso1232034785a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 20:01:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798861402; x=1799466202; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A1YAl3r1eB+2vEWIFAtCLmnf6vqYO+i7GMhy+rmDFbM=;
-        b=lTf2k8YQ0iEJzeOcd7g8WkI8cWBPFbJlD7VvU7Zhol25cC7TiTl/nmZJLneA47INXR
-         oWEYjk2t5UB8Y68F93NVUqasmS08oz/D61uGCAVLUsx/6lk5rBoK4PSA1kl+MYjT/dIb
-         XhO9FAg9pxzoc/OMad/d8SVof2McnUnzt9ryMApJePrT8xkpVW4+Gkw+3mDfU+YAii2Q
-         SlR9eWSOgq05pYT4qcUwLT0onW1WfWM8dKFB2X8k/PGzUXC83p+lj67tqrRa/cSeZ2X3
-         DpZ+exdzJ4Og4s2wodqEjs3/HPk3yFn5xklgMXv79ADv5YmxYdl++RE9uhDbQNYlOBPX
-         DlIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798861402; x=1799466202;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1798862465; x=1799467265; darn=vger.kernel.org;
+        h=subject:content-transfer-encoding:content-type:mime-version
+         :message-id:cc:to:from:date:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=A1YAl3r1eB+2vEWIFAtCLmnf6vqYO+i7GMhy+rmDFbM=;
-        b=EAvWJMAUqEY3bIuUlildcsjBJ3eIlLlBInrNgfhlEq+LaeFLC7em2ctwb/yPSIBg1Z
-         HY/rx0gOhfwMJh1lviCjKndaGG3L7THY86mp6e2n7iCtni3leF0pkd1jxYgGoROqvss0
-         Bt7WfzVUKr8CmRnt4XSwWLs5YFAWP5V+kroxVRvLZFM3PIqC6JYk654rgW7QBaty+2wh
-         eFkHUZXtt4MU+1CsuFG3R6oVUJCMzDlCIxYuk/SVSIX7qTEHJC1GlubPMyis17oL25Vd
-         +W9w2y1GOoUIbJ6YCueBujIgH1rE+tpQawN3fchLJj6Pxvglb84x7F3LjPLDVfWddexa
-         OvfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEy1TTROYByZWypg9lMF5Gwt2WesdPk+eXvoYRk11JH4FeQY1SZU+QQvInCB96L0CKB4WVasNvW6F4O9Rk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkIGJZxEA7lecfC6mdq/n5/uGISfEEyx2CORD/YRov7sQW2zLS
-	UtTOQnqNNxK5ZVD/1UppOCYck+tTaeslTlY5Z8zE2FEAjDWMWNPutyGSEsfXFbAWQkQjDas5w07
-	6oRpGekKw8shEKah4nxMH2Z15nV0SwiI=
-X-Gm-Gg: AZFdTZcwSk7bNGIKTzB/Wkh0dGISimMOgh3sJmva+MK3U9Qy4wadhkKwwNnpQ4MiYJs
-	1gJdpR7M9TgOXHV1UOsCKY+63WWRkBD0udQzzm4JzTIf18CEgOcknXNNi6a7DZ5S7te3srRRhZ1
-	WJK8zh5cjoWXe7pI9p2eHmEDZEXtYS8uNC0VB+iuq4rJhauX1R/y2MSSNZtiCj/xXTtmfG7kno3
-	MWQQHDlU56+avBV6WlHyc0IrTPJYOTxlOi5u/s1yNdi2lchlWzeHTNLHje1r3MWjg5AkpkhjYJ9
-	97H8k5yxph7OGtL68sTLir8+jcVNQSK7zSJiKXGlxMkXPG8FPNnij133t2kieq7aqAaNbrFhYGY
-	/X5k5mn3VkM3+juGD2uIbKd2R6gNRb49p3HDAxLnhRkxNSzoNe+On9lQlGg==
-X-Received: by 2002:a05:6102:5801:b0:7db:30d6:defc with SMTP id
- ada2fe7eead31-7ddc0066d14mr9958580137.31.1798861402164; Fri, 01 Jan 2027
- 19:43:22 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 1 Jan 2027 19:43:21 -0800
+        bh=oMArP5i6YujeWlWh1KEXT/s4D5OAhvbGVir1C37631A=;
+        b=ME9y0hWcUhszHcNMvHljQU97ErBVxFXiA8fmcXAbPOxjCGrjVb9Zn47kqeNKhskFsV
+         QmCACgqqiW+S+QpEJY8jImMt6X8Y33qMRfh/N/kRoQFvmH9YdHuUbGOas/q1CrQSF3c5
+         YiF9ux3eyrTw+OMLQsiPhZkJl8f1YiEYc9ArkMGCJjxUJjHEEyt6qXcfhJq8HguWpwEm
+         K8UBeKD3JKALaZ0hvwxPuo3HCTuC7xZNz0fdfRCf6SIVDl55oeAxjlP4YNiCGtIOz2Bw
+         WOjSaAOjnVt8zFqJcoi2AniiHfVZ/3updu21yMkzh9kprshPEo9aBX+fLIH1Zos7FQcW
+         dHWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798862465; x=1799467265;
+        h=subject:content-transfer-encoding:content-type:mime-version
+         :message-id:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oMArP5i6YujeWlWh1KEXT/s4D5OAhvbGVir1C37631A=;
+        b=lQp8adBiCjEnUJeZkVqYs9DNjwO4+39ac5+nucoCkQw6ohSJxp/OlrBftgDbMB7z84
+         E4Yd/UL9m+OBxo6PfnjVnmk85vWFt6/s/IKKbBPYlO4EwSaSQ+XiYrky0m1+y5YLY5HY
+         UuQrjNINMVb/YgiOGG6DhvqqBPUBQCbT2Ylodzn5nYpuLeq0QHPKD8PUfBOweTkhAMh/
+         BrXaUHVbX7TqFJMy+PXEiTravOc4SypBCxlHLVPFicRPts3CCKvootxDjOQo9WH6pRRa
+         VxK3EHiGEjc5u/TqTMkuhQe94UL8+AEwgeG7GRwYntP/lj6bGdkEokPz+G5xSD17ewqd
+         YmZw==
+X-Forwarded-Encrypted: i=1; AL+hErGmk3VCW8N3217eyjkRGtuyORJtgqKPHe/FNn7v8h2z3Jqti70FFk2iVtIC/LuUuDkz6O5x6ytMMBiT8+4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFd6IuP9yONuAo5kiPk8+sIWUTHkOwasjQS7vAxmnnDnmMlJgp1
+	prIRb5WEuqZejJkM57F/HzqnaJJUj0H4ZreeekfWwKGS1OmgAqV43Sg1
+X-Gm-Gg: AZFdTZfaSUTcePTImVhGQg4eHp8cP7wRzx0SrJHjFMaTqZbdrp92iclYw+QmO2i7LGT
+	qkr9FK4eVCD9Zb4trr0ZUD1IGd4iZE688/p8iXTpzNt0n1bm/wuy3kjiKwOsvt8zfVPsrFWTeZH
+	i0rBJBkesekPkkOYKJWilROIUZS2FOo4QQjDv+Gwc2a3FK9BnFmccVSjb+a068UjZek3TKkffmO
+	ifPBEzzQXVR9NsFMhGwbmk/jvlfTTq6ZAqD8aTqkE3b8gjWNVikQ/LH6Z5XMaXadXtNHPqSRrWq
+	ZIv3fuqPgKEryw19ZYbJh+FDMDEpdgHHvkpfHgSgVRo3IeGefCGxXB9c3KQm/13TnBFJpnwV9LL
+	2tuOIkZxop8vrhHNIJ4vvnn86Ah/Gky04gfW9oFMEodIMcX90SQo7hoJpWfskVDYpDyNkQC7IDS
+	GCEvdVfbJ7s33VTxPKUmCDBZfAOm9Xy0kk7tv+VsPNkR7UY6Gy7uyEwC4RETyvcgOZK2oQrukpM
+	JYhpiZZVJrWyNcWMYPR7SUGhdE2xZkRrixIIFNKqeS/ce0DSit84tO0kPzG6izDr7dYZ3Dz2sgl
+	v4fDG7h2bKF5hGyVv9wRql3ztfC/2kY7LxokskQvbFRRuqmh6p8wo46P7rQ0OF0=
+X-Received: by 2002:a05:620a:2a16:b0:954:4681:7d24 with SMTP id af79cd13be357-9562c8c0c51mr5578453285a.40.1798862464633;
+        Fri, 01 Jan 2027 20:01:04 -0800 (PST)
+Received: from fedora ([74.72.148.79])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9525d587ff0sm3120294985a.21.2027.01.01.20.01.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 20:01:04 -0800 (PST)
+Date: Fri, 01 Jan 2027 23:00:33 -0500
+From: Chase Fiore <chasefiore@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, Jacob Keller <jacob.e.keller@intel.com>
+Cc: Alexander Lobakin <aleksander.lobakin@intel.com>, Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Richard Cochran <richardcochran@gmail.com>, intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-ID: <20270101230030-igc-extts-00e5c5e0a963@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,121 +92,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Lorem CDMX <ftruncev@gmail.com>
-Date: Fri, 1 Jan 2027 19:43:21 -0800
-X-Gm-Features: Aa3M54rx4BPe7356pt2wUY0Hu0KxwjV32D1QAvIY9YVvAidV-c2wFdKlP_ftghs
-Message-ID: <CAMNKhA5HLJoSUbN1L6a_4=FQqidmDZx0_Xsc6VTGrGXByECHNQ@mail.gmail.com>
-Subject: [PATCH] sched/cache: fix hardirq spinlock stampede and backwards
- epoch in task_tick_cache()
-To: peterz@infradead.org, mingo@redhat.com
-Cc: tim.c.chen@linux.intel.com, yu.c.chen@intel.com, 
-	vincent.guittot@linaro.org, juri.lelli@redhat.com, kprateek.nayak@amd.com, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Subject: [PATCH iwl-net] igc: fix external timestamps on 32-bit kernels
 
-From: Fedor Truntsev <ftruncev@gmail.com>
+igc_tsync_interrupt() converts an external timestamp to nanoseconds with
 
-In task_tick_cache(), the lockless epoch check:
+  event.timestamp = sec * NSEC_PER_SEC + nsec;
 
-    if (time_after_eq(grp->epoch, epoch))
-        return;
+sec is a u32 and NSEC_PER_SEC a long. Where long has 32 bits, the product
+is cut to 32 bits before it is stored in the 64-bit timestamp, so user
+space gets a time between 0 and 4.3 seconds.
 
-is followed by acquiring raw_spin_lock(&grp->lock) in hardirq context
-without re-checking time_after_eq(grp->epoch, epoch) inside the lock.
-Because p->cache_work is per-task, when an N-thread process crosses an
-epoch boundary across multiple CPUs simultaneously:
+Multiply in 64 bits.
 
-1. All N CPUs fail the lockless check, serialize on grp->lock in hardirq
-   scheduler_tick(), and all N queue task_work_add(TWA_RESUME) only for
-   N-1 threads to lose the try_cmpxchg(&grp->next_scan) race in
-   task_cache_work().
-2. A delayed CPU carrying an older rq->cpu_epoch that enters the lock
-   after another CPU already advanced grp->epoch overwrites grp->epoch
-   backwards, contradicting the "avoid moving backwards" invariant.
+Found by reading the code. Not tested on hardware. On i386 the expression
+gives 2601504021 for 1800000000 s and 123456789 ns, and with this change
+1800000000123456789. Built for i386 and x86_64 with W=1, without warnings;
+on x86_64 the generated code does not change.
 
-Because grp->lock has no other users in the kernel, remove it and claim
-the epoch update locklessly with a monotonic try_cmpxchg(&grp->epoch,
-...) loop after checking work->next == work and !(p->flags & PF_EXITING)
-so a task that cannot queue cache_work never consumes the epoch for its
-siblings.
-
-Compiled with W=1 (0 warnings) and boot-tested on Linux 7.4.0 x86_64 KVM
-with CONFIG_SCHED_CACHE=y and CONFIG_PROVE_LOCKING=y (0 warnings).
-
-Fixes: 28f9c0e0a0b9 ("sched/cache: Decouple sched_cache_group from mm
-to fix UAF")
-Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
+Fixes: 87938851b6ef ("igc: enable auxiliary PHC functions for the i225")
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Chase Fiore <chasefiore@gmail.com>
 ---
- include/linux/sched.h |  1 -
- kernel/sched/fair.c   | 25 +++++++++++++++----------
- 2 files changed, 15 insertions(+), 11 deletions(-)
+ drivers/net/ethernet/intel/igc/igc_main.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 7c05652..9537eae 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -2398,7 +2398,6 @@ struct sched_cache_time {
-
- struct sched_cache_group {
- 	struct sched_cache_time __percpu *pcpu_sched;
--	raw_spinlock_t lock;
- 	unsigned long epoch;
- 	u64 nr_running_avg;
- 	unsigned long next_scan;
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 580df95..99f629b 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -1639,7 +1639,6 @@ int mm_init_sched(struct mm_struct *mm,
- 		epoch = rq->cpu_epoch;
+diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
+index b0111a3c7..2a478c7ee 100644
+--- a/drivers/net/ethernet/intel/igc/igc_main.c
++++ b/drivers/net/ethernet/intel/igc/igc_main.c
+@@ -5648,7 +5648,7 @@ static void igc_tsync_interrupt(struct igc_adapter *adapter)
+ 		sec  = rd32(IGC_AUXSTMPH0);
+ 		event.type = PTP_CLOCK_EXTTS;
+ 		event.index = 0;
+-		event.timestamp = sec * NSEC_PER_SEC + nsec;
++		event.timestamp = (u64)sec * NSEC_PER_SEC + nsec;
+ 		ptp_clock_event(adapter->ptp_clock, &event);
  	}
-
--	raw_spin_lock_init(&grp->lock);
- 	grp->epoch = epoch;
- 	grp->cpu = -1;
- 	grp->next_scan = jiffies;
-@@ -1942,7 +1941,7 @@ static void task_tick_cache(struct rq *rq,
-struct task_struct *p)
- {
- 	struct sched_cache_group *grp = rcu_dereference_all(p->sched_cache_grp);
- 	struct callback_head *work = &p->cache_work;
--	unsigned long epoch;
-+	unsigned long epoch, grp_epoch;
-
- 	if (!sched_cache_enabled())
- 		return;
-@@ -1951,17 +1950,23 @@ static void task_tick_cache(struct rq *rq,
-struct task_struct *p)
- 	    !grp->pcpu_sched)
- 		return;
-
--	epoch = rq->cpu_epoch;
--	/* avoid moving backwards */
--	if (time_after_eq(grp->epoch, epoch))
-+	/*
-+	 * Check work availability before advancing grp->epoch so a thread with
-+	 * pending cache_work (or exiting) cannot consume the epoch and starve
-+	 * siblings from scheduling task_cache_work().
-+	 */
-+	if (work->next != work || (p->flags & PF_EXITING))
- 		return;
-
--	guard(raw_spinlock)(&grp->lock);
-+	epoch = READ_ONCE(rq->cpu_epoch);
-+	grp_epoch = READ_ONCE(grp->epoch);
-+	do {
-+		/* Avoid moving backwards and allow only one thread per epoch. */
-+		if (time_after_eq(grp_epoch, epoch))
-+			return;
-+	} while (!try_cmpxchg(&grp->epoch, &grp_epoch, epoch));
-
--	if (work->next == work) {
--		task_work_add(p, work, TWA_RESUME);
--		WRITE_ONCE(grp->epoch, epoch);
--	}
-+	task_work_add(p, work, TWA_RESUME);
+ 
+@@ -5657,7 +5657,7 @@ static void igc_tsync_interrupt(struct igc_adapter *adapter)
+ 		sec  = rd32(IGC_AUXSTMPH1);
+ 		event.type = PTP_CLOCK_EXTTS;
+ 		event.index = 1;
+-		event.timestamp = sec * NSEC_PER_SEC + nsec;
++		event.timestamp = (u64)sec * NSEC_PER_SEC + nsec;
+ 		ptp_clock_event(adapter->ptp_clock, &event);
+ 	}
  }
-
- static inline void update_avg_scale(u64 *avg, u64 sample)
 -- 
-2.54.0 (Apple Git-157)
+2.98.0
