@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798880764;
-	b=mN+sSqPmmQxMwqu4S9rUK9OBWJX7f/mD7hSEZFZjxR/8D9hhSiM2wHIDw938LJR0PgHO
-	 PegWwdSfE3fW0rTwLnl4fXZC328k5rO+GVPbIb9GIjkmjBMs3MRXrb1z20/dYJ5fGE3xN
-	 iGWYoSxiGfD7t8hzDOWubamtLDkvC3CRXRbAcB6ss4H1ImJ1rYLAb6TVq3RUMvk0AK3Fv
-	 bTkXoJNC9WGUnKFjBnmx1S0o742yoLdfpzlivevNYnWXGdmDmMuB/W7/49WXTie6In6Q2
-	 1FBSj6/wzLzD9zy9dWfqIp8otrpM+MJvGvkkEnWwOnjJUlaNcYjioTnNuG/NnBoKvNA==
+	b=eQ6GXns+bbO+KR10+pM41jrhNhpB27S7Dqnh6KNgFN1fzsklDbB9p0/xmWMh7DmuX0j3
+	 C9fepA6dGfor8gzTFHt+F0btJtJ4yJdPeYHjEdLNj+5fjx8W5/BvrwwYDeelgU0xZ4Nsn
+	 k4+1V70ocYJbD2m0gYHP94y45Bt2Goud9XmMgr5zs/yKM8qpRBoxDcwajKxsOCY6GeVpc
+	 zMMhgobUECEd4Xpey2PeXPxAMH0iJpt3lVAd8Vpb6UtTSiWYLCztTwLtSLAm80AdQlHAg
+	 d+rRRIWvv2dtlc7P/0cTH8pvrcZQmwCb+ET+B+V82ufKikbOgKsbFyyt6Wvdz8HljwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798880764;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=05aU7Tj0kF22W8cxSuvT89x5eHukuF7BmaJOZYsoQr8=;
-	b=u27wKXnbUHe1QBA24JRV3ptX14hwt+nRf9NZf07rhDHOI4rJ5r8fXMhyVLS0IKfrAcuX
-	 BI2wz2OWJhGrOLgBrqk40FH3sM+5ISSKpQRDUZBPai6KD64nDMKnQ98oUA5bZtu6GjHYJ
-	 MEcm8R9jxkqJ1STKW8fXb9VBFCjye6qQtLZWlMWYFbEEodUX4G5VvR4+bTEsxpPCD0g9z
-	 pshJlCnQH9HMRGIWfNUHv24TM0bh5Cae0xNfwIuhAHg2loz7MNfyZHOn2MvLlBCnMkUnV
-	 fZIGTxbS+7xSZH0xiptbAQBt2k7n42HFYRlGhhvv3VDBf0aTLGY1nNDy/sLu0DX4IQg==
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=lubz9sO2WbEoRjyC32+0+wOvUky9L9zs7Q30TBI+Wag=;
+	b=DaPqnqFp1P/lf0QowDKBoXerpZUF44HYPyT7aOPiI58AVgc+nH9/M9dFRc7Mm+SsDv+N
+	 wHayh/2q/RX63SatPuNSBUefuKHWJ1Kb0878D8xw/+rDh9bmgxczi6KyqOIya0sLop/JC
+	 rwTW/VRT14QmbXFLflAd2Mc3TePFZ4A3GwQju4+ERhDamKDVA9J3nqHcsYZAs0zVlzaC9
+	 ogT//Dd6YqHcR+fiWN5+hwclvCMa8jt3/wFngUAnNz9bGnv1L/uhAEaGM2nCn7TzPuiHW
+	 7mW6MSnhZlaQ516X9T7jcx2jRwwOx09/w/cHWZMH8MopFxChnXYFrHIdDXh/XL2P/Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xWABlpby;
-	arc=none smtp.remote-ip=203.205.221.221
-Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Cieoz9Y6;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C7C606A683
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 09:06:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13C7C606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF2E606A31F;
+	Sat,  2 Jan 2027 09:05:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FF2E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xWABlpby
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798880755; bh=05aU7Tj0kF22W8cxSuvT89x5eHukuF7BmaJOZYsoQr8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xWABlpbyVzSzw6/6OhFBeusJaTwcKmCiWII86IdH2GOYZVPwTnn5vKleR5Df+nrtO
-	 lOSlpDmQP16D/8W/0dqMVbO90bDZ1HOl3HI9RzV3Z1a1+5FwBsyZTeRi0TRPD2xwBH
-	 bj2CqjnHyhxPU0v+6bSKujHJa88eNjTdwZfXmeJw=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 174AC690; Sat, 02 Jan 2027 17:05:52 +0800
-X-QQ-mid: xmsmtpt1798880752tdiau6mdn
-Message-ID: <tencent_9A48E7B2E4CB5737D1E0EA88154D20B8FF0A@qq.com>
-X-QQ-XMAILINFO: MRMtjO3A6C9XjIvm2fA25/WGbuqz/wQ+7X9lerGWeF6gTB/pQI3m0MV4rWUUuT
-	 dhFp4WEWQfrbfUbRBsSJKrxsDa3gxue9Ox+zjtAF1KMILryBvuS8nqxgVLozAJtB3R/u72txM+3N
-	 V5+PAu37ooVF5Ewl6aRMwrxv6cNRO5KkZ2+ccK7oU01F+oV1My+pNzm5DK4209i6JI87Y4whhEzg
-	 wCnd+AsJdOnI11lEJIK0mS4zeqp+G7BS8zAOo7cUN1w5Y7bnduTIToEO/wU34XK3tiYQt6UEXUM6
-	 xDddRhdTIz7UT58FdtjBg/U5jxbfCLBbG0zEw+yikqvxNv7SWpcv8b02XmVcUzXQ+6Xw9QL9jjuT
-	 2k+ZqQIThQnl8kIlkEB5GC0Gpv6h3jj33ubVeVPAGZILwLJIf5sjD8DftFi8TCMaELMol06EOQtb
-	 jtPdg0KtRBSsUXR4dH24OwWZXYd64glcY8drZj8mTkepRA2NwvTrs2qMZNODKUwSRFy4eaitjtWc
-	 RjzB4MUD/d7YrCwQQAm2OGNkpIAI/9fJLdE14oETobtx0kTphR9eW1pD0WKjbkAYI05XD+1ETRFV
-	 6pMBAhVyn0rGG1pb4NCdKMeHHc4tJVyPJQEpPgARPblQxtq3LyUJaFbsLLEgm2wYQutmAoWBIlI1
-	 mH2vxhl/R5PnppayocaMAuCvrx/CkdH63v7oQ4io5TzWdB42ZMQ4eE9t8cYMkfi0G84sfbn8vACj
-	 Hut32WIS1HVxKMl0YWSlGRNsApItk6rw6icMZoIQdhG2i7dBKFKpmAX6BBW8rIc3RKZG6UhbZBWY
-	 dtkQ3IUzbXe7VcAZomR2R3lnlmqywnsxOhEwJ8Vm4hpPf4MjIiz1Z1UMnCgHWNYPi9tZmJ2QBrbC
-	 lGS+xPrcEvC+8izlxglOXO5IAARkD+WGkigdW/bOwMDbi4c9vRp2bXGkf+6rVPZXNSCK0pZ1FMP8
-	 dt58aVNgFkRzL7EQergPnysisoit0G/dthFcsFZoPfru3lXkRfXWbsFlf5LXZsSvjV2fkEE+55Xg
-	 uDYikBWUirSELUt5bVggpD8TGhsCC2dGrztwtJ2Tf8SO6dHJ2It/Of5+uY5DrcPl2057iPnvN5lF
-	 QNtI07
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Shuai Liu <847807867@qq.com>
-To: linux-kernel@vger.kernel.org
-Cc: jfs-discussion@lists.sourceforge.net,
-	shaggy@kernel.org,
-	syzbot+a611fee16e627d7bf101@syzkaller.appspotmail.com
-Subject: [PATCH] jfs: zero-initialize log record descriptors
-Date: Sat,  2 Jan 2027 17:05:52 +0800
-X-OQ-MSGID: <20270102090552.27684-1-847807867@qq.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Cieoz9Y6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=lu
+	bz9sO2WbEoRjyC32+0+wOvUky9L9zs7Q30TBI+Wag=; b=Cieoz9Y6rbwN85dUdj
+	Xi3BgtysZ34E5T1B6sm5DfEWUDI/NsFXvW1oj1Dn9lcdWIwROM/+5n93fzgGi1Mo
+	6JtyTJ7MrM6G/Sm+gIc7zGmKvNDIzBxx4DsGS95+RnSSm/clZmWp/RDWZeX5hIDS
+	XdEvBZz80yrlDH1ami6bckRw8=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgBXHdnxvThrxub8Ng--.42894S2;
+	Sat, 02 Jan 2027 17:05:54 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: jkoolstra@xs4all.nl
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] vboxsf: call setattr_prepare() after revalidating inode
+Date: Sat,  2 Jan 2027 17:05:53 +0800
+Message-ID: <20270102090553.3266762-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <6b389d4e.6a70fc7c.20349.00b4.GAE@google.com>
-References: <6b389d4e.6a70fc7c.20349.00b4.GAE@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,85 +61,116 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgBXHdnxvThrxub8Ng--.42894S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWr1fJw4DJF15GFWfGw4UArb_yoWrXryrpF
+	WxK3W3KrZ5KF42grn5Ar4kXa4S9r1xW3y3JFZ3W3srAFnFqr18GF42g34jvr13GFyrGr1I
+	qF4qqFs8GFsrZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UID7-UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RKU5Gs4vfLsnwAA3g
 
-struct lrd is 36 bytes and lmWriteRecord() copies the whole descriptor
-into the log page.  Several callers leave parts of the descriptor
-uninitialized: lmLogInit(), lmLogSync() and lmLogShutdown() only fill
-in the type independent fields and the syncpt member, and logMOUNT()
-does not initialize the union at all.  The uninitialized stack bytes
-are written to the log and can later be read back from the page cache,
-which KMSAN reports as an uninit-value in sw842_compress() when the
-page is compressed by zswap.
+vboxsf_setattr() skips setattr_prepare() and applies changes directly
+on the host. Because chmod_common(), explicit timestamps in vfs_utimes(),
+vfs_truncate(), and do_ftruncate() rely on ->setattr calling
+setattr_prepare(), an unprivileged guest user on a root-owned mount
+can chmod or update timestamps without ownership, and any writer can
+extend a file past RLIMIT_FSIZE.
 
-Zero-initialize the log record descriptor at all these sites as well
-as the commit descriptor used by txCommit().
+setattr_prepare() reads cached i_size, i_uid, and i_gid. After
+a host-side shrink or a remount that changes uid/gid, cached values on
+open descriptors can be stale. Setting unlocked sf_i->force_restat
+before revalidation would race with concurrent vboxsf_getattr() or
+vboxsf_dentry_revalidate() clearing force_restat.
 
-Reported-by: syzbot+a611fee16e627d7bf101@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a611fee16e627d7bf101
-Signed-off-by: Shuai Liu <847807867@qq.com>
+Factor out __vboxsf_inode_revalidate(dentry, bool force), update the
+dentry timestamp and clear force_restat only after vboxsf_init_inode()
+succeeds, and call __vboxsf_inode_revalidate(dentry, true) and
+setattr_prepare() before opening the host file. setattr_prepare() also
+rejects unauthorized ATTR_UID/ATTR_GID requests with -EPERM, while
+host uid/gid updates remain ignored as before.
+
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64 against v7.4-rc3; rebased cleanly
+onto mainline. Not tested on real VirtualBox hardware.
+
+Fixes: 0fd169576648 ("fs: Add VirtualBox guest shared folder (vboxsf) support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- fs/jfs/jfs_logmgr.c | 6 +++---
- fs/jfs/jfs_mount.c  | 2 +-
- fs/jfs/jfs_txnmgr.c | 2 +-
- 3 files changed, 5 insertions(+), 5 deletions(-)
+ fs/vboxsf/utils.c | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/fs/jfs/jfs_logmgr.c b/fs/jfs/jfs_logmgr.c
-index ae3bd0cd8547..a0e7c9cd569c 100644
---- a/fs/jfs/jfs_logmgr.c
-+++ b/fs/jfs/jfs_logmgr.c
-@@ -923,7 +923,7 @@ static int lmLogSync(struct jfs_log * log, int hard_sync)
- 	int free;		/* free space left available */
- 	int delta;		/* additional delta to write normally */
- 	int more;		/* additional write granted */
--	struct lrd lrd;
-+	struct lrd lrd = {};
- 	int lsn;
- 	struct logsyncblk *lp;
- 	unsigned long flags;
-@@ -1237,7 +1237,7 @@ static int open_dummy_log(struct super_block *sb)
- int lmLogInit(struct jfs_log * log)
- {
- 	int rc = 0;
--	struct lrd lrd;
-+	struct lrd lrd = {};
- 	struct logsuper *logsuper;
- 	struct lbuf *bpsuper;
- 	struct lbuf *bp;
-@@ -1628,7 +1628,7 @@ void jfs_flush_journal(struct jfs_log *log, int wait)
- int lmLogShutdown(struct jfs_log * log)
- {
- 	int rc;
--	struct lrd lrd;
-+	struct lrd lrd = {};
- 	int lsn;
- 	struct logsuper *logsuper;
- 	struct lbuf *bpsuper;
-diff --git a/fs/jfs/jfs_mount.c b/fs/jfs/jfs_mount.c
-index dac822f15070..9a2ee6ba2280 100644
---- a/fs/jfs/jfs_mount.c
-+++ b/fs/jfs/jfs_mount.c
-@@ -489,7 +489,7 @@ int readSuper(struct super_block *sb, struct buffer_head **bpp)
- static int logMOUNT(struct super_block *sb)
- {
- 	struct jfs_log *log = JFS_SBI(sb)->log;
--	struct lrd lrd;
-+	struct lrd lrd = {};
+diff --git a/fs/vboxsf/utils.c b/fs/vboxsf/utils.c
+index a254031ea9dd..aa9c30fb8463 100644
+--- a/fs/vboxsf/utils.c
++++ b/fs/vboxsf/utils.c
+@@ -190,7 +190,7 @@ int vboxsf_stat_dentry(struct dentry *dentry, struct shfl_fsobjinfo *info)
+ 	return err;
+ }
  
- 	lrd.logtid = 0;
- 	lrd.backchain = 0;
-diff --git a/fs/jfs/jfs_txnmgr.c b/fs/jfs/jfs_txnmgr.c
-index 85192dd4461a..d2964610e6ae 100644
---- a/fs/jfs/jfs_txnmgr.c
-+++ b/fs/jfs/jfs_txnmgr.c
-@@ -1132,7 +1132,7 @@ int txCommit(tid_t tid,		/* transaction identifier */
- 	     int flag)
+-int vboxsf_inode_revalidate(struct dentry *dentry)
++static int __vboxsf_inode_revalidate(struct dentry *dentry, bool force)
  {
- 	int rc = 0;
--	struct commit cd;
-+	struct commit cd = {};
- 	struct jfs_log *log;
- 	struct tblock *tblk;
- 	struct lrd *lrd;
+ 	struct vboxsf_sbi *sbi;
+ 	struct vboxsf_inode *sf_i;
+@@ -206,7 +206,7 @@ int vboxsf_inode_revalidate(struct dentry *dentry)
+ 	prev_mtime = inode_get_mtime(inode);
+ 	sf_i = VBOXSF_I(inode);
+ 	sbi = VBOXSF_SBI(dentry->d_sb);
+-	if (!sf_i->force_restat) {
++	if (!force && !sf_i->force_restat) {
+ 		if (time_before(jiffies,
+ 				vboxsf_dentry_time(dentry) + sbi->o.ttl))
+ 			return 0;
+@@ -216,12 +216,13 @@ int vboxsf_inode_revalidate(struct dentry *dentry)
+ 	if (err)
+ 		return err;
+ 
+-	vboxsf_dentry_set_time(dentry, jiffies);
+-	sf_i->force_restat = 0;
+ 	err = vboxsf_init_inode(sbi, inode, &info, true);
+ 	if (err)
+ 		return err;
+ 
++	vboxsf_dentry_set_time(dentry, jiffies);
++	sf_i->force_restat = 0;
++
+ 	/*
+ 	 * If the file was changed on the host side we need to invalidate the
+ 	 * page-cache for it.  Note this also gets triggered by our own writes,
+@@ -234,6 +235,11 @@ int vboxsf_inode_revalidate(struct dentry *dentry)
+ 	return 0;
+ }
+ 
++int vboxsf_inode_revalidate(struct dentry *dentry)
++{
++	return __vboxsf_inode_revalidate(dentry, false);
++}
++
+ int vboxsf_getattr(const struct mnt_idmap *idmap, const struct path *path,
+ 		   struct kstat *kstat, u32 request_mask, unsigned int flags)
+ {
+@@ -269,6 +275,19 @@ int vboxsf_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 	u32 buf_len;
+ 	int err;
+ 
++	/*
++	 * setattr_prepare() checks cached i_size/i_uid/i_gid.
++	 * Unconditionally restat from the host first so neither ttl nor a
++	 * concurrent lockless revalidation clearing force_restat can skip it.
++	 */
++	err = __vboxsf_inode_revalidate(dentry, true);
++	if (err)
++		return err;
++
++	err = setattr_prepare(idmap, dentry, iattr);
++	if (err)
++		return err;
++
+ 	params.handle = SHFL_HANDLE_NIL;
+ 	params.create_flags = SHFL_CF_ACT_OPEN_IF_EXISTS |
+ 			      SHFL_CF_ACT_FAIL_IF_NEW |
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 -- 
-2.43.0
+2.54.0 (Apple Git-157)
 
