@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798885020;
-	b=ThSd70+NYmW+qKQpVjHtaHO6MaGd59eZDJmPOVeFvxbHrS1VvSnnIMKULgRDT4KZiRcd
-	 6eGJVyomcazSBvJ3k+VAz2he95KwWJUppp4vDHFKKNLig3pjY3RsiARk5Wy3A7BFi3inW
-	 YkiekNZhuK69L6rE62x6PgHxed1QFGr0MUbCEmOWptick7aOBFnMp2uVDnxyEqTzgdD69
-	 uifyrMBVHI8t2GtsBtINIEZd3lX9j4jNJezJIS+iQrBolNNeMJ4EMsu84G9OqtgbfNn5B
-	 uAS0VnsBeCV5e6c9zO497Jz5QtMWNY1h3qdpqbg/pXvNZhNLj6nphsktz/ZRKz93D/g==
+	t=1798885027;
+	b=zyous9MWBI1ERL7o106mEMppXCfWa+F/VTcJ/sZF1Kj1hd4BtyqleK5gwTGTZVaZR/IN
+	 RrE3DPHcPUpWkuLMQYTH/PIqjV2ypvVvOapILe63CRM5EmpsKEl655qs0n4oTXxWTZh17
+	 xO63H5P/dbyNrEWZkUq+8ztfHZvtHPTxeS3ysm3N2i8nkcQpLa9qVnEhgTnkBhmkF3gRr
+	 S9y3yhyejZttpWCCUvbnDYkPh2OTvyIDgZ4M93KtZFfV06EGMNgdaJtTwAN34lELXNJ7z
+	 Ij344qI45gszOpNZU4e+92wL3gzVSnpZouij9AbngPsYLSbTx59lpWoa35nGdzS/mrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798885020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798885027;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=c9+Ppv0uw1d4IhQXxIoaLMx5k7eX1I1yRbuokNb/Rss=;
-	b=QGZpaXnflHNC8kE0Ypi+qEe3xtxs9UuDTcdzkel2e4IXUKWbFnowyHWsVod6IOKdlle4
-	 LLHBXMocPUkSSDWb60GEAnVUf0fwkwZDQh2oueMc3q33WQi8LLizjow4HjxT1cK6S6Vn4
-	 co3m1u/+lID392w+TRihZcuO/dgkIsGJvou1Bvt7KAqV7EEsKkDLIPquFcNHou9CCYaIU
-	 hF5DSD18RK9Yu4m/oQm8gT+nXFgslTG7rucAK5BrBL3Xbk3DoMQH0G+WSsltPR6Zw8H3r
-	 mqkC1dy3Ic9lpHb8riU5CeHPgV+YtpO4dpAhBEZhJ6Ci0wyi9wqcTbK6JDvAz1ScH5g==
+	bh=8m/ztxAFFhzmtSAqcipuqUPPRuwsQH98k4xBaQ2v6c8=;
+	b=Rz1bdxmq+rPcDo4QHzOYApI5I+0nQzPohRylfVpr2qxKegLRhF/+fOgQ+fkz4SE10nWc
+	 CiPqxZqCkwcBV1Ykbq8cydzRKyCYKewXnZdxih15Q7aJ4tNw0H7wOxV+0rMl+o4lAswwW
+	 9EKCjbbUGu/ZYC6l0bmOgDqcoPyMU8R9XW31/TybOCaLR44AoYaVfcxPsajy4qC7+23vo
+	 m1AcwnBXLlJ3BugSoypIZsgDLMpUukesFeZQNbWP/dXz1Yt/xetLDWU2xRS0Zr5XTqCAJ
+	 RSA/sdiB9r4/Pym+uUZfap5/faf0zeYJRouG9JJtRzFLOGBy9TQjdnen5jNWn5aJVBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ss4qAd96;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBaa1dfJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 147EB606A68D;
-	Sat,  2 Jan 2027 10:17:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 94651606A31F;
+	Sat,  2 Jan 2027 10:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ss4qAd96
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 669511F000C4;
-	Sat,  2 Jan 2027 10:16:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBaa1dfJ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E8AAC1F000C4;
+	Sat,  2 Jan 2027 10:17:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798885019;
-	bh=c9+Ppv0uw1d4IhQXxIoaLMx5k7eX1I1yRbuokNb/Rss=;
+	s=k20260515; t=1798885027;
+	bh=8m/ztxAFFhzmtSAqcipuqUPPRuwsQH98k4xBaQ2v6c8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ss4qAd96Uhi/PxKNxBa+sHfFOP+hYMmntv2iEWdhhDrqwyYgbx0uu86CH9otNi2H0
-	 83vfNv8//3XxWkG93dTK4Imvh/DpoGt/GKABMJBn+/T93Zr8GWr14jxQNEXR+sShe8
-	 DaeynEMyp0WPjAHd9z8zaVx/zXBssB4QyLLRhWlPnuvlPpdElDWVkQtv/rfan0rt+T
-	 EbBLk6wTceRvJu5r3jxz8Q3Nf7xcNSJokzd+9LDfb7ppX82Ug2QxSNRT+n7ARZ+1XR
-	 ARIWFBvtZJoT6J7dQozgksYorLDGHUDXCe5tYH+f4wYdKj2S/b3/zFerx1AiQPTF/e
-	 FOUsGF2Jk/3Kw==
+	b=nBaa1dfJl0jaJ/EZ+eOQgy8UY6JXMsLBbFL7s+T+RpkM6FPZK9fXYIwxIQklmi9KV
+	 pMkIzPZrlsL6nG5D7xzRIwIiwY9iMw8TOqUkJde8BU+7nNsW7xe5rnwKcUpGEvDwVM
+	 vnm81Oc3DQWfHhkXWayqBa2XrU+fZMG0sBOtp1lEvMio/rXgkAv3LW2TpwUm8jkLhQ
+	 mbItu9r8NHlb3xBi3RAzBNCVwtESz0U/4oVvXp4sKdVx63IcKH8uvOjnSNH7e84weq
+	 4ztTPZfkiesi/ZtUeg8ViKvmK4MI12eUSM46E27aAPRaoGRXyWk3Iv0uu6tUrvipIg
+	 fdrlSO/X6ZuFQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -59,9 +59,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v5 06/10] tpm: vtpm_proxy: Queue proxy_dev->work after copy_to_user()
-Date: Sat,  2 Jan 2027 12:16:23 +0200
-Message-ID: <20270102101627.2103016-7-jarkko@kernel.org>
+Subject: [PATCH RFC v5 08/10] efi/libstub: Install the LINUX_EFI_VTPM_PROXY_GUID configuration table
+Date: Sat,  2 Jan 2027 12:16:25 +0200
+Message-ID: <20270102101627.2103016-9-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270102101627.2103016-1-jarkko@kernel.org>
 References: <20270102101627.2103016-1-jarkko@kernel.org>
@@ -76,73 +76,244 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-VTPM_PROXY_IOC_NEW_DEV can start tpm_chip_register() even when it
-returns -EFAULT:
+With CONFIG_TCG_VTPM_PROXY=y, vtpm_module_init() runs as a device
+initcall, before the late initcall that invokes init_ima(). Both run
+before prepare_namespace() mounts the root device.
 
-1. vtpm_proxy_create_device() queues proxy_dev->work.
-2. vtpm_proxy_work() calls tpm_chip_register(), which can issue a TPM
-   command and wait for a response.
-3. copy_to_user() fails in vtpmx_ioc_new_dev(). The ioctl returns
-   -EFAULT without installing the file descriptor needed to read
-   the command.
+Add vtpm_proxy_elf= to specify the absolute path to a TPM 2.0 emulator
+on the kernel's EFI volume. The emulator is a statically linked 64-bit
+ELF executable for x86-64. Read the file into table->data without
+parsing ELF headers. Reject vtpm_proxy_elf= unless Secure Boot is
+disabled or the firmware does not support it. If the option is repeated,
+use the last path so that the boot loader can override CONFIG_CMDLINE.
 
-Move queue_work() into vtpmx_ioc_new_dev():
-
-1. Queue proxy_dev->work only after copy_to_user() succeeds.
-2. Call fd_install() last so another thread cannot close the file
-   descriptor before queue_work() runs.
-
-Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+ .../firmware/efi/libstub/efi-stub-helper.c    | 15 ++++
+ drivers/firmware/efi/libstub/efistub.h        |  8 ++
+ drivers/firmware/efi/libstub/file.c           | 80 ++++++++++++++++++-
+ drivers/firmware/efi/libstub/x86-stub.c       | 16 ++++
+ include/linux/efi.h                           |  9 +++
+ 5 files changed, 125 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index f024eb3fd1c4..86e2f2d7ae5e 100644
---- a/drivers/char/tpm/tpm_vtpm_proxy.c
-+++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -468,14 +468,6 @@ static void vtpm_proxy_work(struct work_struct *work)
- 		set_bit(STATE_REGISTERED_FLAG, &proxy_dev->state);
- }
+diff --git a/drivers/firmware/efi/libstub/efi-stub-helper.c b/drivers/firmware/efi/libstub/efi-stub-helper.c
+index e50deec99686..db5df11ed886 100644
+--- a/drivers/firmware/efi/libstub/efi-stub-helper.c
++++ b/drivers/firmware/efi/libstub/efi-stub-helper.c
+@@ -23,6 +23,9 @@ bool efi_nokaslr = !IS_ENABLED(CONFIG_RANDOMIZE_BASE);
+ bool efi_novamap;
  
--/*
-- * vtpm_proxy_work_start: Schedule the work for TPM 1.2 & 2 initialization
-- */
--static inline void vtpm_proxy_work_start(struct proxy_dev *proxy_dev)
--{
--	queue_work(workqueue, &proxy_dev->work);
--}
+ static bool efi_noinitrd;
++#ifdef CONFIG_TCG_VTPM_PROXY_EFI
++char efi_vtpm_proxy_path[EFI_MAX_FILENAME_SIZE];
++#endif
+ static bool efi_nosoftreserve;
+ static bool efi_disable_pci_dma = IS_ENABLED(CONFIG_EFI_DISABLE_PCI_DMA);
+ 
+@@ -72,6 +75,18 @@ efi_status_t efi_parse_options(char const *cmdline)
+ 		if (!val && !strcmp(param, "--"))
+ 			break;
+ 
++#ifdef CONFIG_TCG_VTPM_PROXY_EFI
++		if (!strcmp(param, "vtpm_proxy_elf")) {
++			if (!val || (*val != '/' && *val != '\\'))
++				return EFI_INVALID_PARAMETER;
++			len = strnlen(val, sizeof(efi_vtpm_proxy_path));
++			if (len == sizeof(efi_vtpm_proxy_path))
++				return EFI_INVALID_PARAMETER;
++			memcpy(efi_vtpm_proxy_path, val, len + 1);
++			continue;
++		}
++#endif
++
+ 		if (!strcmp(param, "nokaslr")) {
+ 			efi_nokaslr = true;
+ 		} else if (!strcmp(param, "quiet")) {
+diff --git a/drivers/firmware/efi/libstub/efistub.h b/drivers/firmware/efi/libstub/efistub.h
+index b1b3d2b738cd..e7d9da716e7b 100644
+--- a/drivers/firmware/efi/libstub/efistub.h
++++ b/drivers/firmware/efi/libstub/efistub.h
+@@ -715,6 +715,9 @@ union efi_simple_file_system_protocol {
+ #define EFI_FILE_MODE_WRITE	0x0000000000000002
+ #define EFI_FILE_MODE_CREATE	0x8000000000000000
+ 
++#define EFI_FILE_DIRECTORY	0x0000000000000010
++#define EFI_MAX_FILENAME_SIZE	256
++
+ typedef enum {
+ 	EfiPciIoWidthUint8,
+ 	EfiPciIoWidthUint16,
+@@ -1109,6 +1112,11 @@ efi_status_t efi_low_alloc_above(unsigned long size, unsigned long align,
+ 
+ efi_status_t efi_parse_options(char const *cmdline);
+ 
++#ifdef CONFIG_TCG_VTPM_PROXY_EFI
++extern char efi_vtpm_proxy_path[EFI_MAX_FILENAME_SIZE];
++efi_status_t efi_vtpm_proxy_load(efi_loaded_image_t *image);
++#endif
++
+ void efi_parse_option_graphics(char *option);
+ 
+ efi_status_t efi_setup_graphics(struct screen_info *si, struct edid_info *edid);
+diff --git a/drivers/firmware/efi/libstub/file.c b/drivers/firmware/efi/libstub/file.c
+index b2601e284695..326ccd612f2b 100644
+--- a/drivers/firmware/efi/libstub/file.c
++++ b/drivers/firmware/efi/libstub/file.c
+@@ -12,8 +12,6 @@
+ 
+ #include "efistub.h"
+ 
+-#define MAX_FILENAME_SIZE	256
 -
  /*
-  * Code related to creation and deletion of device pairs
-  */
-@@ -562,8 +554,6 @@ static struct file *vtpm_proxy_create_device(
- 	if (proxy_dev->flags & VTPM_PROXY_FLAG_TPM2)
- 		proxy_dev->chip->flags |= TPM_CHIP_FLAG_TPM2;
+  * Some firmware implementations have problems reading files in one go.
+  * A read chunk size of 1MB seems to work for most platforms.
+@@ -33,7 +31,7 @@ static efi_guid_t fs_proto = EFI_FILE_SYSTEM_GUID;
  
--	vtpm_proxy_work_start(proxy_dev);
--
- 	vtpm_new_dev->fd = fd;
- 	vtpm_new_dev->major = MAJOR(proxy_dev->chip->dev.devt);
- 	vtpm_new_dev->minor = MINOR(proxy_dev->chip->dev.devt);
-@@ -621,6 +611,7 @@ static long vtpmx_ioc_new_dev(struct file *file, unsigned int ioctl,
- 	void __user *argp = (void __user *)arg;
- 	struct vtpm_proxy_new_dev __user *vtpm_new_dev_p;
- 	struct vtpm_proxy_new_dev vtpm_new_dev;
-+	struct proxy_dev *proxy_dev;
- 	struct file *vtpm_file;
+ struct finfo {
+ 	efi_file_info_t info;
+-	efi_char16_t	filename[MAX_FILENAME_SIZE];
++	efi_char16_t	filename[EFI_MAX_FILENAME_SIZE];
+ };
  
- 	if (!capable(CAP_SYS_ADMIN))
-@@ -643,6 +634,8 @@ static long vtpmx_ioc_new_dev(struct file *file, unsigned int ioctl,
- 		return -EFAULT;
- 	}
- 
-+	proxy_dev = vtpm_file->private_data;
-+	queue_work(workqueue, &proxy_dev->work);
- 	fd_install(vtpm_new_dev.fd, vtpm_file);
- 	return 0;
+ static efi_status_t efi_open_file(efi_file_protocol_t *volume,
+@@ -93,6 +91,82 @@ static efi_status_t efi_open_volume(efi_loaded_image_t *image,
+ 	return status;
  }
+ 
++#ifdef CONFIG_TCG_VTPM_PROXY_EFI
++static efi_status_t get_var(efi_char16_t *name, efi_guid_t *vendor, u32 *attr,
++			    unsigned long *data_size, void *data)
++{
++	return get_efi_var(name, vendor, attr, data_size, data);
++}
++
++efi_status_t efi_vtpm_proxy_load(efi_loaded_image_t *image)
++{
++	static efi_guid_t guid = LINUX_EFI_VTPM_PROXY_GUID;
++	unsigned long max_chunk = efi_nochunk ? ULONG_MAX : EFI_READ_CHUNK_SIZE;
++	unsigned long size, addr, alloc_size;
++	efi_file_protocol_t *volume, *file;
++	struct linux_efi_vtpm_proxy *table;
++	struct finfo fi;
++	efi_status_t status;
++	u8 *data;
++
++	/* efi_get_secureboot() also honors shim's insecure mode. */
++	if (efi_get_secureboot_mode(get_var) != efi_secureboot_mode_disabled)
++		return EFI_SECURITY_VIOLATION;
++
++	for (size_t i = 0; i < ARRAY_SIZE(fi.filename); i++) {
++		if (!isascii(efi_vtpm_proxy_path[i]))
++			return EFI_INVALID_PARAMETER;
++		fi.filename[i] = efi_vtpm_proxy_path[i];
++		if (!fi.filename[i])
++			break;
++	}
++
++	status = efi_open_volume(image, &volume);
++	if (status != EFI_SUCCESS)
++		return status;
++	status = efi_open_file(volume, &fi, &file, &size);
++	efi_call_proto(volume, close);
++	if (status != EFI_SUCCESS)
++		return status;
++	if (fi.info.attribute & EFI_FILE_DIRECTORY) {
++		status = EFI_INVALID_PARAMETER;
++		goto close;
++	}
++	if (!size || size > EFI_VTPM_PROXY_MAX_SIZE) {
++		status = EFI_BAD_BUFFER_SIZE;
++		goto close;
++	}
++
++	alloc_size = struct_size(table, data, size);
++	status = efi_allocate_pages(alloc_size, &addr, ULONG_MAX);
++	if (status != EFI_SUCCESS)
++		goto close;
++	table = (void *)addr;
++	table->size = size;
++	data = table->data;
++	while (size) {
++		unsigned long chunk = min(size, max_chunk);
++
++		status = efi_call_proto(file, read, &chunk, data);
++		if (status != EFI_SUCCESS)
++			goto free;
++		if (!chunk || chunk > size || chunk > max_chunk) {
++			status = EFI_LOAD_ERROR;
++			goto free;
++		}
++		data += chunk;
++		size -= chunk;
++	}
++	status = efi_bs_call(install_configuration_table, &guid, table);
++free:
++	if (status != EFI_SUCCESS)
++		efi_free(alloc_size, addr);
++close:
++	efi_call_proto(file, close);
++	return status;
++}
++#endif
++
+ static int find_file_option(const efi_char16_t *cmdline, int cmdline_len,
+ 			    const efi_char16_t *prefix, int prefix_size,
+ 			    efi_char16_t *result, int result_len)
+diff --git a/drivers/firmware/efi/libstub/x86-stub.c b/drivers/firmware/efi/libstub/x86-stub.c
+index c5371bae32c7..a94f4c551781 100644
+--- a/drivers/firmware/efi/libstub/x86-stub.c
++++ b/drivers/firmware/efi/libstub/x86-stub.c
+@@ -1013,6 +1013,22 @@ void __noreturn efi_stub_entry(efi_handle_t handle,
+ 	if (boot_params->secure_boot == efi_secureboot_mode_unset)
+ 		boot_params->secure_boot = efi_get_secureboot();
+ 
++#ifdef CONFIG_TCG_VTPM_PROXY_EFI
++	if (*efi_vtpm_proxy_path) {
++		if (!image)
++			status = EFI_UNSUPPORTED;
++		else if (boot_params->secure_boot != efi_secureboot_mode_disabled)
++			status = EFI_SECURITY_VIOLATION;
++		else
++			status = efi_vtpm_proxy_load(image);
++		if (status != EFI_SUCCESS) {
++			efi_err("Failed to load vTPM proxy emulator: 0x%lx\n",
++				status);
++			goto fail;
++		}
++	}
++#endif
++
+ 	/* Ask the firmware to clear memory on unclean shutdown */
+ 	efi_enable_reset_attack_mitigation();
+ 
+diff --git a/include/linux/efi.h b/include/linux/efi.h
+index a1e5e8177b03..01617830f0e3 100644
+--- a/include/linux/efi.h
++++ b/include/linux/efi.h
+@@ -416,6 +416,7 @@ void efi_native_runtime_setup(void);
+ #define LINUX_EFI_LOADER_ENTRY_GUID		EFI_GUID(0x4a67b082, 0x0a4c, 0x41cf,  0xb6, 0xc7, 0x44, 0x0b, 0x29, 0xbb, 0x8c, 0x4f)
+ #define LINUX_EFI_RANDOM_SEED_TABLE_GUID	EFI_GUID(0x1ce1e5bc, 0x7ceb, 0x42f2,  0x81, 0xe5, 0x8a, 0xad, 0xf1, 0x80, 0xf5, 0x7b)
+ #define LINUX_EFI_TPM_EVENT_LOG_GUID		EFI_GUID(0xb7799cb0, 0xeca2, 0x4943,  0x96, 0x67, 0x1f, 0xae, 0x07, 0xb7, 0x47, 0xfa)
++#define LINUX_EFI_VTPM_PROXY_GUID		EFI_GUID(0xd20dda00, 0xd988, 0x4495,  0x8d, 0xc1, 0x15, 0x9a, 0x9f, 0xd2, 0x19, 0x13)
+ #define LINUX_EFI_MEMRESERVE_TABLE_GUID		EFI_GUID(0x888eb0c6, 0x8ede, 0x4ff5,  0xa8, 0xf0, 0x9a, 0xee, 0x5c, 0xb9, 0x77, 0xc2)
+ #define LINUX_EFI_INITRD_MEDIA_GUID		EFI_GUID(0x5568e427, 0x68fc, 0x4f3d,  0xac, 0x74, 0xca, 0x55, 0x52, 0x31, 0xcc, 0x68)
+ #define LINUX_EFI_MOK_VARIABLE_TABLE_GUID	EFI_GUID(0xc451ed2b, 0x9694, 0x45d3,  0xba, 0xba, 0xed, 0x9f, 0x89, 0x88, 0xa3, 0x89)
+@@ -1361,6 +1362,14 @@ struct linux_efi_initrd {
+ 	unsigned long	size;
+ };
+ 
++#ifdef CONFIG_TCG_VTPM_PROXY_EFI
++#define EFI_VTPM_PROXY_MAX_SIZE	SZ_16M
++struct linux_efi_vtpm_proxy {
++	u64 size;
++	u8 data[] __counted_by(size);
++};
++#endif
++
+ /* Header of a populated EFI secret area */
+ #define EFI_SECRET_TABLE_HEADER_GUID	EFI_GUID(0x1e74f542, 0x71dd, 0x4d66,  0x96, 0x3e, 0xef, 0x42, 0x87, 0xff, 0x17, 0x3b)
+ 
 -- 
 2.47.3
 
