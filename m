@@ -1,169 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798882567;
-	b=bR5Rc2W5wK1MFXlqcNymHfqUOtmqGcMEG2WhDHvSvtYmaVfDmcnmm74w/ZO6DsOS7k/o
-	 rSxcojWIy9197FjkZYSD0NO3wjwq1f9klDzCiRWxL/oCzxWiJW1C1Hegs/lcPFa3jBms2
-	 JOZ+wzd8R1a3fn+zuHOqOG4UGP05yTM2lHWVv9sysUtKrJnCdcdyffehJP/6IfZmQFN7/
-	 dLSegn0T/8iWtc+EIwOQxsSYiVWgvbnD/bAZ3uBMRGYoXYlZjMPa+cJ535ThgbuHrIrLb
-	 3uWP2wv+OzSavPR/abWHs6EtCS0b22QxTXtZa8OxGgM2IwAay9SEkAIOOKHO83umwcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798882567;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VdSBNTxrA2leQxu4bdUMV4/+npMQBehUHTF2/smtU14=;
-	b=zOrTUYiODuTTKI9U0LpIsdXHI4cw8MYH+oEiCeRtFcPI065PTred4yXP/2/jmyMnEcHS
-	 cVJugAXxjPGBhaG1rOLiQWrw8AQXtL8COx4i195HYzeUBwMGC5hFjTzOzCXoi2xeHAvxc
-	 fo7KagkKWCkHimfBaPCNRBpINvnsOk3n3S75xhyUnneX/HV8PcAin9n2AnENU/Ln1MLUA
-	 2Fa/bJ35ZlWww+ihAb6PJbgEvdK2G+Jv2jrYMMwJlMQzcYHdy1pLUn/7wnDrWJFO4y28f
-	 4VsOL+m+bTLtwP3zU0+C2feUao8uoHxiVFsHmSbLK1/QHU4WoToFakpKnzDVjmKrwow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=SSS20KMU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.30
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazolkn19011030.outbound.protection.outlook.com [52.103.33.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798882872;
+	b=GFN69H9I8dpO+83eFnrr2FXqVRmD/kZsEHUQsLnJO0nVPv3hRFzojCCJ68rrp5VJ1oLr
+	 kG0vLgVDNYxa4+GZFhRjt9zngR9j4IpleQ/Ufph31QSuCJabfVTdE0K+8pDwLzSIJABGi
+	 kn6MsYvv4j/p2Q/18xhCNS2lXPsEGDOUYquOBAEBwy1JzeoAdsNjUSKAvLL1U6Hd/axn8
+	 JN42Cr1FxLhMPD0tXIU8m6YoGpI+akUzU13Hcqld8mFd49EWZFH0hvQLAno/3rVhDxDOv
+	 gkr5112dHAMhuIA2jC3RIlHPNx4/CPWqtRX1jwUMR9k7IgZJ01RkORpXwNULim04Zow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798882872;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=WPH9xSc9m/mq/itDTFbKPFNCH/by1bFeyA/JWU47i0c=;
+	b=kGPrBCX+fqjRDX2HUtwGGV1/MK1r2lO47SPjV5QHfeEEmt3zYgPv/UYLX5lY7KW+F0o1
+	 Vf98FdG17GfpB3lWQ1d8kft6YV9pXgvjORQvLG+BxSMfT0BC6abfHuJjrpMuD0kZ8D5ZP
+	 w4WsnAniDPYLOd+LNscjeIxPtSOG2/JuPBLV7K14qlPPdBEBPp8/uG97b6AW+1I/kRNqb
+	 IO5/Nsz0KdR7EPD6cswFM7BKNUyK7DucZyJVxzWpx4Vqzf1dm3/0YxdmiFNwMA/gV1WI9
+	 aORkjCoXoPD5vW8iIvOYVO5kc3eyUgbsF8E9wgnMtg2VJX6N0ozFWScCH2q1qb2O6AQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gz7jwZ3K;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1AF3606A698
-	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 09:36:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1AF3606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE996606A684
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 09:41:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE996606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=SSS20KMU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DoOC88034G9akju846B9opq2b+n4iB9+h+UuBM39ALXUnlKAV9hfEgcpaMZP6lCWdqQDig8hSlng60qLM2cbZiE0jdDK+/BYx7ZsOhbC517fiS2IA3dxXbhfoTrEUWoQHx2bGZ87zb+dG8XCIYFyJ4s1ZSwYEbGX6VHyy5j7Fz1X6OfMgr7V3KV2vAicUpnQZahDk048Y2c8q6c5M06vmPYVlz7Xm1eJ4wo2KCRAsAdD73Ah/orifsQVsbHyKqWMCVyfJ9jeYFXIDhiQ4wDsTDz7xPVcE60Fm4vnQxb6avJ/7ttkCClnKCKpIbnaJYPTvfPfG7nGWuOFX6pUkONZ2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VdSBNTxrA2leQxu4bdUMV4/+npMQBehUHTF2/smtU14=;
- b=iAl2g5zBgDCD5KfkxeRFt+o8MWk0DLLjN6uH9y8PJAsoR3iQnCXkTby1VIDmA3D+/G503LBjKYXWA1qnirwmRWt3yZTFc4AGFjA4Ygv9axVXAC6qo3pJO8S9rMLKL+BmyAhs3PJles17+WecvFzSz05vbByUH2dZB5f/WYnE1HrP9G3/b7VuPbRE2A2G/I0/Y5AVAf4e5UsuuPp3tqRNtbxIPq39YGkSBS+6lE0qnBM85ndF0fMytlybTSt3tpG1irkdXBRip8yK2Zl7XotqXTF9SOZb4XBbdv+k8iCZ00v4GLgNYwKNJIyV+4FYi+jA1mbOHeUUX0LhZsyNk5tbJA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VdSBNTxrA2leQxu4bdUMV4/+npMQBehUHTF2/smtU14=;
- b=SSS20KMUQ7pBD9x5ojq4wzoX2r29ZYJEIJZqc4x6wBYvR59n2rGAwpO1MAfNZpefXgnMutpxOWIFSIPI4yAfwKdx02gB1hd0dX8l9AktgGNMC46ICYOSxX+Bc9x+301s5UNeSMpirNYVsqQdLCv6xFEZ3hyVGIpWkqupswHJlvFSbO3xZiEQfD9X+SjzTzWPqMx8Sru1YuIdCSEgFqZKcUipL4kwFwHvU8mz0ycL3IDQClcFW2T5Os4sJeztDoUX0R+C8UbnbGxj+XpOqr19So8uvdyghLYqM7RV3DUsUdMzAnzb2NZ6eWw0qRX4uEOJeBExlt+DcNhY26+VqgkdmA==
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
- by DBBP194MB0970.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Sat, 2 Jan 2027
- 09:36:03 +0000
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0779.012; Sat, 2 Jan 2027
- 09:36:03 +0000
-From: James Sawyer <jamessawyer@outlook.com>
-To: Tejun Heo <tj@kernel.org>, Peter Zijlstra <peterz@infradead.org>
-CC: Daehyeon Ko <4ncienth@gmail.com>, Henry Martin <bsdhenrymartin@gmail.com>,
-	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>, Vincent
- Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann
-	<dietmar.eggemann@arm.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] sched/autogroup: Fix task_group UAF during thread
- creation
-Thread-Topic: [PATCH] sched/autogroup: Fix task_group UAF during thread
- creation
-Thread-Index: AQHdmpyuqVxHYErzO0i9fxzs5sr9Jw==
-Date: Sat, 2 Jan 2027 09:36:03 +0000
-Message-ID:
- <DU4P194MB2971A7332E0E539EB29D7AC1A72DA@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-References: <20261023013631.881730-1-4ncienth@gmail.com>
- <20261103114557.GJ1813469@noisy.programming.kicks-ass.net>
- <477c7b868652b4d9152ef61c4c94fe16@kernel.org>
-In-Reply-To: <477c7b868652b4d9152ef61c4c94fe16@kernel.org>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-traffictypediagnostic: DU4P194MB2971:EE_|DBBP194MB0970:EE_
-x-ms-publictraffictype: Email
-client-request-id: c8886d8d-9123-4429-9bf4-280b676edbb2
-request-id: 3f5585b3-8cbc-45e7-1224-08df68b3d158
-x-ms-office365-filtering-correlation-id: 3f5585b3-8cbc-45e7-1224-08df68b3d158
-x-microsoft-antispam:
- BCL:0;ARA:14566002|22091999003|261223233016899003|31061999003|8062599012|38102599003|8060799015|55001999006|24021099003|19110799012|24121999003|37011999003|15080799012|51005399006|4140399003|25031999004|25010399006|440099028|3412199025|4302099013|10035399007|102099032|1602099012|12091999003|40105399003;
-x-microsoft-antispam-message-info:
- =?utf-8?B?ZHQyV1hqVFJEMmZLQW5GRlNyTjhCRlVnMXRyZngxYldwTm93R0FQK0FkSTE3?=
- =?utf-8?B?NENBM2Q3dkJUczZlZGNJbzA0MTdUV1N4MmNGVVpkZlVRZC90WnlXenNlby9q?=
- =?utf-8?B?Ull0QnpBdjV2VnptZUI2c29hQ1ZwRFBXTE5xRDgzdVlGakozWUNKWllkT29W?=
- =?utf-8?B?cnMvbWE1dDZKSlROOWFmekdSblpBeGdaalh4anBJU1NQUUtDcHNTSzMyc3Zv?=
- =?utf-8?B?dUhjWkY2cFVsZUx0SEwxNVVqU3pJY0crbGdvejdBaWdPaWt4RHo1SDUvcmpn?=
- =?utf-8?B?dWN6bHBzV2dNT1ZqR0dtVkptWDYzK0taYjNkdXRIWHlDQngyY3VZVHE5UzFU?=
- =?utf-8?B?UnBJemVOVjBSaGU4V1lFaEp3RXFITU9IT0VpY0o0cEUzSGUzNnlla1kxL2dx?=
- =?utf-8?B?bFFqOFpOTUpSZndoL1ZtdDhzZ2dvSkxrNDVSY0hkekw4aEJaYTdQM3BrOG1B?=
- =?utf-8?B?ZC95ZXBCaitGVVZWNXpZNk5VczIyN0FNU2xWY2FFbUlENmVFdCtSRHhsWUxN?=
- =?utf-8?B?WkVISEo4YlF5TkdIYXRVbzVEM0U4NzFNZUVQNkd1c1UyQm5FelA1aERqUzJx?=
- =?utf-8?B?OTdyZUppVWNSUWg1R3dxekNEMEFTbjJXaUlRcXlmUzhjdXRnQmRWdHY3a2hu?=
- =?utf-8?B?bEpBUmJDNHczcVlSTnhDdzJXZ3lVZXUyQ0lYNHkyRnV5d3VJRnYzK3l5Z3pm?=
- =?utf-8?B?T1BxZ0p1ZkFrblFsaXFReXpKOWlzUzUwbm9JMnhMK3FoMmZkOFFHOTJaaXJM?=
- =?utf-8?B?SFRmdkI3UnJvbGNmTktoZlBpSzZOMDkxc0JGYlRUNGN1aCt0bjVYTjhNODd2?=
- =?utf-8?B?Q2ZaUWhkdUtLZUZUd3NLQzNOWENFcmxsdlJ3NDZnczdYMU5rclZCaW1RTDVk?=
- =?utf-8?B?bTRKUWxZTVY2N1paTDhXYUo0Y3ZrbmtIaHYrUEF0emczeWdOdGkzcldpRDFB?=
- =?utf-8?B?YXlsWUNUNlI0aVRaaVdaNWhwWlI5YnR5ejBiOFF1T0tyc0lsUHJQN3RwVExC?=
- =?utf-8?B?eENUUlpubHlqQWcxLzVOVW5Pbmp5NFlwamJ3aDMwYjBERExEczFVamhtQ0p4?=
- =?utf-8?B?L1hTMW44eit5RCtOOCs0dGN6b0xRVEg0VGxUZFRqZnFza1hKSWlSNDRlL2E2?=
- =?utf-8?B?ckRNK3c4Wml4blhBdDUxK3Z1U2JiV2lVVXB2YllocTZ4V0xPWDBUc0EyZDlo?=
- =?utf-8?B?RGI1NTBON2ZmWFQ3WVRtS2JKYk5MK1dTQjB2SzNRQnFhcjRtbzJ4TVRudUtK?=
- =?utf-8?B?aXcwWUNlM1dVWnRLTTZhY01WWERGTXBCbEQrL2U3N3c4andici9wZnFZNVBF?=
- =?utf-8?B?VGszcUVVbkFEVkIrWjkvdk9Da0Q0Zi9oU0FONkRWaFRsMzZzV1lCdTZ6WWEv?=
- =?utf-8?B?OC9tWFdCUVl5SEYweG9LdEViSjlYM2daYWV5SmI1NGNWZ0FQcFhtQ0p3MmMw?=
- =?utf-8?B?SEc0K0habEEvcjdkdVo1RzdNY1Z4WEowLzVlM0txN0dYeGJZT3FYUHVPNzEz?=
- =?utf-8?B?Nk05TUFMSVlwSHR1cUtWMm9NREVRUk01aVpBZ00rTUVRWGtZeEE5TFZjWld6?=
- =?utf-8?B?QWUxdHpvRGRqbzJjbU5yUVE1eVZueG4zeW50VW5PSXliUk5uQ2ZaM2UzUWNX?=
- =?utf-8?B?MXd6ZWQvNjJHcmg1akVjaThJUDNBWmc9PQ==?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?RUl5TzEzalJNcDRZMmNNeWVRWTY3WEZ2YWcvMW50bWFpeE9HWW5qVTJwZ2VH?=
- =?utf-8?B?ZkRZRTdpbERMbjc2bG5GVERLYWh2YjViZFBacnhXakwrU3hsWTVpR1JvQTFL?=
- =?utf-8?B?aUV4TklMV2NzL0o1VTkvbHppR3g2R1NJRlVWNDVNaGh5ekRIc3RscnBxeG1q?=
- =?utf-8?B?UUJCcm9UemxzR0FYaHVpYkplbFBmNFFtbGVkQnZlWVhtOVdHMjVObkUxRlRr?=
- =?utf-8?B?dENFbWpNWTJKd24rZU52RGZoRS9kbFlmTGJSa2pVU01VTkR4SjhibXFqelpw?=
- =?utf-8?B?VkY3d0FRcTMzUmxOSzlPY3dSNFVFd0VySXl4VldQTVNCQU4yTStpZUFweHVD?=
- =?utf-8?B?dkdQakQrWnRyVnRZelFUSVN1TUZ6MFBzUmpsckQyUktLVUM3OEVQRUU0TlFM?=
- =?utf-8?B?TVVZWnVpVFZWNVFoWGFhU1Z5WWw2Y2N3OU9TaGd4UTFnVHZwcmNLcDJZRThq?=
- =?utf-8?B?TGJqMFdOZVJOaUpxTC96dkZBUU9BU0tJbEg4cHpCajlCRHNiU045RkFIK0xI?=
- =?utf-8?B?YkM4WHFuUXVrNVdNTk1QZ2lDT2tUbjZORzBmL0FSVEQwQXFScDFZVG9ES01E?=
- =?utf-8?B?QTV0ZTloRCtUZlAwOCtmWmduYjB1bnFmUmliYmhRNXJNQ2lOTnJTbHhBbW9N?=
- =?utf-8?B?WWVPRG5ka3U0ZlJIRTQvYWw0VlZ3QytuKzR3TmxleTFMYlFSaUgyMEJHTFRW?=
- =?utf-8?B?MHd0UVlvNnk2dGJHcmpnOGRVVjBZQUlKdVhjckhqcnVPeThWS1cydzJ1RUVW?=
- =?utf-8?B?aUxsdENScGxlVzdXcS9SNkNSbzQ1MnRNYkgrTVNqZXRybkRJOTBQQ2dFYzFi?=
- =?utf-8?B?TmVXT3JwZTdYVG9sRHRMSUhwcTJvQWFiVEZSYmp2cTdqRkkwR0JmdHhWRnpX?=
- =?utf-8?B?Zm82RitnUXkrNXl6dEw0NlRWQSsxZlVVQm9oeXVWOGJ1MUZuRUNITEpwQ0Q2?=
- =?utf-8?B?S0RnT2Q4UDBOK3RHV1djSVVxNXhxTXJqTlBVRytrMFFXamRqN3ByUk5tdjM2?=
- =?utf-8?B?RnVKMVd3Qys5R3FGekkwWllsV3g1LzlkYm9reGxHWW10dk4xRG9wSDErVFJh?=
- =?utf-8?B?aWF3NGJXQmUvNVVlYVlvM2dPRjliaURhbG5qbzdtaXZNTnpKdm0zYjRZRC9y?=
- =?utf-8?B?dWsrMG9ucEh2bW10WXl1VzAvaGtHRDhjV3F6Rzc1Q1JSaEcvb1dTU1E3N0Q1?=
- =?utf-8?B?RlpoV2RTdlB1SEVzSWZ2Yy84TXdTME9qTy82NU1iVEVoMHFFQjZFUUp3UldF?=
- =?utf-8?B?b3IrSkF3ZnAzQ0xKckdNd0tZWjhZcmFBU2hlYUR5MEJpNGFFbDhWUWVXM2Zk?=
- =?utf-8?B?b3pndzhzb1FobFFaaHRxTmNpS3JkTjNodFFLM2F3NkY4NUIzQ2RvT2s3Z2Zq?=
- =?utf-8?B?RkZXRTdxWEhqNXk1RlJJay8yR1oyVlQyWks1WjAvd014c3AwZkxSdytZNVNy?=
- =?utf-8?B?VjQrcXZtcnRPdWtVb2s5RlNFOGFzWGJDd2hRMVZJUEFhcDAvOWtyZm0xUVEw?=
- =?utf-8?B?OTRSTU9yKzVBM25RVGN4ZzUxdkVYcVBXNEJRS3JnS0VoTUV1SjZqb2hVcnNH?=
- =?utf-8?B?bEJEcFJDNjVDbEZkQW1mT3dHOE9LdjdpNzhGbFlpeGhkNUZWMEFzLzFJeTg2?=
- =?utf-8?B?SDJpUk01Mjhrckp6TmF2NmNGNDVteWtiVE1OVDIyU1VaM3dTN2dQZFV1RFBs?=
- =?utf-8?B?alNBcmVTQlFZNHhIUGdIaE1JZm1OZDlTNXBkSDRFQmRxa2c4QXM1M3h1a29D?=
- =?utf-8?B?cThNRDNORmtLMm5TY094WGY2UDBxSkIwdWIrK3c3eklYNm5vTkhHYVpNWHll?=
- =?utf-8?B?VlJmWVFUdjB2NEJvaEpiU3N6eHd2V0VPeVVLREZ4SlllYnRiUVdFVXBrTmNi?=
- =?utf-8?Q?IjkrHL/wQe6cD?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <EDDFA570AEEE4D4680D57B435BCBA33D@EURP194.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gz7jwZ3K
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798882871; x=1830418871;
+  h=date:from:to:cc:subject:message-id;
+  bh=WPH9xSc9m/mq/itDTFbKPFNCH/by1bFeyA/JWU47i0c=;
+  b=gz7jwZ3KG8g5DxgmuoKegacWx+RiaJMN6rWLODYEyiHnvuhDvd3IXRH3
+   jE3U5eFmwn6PtzXDU8+q77HIfeCkHZxl52SUZNGsvs0gsr2AEAh+goK/6
+   W111LEsj8FAYvhPug1sg+n29RY41mPL69byYseOr2V6Mxa6UfWdTxOis0
+   hAjNSbcqbTn1H8M69FWKEH056bFFvrn58yu4Wh3EIDHPQjQ4qWk6BdwZh
+   7V/pQ58vx0UICvno0pczVVSXxGZ8OiaNLwwlg4EYzSUMchhs61gYPXMwW
+   An2dA2n7bKFN/Dmueddgm5Q3KYFMpTPaJJHIU+ydEUI6K8a5hkjtse3Ut
+   Q==;
+X-CSE-ConnectionGUID: oQKKIWKrTBel4/ajIwAyHA==
+X-CSE-MsgGUID: H0uI4SeLRuOBUe7IUBdwsw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7592595"
+X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
+   d="scan'208";a="7592595"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 01:41:10 -0800
+X-CSE-ConnectionGUID: i2+N/bIeSwakfPnaEO9xvQ==
+X-CSE-MsgGUID: rhvoajNmTwiQbdgEkzaqCQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
+   d="scan'208";a="17980371"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa003.fm.intel.com with ESMTP; 02 Jan 2027 01:41:08 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjvbl-000000001Dl-2EkA;
+	Sat, 02 Jan 2027 09:41:05 +0000
+Date: Sat, 02 Jan 2027 10:41:00 +0100
+From: kernel test robot <lkp@intel.com>
+To: Ben Horgan <ben.horgan@arm.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ James Morse <james.morse@arm.com>, Zeng Heng <zengheng4@huawei.com>,
+ Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Gavin Shan <gshan@redhat.com>
+Subject: drivers/resctrl/mpam_devices.c:294:1-20: mpam_class_alloc()
+ asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or
+ __must_hold_shared(&mpam_list_lock)
+Message-ID: <20270102103946.AdbPENTn-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -172,56 +84,336 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3f5585b3-8cbc-45e7-1224-08df68b3d158
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Jan 2027 09:36:03.0445
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBP194MB0970
 
-T24gVHVlLCBOb3YgMDMsIDIwMjYgYXQgMDc6NDI6MjRBTSAtMTAwMCwgVGVqdW4gSGVvIHdyb3Rl
-Og0KPiBTZXBhcmF0ZWx5LCB0aGVyZSdzIGEgcHJlLWV4aXN0aW5nIG1pc3BsYWNlbWVudC4gSWYg
-c2V0c2lkKCkgbGFuZHMgYWZ0ZXINCj4gdGhlIG5ldyB0aHJlYWQgaXMgb24gdGhlIHRocmVhZCBs
-aXN0IGJ1dCBiZWZvcmUgY2dyb3VwX3Bvc3RfZm9yaygpIGxpbmtzDQo+IGl0IHRvIGl0cyBjc3Nf
-c2V0LCBzY2hlZF9jaGFuZ2VfZ3JvdXAoKSBzZWVzIGluaXRfY3NzX3NldCBhbmQgcHV0cyB0aGUN
-Cj4gdGhyZWFkIGluIHRoZSBhdXRvZ3JvdXAsIG9yIGluIHJvb3RfdGFza19ncm91cCB3aXRoIGF1
-dG9ncm91cCBkaXNhYmxlZCwNCj4gZXZlbiB3aGVuIGl0cyBjZ3JvdXAgaXNuJ3Qgcm9vdCwgYW5k
-IGl0IHN0YXlzIHRoZXJlLg0KDQpUaGlzIGxldHMgYW4gdW5wcml2aWxlZ2VkIHByb2Nlc3MgbGVh
-dmUgaXRzIGNncm91cCdzIENQVSBsaW1pdC4gVGhlDQptaXNwbGFjZWQgdGhyZWFkIGlzIG5vIGxv
-bmdlciB1bmRlciBjcHUubWF4IHVudGlsIGl0IGV4aXRzLCBhbmQgZWFjaCBuZXcNCnByb2Nlc3Mg
-aXMgYW5vdGhlciB0cnkuDQoNCkkgdGVzdGVkIGl0IHdpdGggYSBwcm9ncmFtIHRoYXQgY3JlYXRl
-cyB0aHJlYWRzIGluIG9uZSB0aHJlYWQgYW5kIGNhbGxzDQpzZXRzaWQoKSBpbiBhbm90aGVyLCA2
-MDAgcHJvY2Vzc2VzIGZvciBlYWNoIHJ1bi4gSXQgcmFuIGFzIHVpZCAxMDAwIGluIGENCkRvY2tl
-ciBjb250YWluZXIgd2l0aCAtLWNwdXMgMC4yLCBhbGwgY2FwYWJpbGl0aWVzIGRyb3BwZWQgYW5k
-DQpuby1uZXctcHJpdmlsZWdlcywgb24gYSAyLUNQVSBWTSB3aXRoIFVidW50dSA3LjAuMC01NjoN
-Cg0KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcnVucyBvdmVyICAgICAg
-aGlnaGVzdCBDUFUgdXNlDQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB0
-aGUgbGltaXQNCiAgd2l0aG91dCBzZXRzaWQoKSAgICAgICAgICAgICAgICAgICAgIDAgb2YgMiAg
-ICAgICAgIDAuMDggQ1BVcw0KICB3aXRoIHNldHNpZCgpICAgICAgICAgICAgICAgICAgICAgICAg
-NyBvZiAxMiAgICAgICAgMS4yMSBDUFVzDQogIHNhbWUsIHNjaGVkX2F1dG9ncm91cF9lbmFibGVk
-PTAgICAgICA2IG9mIDEwICAgICAgICAxLjIxIENQVXMNCg0KL3N5cy9rZXJuZWwvZGVidWcvc2No
-ZWQvZGVidWcgc2hvd3Mgc3VjaCBhIHRocmVhZCB1bmRlciAvYXV0b2dyb3VwLU4uDQpUaGF0IG9u
-ZSB3YXMgaW4gYSBzeXN0ZW1kIHNjb3BlIHdpdGggQ1BVUXVvdGE9MjAlLg0KDQpJIGFsc28gcmFu
-IGl0IG9uIG1haW5saW5lIDQyODJjYTg5MzFiYiBpbiBRRU1VLCBpbiBhIGNncm91cCB3aXRoIGNw
-dS5tYXgNCnNldCB0byAyMCU6DQoNCiAgbWFpbmxpbmUgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIDcgb2YgMjAgICAgICAgIDAuOTQgQ1BVcw0KICBtYWlubGluZSArIFBldGVyJ3MgZGlmZiBm
-cm9tIE5vdiAzICAgNSBvZiAyMCAgICAgICAgMC44OSBDUFVzDQoNClNvIHRoZSBjaGFuZ2UgZm9y
-IHRoZSB1c2UtYWZ0ZXItZnJlZSBkb2VzIG5vdCBjb3ZlciB0aGlzIG9uZS4NCmF1dG9ncm91cF9w
-b3N0X2ZvcmsoKSBza2lwcyB0aGUgdGhyZWFkLCBiZWNhdXNlIGl0cyBzY2hlZF90YXNrX2dyb3Vw
-IGlzDQp0aGUgYXV0b2dyb3VwIGJ5IHRoZW4gYW5kIG5vdCByb290X3Rhc2tfZ3JvdXAuDQoNClRo
-ZSBvbmx5IGxhdGVyIHBhdGNoIEkgZm91bmQgaXMgSGVucnkgTWFydGluJ3MgZnJvbSBOb3YgMjMg
-WzFdLiBJdCByZXR1cm5zDQplYXJseSB3aGVuIHRoZSB0aHJlYWQncyBDUFUgY2dyb3VwIGlzIG5v
-dCB0aGUgcm9vdCwgc28gZnJvbSByZWFkaW5nIGl0LCBpdA0Kd291bGQgbm90IGNvdmVyIHRoaXMg
-ZWl0aGVyLiBJcyBvbmUgb2YgeW91IHdvcmtpbmcgb24gdGhpcz8gSSBoYXZlIG5vDQpwYXRjaCwg
-YnV0IEkgY2FuIHRlc3Qgb25lLCBhbmQgSSBjYW4gc2VuZCB0aGUgcHJvZ3JhbSB0byB5b3Ugb2Zm
-LWxpc3QuDQoNClRoaXMgbWFpbCB3YXMgd3JpdHRlbiB3aXRoIHRoZSBoZWxwIG9mIGFuIEFJIGFz
-c2lzdGFudCAoQ2xhdWRlKSwgd2hpY2gNCmFsc28gd3JvdGUgdGhlIHByb2dyYW0gYW5kIHJhbiB0
-aGUgdGVzdHMuDQoNClsxXSBodHRwczovL2xvcmUua2VybmVsLm9yZy9zdGFibGUvMjAyNjExMjMw
-ODEzNTIuMzU3MDE2NC0xLWJzZGhlbnJ5bWFydGluQGdtYWlsLmNvbS8NCg0KVGhhbmtzLA0KSmFt
-ZXMNCg==
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: c544f00a473239835d22e7109b403314d8b85974 arm64: mpam: Drop the CONFIG_EXPERT restriction
+date:   9 months ago
+config: arm64-randconfig-r2105-20261230 (https://download.01.org/0day-ci/archive/20270102/20270102103946.AdbPENTn-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: c544f00a4732 ("arm64: mpam: Drop the CONFIG_EXPERT restriction")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270102103946.AdbPENTn-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+>> drivers/resctrl/mpam_devices.c:294:1-20: mpam_class_alloc() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:316:1-20: mpam_class_destroy() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:327:1-20: mpam_class_find() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:342:1-20: mpam_component_alloc() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:366:1-20: mpam_component_destroy() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:382:1-20: mpam_component_find() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:397:1-20: mpam_vmsc_alloc() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:418:1-20: mpam_vmsc_destroy() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:432:1-20: mpam_vmsc_find() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:511:1-20: mpam_ris_create_locked() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:570:1-20: mpam_ris_destroy() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:608:1-20: mpam_get_or_create_ris() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:1776:1-20: mpam_msc_destroy() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:1806:1-20: do_mpam_msc_drv_probe() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:2081:1-20: __class_props_mismatch() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:2097:1-20: __vmsc_props_mismatch() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:2170:1-20: mpam_enable_merge_features() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:2360:1-20: __destroy_component_cfg() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:2453:1-20: mpam_allocate_config() asserts &mpam_list_lock is held but lacks __must_hold(&mpam_list_lock) or __must_hold_shared(&mpam_list_lock)
+>> drivers/resctrl/mpam_devices.c:165:1-25: _mpam_read_partsel_reg() asserts &msc->part_sel_lock is held but lacks __must_hold(&msc->part_sel_lock)
+>> drivers/resctrl/mpam_devices.c:181:1-25: _mpam_write_partsel_reg() asserts &msc->part_sel_lock is held but lacks __must_hold(&msc->part_sel_lock)
+>> drivers/resctrl/mpam_devices.c:207:1-20: mpam_msc_read_idr() asserts &msc->part_sel_lock is held but lacks __must_hold(&msc->part_sel_lock) or __must_hold_shared(&msc->part_sel_lock)
+>> drivers/resctrl/mpam_devices.c:247:1-20: __mpam_part_sel_raw() asserts &msc->part_sel_lock is held but lacks __must_hold(&msc->part_sel_lock) or __must_hold_shared(&msc->part_sel_lock)
+>> drivers/resctrl/mpam_devices.c:1317:1-20: mpam_reset_msc_bitmap() asserts &msc->part_sel_lock is held but lacks __must_hold(&msc->part_sel_lock) or __must_hold_shared(&msc->part_sel_lock)
+   drivers/resctrl/mpam_devices.c:841:1-20: mpam_msc_hw_probe() asserts &msc->probe_lock is held but lacks __must_hold(&msc->probe_lock) or __must_hold_shared(&msc->probe_lock)
+
+vim +294 drivers/resctrl/mpam_devices.c
+
+8f8d0ac1da7885 James Morse    2025-11-19  162  
+8f8d0ac1da7885 James Morse    2025-11-19  163  static inline u32 _mpam_read_partsel_reg(struct mpam_msc *msc, u16 reg)
+8f8d0ac1da7885 James Morse    2025-11-19  164  {
+8f8d0ac1da7885 James Morse    2025-11-19 @165  	lockdep_assert_held_once(&msc->part_sel_lock);
+8f8d0ac1da7885 James Morse    2025-11-19  166  	return __mpam_read_reg(msc, reg);
+8f8d0ac1da7885 James Morse    2025-11-19  167  }
+8f8d0ac1da7885 James Morse    2025-11-19  168  
+8f8d0ac1da7885 James Morse    2025-11-19  169  #define mpam_read_partsel_reg(msc, reg) _mpam_read_partsel_reg(msc, MPAMF_##reg)
+8f8d0ac1da7885 James Morse    2025-11-19  170  
+bd221f9f82afb6 James Morse    2025-11-19  171  static void __mpam_write_reg(struct mpam_msc *msc, u16 reg, u32 val)
+bd221f9f82afb6 James Morse    2025-11-19  172  {
+bd221f9f82afb6 James Morse    2025-11-19  173  	WARN_ON_ONCE(reg + sizeof(u32) > msc->mapped_hwpage_sz);
+bd221f9f82afb6 James Morse    2025-11-19  174  	WARN_ON_ONCE(!cpumask_test_cpu(smp_processor_id(), &msc->accessibility));
+bd221f9f82afb6 James Morse    2025-11-19  175  
+bd221f9f82afb6 James Morse    2025-11-19  176  	writel_relaxed(val, msc->mapped_hwpage + reg);
+bd221f9f82afb6 James Morse    2025-11-19  177  }
+bd221f9f82afb6 James Morse    2025-11-19  178  
+bd221f9f82afb6 James Morse    2025-11-19  179  static inline void _mpam_write_partsel_reg(struct mpam_msc *msc, u16 reg, u32 val)
+bd221f9f82afb6 James Morse    2025-11-19  180  {
+bd221f9f82afb6 James Morse    2025-11-19 @181  	lockdep_assert_held_once(&msc->part_sel_lock);
+bd221f9f82afb6 James Morse    2025-11-19  182  	__mpam_write_reg(msc, reg, val);
+bd221f9f82afb6 James Morse    2025-11-19  183  }
+bd221f9f82afb6 James Morse    2025-11-19  184  
+bd221f9f82afb6 James Morse    2025-11-19  185  #define mpam_write_partsel_reg(msc, reg, val)  _mpam_write_partsel_reg(msc, MPAMCFG_##reg, val)
+bd221f9f82afb6 James Morse    2025-11-19  186  
+8c90dc68a5de43 James Morse    2025-11-19  187  static inline u32 _mpam_read_monsel_reg(struct mpam_msc *msc, u16 reg)
+8c90dc68a5de43 James Morse    2025-11-19  188  {
+8c90dc68a5de43 James Morse    2025-11-19  189  	mpam_mon_sel_lock_held(msc);
+8c90dc68a5de43 James Morse    2025-11-19  190  	return __mpam_read_reg(msc, reg);
+8c90dc68a5de43 James Morse    2025-11-19  191  }
+8c90dc68a5de43 James Morse    2025-11-19  192  
+8c90dc68a5de43 James Morse    2025-11-19  193  #define mpam_read_monsel_reg(msc, reg) _mpam_read_monsel_reg(msc, MSMON_##reg)
+8c90dc68a5de43 James Morse    2025-11-19  194  
+8c90dc68a5de43 James Morse    2025-11-19  195  static inline void _mpam_write_monsel_reg(struct mpam_msc *msc, u16 reg, u32 val)
+8c90dc68a5de43 James Morse    2025-11-19  196  {
+8c90dc68a5de43 James Morse    2025-11-19  197  	mpam_mon_sel_lock_held(msc);
+8c90dc68a5de43 James Morse    2025-11-19  198  	__mpam_write_reg(msc, reg, val);
+8c90dc68a5de43 James Morse    2025-11-19  199  }
+8c90dc68a5de43 James Morse    2025-11-19  200  
+8c90dc68a5de43 James Morse    2025-11-19  201  #define mpam_write_monsel_reg(msc, reg, val)   _mpam_write_monsel_reg(msc, MSMON_##reg, val)
+8c90dc68a5de43 James Morse    2025-11-19  202  
+bd221f9f82afb6 James Morse    2025-11-19  203  static u64 mpam_msc_read_idr(struct mpam_msc *msc)
+bd221f9f82afb6 James Morse    2025-11-19  204  {
+bd221f9f82afb6 James Morse    2025-11-19  205  	u64 idr_high = 0, idr_low;
+bd221f9f82afb6 James Morse    2025-11-19  206  
+bd221f9f82afb6 James Morse    2025-11-19 @207  	lockdep_assert_held(&msc->part_sel_lock);
+bd221f9f82afb6 James Morse    2025-11-19  208  
+bd221f9f82afb6 James Morse    2025-11-19  209  	idr_low = mpam_read_partsel_reg(msc, IDR);
+bd221f9f82afb6 James Morse    2025-11-19  210  	if (FIELD_GET(MPAMF_IDR_EXT, idr_low))
+bd221f9f82afb6 James Morse    2025-11-19  211  		idr_high = mpam_read_partsel_reg(msc, IDR + 4);
+bd221f9f82afb6 James Morse    2025-11-19  212  
+bd221f9f82afb6 James Morse    2025-11-19  213  	return (idr_high << 32) | idr_low;
+bd221f9f82afb6 James Morse    2025-11-19  214  }
+bd221f9f82afb6 James Morse    2025-11-19  215  
+49aa621c4dcaf8 James Morse    2025-11-19  216  static void mpam_msc_clear_esr(struct mpam_msc *msc)
+49aa621c4dcaf8 James Morse    2025-11-19  217  {
+49aa621c4dcaf8 James Morse    2025-11-19  218  	u64 esr_low = __mpam_read_reg(msc, MPAMF_ESR);
+49aa621c4dcaf8 James Morse    2025-11-19  219  
+49aa621c4dcaf8 James Morse    2025-11-19  220  	if (!esr_low)
+49aa621c4dcaf8 James Morse    2025-11-19  221  		return;
+49aa621c4dcaf8 James Morse    2025-11-19  222  
+49aa621c4dcaf8 James Morse    2025-11-19  223  	/*
+49aa621c4dcaf8 James Morse    2025-11-19  224  	 * Clearing the high/low bits of MPAMF_ESR can not be atomic.
+49aa621c4dcaf8 James Morse    2025-11-19  225  	 * Clear the top half first, so that the pending error bits in the
+49aa621c4dcaf8 James Morse    2025-11-19  226  	 * lower half prevent hardware from updating either half of the
+49aa621c4dcaf8 James Morse    2025-11-19  227  	 * register.
+49aa621c4dcaf8 James Morse    2025-11-19  228  	 */
+49aa621c4dcaf8 James Morse    2025-11-19  229  	if (msc->has_extd_esr)
+49aa621c4dcaf8 James Morse    2025-11-19  230  		__mpam_write_reg(msc, MPAMF_ESR + 4, 0);
+49aa621c4dcaf8 James Morse    2025-11-19  231  	__mpam_write_reg(msc, MPAMF_ESR, 0);
+49aa621c4dcaf8 James Morse    2025-11-19  232  }
+49aa621c4dcaf8 James Morse    2025-11-19  233  
+49aa621c4dcaf8 James Morse    2025-11-19  234  static u64 mpam_msc_read_esr(struct mpam_msc *msc)
+49aa621c4dcaf8 James Morse    2025-11-19  235  {
+49aa621c4dcaf8 James Morse    2025-11-19  236  	u64 esr_high = 0, esr_low;
+49aa621c4dcaf8 James Morse    2025-11-19  237  
+49aa621c4dcaf8 James Morse    2025-11-19  238  	esr_low = __mpam_read_reg(msc, MPAMF_ESR);
+49aa621c4dcaf8 James Morse    2025-11-19  239  	if (msc->has_extd_esr)
+49aa621c4dcaf8 James Morse    2025-11-19  240  		esr_high = __mpam_read_reg(msc, MPAMF_ESR + 4);
+49aa621c4dcaf8 James Morse    2025-11-19  241  
+49aa621c4dcaf8 James Morse    2025-11-19  242  	return (esr_high << 32) | esr_low;
+49aa621c4dcaf8 James Morse    2025-11-19  243  }
+49aa621c4dcaf8 James Morse    2025-11-19  244  
+bd221f9f82afb6 James Morse    2025-11-19  245  static void __mpam_part_sel_raw(u32 partsel, struct mpam_msc *msc)
+bd221f9f82afb6 James Morse    2025-11-19  246  {
+bd221f9f82afb6 James Morse    2025-11-19 @247  	lockdep_assert_held(&msc->part_sel_lock);
+bd221f9f82afb6 James Morse    2025-11-19  248  
+bd221f9f82afb6 James Morse    2025-11-19  249  	mpam_write_partsel_reg(msc, PART_SEL, partsel);
+bd221f9f82afb6 James Morse    2025-11-19  250  }
+bd221f9f82afb6 James Morse    2025-11-19  251  
+bd221f9f82afb6 James Morse    2025-11-19  252  static void __mpam_part_sel(u8 ris_idx, u16 partid, struct mpam_msc *msc)
+bd221f9f82afb6 James Morse    2025-11-19  253  {
+bd221f9f82afb6 James Morse    2025-11-19  254  	u32 partsel = FIELD_PREP(MPAMCFG_PART_SEL_RIS, ris_idx) |
+bd221f9f82afb6 James Morse    2025-11-19  255  		      FIELD_PREP(MPAMCFG_PART_SEL_PARTID_SEL, partid);
+bd221f9f82afb6 James Morse    2025-11-19  256  
+bd221f9f82afb6 James Morse    2025-11-19  257  	__mpam_part_sel_raw(partsel, msc);
+bd221f9f82afb6 James Morse    2025-11-19  258  }
+bd221f9f82afb6 James Morse    2025-11-19  259  
+880df85d8673f8 James Morse    2025-11-19  260  static void __mpam_intpart_sel(u8 ris_idx, u16 intpartid, struct mpam_msc *msc)
+880df85d8673f8 James Morse    2025-11-19  261  {
+880df85d8673f8 James Morse    2025-11-19  262  	u32 partsel = FIELD_PREP(MPAMCFG_PART_SEL_RIS, ris_idx) |
+880df85d8673f8 James Morse    2025-11-19  263  		      FIELD_PREP(MPAMCFG_PART_SEL_PARTID_SEL, intpartid) |
+880df85d8673f8 James Morse    2025-11-19  264  		      MPAMCFG_PART_SEL_INTERNAL;
+880df85d8673f8 James Morse    2025-11-19  265  
+880df85d8673f8 James Morse    2025-11-19  266  	__mpam_part_sel_raw(partsel, msc);
+880df85d8673f8 James Morse    2025-11-19  267  }
+880df85d8673f8 James Morse    2025-11-19  268  
+bd221f9f82afb6 James Morse    2025-11-19  269  int mpam_register_requestor(u16 partid_max, u8 pmg_max)
+bd221f9f82afb6 James Morse    2025-11-19  270  {
+bd221f9f82afb6 James Morse    2025-11-19  271  	guard(spinlock)(&partid_max_lock);
+bd221f9f82afb6 James Morse    2025-11-19  272  	if (!partid_max_init) {
+bd221f9f82afb6 James Morse    2025-11-19  273  		mpam_partid_max = partid_max;
+bd221f9f82afb6 James Morse    2025-11-19  274  		mpam_pmg_max = pmg_max;
+bd221f9f82afb6 James Morse    2025-11-19  275  		partid_max_init = true;
+bd221f9f82afb6 James Morse    2025-11-19  276  	} else if (!partid_max_published) {
+bd221f9f82afb6 James Morse    2025-11-19  277  		mpam_partid_max = min(mpam_partid_max, partid_max);
+bd221f9f82afb6 James Morse    2025-11-19  278  		mpam_pmg_max = min(mpam_pmg_max, pmg_max);
+bd221f9f82afb6 James Morse    2025-11-19  279  	} else {
+bd221f9f82afb6 James Morse    2025-11-19  280  		/* New requestors can't lower the values */
+bd221f9f82afb6 James Morse    2025-11-19  281  		if (partid_max < mpam_partid_max || pmg_max < mpam_pmg_max)
+bd221f9f82afb6 James Morse    2025-11-19  282  			return -EBUSY;
+bd221f9f82afb6 James Morse    2025-11-19  283  	}
+bd221f9f82afb6 James Morse    2025-11-19  284  
+bd221f9f82afb6 James Morse    2025-11-19  285  	return 0;
+bd221f9f82afb6 James Morse    2025-11-19  286  }
+bd221f9f82afb6 James Morse    2025-11-19  287  EXPORT_SYMBOL(mpam_register_requestor);
+bd221f9f82afb6 James Morse    2025-11-19  288  
+01fb4b8224726a James Morse    2025-11-19  289  static struct mpam_class *
+01fb4b8224726a James Morse    2025-11-19  290  mpam_class_alloc(u8 level_idx, enum mpam_class_types type)
+01fb4b8224726a James Morse    2025-11-19  291  {
+01fb4b8224726a James Morse    2025-11-19  292  	struct mpam_class *class;
+01fb4b8224726a James Morse    2025-11-19  293  
+01fb4b8224726a James Morse    2025-11-19 @294  	lockdep_assert_held(&mpam_list_lock);
+01fb4b8224726a James Morse    2025-11-19  295  
+bf4afc53b77aea Linus Torvalds 2026-02-21  296  	class = kzalloc_obj(*class);
+01fb4b8224726a James Morse    2025-11-19  297  	if (!class)
+01fb4b8224726a James Morse    2025-11-19  298  		return ERR_PTR(-ENOMEM);
+01fb4b8224726a James Morse    2025-11-19  299  	init_garbage(&class->garbage);
+01fb4b8224726a James Morse    2025-11-19  300  
+01fb4b8224726a James Morse    2025-11-19  301  	INIT_LIST_HEAD_RCU(&class->components);
+01fb4b8224726a James Morse    2025-11-19  302  	/* Affinity is updated when ris are added */
+01fb4b8224726a James Morse    2025-11-19  303  	class->level = level_idx;
+01fb4b8224726a James Morse    2025-11-19  304  	class->type = type;
+01fb4b8224726a James Morse    2025-11-19  305  	INIT_LIST_HEAD_RCU(&class->classes_list);
+c891bae66423bc James Morse    2025-11-19  306  	ida_init(&class->ida_csu_mon);
+c891bae66423bc James Morse    2025-11-19  307  	ida_init(&class->ida_mbwu_mon);
+01fb4b8224726a James Morse    2025-11-19  308  
+01fb4b8224726a James Morse    2025-11-19  309  	list_add_rcu(&class->classes_list, &mpam_classes);
+01fb4b8224726a James Morse    2025-11-19  310  
+01fb4b8224726a James Morse    2025-11-19  311  	return class;
+01fb4b8224726a James Morse    2025-11-19  312  }
+01fb4b8224726a James Morse    2025-11-19  313  
+01fb4b8224726a James Morse    2025-11-19  314  static void mpam_class_destroy(struct mpam_class *class)
+01fb4b8224726a James Morse    2025-11-19  315  {
+01fb4b8224726a James Morse    2025-11-19 @316  	lockdep_assert_held(&mpam_list_lock);
+01fb4b8224726a James Morse    2025-11-19  317  
+01fb4b8224726a James Morse    2025-11-19  318  	list_del_rcu(&class->classes_list);
+01fb4b8224726a James Morse    2025-11-19  319  	add_to_garbage(class);
+01fb4b8224726a James Morse    2025-11-19  320  }
+01fb4b8224726a James Morse    2025-11-19  321  
+01fb4b8224726a James Morse    2025-11-19  322  static struct mpam_class *
+01fb4b8224726a James Morse    2025-11-19  323  mpam_class_find(u8 level_idx, enum mpam_class_types type)
+01fb4b8224726a James Morse    2025-11-19  324  {
+01fb4b8224726a James Morse    2025-11-19  325  	struct mpam_class *class;
+01fb4b8224726a James Morse    2025-11-19  326  
+01fb4b8224726a James Morse    2025-11-19 @327  	lockdep_assert_held(&mpam_list_lock);
+01fb4b8224726a James Morse    2025-11-19  328  
+01fb4b8224726a James Morse    2025-11-19  329  	list_for_each_entry(class, &mpam_classes, classes_list) {
+01fb4b8224726a James Morse    2025-11-19  330  		if (class->type == type && class->level == level_idx)
+01fb4b8224726a James Morse    2025-11-19  331  			return class;
+01fb4b8224726a James Morse    2025-11-19  332  	}
+01fb4b8224726a James Morse    2025-11-19  333  
+01fb4b8224726a James Morse    2025-11-19  334  	return mpam_class_alloc(level_idx, type);
+01fb4b8224726a James Morse    2025-11-19  335  }
+01fb4b8224726a James Morse    2025-11-19  336  
+01fb4b8224726a James Morse    2025-11-19  337  static struct mpam_component *
+01fb4b8224726a James Morse    2025-11-19  338  mpam_component_alloc(struct mpam_class *class, int id)
+01fb4b8224726a James Morse    2025-11-19  339  {
+01fb4b8224726a James Morse    2025-11-19  340  	struct mpam_component *comp;
+01fb4b8224726a James Morse    2025-11-19  341  
+01fb4b8224726a James Morse    2025-11-19 @342  	lockdep_assert_held(&mpam_list_lock);
+01fb4b8224726a James Morse    2025-11-19  343  
+bf4afc53b77aea Linus Torvalds 2026-02-21  344  	comp = kzalloc_obj(*comp);
+01fb4b8224726a James Morse    2025-11-19  345  	if (!comp)
+01fb4b8224726a James Morse    2025-11-19  346  		return ERR_PTR(-ENOMEM);
+01fb4b8224726a James Morse    2025-11-19  347  	init_garbage(&comp->garbage);
+01fb4b8224726a James Morse    2025-11-19  348  
+01fb4b8224726a James Morse    2025-11-19  349  	comp->comp_id = id;
+01fb4b8224726a James Morse    2025-11-19  350  	INIT_LIST_HEAD_RCU(&comp->vmsc);
+01fb4b8224726a James Morse    2025-11-19  351  	/* Affinity is updated when RIS are added */
+01fb4b8224726a James Morse    2025-11-19  352  	INIT_LIST_HEAD_RCU(&comp->class_list);
+01fb4b8224726a James Morse    2025-11-19  353  	comp->class = class;
+01fb4b8224726a James Morse    2025-11-19  354  
+01fb4b8224726a James Morse    2025-11-19  355  	list_add_rcu(&comp->class_list, &class->components);
+01fb4b8224726a James Morse    2025-11-19  356  
+01fb4b8224726a James Morse    2025-11-19  357  	return comp;
+01fb4b8224726a James Morse    2025-11-19  358  }
+01fb4b8224726a James Morse    2025-11-19  359  
+09b89d2a72f37b James Morse    2025-11-19  360  static void __destroy_component_cfg(struct mpam_component *comp);
+09b89d2a72f37b James Morse    2025-11-19  361  
+01fb4b8224726a James Morse    2025-11-19  362  static void mpam_component_destroy(struct mpam_component *comp)
+01fb4b8224726a James Morse    2025-11-19  363  {
+01fb4b8224726a James Morse    2025-11-19  364  	struct mpam_class *class = comp->class;
+01fb4b8224726a James Morse    2025-11-19  365  
+01fb4b8224726a James Morse    2025-11-19 @366  	lockdep_assert_held(&mpam_list_lock);
+01fb4b8224726a James Morse    2025-11-19  367  
+09b89d2a72f37b James Morse    2025-11-19  368  	__destroy_component_cfg(comp);
+09b89d2a72f37b James Morse    2025-11-19  369  
+01fb4b8224726a James Morse    2025-11-19  370  	list_del_rcu(&comp->class_list);
+01fb4b8224726a James Morse    2025-11-19  371  	add_to_garbage(comp);
+01fb4b8224726a James Morse    2025-11-19  372  
+01fb4b8224726a James Morse    2025-11-19  373  	if (list_empty(&class->components))
+01fb4b8224726a James Morse    2025-11-19  374  		mpam_class_destroy(class);
+01fb4b8224726a James Morse    2025-11-19  375  }
+01fb4b8224726a James Morse    2025-11-19  376  
+01fb4b8224726a James Morse    2025-11-19  377  static struct mpam_component *
+01fb4b8224726a James Morse    2025-11-19  378  mpam_component_find(struct mpam_class *class, int id)
+01fb4b8224726a James Morse    2025-11-19  379  {
+01fb4b8224726a James Morse    2025-11-19  380  	struct mpam_component *comp;
+01fb4b8224726a James Morse    2025-11-19  381  
+01fb4b8224726a James Morse    2025-11-19 @382  	lockdep_assert_held(&mpam_list_lock);
+01fb4b8224726a James Morse    2025-11-19  383  
+01fb4b8224726a James Morse    2025-11-19  384  	list_for_each_entry(comp, &class->components, class_list) {
+01fb4b8224726a James Morse    2025-11-19  385  		if (comp->comp_id == id)
+01fb4b8224726a James Morse    2025-11-19  386  			return comp;
+01fb4b8224726a James Morse    2025-11-19  387  	}
+01fb4b8224726a James Morse    2025-11-19  388  
+01fb4b8224726a James Morse    2025-11-19  389  	return mpam_component_alloc(class, id);
+01fb4b8224726a James Morse    2025-11-19  390  }
+01fb4b8224726a James Morse    2025-11-19  391  
+01fb4b8224726a James Morse    2025-11-19  392  static struct mpam_vmsc *
+01fb4b8224726a James Morse    2025-11-19  393  mpam_vmsc_alloc(struct mpam_component *comp, struct mpam_msc *msc)
+01fb4b8224726a James Morse    2025-11-19  394  {
+01fb4b8224726a James Morse    2025-11-19  395  	struct mpam_vmsc *vmsc;
+01fb4b8224726a James Morse    2025-11-19  396  
+01fb4b8224726a James Morse    2025-11-19 @397  	lockdep_assert_held(&mpam_list_lock);
+01fb4b8224726a James Morse    2025-11-19  398  
+bf4afc53b77aea Linus Torvalds 2026-02-21  399  	vmsc = kzalloc_obj(*vmsc);
+01fb4b8224726a James Morse    2025-11-19  400  	if (!vmsc)
+01fb4b8224726a James Morse    2025-11-19  401  		return ERR_PTR(-ENOMEM);
+01fb4b8224726a James Morse    2025-11-19  402  	init_garbage(&vmsc->garbage);
+01fb4b8224726a James Morse    2025-11-19  403  
+01fb4b8224726a James Morse    2025-11-19  404  	INIT_LIST_HEAD_RCU(&vmsc->ris);
+01fb4b8224726a James Morse    2025-11-19  405  	INIT_LIST_HEAD_RCU(&vmsc->comp_list);
+01fb4b8224726a James Morse    2025-11-19  406  	vmsc->comp = comp;
+01fb4b8224726a James Morse    2025-11-19  407  	vmsc->msc = msc;
+01fb4b8224726a James Morse    2025-11-19  408  
+01fb4b8224726a James Morse    2025-11-19  409  	list_add_rcu(&vmsc->comp_list, &comp->vmsc);
+01fb4b8224726a James Morse    2025-11-19  410  
+01fb4b8224726a James Morse    2025-11-19  411  	return vmsc;
+01fb4b8224726a James Morse    2025-11-19  412  }
+01fb4b8224726a James Morse    2025-11-19  413  
+01fb4b8224726a James Morse    2025-11-19  414  static void mpam_vmsc_destroy(struct mpam_vmsc *vmsc)
+01fb4b8224726a James Morse    2025-11-19  415  {
+01fb4b8224726a James Morse    2025-11-19  416  	struct mpam_component *comp = vmsc->comp;
+01fb4b8224726a James Morse    2025-11-19  417  
+01fb4b8224726a James Morse    2025-11-19 @418  	lockdep_assert_held(&mpam_list_lock);
+01fb4b8224726a James Morse    2025-11-19  419  
+01fb4b8224726a James Morse    2025-11-19  420  	list_del_rcu(&vmsc->comp_list);
+01fb4b8224726a James Morse    2025-11-19  421  	add_to_garbage(vmsc);
+01fb4b8224726a James Morse    2025-11-19  422  
+01fb4b8224726a James Morse    2025-11-19  423  	if (list_empty(&comp->vmsc))
+01fb4b8224726a James Morse    2025-11-19  424  		mpam_component_destroy(comp);
+01fb4b8224726a James Morse    2025-11-19  425  }
+01fb4b8224726a James Morse    2025-11-19  426  
+01fb4b8224726a James Morse    2025-11-19  427  static struct mpam_vmsc *
+01fb4b8224726a James Morse    2025-11-19  428  mpam_vmsc_find(struct mpam_component *comp, struct mpam_msc *msc)
+01fb4b8224726a James Morse    2025-11-19  429  {
+01fb4b8224726a James Morse    2025-11-19  430  	struct mpam_vmsc *vmsc;
+01fb4b8224726a James Morse    2025-11-19  431  
+01fb4b8224726a James Morse    2025-11-19 @432  	lockdep_assert_held(&mpam_list_lock);
+01fb4b8224726a James Morse    2025-11-19  433  
+01fb4b8224726a James Morse    2025-11-19  434  	list_for_each_entry(vmsc, &comp->vmsc, comp_list) {
+01fb4b8224726a James Morse    2025-11-19  435  		if (vmsc->msc->id == msc->id)
+01fb4b8224726a James Morse    2025-11-19  436  			return vmsc;
+01fb4b8224726a James Morse    2025-11-19  437  	}
+01fb4b8224726a James Morse    2025-11-19  438  
+01fb4b8224726a James Morse    2025-11-19  439  	return mpam_vmsc_alloc(comp, msc);
+01fb4b8224726a James Morse    2025-11-19  440  }
+01fb4b8224726a James Morse    2025-11-19  441  
+
+:::::: The code at line 294 was first introduced by commit
+:::::: 01fb4b8224726aa0f2170b63e4685cf0eec85d8d arm_mpam: Add the class and component structures for firmware described ris
+
+:::::: TO: James Morse <james.morse@arm.com>
+:::::: CC: Catalin Marinas <catalin.marinas@arm.com>
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
