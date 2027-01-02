@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798861404;
-	b=SztuIMaRbLkphzjuW3KUL4nJFkgO/L0GE+27bve4HrkQ062tXOAHhdj8BhP65axwQEXP
-	 cLG1NCKxfZnRDYV36k3DfSyToURxEFP1/HLD8lZozQVTc74gEMeH2Rmd/vXl4g1qlSME/
-	 5Wy90wvB28Ns6jqZxEa2rKsBcZjbLogAz8vNe4PfX09iCV4UsumQx+HWb4Q3df+mzCmrY
-	 S9hS20z1Ytks1P9rx4EdleRBy74lJpC5ummmsmgZKHuGIHb7U286ADX3iHxTr0+gMdvEx
-	 VbC//iBnHg9cXRxfqqqwK6IwRHVyPRkXNXT6I+Sg7ZLIX/1Pv3uT5//zgcDzCbAkGlQ==
+	t=1798861403;
+	b=zj/QdHoC9FCPLjEJbVk7LKOnra7yE9UJTIW1173tplF6Sz1ABExMyNU4yL8HKqip3f3H
+	 pvnJJ1mshJlRS6H+hi92DtcUalQ1NKgZWElr1ca9HKoLyM3x/YNdq6EFDXQMSD/cbgAiM
+	 nHTxwE+tJvxayLWEdQMoSzJbpdEc98r7ZAWOFfJJJHAK9RhBZORdE7sRB910IBidnVtCI
+	 2Xsfo/Gm7PQiOBN3/o4HjAe+4tLo7RaH1dZqq4BmMtouzYVEsboN2JhF2g4hfDfomXsKn
+	 7sZIwHvt8kcVZ2GkrF9De/FPB4tgti0rn3mXROvnX07uVgrdhnNgdAnZi7oLeIon2bQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798861404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798861403;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=nsGqWK4MvXmAtu/B/zdw2dru3OtkSThcTnFFRua/7bs=;
-	b=lNbGLT/8eb4a6ow51uXQH856k9ZTp740Q+Pfx7fE4yNu8WNODw9Mz7zyCkDxlDc+f960
-	 JG8sCcjfoym8y0ppWKK4tmoYAnpFIZxb4v5n1E0FYBQLJis7MFMWdSJYBctjzeSdVhVQd
-	 qOPQYuEAHN89/qP0t425yMZ5M9sQ0OXyqC1R7lSld9UInUNooUmbx3BoMgUtCIq1v/sSF
-	 PGn9VyOwRrv6nYvOz8mxi8VO91O9ie+kYxvX0T9JnNhWQEvzOtcEC10R6Vog4GF1/g7Kd
-	 +7tSItqNtpIjFG3kiE4ussacOTCZ12FizZID4RA9yXzbwfXpQssXC8J6/fu5Nw/w0fw==
+	bh=A1YAl3r1eB+2vEWIFAtCLmnf6vqYO+i7GMhy+rmDFbM=;
+	b=DzDO0VRxbEJZpKVe4c/TRn2jKimFs5kTk8VmnHMs+6r/JlURxyXZl+ftNEcsP1NsxG9a
+	 D6SPeB1da7v1zEf7NFvDf1taUJIGXmGTsUdVgMi/e22nrgp6tAOcSuwMqyWrcmhlItm+F
+	 pajVj1q0sTKvnASxiisYn7eO3OHmq33KAY/6geluuevx8bTzxPsCKkG6WDQXAahGXDM1g
+	 NEzIrJfH67ZiZAeVzi1iNZ7lQOWwX21BzkuqEzkgDOWVmIPnSVk35n7o+lw+C/htWvstg
+	 u54cM6oymrnx1OcxDA8T6TwkwHMSjL08cn0PR9nSTSQa1JcBcG3h6+xrNKj080oc6uw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FwIsJMZj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.42
-Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com [209.85.217.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTf2k8YQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.41
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E110A606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474AE606A684
 	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 03:43:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E110A606A68B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474AE606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FwIsJMZj
-Received: by mail-vs1-f42.google.com with SMTP id ada2fe7eead31-7db2122e74dso4806605137.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTf2k8YQ
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7dd7e1487c8so2609876137.1
         for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 19:43:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798861403; cv=none;
+ARC-Seal: i=1; a=rsa-sha256; t=1798861402; cv=none;
         d=google.com; s=arc-20260327;
-        b=QPxsHT3bjB3xCHJkb622Asy8fUIXdolqrxaZsrCjofWow8erYzuoVbRMz4VkGbekhP
-         O0p1dmfLKAvRtG2AfP+EcdeE25Shv3FAnAjDSSY4adFrLxhOTsxS/zFF71/ANfyWOEM7
-         JZcC8fddERK9HYFmXajO7kJjfuwn4p52UW46qldsKBS51S3sowb5T5sdGqM0yTUZvKDW
-         VEIZDKU4qvzZCWOfI/XlK7v4FJhnWxUZa3XZByBMjVaY8Rfnx+lAJcY47w+bG9UxNNls
-         zwNOnQrOLWPUPp+UXnhXbicse9QFnmx/AfzJ9kuiAMnQX8JDnmp0VX1Oi3+Zb6TmVbCz
-         2MqQ==
+        b=oMAITZOukaaSbkypjjPfMtzkOGe1aTzGVdSccG+M9njG0SqTq6Lo1P52f7gzcu1x4w
+         9HU1Fp/3d6x6+xVW3K2g9AQpwgF+gvjMA/qdSCwmBBQJx9+1PI4qn8RCEW9QRf5csYJn
+         dOcsKkLZ2H5MnbIsLaZJAvYN5VYjO8V+0Fl1Es0OU7tbVBZzL8yFfmc942mFHoVT8T67
+         URlnqwvBnEN4KSjPdTzbTN9DW2Gno9IN5ttD4JTLLb1UdQ/LX7WvE/odPmM+lznHOiJX
+         eujbQy7/qKFUTbHXQBkCwwO0Dvz1wsfbMYMdOubUDo04IuiLyJVs8Safqvyy/MJrZYYG
+         qrXw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=nsGqWK4MvXmAtu/B/zdw2dru3OtkSThcTnFFRua/7bs=;
-        fh=16x+OGJicEMhWS8eaxe2CrE+cmD4jwDq3iTLQuferHY=;
-        b=rwaj0Af/mWBdDYNV7+wW79gBVXLgXMBdTRd+TqshZ6NzOy1U7PMJgFbsPPqJcka19b
-         Ccit5S8RhHbQNoJ1H58rZB1nWo1cXVwrcZzXYwgLqvCnuemCKQD5VEhUW7NOcr7pvrG/
-         lZ0bWodkYJK+xA6QiuysxaqkCNtyctplmpNxnFA4o/VHb+xi8C17BSVoqDADgai6sWXu
-         E14IkkNn7jUks5eHBbUPXYB5NScTH0P+FZqAMWt21uNk+s13xFWzrNkZKl6wvSWXFzdF
-         oxdNpwIKdos7H6GlybPi1r/dQrcqFr/EgkqrZ40iu0ynxw1W+4TZTEUKGowLWjiyWSep
-         lp4A==;
+        bh=A1YAl3r1eB+2vEWIFAtCLmnf6vqYO+i7GMhy+rmDFbM=;
+        fh=S/kFDIqqAhvb4DaYPCm1QFT0+L996wmFtM2s8Ua2+Q4=;
+        b=POUdR5viN6rTCQAatJsJp0DA6GifpZLRiHbu8pXUYGHm2PMbreoeXm7BI2FhMDBEaQ
+         kPpja/1PmfzGFzJTD8tdrSXQtokt0V8tJob09x0KcvfvvfWf9AbmUZsaoGgjtCBWoHbc
+         dST5XcoX6/vCCjXoAVVDng/MhT1imbYLEpiSrtJSHw40Cusj28XbyKC1KmG4bMds6fmo
+         MsgC4XR0JB9eKQuO7VPA3THOW/l1wrxdIeF/YLZ2qc/6X9caM51pc8D5azzfEYIPgcFQ
+         UXtv2fzikvUvGZj/MD6Bgr5mR6fOtGFGs6SEuQpG73ZjpMeCOKjDL9aAH7q9mFPC4k9Z
+         XwqQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798861403; x=1799466203; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798861402; x=1799466202; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nsGqWK4MvXmAtu/B/zdw2dru3OtkSThcTnFFRua/7bs=;
-        b=FwIsJMZjxm87jDkpNJK6hInDuVGxYGVNfge7ohwPJuOX9vvgyj3hlh+TOQEUWWyu8r
-         B2JrKFw8YWmRMjBEVf1v9MWFgicXVgUTKEwpplikzSeK3L2nlohmkRokkISgYTRj9D8B
-         u8G7O8vr7WR2qw1cF2cQoLZ459GnIs/mI5NO+bKhVvURisC8b7xm+9yns48Y9d9zMBNB
-         5Lv8T3QoGYXryP2BcR5iexxlR8fVT6Lqyf6HO1agiSqGsrOWhWGslse6q/I3pidKETa4
-         ow7GQgAkDZo1qxrh/jj4J+uqK3L8RS4+JZGXFE5HRMHKOG1rrQLsOBOhwbr679hmzahT
-         Co5Q==
+        bh=A1YAl3r1eB+2vEWIFAtCLmnf6vqYO+i7GMhy+rmDFbM=;
+        b=lTf2k8YQ0iEJzeOcd7g8WkI8cWBPFbJlD7VvU7Zhol25cC7TiTl/nmZJLneA47INXR
+         oWEYjk2t5UB8Y68F93NVUqasmS08oz/D61uGCAVLUsx/6lk5rBoK4PSA1kl+MYjT/dIb
+         XhO9FAg9pxzoc/OMad/d8SVof2McnUnzt9ryMApJePrT8xkpVW4+Gkw+3mDfU+YAii2Q
+         SlR9eWSOgq05pYT4qcUwLT0onW1WfWM8dKFB2X8k/PGzUXC83p+lj67tqrRa/cSeZ2X3
+         DpZ+exdzJ4Og4s2wodqEjs3/HPk3yFn5xklgMXv79ADv5YmxYdl++RE9uhDbQNYlOBPX
+         DlIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798861403; x=1799466203;
+        d=1e100.net; s=20260707; t=1798861402; x=1799466202;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=nsGqWK4MvXmAtu/B/zdw2dru3OtkSThcTnFFRua/7bs=;
-        b=NdNYPtWooO/1SXu/gLbk7Rn2DOwuj2j66//dJi/X7d/Z2CLcXadv9OWNL0Fa5BJBaM
-         RGuksW3CkuE8lfNEB3Uxg4bJxoOasuHSF7GDFtjoBdnqS5DS5lmet7smLv85Sxhn2vaV
-         KxXKoiQG3YUBp5YSsCsKbIL86gjt3xnEAphOjqtTv7Gd2xjqhn8QvzmK65lNwDwb0Vsy
-         7H9j/2QXyObkvlxk8TMSVKXBNy4dEjnJK0cj6OFI1BT3gY5wQ+9Zlbv2XMLRdLhD1Y8e
-         Az9Doss9bp62zlPeapGQo9W6gNwvA+Hz3JKPscgIg+z+3UKJtqQTOsl2IW7cREE5ZZiU
-         N1Qw==
-X-Forwarded-Encrypted: i=1; AL+hErHx9TCwcU/bCrCsnJXZ/rmPZSl+BFeeAKomdcfZs0CsgJoE3yu1Hz8Ko2kd4GQb1VuLs8sXi24fXNgv4cM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtu5xvc8Me+2fU6tHbOU6mrncgIykHvu6eJbU/6UPVqpxtdUH5
-	CPxFhaUd7iwkp/XsI2+sZjtGgWad8e3+FZsORR49by+8W3w9db4Bwc2R9Yo1OmsaQxaEt/14rPe
-	dVyJ7CdqL4xtyXnGIgDwbN47IASVNduk=
-X-Gm-Gg: AZFdTZcIW1ulkI9FD4Wdi39PJAbUZddPLn6lIPZ+RC7f75zHAlL1L323shy+OLb2JTB
-	tTGcw0+CTdTT1zbGgeGppIjt28x7CtNP/v0/fosbiz30D//NMbIH/y1vxA70UT2DnPy7PYxij/L
-	wMUnjITR3KnjVG4unAQveE2lorNE10PpjrL7TqmQMhGdsExlBV5hr0Z2MCxp+UdDHbLsRokigji
-	UHgHMPflVEvW6+Jtu/HOtQw58nycRFWjlYp5iKCDC3EzPSN6PPelUH1b5iENk0NkBUflPIafpiL
-	CFeK9zMOJbvN/ZNYzu1pXM1HZNcI39nQjSBqczDJsvRMV99tN87ad4EGjWs9t+ISlxqu+G9au99
-	IG9tOJ1oF060epejxNe3v900TfSc/2v8DfudJ/4QDVzeF6PnfJ6rkj8SC3+4=
-X-Received: by 2002:a05:6102:54a0:b0:7dd:884e:452 with SMTP id
- ada2fe7eead31-7ddbfe664c5mr10662225137.5.1798861402952; Fri, 01 Jan 2027
+        bh=A1YAl3r1eB+2vEWIFAtCLmnf6vqYO+i7GMhy+rmDFbM=;
+        b=EAvWJMAUqEY3bIuUlildcsjBJ3eIlLlBInrNgfhlEq+LaeFLC7em2ctwb/yPSIBg1Z
+         HY/rx0gOhfwMJh1lviCjKndaGG3L7THY86mp6e2n7iCtni3leF0pkd1jxYgGoROqvss0
+         Bt7WfzVUKr8CmRnt4XSwWLs5YFAWP5V+kroxVRvLZFM3PIqC6JYk654rgW7QBaty+2wh
+         eFkHUZXtt4MU+1CsuFG3R6oVUJCMzDlCIxYuk/SVSIX7qTEHJC1GlubPMyis17oL25Vd
+         +W9w2y1GOoUIbJ6YCueBujIgH1rE+tpQawN3fchLJj6Pxvglb84x7F3LjPLDVfWddexa
+         OvfQ==
+X-Forwarded-Encrypted: i=1; AL+hErEy1TTROYByZWypg9lMF5Gwt2WesdPk+eXvoYRk11JH4FeQY1SZU+QQvInCB96L0CKB4WVasNvW6F4O9Rk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEkIGJZxEA7lecfC6mdq/n5/uGISfEEyx2CORD/YRov7sQW2zLS
+	UtTOQnqNNxK5ZVD/1UppOCYck+tTaeslTlY5Z8zE2FEAjDWMWNPutyGSEsfXFbAWQkQjDas5w07
+	6oRpGekKw8shEKah4nxMH2Z15nV0SwiI=
+X-Gm-Gg: AZFdTZcwSk7bNGIKTzB/Wkh0dGISimMOgh3sJmva+MK3U9Qy4wadhkKwwNnpQ4MiYJs
+	1gJdpR7M9TgOXHV1UOsCKY+63WWRkBD0udQzzm4JzTIf18CEgOcknXNNi6a7DZ5S7te3srRRhZ1
+	WJK8zh5cjoWXe7pI9p2eHmEDZEXtYS8uNC0VB+iuq4rJhauX1R/y2MSSNZtiCj/xXTtmfG7kno3
+	MWQQHDlU56+avBV6WlHyc0IrTPJYOTxlOi5u/s1yNdi2lchlWzeHTNLHje1r3MWjg5AkpkhjYJ9
+	97H8k5yxph7OGtL68sTLir8+jcVNQSK7zSJiKXGlxMkXPG8FPNnij133t2kieq7aqAaNbrFhYGY
+	/X5k5mn3VkM3+juGD2uIbKd2R6gNRb49p3HDAxLnhRkxNSzoNe+On9lQlGg==
+X-Received: by 2002:a05:6102:5801:b0:7db:30d6:defc with SMTP id
+ ada2fe7eead31-7ddc0066d14mr9958580137.31.1798861402164; Fri, 01 Jan 2027
  19:43:22 -0800 (PST)
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 1 Jan 2027 19:43:22 -0800
+ HTTPREST; Fri, 1 Jan 2027 19:43:21 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,129 +104,120 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: Lorem CDMX <ftruncev@gmail.com>
-Date: Fri, 1 Jan 2027 19:43:22 -0800
-X-Gm-Features: Aa3M54px0_QpSKjlb41CRKxTb1GheAJ0W56dwupKFeSVGJfeTLggzVy3NeO1TZE
-Message-ID: <CAMNKhA52En8B4JgkoOedVBc7OomCJYOaED2OmfSNEjJrsbJPOQ@mail.gmail.com>
-Subject: [PATCH] btrfs: tree-log: avoid O(n^2) ordered extent scan in log_extent_csums()
-To: dsterba@suse.com, fdmanana@suse.com
-Cc: clm@fb.com, josef@toxicpanda.com, linux-btrfs@vger.kernel.org, 
+Date: Fri, 1 Jan 2027 19:43:21 -0800
+X-Gm-Features: Aa3M54rx4BPe7356pt2wUY0Hu0KxwjV32D1QAvIY9YVvAidV-c2wFdKlP_ftghs
+Message-ID: <CAMNKhA5HLJoSUbN1L6a_4=FQqidmDZx0_Xsc6VTGrGXByECHNQ@mail.gmail.com>
+Subject: [PATCH] sched/cache: fix hardirq spinlock stampede and backwards
+ epoch in task_tick_cache()
+To: peterz@infradead.org, mingo@redhat.com
+Cc: tim.c.chen@linux.intel.com, yu.c.chen@intel.com, 
+	vincent.guittot@linaro.org, juri.lelli@redhat.com, kprateek.nayak@amd.com, 
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
 From: Fedor Truntsev <ftruncev@gmail.com>
 
-On the fast-fsync path, btrfs_get_ordered_extents_for_logging() builds
-ctx->ordered_extents from inode->ordered_tree in strictly ascending,
-non-overlapping file_offset order, and btrfs_log_changed_extents() sorts
-the collected extent_maps (up to SZ_16K) in ascending em->start order
-via list_sort(..., extent_cmp).
+In task_tick_cache(), the lockless epoch check:
 
-Despite both lists being sorted in ascending file-offset order,
-log_extent_csums() restarts list_for_each_entry() from the head of
-ctx->ordered_extents for every extent_map, resulting in O(N * M)
-traversal when many ordered extents are pending during fast fsync.
+    if (time_after_eq(grp->epoch, epoch))
+        return;
 
-Maintain a two-pointer cursor across calls from
-btrfs_log_changed_extents() -> log_one_extent() -> log_extent_csums(),
-advancing the cursor past entries with ordered_end <= em->start so each
-ordered extent is skipped at most once (O(N + M) total). Entries
-spanning past em_end remain at the cursor for subsequent extent_maps,
-and ctx->ordered_extents itself is left intact for post-loop cleanup.
+is followed by acquiring raw_spin_lock(&grp->lock) in hardirq context
+without re-checking time_after_eq(grp->epoch, epoch) inside the lock.
+Because p->cache_work is per-task, when an N-thread process crosses an
+epoch boundary across multiple CPUs simultaneously:
+
+1. All N CPUs fail the lockless check, serialize on grp->lock in hardirq
+   scheduler_tick(), and all N queue task_work_add(TWA_RESUME) only for
+   N-1 threads to lose the try_cmpxchg(&grp->next_scan) race in
+   task_cache_work().
+2. A delayed CPU carrying an older rq->cpu_epoch that enters the lock
+   after another CPU already advanced grp->epoch overwrites grp->epoch
+   backwards, contradicting the "avoid moving backwards" invariant.
+
+Because grp->lock has no other users in the kernel, remove it and claim
+the epoch update locklessly with a monotonic try_cmpxchg(&grp->epoch,
+...) loop after checking work->next == work and !(p->flags & PF_EXITING)
+so a task that cannot queue cache_work never consumes the epoch for its
+siblings.
 
 Compiled with W=1 (0 warnings) and boot-tested on Linux 7.4.0 x86_64 KVM
-with Btrfs fast-fsync stress tests and CONFIG_PROVE_LOCKING=y (0
-warnings).
+with CONFIG_SCHED_CACHE=y and CONFIG_PROVE_LOCKING=y (0 warnings).
 
+Fixes: 28f9c0e0a0b9 ("sched/cache: Decouple sched_cache_group from mm
+to fix UAF")
 Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
 ---
- fs/btrfs/tree-log.c | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ include/linux/sched.h |  1 -
+ kernel/sched/fair.c   | 25 +++++++++++++++----------
+ 2 files changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index a27fbee..0fd77a9 100644
---- a/fs/btrfs/tree-log.c
-+++ b/fs/btrfs/tree-log.c
-@@ -5090,7 +5090,8 @@ static int log_csums_from_ordered_extent(struct
-btrfs_trans_handle *trans,
- static int log_extent_csums(struct btrfs_trans_handle *trans,
- 			    struct btrfs_inode *inode,
- 			    const struct extent_map *em,
--			    struct btrfs_log_ctx *ctx)
-+			    struct btrfs_log_ctx *ctx,
-+			    struct list_head **ordered_cur)
- {
- 	struct btrfs_ordered_extent *ordered;
- 	const u64 em_end = btrfs_extent_map_end(em);
-@@ -5105,12 +5106,19 @@ static int log_extent_csums(struct
-btrfs_trans_handle *trans,
- 	    em->disk_bytenr == EXTENT_MAP_HOLE)
- 		return 0;
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 7c05652..9537eae 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -2398,7 +2398,6 @@ struct sched_cache_time {
 
--	list_for_each_entry(ordered, &ctx->ordered_extents, log_list) {
-+	if (*ordered_cur == &ctx->ordered_extents)
-+		goto out_csum_root;
-+
-+	ordered = list_entry(*ordered_cur, struct btrfs_ordered_extent,
-+			     log_list);
-+	list_for_each_entry_from(ordered, &ctx->ordered_extents, log_list) {
- 		const u64 ordered_end = ordered->file_offset + ordered->num_bytes;
- 		int ret;
-
--		if (ordered_end <= mod_start)
-+		if (ordered_end <= em->start) {
-+			*ordered_cur = ordered->log_list.next;
- 			continue;
-+		}
- 		if (em_end <= ordered->file_offset)
- 			break;
-
-@@ -5144,6 +5152,7 @@ static int log_extent_csums(struct
-btrfs_trans_handle *trans,
- 		mod_start = ordered_end;
+ struct sched_cache_group {
+ 	struct sched_cache_time __percpu *pcpu_sched;
+-	raw_spinlock_t lock;
+ 	unsigned long epoch;
+ 	u64 nr_running_avg;
+ 	unsigned long next_scan;
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 580df95..99f629b 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -1639,7 +1639,6 @@ int mm_init_sched(struct mm_struct *mm,
+ 		epoch = rq->cpu_epoch;
  	}
 
-+out_csum_root:
- 	/* If we're compressed we have to save the entire range of csums. */
- 	if (btrfs_extent_map_is_compressed(em)) {
- 		ASSERT(mod_start == em->start);
-@@ -5161,7 +5170,8 @@ static int log_one_extent(struct
-btrfs_trans_handle *trans,
- 			  struct btrfs_inode *inode,
- 			  const struct extent_map *em,
- 			  struct btrfs_path *path,
--			  struct btrfs_log_ctx *ctx)
-+			  struct btrfs_log_ctx *ctx,
-+			  struct list_head **ordered_cur)
+-	raw_spin_lock_init(&grp->lock);
+ 	grp->epoch = epoch;
+ 	grp->cpu = -1;
+ 	grp->next_scan = jiffies;
+@@ -1942,7 +1941,7 @@ static void task_tick_cache(struct rq *rq,
+struct task_struct *p)
  {
- 	struct btrfs_drop_extents_args drop_args = { 0 };
- 	struct btrfs_root *log = inode->root->log_root;
-@@ -5198,7 +5208,7 @@ static int log_one_extent(struct
-btrfs_trans_handle *trans,
- 	btrfs_set_stack_file_extent_ram_bytes(&fi, em->ram_bytes);
- 	btrfs_set_stack_file_extent_compression(&fi, compress_type);
+ 	struct sched_cache_group *grp = rcu_dereference_all(p->sched_cache_grp);
+ 	struct callback_head *work = &p->cache_work;
+-	unsigned long epoch;
++	unsigned long epoch, grp_epoch;
 
--	ret = log_extent_csums(trans, inode, em, ctx);
-+	ret = log_extent_csums(trans, inode, em, ctx, ordered_cur);
- 	if (ret)
- 		return ret;
+ 	if (!sched_cache_enabled())
+ 		return;
+@@ -1951,17 +1950,23 @@ static void task_tick_cache(struct rq *rq,
+struct task_struct *p)
+ 	    !grp->pcpu_sched)
+ 		return;
 
-@@ -5387,6 +5397,7 @@ static int btrfs_log_changed_extents(struct
-btrfs_trans_handle *trans,
- {
- 	struct btrfs_ordered_extent *ordered;
- 	struct btrfs_ordered_extent *tmp;
-+	struct list_head *ordered_cur = ctx->ordered_extents.next;
- 	struct extent_map *em, *n;
- 	LIST_HEAD(extents);
- 	struct extent_map_tree *tree = &inode->extent_tree;
-@@ -5442,7 +5453,7 @@ process:
+-	epoch = rq->cpu_epoch;
+-	/* avoid moving backwards */
+-	if (time_after_eq(grp->epoch, epoch))
++	/*
++	 * Check work availability before advancing grp->epoch so a thread with
++	 * pending cache_work (or exiting) cannot consume the epoch and starve
++	 * siblings from scheduling task_cache_work().
++	 */
++	if (work->next != work || (p->flags & PF_EXITING))
+ 		return;
 
- 		write_unlock(&tree->lock);
+-	guard(raw_spinlock)(&grp->lock);
++	epoch = READ_ONCE(rq->cpu_epoch);
++	grp_epoch = READ_ONCE(grp->epoch);
++	do {
++		/* Avoid moving backwards and allow only one thread per epoch. */
++		if (time_after_eq(grp_epoch, epoch))
++			return;
++	} while (!try_cmpxchg(&grp->epoch, &grp_epoch, epoch));
 
--		ret = log_one_extent(trans, inode, em, path, ctx);
-+		ret = log_one_extent(trans, inode, em, path, ctx, &ordered_cur);
- 		write_lock(&tree->lock);
- 		btrfs_clear_em_logging(inode, em);
- 		btrfs_free_extent_map(em);
+-	if (work->next == work) {
+-		task_work_add(p, work, TWA_RESUME);
+-		WRITE_ONCE(grp->epoch, epoch);
+-	}
++	task_work_add(p, work, TWA_RESUME);
+ }
+
+ static inline void update_avg_scale(u64 *avg, u64 sample)
 -- 
 2.54.0 (Apple Git-157)
