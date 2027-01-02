@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798863886;
-	b=lGow5PP39QEUa9b6C7VlpuvNH16WNDfbuprTdUsOM+VRbXFLAjXiLc140VxoNgWPbyhr
-	 4dMkUvD2ZQX97E6Ako+j3dI7lSzw/9I5ZXabB/Qf0yHmyCOch3W2tsW2p/dXaZFvZK0hY
-	 dosAzuywrqptk1z0ZA3ofXKuctngwNA5yCax6iyFCSs/gG7Sz1ozveaZ9dcjAIsHo4llv
-	 3c+0Tq+hZY+5Ge61XfcOGFsCW18ltM2mbhOHz8Nmh0cV4yseyJs398DWqdN+sml+BVV2g
-	 o1R8azn9mW2NbH1QpS9+MqlqVVz9cOY1NICUF9wgN+JUaiHEzdtIJoxYmQBq6X6CLTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798863886;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bT0LywdtvsxXx5ho9czVBGXyM+EYAGuaQ9xak7Kxue4=;
-	b=ZxIQpyRSJFb1JqUoTRnpPtHDiLdnDQwBu81kfcGiOLWAW1C8/QVKLQ53eBBdmUDPZ+mG
-	 5H3+rtSckKnudfaDrSw6a7uC6cWOUBBFJAKn387W2LY1dgy5oFB+FfwSObdr86dNvdG64
-	 OPQ4ByMItyg8zNN7HANyOVN03HEESqEM8l55JqC2fR6iJTUph8KsXP3+/JRpEjwn6aTF4
-	 pRLdaa1iVEXyEbNacaYuVnTNTIwphvZ81UlmIyElDaYGuHfxc4tMlTK5aAYsuNTPbigXZ
-	 7qXRhUMq5fNyONghlYqSIDJl6po+sD3jTdjpBvAWm3qK9xC5Rs0fe1SeteHLXgdHamg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohCAnDx8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798864098;
+	b=vTcg/OvtyE8NPJ3GAsjNLlP+2W8XaQyJeCac6R4PliAah0/qxOAyCujTv5WQ4Ks/JuBl
+	 P7ugf0UTDri9VcDKHE3KEGhR1fpIiSioeIpKc0O5yZk9ZVq3Su9sV/kfbdBfw0N+aP4pO
+	 r54JCHE0MvxL/eC62pEhmMGoJXu4Yy/cCFjYQkZn+cMPB7k0fSwp4mdT0fVlSl0lhKjDn
+	 MWW1hrsp1bpUKc571YhKpDBGhUXPWEq6z/TKDV1/azOOvu3/6eCbOfByY6fsYOP9+iuEU
+	 ZBbNzGOxlMLGTiibHzJH03ufE1IT69ujs5i+/EKuwJ0+jzrQyzqNQjxFX7jCSeJRdzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798864098;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=su4iTXzdJg8vL8AGOuVF9hHkdWfBg4hY0JzEMAnT+UU=;
+	b=QaKABPYPfylnUKvnLYuFf38lyrM90WWQDxOjq8VOGmzisScrV6MGe+xCqew92NOq8VpJ
+	 uKeS1PuMXy+RJunsC9vz0QktaGOp5PyWLo6RbPD/CjUSFQrYWE0vJGgJFp/oahyIFOXjV
+	 nj1Y4q80oV54wNq+SAtbWWbo5eIS/1Wj+PEN9yBJrk0I3NWTC+a2lzQdg8SA1jQJMq16p
+	 hBJNLVb5aeMzBmxbdzkQPjRpGI3Hax5LpSFFB2W1cqaS2aUK3eKW4kw27WdAqvtpmpW9I
+	 yYxne0KX6WRHjxIhX+YlXDqG8flPfeDOoZIEuhCASar/NuoioFdQWDasKPoqGM5yRLw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="C/vxlSem";
+	arc=none smtp.remote-ip=203.205.221.242
+Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EEA2606A697;
-	Sat,  2 Jan 2027 04:24:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5445606A31F;
+	Sat,  2 Jan 2027 04:28:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5445606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohCAnDx8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798863886;
-	b=u64b40NCaHSxqUdm+aL5pyTq9YWbZ99fNSwRrH3Li9iaBJz/BtTGMwnxwcKZjQ2fxYeF
-	 nu15VvIAEg5fJDvHCMhTMRcI1KafaB0OK4P39EOEUaDG4l3slRP4w3fnaYjqxrJJsF+Wa
-	 a8HgOlukIamVTQt1oOHcth1r1E8FcHNgzyeA4EYEskGsjdJvB78l7/MU+gXfEoPyadgkQ
-	 aMEUsLv5BOG/vRmwco0Wb6n1cdJeMU69mcMulJCVD6pGczJa+GS2cJqmvl3UI+vVAVAgS
-	 BQBbBHGFZyrRPAJXGnoDleT5R6ExUTHrQprhXLCzd3fXstSg4R1vqRawGfViW98P6Nw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798863886;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bT0LywdtvsxXx5ho9czVBGXyM+EYAGuaQ9xak7Kxue4=;
-	b=UZW/xMyQMhnkm3XQajBwu1wW8Xlv83beEuiZDrzk/RdIogEDJYGHrn0De4UWcXKcN3HL
-	 UxpRqhULOIJQJFvEsyf4bynx5EBOaK+Jr0FZhcE14fcHKe9H8sbh+qs4FAPSx+WV492ZD
-	 4u0Gk9VsOO2vWrf7sFEmYnH3eL5nyXIbyhEyePwcUUXctaEL+Zad2DvQkTxUoNVUSLlGQ
-	 w9/LiV2QySPWp/+eyzQ85m2QVoL55eXuTvXsGHlCrA7ucDR20bCnLeLw8ZSIf8ptydPPd
-	 3zqA5Hh4i49HmPSenUTG+/wECv8kOtD8SThFjVeM0pyp6YjaaKaTxsWvTGZWvOpPxIg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BBC041F000D0;
-	Sat,  2 Jan 2027 04:24:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798863886;
-	bh=bT0LywdtvsxXx5ho9czVBGXyM+EYAGuaQ9xak7Kxue4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ohCAnDx8cF7U56hqU1NGbWO+6Oq/Qer15mIXn9FFUK3dZO6u5jCWloTpS8ylNzLDQ
-	 pIa/mFbbwxR3zRAaLUnq+6fHEYQeIqezGtAdxEZu6XQXGce24QfX/db2ggEbb1cGEV
-	 4uhKOmoVP5sBaXjqAeEGoxT+XEbxT4/KYk+YZyity0Bp3AiWnJwUh6LYZ1jAwqSVfV
-	 RUegy71TUQIvQOZjjBFZlGwZ1VXePpr04WH5+uZ2/vQtfPXgFb/Bn39jMb0agGwS1V
-	 79FSCvrE8PX7EZJ4q7gNssUDFsSfUPpHh/TN5VY6KxZ4Diy9oGmGdQzAbMrAnTBfZo
-	 OAN8kbrWmOaGg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4972359418;
-	Sat,  2 Jan 2027 04:24:44 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Sat, 02 Jan 2027 05:24:34 +0100
-Subject: [PATCH v6 1/3] libceph: get a full osdmap after failing to apply
- an incremental
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=C/vxlSem
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798864085; bh=su4iTXzdJg8vL8AGOuVF9hHkdWfBg4hY0JzEMAnT+UU=;
+	h=From:To:Cc:Subject:Date;
+	b=C/vxlSemXrdptlxC19limrrR218P4AZ+XOKdcm+Yq0q3YWs/ef0bHWqlbCAcgvqmk
+	 CQP1hK8hLAUZTulEQ3oJTV7CIuUA5x7+jVvcXRz9ZkvM4WyZmGmEHD/+DWqzHvF6VJ
+	 BaWOvyw/zMzAXOeux2b2z7GpXgqsibElQxjYqNwI=
+Received: from feng-VMware-Virtual-Platform.localdomain ([171.88.96.234])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 702A2CA2; Sat, 02 Jan 2027 12:28:02 +0800
+X-QQ-mid: xmsmtpt1798864082tg0378asb
+Message-ID: <tencent_47070491E6971AA3FB1CE1609B4D9359B207@qq.com>
+X-QQ-XMAILINFO: OW+Aa38L0qVBSC9Jl7e1xOgmXpYFF20Y2zt4CCwZgbZbov/f85tVpyY+EY0kcY
+	 Podi5rQ3djVlvRRtdy3UT1fSagqdR3aHPxHdM3xN9+7/r9a9OuMgcSDNK92wKTQwwgr3g2V27C4K
+	 /qM9AAcE2aK+g0CKCD7TdGLQPWer6RauRgrczaaHfVzRrBD8S8nxWxe7x7QHFF00DXclJZb3UI+P
+	 com3M4n+E8/9n3fFfZBRoiOLRhpbrh0SVRg1UzfeVoU8vG0CXO+/WUdI02KpqeFiyGcBzBtfrQoC
+	 TYoq6z9fxQFHKH1ebyg9ziaXbP1SDF1DR5/ZfRLpKlHArVKQ6eH++57J0RipHnsWl/ujmU6NMDFK
+	 LEhdtdSZVmRw92SAYR6G6qR1zVv/5mpIY2tlC/PrXW6+5YIb0cWe1TJ3ByEEXW7dAlf+mDxioysJ
+	 WKEClC6rWQ7g8k3v0yU615rDBzeKv7yq1PxkibA3Izv+4YmEiJrpz1YuceKD2GJE4witfe6tc611
+	 1zky7V9cuOI0xudiSJGVTtiXYiVg1HM3rdIZqNfRii0r/BQoR1pxD/ikzAY/7jecIfC2/y4ejEYj
+	 fjizNwBy9UumXtGAwprlCdQ6y3URMxxP8SVYbMoUXmXHvJi+a/AZeTNVK7bIj/nR2OLK4qHfIdc1
+	 lFnFZDNXLGmkcdqhIOoxVv1KeZh1PiUxn1hqhn3LWEfY+3JSpHA4wCz+VDrJ6xpnckeRmlDX/owJ
+	 hzGTw+jEu2Z01hLCdVDjG/dP3/8WZ27ftJEsWwtgLGuj6h1/SeFHptj5u/HPgnZsCzFzIU3YGaPf
+	 OIjtliiwocF0CRmKGmywd3KfTiesoqCgBqYDHwPE6UcRIuPUO23w1UXMLi7dh73OW6X5lu9kys0F
+	 Crppl2x0I83PLIgCjUi6b2gSIImQiJ0hQovtox9GarZc9u75hrbSQdmByKUD6vbjZ7Hl2rkFCSEL
+	 NecNDoT0rRmK54oEuiTftAOmcmjN2PF01h+Wua2ciDU3tK7gZdXZ4dui4IIVjMdKrhSd3Is0c50U
+	 PD/zqB+HLpDfii4AY8yDZfsjo1RrrGrAWlZkQigg==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: HaiFeng Zhang <3168522529@qq.com>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	HaiFeng Zhang <3168522529@qq.com>
+Subject: [PATCH 1/3] arm64: dts: rockchip: rk3399-firefly: split out common dtsi
+Date: Sat,  2 Jan 2027 12:27:53 +0800
+X-OQ-MSGID: <20270102042755.113414-1-3168522529@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,691 +82,1938 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-b4-libceph-upmap-primary-v6-1-e678bc3fc8a7@clyso.com>
-References: <20270102-b4-libceph-upmap-primary-v6-0-e678bc3fc8a7@clyso.com>
-In-Reply-To: <20270102-b4-libceph-upmap-primary-v6-0-e678bc3fc8a7@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798863880; l=27822;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=6yTQFXkaEwxSfrwrmsljdmwRI511QJ9tX9bYqN3l320=;
- b=ydPqxW79fW5yVQoypy6cjXr5hCOWkBsS7dlFJIRVLMz7uysRWh2FjH3uWl+yvM7L30GTeeZC7
- JYR/nLPeRkRDxuRXFCOzLxj7WWY6e+Q9G02Q3orwAWPjiFQoX2GuGXl
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+The Firefly-RK3399 and the AIO-3399C share most of the board design.
+Move the common board description into a dtsi file so that the
+AIO-3399C board can be added on top of it.
 
-osdmap_apply_incremental() updates the map in place and advances its
-epoch before it decodes new_pools, new_pg_temp, new_pg_upmap_items and
-the like, each of which can fail, with -ENOMEM in particular.  On
-failure the map is left half updated at the new epoch.  Any repeat of
-that epoch is then ignored, the next incrementals are applied on top
-of it, and whatever was missed stays missed until a full map happens
-to replace it, while requests are routed with it.  This has been so
-since incremental maps were first applied in place.
+No functional change.
 
-Instead, mark the map invalid when an incremental fails to apply, for
-any error, also one hit before the map was changed.  While it is
-invalid, pause new requests as for an epoch barrier, ignore
-incrementals, and ask the monitor for its latest full map (subscribing
-from epoch 0), taking it also at the epoch of the invalid one, but not
-an older one.  Once it arrives, recalculate all requests as after a gap
-in the maps.  If the full map cannot be decoded either, ask again from
-the periodic timeout work, once per osd_keepalive_timeout, so that a
-map that keeps failing does not turn into a request loop.
-
-The invalid map must not be trusted to tell that a pool is gone
-either.  Its epoch is already advanced, so a monitor reply to a pool
-check names that epoch as the latest, and __decode_pools() removes a
-pool whose new_pools entry it fails to decode, also one that exists.
-Requests to such a pool failed with -ENOENT at once: rbd writes got
-I/O errors, reads of an existing object returned zeroes, the header
-watch could not be reestablished, and a map with an existing client
-reported the pool as missing.  So, while the map is invalid:
-
-  - check_pool_dne() and check_linger_pool_dne() decide nothing and
-    leave it to scan_requests() once the full map is installed;
-  - kick_requests() links a request whose pool is missing to the
-    homeless OSD before it checks the pool, so that it is scanned
-    again rather than left on no list at all, also if a map check
-    for it completes while the map is invalid;
-  - ceph_wait_for_latest_osdmap() does not take the invalid map as
-    the latest one, also if the monitor reported an older epoch as
-    the newest; it waits for the full map for what is left of its
-    timeout.  Its abortable variant ends that wait when the
-    caller's abort context is aborted, as for its other waits, so
-    that "rbd unmap -o full-force" does not hang there.  With a
-    lock owner just blocklisted and every full map made to fail, it
-    took 72 ms; without that check it was still hanging after
-    4 minutes (one run each, KASAN kernel, 6 OSDs).
-
-Nor are its FULL flags trusted: with abort_on_full, a later message
-whose incrementals were ignored made ceph_osdc_abort_on_full() fail
-writes with -ENOSPC to a pool that was no longer full.  The same goes
-for ceph_write_iter(), which checks the flags itself before it takes
-caps: it does not fail a write on the flags of an invalid map.  If
-they say full, it waits for the full map first, before it takes the
-inode lock, for up to mount_timeout, so that a write to a pool that
-is still full gets -ENOSPC.  If no full map came by then, it goes on
-without the check rather than fail the write: the OSD requests of the
-write are held back until the map is valid anyway.
-ceph_osdc_abort_requests() ends that wait with the abort error, so
-that a forced umount does not have to wait for it.  The flags are
-read under osdc->lock only when the map is invalid, so that a write
-takes that lock no more often than before.
-
-calc_target() also forgets the acting set when the pool is missing,
-as for a new target: when the pool comes back with the full map and
-its PG maps to the same OSDs, the request is otherwise left on the
-homeless OSD forever.
-
-Nor does handle_backoff_unblock() send a paused request other than a
-linger one any more.  It resends every request in the range of the
-backoff, also one that the backoff never held but that was paused
-because the map was invalid, and send_request() clears the pause.  A
-krbd overwrite with abort_on_full to a pool over quota, queued while
-the map was invalid, then reached the OSD at the unblock, which lets a
-write that adds no bytes or objects through, rather than getting
--ENOSPC once the full map came.  A paused request is now left to the
-map that unpauses it, as in kick_osd_requests().  This also holds back
-a request paused by an epoch barrier or by the pause or full flags,
-which the unblock sent out as well.  Linger requests (watch and notify
-registrations and watch pings) are resent there as before: a watch
-ping is paused along with its watch while the pool is full, but is
-never held back by that, and a registration is not a data write.
-
-Tested by injecting -ENOMEM into the decoding of a new
-pg_upmap_primary entry (the next patch adds that decoder), then
-reading the 31 objects of the PG from a krbd device:
-
-  +-------------------------------------+--------------+---------+
-  |                                     | before       | after   |
-  +-------------------------------------+--------------+---------+
-  | pg_upmap_primary in the kernel map  | missing      | present |
-  | ... after a later incremental       | missing      | present |
-  | reads completed                     | 0/31         | 31/31   |
-  | OSD log                             | misdirected  | clean   |
-  +-------------------------------------+--------------+---------+
-
-Before, the reads went to the old primary, which dropped them as
-misdirected, and they completed only after that OSD was marked down.
-With every full map failing to decode as well, the client asked for
-one every 5 seconds (3 failed full maps in 10 seconds), and took the
-next one once the injection stopped.
-
-And by injecting -ENOMEM into the new_pools entry of the pool of a
-mapped krbd image ("ceph osd pool set-quota"), with the next 3 full
-maps failing too:
-
-  +--------------------------------------+-------------+-------------+
-  | while the map is invalid             | without the | with them   |
-  |                                      | pool checks |             |
-  +--------------------------------------+-------------+-------------+
-  | new read of written data             | zeroes      | data, ~14s  |
-  | new write                            | EIO         | ok, ~14s    |
-  | read in flight, inc N-1 moves its PG | zeroes      | data, ~18s  |
-  | primary, inc N fails (same message)  |             |             |
-  | header watch reconnect               | lost for    | back after  |
-  |                                      | good        | the full map|
-  | map another image of the pool        | ENOENT      | ok, ~15s    |
-  +--------------------------------------+-------------+-------------+
-
-And with abort_on_full, a pool whose FULL flag a failed incremental
-did not get to clear, and "ceph osd pause" so that incrementals keep
-coming while the map is invalid: a write after the flag was cleared
-in the cluster failed with ENOSPC before, and completed once the full
-map was installed after.
-
-And a CephFS write to a file whose data pool was full (max_objects
-quota) when an incremental failed at another pool, after the quota was
-lifted in the cluster, with the next full maps failing too for about
-20 seconds (KASAN kernel, 5-OSD cluster):
-
-  +--------------------------------+-------------+------------------+
-  |                                | FULL flags  | waiting for the  |
-  |                                | of the      | full map         |
-  |                                | invalid map |                  |
-  +--------------------------------+-------------+------------------+
-  | write(2)                       | ENOSPC at   | ok after 20 s    |
-  |                                | once        |                  |
-  | ... with mount_timeout=5       |             | ok after 5.5 s   |
-  | ... with SIGTERM after 3 s     |             | interrupted, 3 s |
-  | ... with umount -f after 2 s   |             | EIO after 2 s    |
-  +--------------------------------+-------------+------------------+
-
-With mount_timeout=5 the write went on while the map was still
-invalid.  A write while the pool was really full still got ENOSPC,
-and one while the invalid map did not say full went on at once.
-
-Breaking the exclusive lock of a dead librbd client from krbd, which
-blocklists it and then waits for the latest map without a timeout
-(ceph_monc_blocklist_add()), works with this as it does without.
-
-A pool really deleted still fails I/O with ENOENT within a second.
-
-And with a real PG backoff (osd_backoff_on_peering, a replica stopped
-under nodown, "ceph pg repeer"), a direct read plugged by it, then a
-4 KiB overwrite into an existing object of the same PG, and the
-UNBLOCK before the next map change:
-
-  +------------------------------+------------------+------------------+
-  |                              | unblock sends    | unblock skips    |
-  |                              | paused requests  | them             |
-  +------------------------------+------------------+------------------+
-  | invalid map, pool over       | write done, data | held; ENOSPC     |
-  | quota, abort_on_full         | on the OSD       | after full map   |
-  | "ceph osd pause", then the   | read and write   | both done after  |
-  | write                        | done while paused| "osd unpause"    |
-  | write plugged, then          | read and write   | both done after  |
-  | "ceph osd pause"             | done while paused| "osd unpause"    |
-  +------------------------------+------------------+------------------+
-
-In the first case the plugged read, held by the backoff alone, was
-still resent at the unblock.
-
-Reported-by: Alex Markuze <amarkuze@redhat.com>
-Link: https://lore.kernel.org/all/20261202131101.582425-1-amarkuze@redhat.com/
-Link: https://lore.kernel.org/all/20261218174637.4045100-1-amarkuze@redhat.com/
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+Signed-off-by: HaiFeng Zhang <3168522529@qq.com>
 ---
- fs/ceph/file.c                  |  33 +++++++-
- include/linux/ceph/osd_client.h |   4 +
- net/ceph/ceph_common.c          |  31 ++++++-
- net/ceph/debugfs.c              |   5 +-
- net/ceph/osd_client.c           | 177 ++++++++++++++++++++++++++++++++++------
- 5 files changed, 215 insertions(+), 35 deletions(-)
+ .../boot/dts/rockchip/rk3399-firefly.dts      | 945 +----------------
+ .../boot/dts/rockchip/rk3399-firefly.dtsi     | 953 ++++++++++++++++++
+ 2 files changed, 954 insertions(+), 944 deletions(-)
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3399-firefly.dtsi
 
-diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index 09993acee60a..1d7a0c839fb1 100644
---- a/fs/ceph/file.c
-+++ b/fs/ceph/file.c
-@@ -2548,6 +2548,7 @@ static ssize_t ceph_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	ssize_t count, written = 0;
- 	int err, want = 0, got;
- 	bool direct_lock = false;
-+	bool map_valid;
- 	u32 map_flags;
- 	u64 pool_flags;
- 	loff_t pos;
-@@ -2566,6 +2567,32 @@ static ssize_t ceph_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	if ((iocb->ki_flags & (IOCB_DIRECT | IOCB_APPEND)) == IOCB_DIRECT)
- 		direct_lock = true;
+diff --git a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
+index 7e5452c..13622d0 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
+@@ -4,952 +4,9 @@
+  */
  
-+	/*
-+	 * The FULL flags of an invalid osdmap may be stale, so do not fail
-+	 * the write on them below.  If they say full, wait for the full
-+	 * map that replaces it first, so that a write to a pool that is
-+	 * still full gets -ENOSPC.  If it does not come in time, go on
-+	 * rather than fail the write: its OSD requests are held back
-+	 * until the map is valid anyway.  The map is rarely invalid, so
-+	 * look at it without osdc->lock first.
-+	 */
-+	if (unlikely(READ_ONCE(osdc->osdmap_invalid))) {
-+		down_read(&osdc->lock);
-+		map_valid = !osdc->osdmap_invalid;
-+		map_flags = osdc->osdmap->flags;
-+		pool_flags = ceph_pg_pool_flags(osdc->osdmap,
-+						ci->i_layout.pool_id);
-+		up_read(&osdc->lock);
-+		if (!map_valid && ((map_flags & CEPH_OSDMAP_FULL) ||
-+				   (pool_flags & CEPH_POOL_FLAG_FULL))) {
-+			err = ceph_osdc_wait_map_valid(osdc,
-+					fsc->client->options->mount_timeout,
-+					NULL);
-+			if (err && err != -ETIMEDOUT)
-+				goto out_unlocked;
-+		}
-+	}
-+
- retry_snap:
- 	err = direct_lock ? ceph_start_io_direct(inode) :
- 			    ceph_start_io_write(inode);
-@@ -2596,12 +2623,14 @@ static ssize_t ceph_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 		goto out;
- 	}
+ /dts-v1/;
+-#include <dt-bindings/input/linux-event-codes.h>
+-#include <dt-bindings/interrupt-controller/irq.h>
+-#include <dt-bindings/pwm/pwm.h>
+-#include <dt-bindings/usb/pd.h>
+-#include "rk3399.dtsi"
++#include "rk3399-firefly.dtsi"
  
-+	/* the FULL flags of an invalid map may be stale, see above */
- 	down_read(&osdc->lock);
-+	map_valid = !osdc->osdmap_invalid;
- 	map_flags = osdc->osdmap->flags;
- 	pool_flags = ceph_pg_pool_flags(osdc->osdmap, ci->i_layout.pool_id);
- 	up_read(&osdc->lock);
--	if ((map_flags & CEPH_OSDMAP_FULL) ||
--	    (pool_flags & CEPH_POOL_FLAG_FULL)) {
-+	if (map_valid && ((map_flags & CEPH_OSDMAP_FULL) ||
-+			  (pool_flags & CEPH_POOL_FLAG_FULL))) {
- 		err = -ENOSPC;
- 		goto out;
- 	}
-diff --git a/include/linux/ceph/osd_client.h b/include/linux/ceph/osd_client.h
-index 6c09c6efac77..6dbced3f7084 100644
---- a/include/linux/ceph/osd_client.h
-+++ b/include/linux/ceph/osd_client.h
-@@ -416,6 +416,7 @@ struct ceph_osd_client {
- 	struct list_head       osd_lru;       /* idle osds */
- 	spinlock_t             osd_lru_lock;
- 	u32		       epoch_barrier;
-+	bool		       osdmap_invalid; /* need a full map */
- 	struct ceph_osd        homeless_osd;
- 	atomic64_t             last_tid;      /* tid of last request */
- 	u64                    last_linger_id;
-@@ -592,6 +593,9 @@ extern void ceph_osdc_sync(struct ceph_osd_client *osdc);
- 
- extern void ceph_osdc_flush_completions(struct ceph_osd_client *osdc);
- void ceph_osdc_maybe_request_map(struct ceph_osd_client *osdc);
-+int ceph_osdc_wait_map_valid(struct ceph_osd_client *osdc,
-+			     unsigned long timeout,
-+			     struct ceph_abort_ctx *abort_ctx);
- 
- int ceph_osdc_call(struct ceph_osd_client *osdc,
- 		   struct ceph_object_id *oid,
-diff --git a/net/ceph/ceph_common.c b/net/ceph/ceph_common.c
-index aa1b4d221e48..a19e10851d55 100644
---- a/net/ceph/ceph_common.c
-+++ b/net/ceph/ceph_common.c
-@@ -900,7 +900,10 @@ int ceph_wait_for_latest_osdmap_abortable(struct ceph_client *client,
- 					  unsigned long timeout,
- 					  struct ceph_abort_ctx *abort_ctx)
- {
-+	struct ceph_osd_client *osdc = &client->osdc;
-+	unsigned long started = jiffies;
- 	u64 newest_epoch;
-+	bool have;
- 	int ret;
- 
- 	ret = ceph_monc_get_version_abortable(&client->monc, "osdmap",
-@@ -908,12 +911,32 @@ int ceph_wait_for_latest_osdmap_abortable(struct ceph_client *client,
- 	if (ret)
- 		return ret;
- 
--	if (client->osdc.osdmap->epoch >= newest_epoch)
-+	/* an invalid map can be at the newest epoch without its contents */
-+	down_read(&osdc->lock);
-+	have = osdc->osdmap->epoch >= newest_epoch && !osdc->osdmap_invalid;
-+	up_read(&osdc->lock);
-+	if (have)
- 		return 0;
- 
--	ceph_osdc_maybe_request_map(&client->osdc);
--	return ceph_monc_wait_osdmap_abortable(&client->monc, newest_epoch,
--					       timeout, abort_ctx);
-+	ceph_osdc_maybe_request_map(osdc);
-+	ret = ceph_monc_wait_osdmap_abortable(&client->monc, newest_epoch,
-+					      timeout, abort_ctx);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * monc is told of a map only once it is valid, but the newest
-+	 * epoch can be older than an invalid map, e.g. if the monitor
-+	 * replied before the epoch that failed to apply was committed:
-+	 * wait for the full map to replace it then, for what is left of
-+	 * the timeout.
-+	 */
-+	if (timeout) {
-+		unsigned long elapsed = jiffies - started;
-+
-+		timeout = elapsed < timeout ? timeout - elapsed : 1;
-+	}
-+	return ceph_osdc_wait_map_valid(osdc, timeout, abort_ctx);
- }
- EXPORT_SYMBOL(ceph_wait_for_latest_osdmap_abortable);
- 
-diff --git a/net/ceph/debugfs.c b/net/ceph/debugfs.c
-index f0aa4631cf6e..8891fb4a38a9 100644
---- a/net/ceph/debugfs.c
-+++ b/net/ceph/debugfs.c
-@@ -71,8 +71,9 @@ static int osdmap_show(struct seq_file *s, void *p)
- 	if (map == NULL)
- 		goto out_unlock;
- 
--	seq_printf(s, "epoch %u barrier %u flags 0x%x\n", map->epoch,
--			osdc->epoch_barrier, map->flags);
-+	seq_printf(s, "epoch %u barrier %u flags 0x%x%s\n", map->epoch,
-+		   osdc->epoch_barrier, map->flags,
-+		   osdc->osdmap_invalid ? " invalid" : "");
- 
- 	for (n = rb_first(&map->pg_pools); n; n = rb_next(n)) {
- 		struct ceph_pg_pool_info *pi =
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index fa67650b8202..79755d11a30c 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -1547,7 +1547,8 @@ static bool target_should_be_paused(struct ceph_osd_client *osdc,
- 	WARN_ON(pi->id != t->target_oloc.pool);
- 	return ((t->flags & CEPH_OSD_FLAG_READ) && pauserd) ||
- 	       ((t->flags & CEPH_OSD_FLAG_WRITE) && pausewr) ||
--	       (osdc->osdmap->epoch < osdc->epoch_barrier);
-+	       (osdc->osdmap->epoch < osdc->epoch_barrier) ||
-+	       osdc->osdmap_invalid;
- }
- 
- static int pick_random_replica(const struct ceph_osds *acting)
-@@ -1642,11 +1643,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 
- 	t->epoch = osdc->osdmap->epoch;
- 	pi = ceph_pg_pool_by_id(osdc->osdmap, t->base_oloc.pool);
--	if (!pi) {
--		t->osd = CEPH_HOMELESS_OSD;
--		ct_res = CALC_TARGET_POOL_DNE;
--		goto out;
--	}
-+	if (!pi)
-+		goto pool_dne;
- 
- 	force_resend = target_force_resend(osdc, t, pi);
- 
-@@ -1660,11 +1658,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 			t->target_oloc.pool = pi->write_tier;
- 
- 		pi = ceph_pg_pool_by_id(osdc->osdmap, t->target_oloc.pool);
--		if (!pi) {
--			t->osd = CEPH_HOMELESS_OSD;
--			ct_res = CALC_TARGET_POOL_DNE;
--			goto out;
--		}
-+		if (!pi)
-+			goto pool_dne;
- 
- 		/*
- 		 * The monitor bumps the resend epoch of the pool whose
-@@ -1758,6 +1753,18 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 		ct_res = CALC_TARGET_NEED_RESEND;
- 	else
- 		ct_res = CALC_TARGET_NO_ACTION;
-+	goto out;
-+
-+pool_dne:
-+	/*
-+	 * Forget the mapping as well, as for a new target.  A pool that
-+	 * is missing only from an invalid map (see osdmap_invalid) comes
-+	 * back with the full map, and the request must then be sent
-+	 * again, also if its PG still maps to the same OSDs.
-+	 */
-+	t->osd = CEPH_HOMELESS_OSD;
-+	ceph_osds_init(&t->acting);
-+	ct_res = CALC_TARGET_POOL_DNE;
- 
- out:
- 	dout("%s t %p -> %d%d%d%d ct_res %d osd%d\n", __func__, t, unpaused,
-@@ -2409,6 +2416,7 @@ static void send_request(struct ceph_osd_request *req)
- static void maybe_request_map(struct ceph_osd_client *osdc)
- {
- 	bool continuous = false;
-+	u32 epoch;
- 
- 	verify_osdc_locked(osdc);
- 	WARN_ON(!osdc->osdmap->epoch);
-@@ -2422,8 +2430,10 @@ static void maybe_request_map(struct ceph_osd_client *osdc)
- 		dout("%s osdc %p onetime\n", __func__, osdc);
- 	}
- 
--	if (ceph_monc_want_map(&osdc->client->monc, CEPH_SUB_OSDMAP,
--			       osdc->osdmap->epoch + 1, continuous))
-+	/* epoch 0 asks for the latest full map */
-+	epoch = osdc->osdmap_invalid ? 0 : osdc->osdmap->epoch + 1;
-+	if (ceph_monc_want_map(&osdc->client->monc, CEPH_SUB_OSDMAP, epoch,
-+			       continuous))
- 		ceph_monc_renew_subs(&osdc->client->monc);
- }
- 
-@@ -2497,9 +2507,11 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
- 	} else if (sparse_read_overflows(req)) {
- 		dout("req %p sparse read overflows its buffer\n", req);
- 		err = -EIO;
--	} else if (osdc->osdmap->epoch < osdc->epoch_barrier) {
--		dout("req %p epoch %u barrier %u\n", req, osdc->osdmap->epoch,
--		     osdc->epoch_barrier);
-+	} else if (osdc->osdmap->epoch < osdc->epoch_barrier ||
-+		   osdc->osdmap_invalid) {
-+		dout("req %p epoch %u barrier %u invalid %d\n", req,
-+		     osdc->osdmap->epoch, osdc->epoch_barrier,
-+		     osdc->osdmap_invalid);
- 		req->r_t.paused = true;
- 		maybe_request_map(osdc);
- 	} else if ((req->r_flags & CEPH_OSD_FLAG_WRITE) &&
-@@ -2691,15 +2703,18 @@ void ceph_osdc_abort_requests(struct ceph_osd_client *osdc, int err)
- 	dout("%s osdc %p err %d\n", __func__, osdc, err);
- 	down_write(&osdc->lock);
- 	for_each_request(osdc, abort_fn, &err);
--	osdc->abort_err = err;
-+	WRITE_ONCE(osdc->abort_err, err);
- 	up_write(&osdc->lock);
-+
-+	/* for ceph_osdc_wait_map_valid() */
-+	wake_up_all(&osdc->client->auth_wq);
- }
- EXPORT_SYMBOL(ceph_osdc_abort_requests);
- 
- void ceph_osdc_clear_abort_err(struct ceph_osd_client *osdc)
- {
- 	down_write(&osdc->lock);
--	osdc->abort_err = 0;
-+	WRITE_ONCE(osdc->abort_err, 0);
- 	up_write(&osdc->lock);
- }
- EXPORT_SYMBOL(ceph_osdc_clear_abort_err);
-@@ -2777,6 +2792,19 @@ static void check_pool_dne(struct ceph_osd_request *req)
- 	verify_osdc_wrlocked(osdc);
- 	WARN_ON(!map->epoch);
- 
-+	/*
-+	 * An invalid map may lack the pool only because the incremental
-+	 * that failed to apply did not get to it, while its epoch is
-+	 * already the one the monitor reports as the latest.  Decide
-+	 * once the full map has replaced it: scan_requests() gets back
-+	 * here then.
-+	 */
-+	if (osdc->osdmap_invalid) {
-+		dout("%s req %p tid %llu map invalid\n", __func__, req,
-+		     req->r_tid);
-+		return;
-+	}
-+
- 	if (req->r_attempts) {
- 		/*
- 		 * We sent a request earlier, which means that
-@@ -3448,6 +3476,13 @@ static void check_linger_pool_dne(struct ceph_osd_linger_request *lreq)
- 	verify_osdc_wrlocked(osdc);
- 	WARN_ON(!map->epoch);
- 
-+	/* see check_pool_dne() */
-+	if (osdc->osdmap_invalid) {
-+		dout("%s lreq %p linger_id %llu map invalid\n", __func__,
-+		     lreq, lreq->linger_id);
-+		return;
-+	}
-+
- 	if (lreq->register_gen) {
- 		lreq->map_dne_bound = map->epoch;
- 		dout("%s lreq %p linger_id %llu pool disappeared\n", __func__,
-@@ -3640,6 +3675,16 @@ static void handle_timeout(struct work_struct *work)
- 	if (atomic_read(&osdc->num_homeless) || !list_empty(&slow_osds))
- 		maybe_request_map(osdc);
- 
-+	/*
-+	 * Ask for the full map again if the last one could not be
-+	 * decoded either, once per tick rather than right away, so a
-+	 * map that keeps failing does not turn into a request loop.
-+	 */
-+	if (osdc->osdmap_invalid) {
-+		maybe_request_map(osdc);
-+		ceph_monc_renew_subs(&osdc->client->monc);
-+	}
-+
- 	while (!list_empty(&slow_osds)) {
- 		struct ceph_osd *osd = list_first_entry(&slow_osds,
- 							struct ceph_osd,
-@@ -4196,14 +4241,16 @@ static int handle_one_map(struct ceph_osd_client *osdc,
- 				WARN_ON(pi->was_full);
- 		}
- 
--		if (osdc->osdmap->epoch &&
--		    osdc->osdmap->epoch + 1 < newmap->epoch) {
-+		if ((osdc->osdmap->epoch &&
-+		     osdc->osdmap->epoch + 1 < newmap->epoch) ||
-+		    osdc->osdmap_invalid) {
- 			WARN_ON(incremental);
- 			skipped_map = true;
- 		}
- 
- 		ceph_osdmap_destroy(osdc->osdmap);
- 		osdc->osdmap = newmap;
-+		WRITE_ONCE(osdc->osdmap_invalid, false);
- 	}
- 
- 	was_full &= !ceph_osdmap_flag(osdc, CEPH_OSDMAP_FULL);
-@@ -4246,6 +4293,14 @@ static void kick_requests(struct ceph_osd_client *osdc,
- 			ct_res = calc_target(osdc, &req->r_t, false);
- 			if (ct_res == CALC_TARGET_POOL_DNE) {
- 				erase_request(need_resend, req);
-+				/*
-+				 * Link it to the homeless OSD, so that it is
-+				 * scanned again if check_pool_dne() does not
-+				 * complete it.
-+				 */
-+				link_request(lookup_create_osd(osdc,
-+							       req->r_t.osd,
-+							       true), req);
- 				check_pool_dne(req);
- 			}
- 		}
-@@ -4322,14 +4377,27 @@ void ceph_osdc_handle_map(struct ceph_osd_client *osdc, struct ceph_msg *msg)
- 		epoch = ceph_decode_32(&p);
- 		maplen = ceph_decode_32(&p);
- 		ceph_decode_need(&p, end, maplen, bad);
--		if (osdc->osdmap->epoch &&
-+		if (osdc->osdmap->epoch && !osdc->osdmap_invalid &&
- 		    osdc->osdmap->epoch + 1 == epoch) {
- 			dout("applying incremental map %u len %d\n",
- 			     epoch, maplen);
- 			err = handle_one_map(osdc, p, p + maplen, true,
- 					     &need_resend, &need_resend_linger);
--			if (err)
-+			if (err) {
-+				/*
-+				 * The map may have been changed in part,
-+				 * and a repeat of this epoch would not be
-+				 * applied: stop routing requests with it
-+				 * until a full map replaces it.  This is
-+				 * done for any error, also for one hit
-+				 * before the map was changed.
-+				 */
-+				pr_err("osdc failed to apply incremental map %u, requesting a full map\n",
-+				       epoch);
-+				WRITE_ONCE(osdc->osdmap_invalid, true);
-+				maybe_request_map(osdc);
- 				goto bad;
-+			}
- 			handled_incremental = true;
- 		} else {
- 			dout("ignoring incremental map %u len %d\n",
-@@ -4354,7 +4422,9 @@ void ceph_osdc_handle_map(struct ceph_osd_client *osdc, struct ceph_msg *msg)
- 		if (nr_maps > 1) {
- 			dout("skipping non-latest full map %u len %d\n",
- 			     epoch, maplen);
--		} else if (osdc->osdmap->epoch >= epoch) {
-+		} else if (osdc->osdmap->epoch > epoch ||
-+			   (osdc->osdmap->epoch == epoch &&
-+			    !osdc->osdmap_invalid)) {
- 			dout("skipping full map %u len %d, "
- 			     "older than our %u\n", epoch, maplen,
- 			     osdc->osdmap->epoch);
-@@ -4403,9 +4473,15 @@ void ceph_osdc_handle_map(struct ceph_osd_client *osdc, struct ceph_msg *msg)
- 
- 	kick_requests(osdc, &need_resend, &need_resend_linger);
- 
--	ceph_osdc_abort_on_full(osdc);
--	ceph_monc_got_map(&osdc->client->monc, CEPH_SUB_OSDMAP,
--			  osdc->osdmap->epoch);
-+	/*
-+	 * Keep asking for the full map while the current one is invalid,
-+	 * and do not take FULL flags from it either.
-+	 */
-+	if (!osdc->osdmap_invalid) {
-+		ceph_osdc_abort_on_full(osdc);
-+		ceph_monc_got_map(&osdc->client->monc, CEPH_SUB_OSDMAP,
-+				  osdc->osdmap->epoch);
-+	}
- 	up_write(&osdc->lock);
- 	wake_up_all(&osdc->client->auth_wq);
- 	return;
-@@ -4710,8 +4786,18 @@ static void handle_backoff_unblock(struct ceph_osd *osd,
- 			/*
- 			 * Match against @m, not @backoff -- the PG may
- 			 * have split on the OSD.
-+			 *
-+			 * Not every request in the range was held by the
-+			 * backoff.  One that is paused (an epoch barrier,
-+			 * an invalid map, the pause or full flags) waits
-+			 * for the map that unpauses it, as in
-+			 * kick_osd_requests(); that map resends it.
-+			 * Linger requests are left as they were: a watch
-+			 * ping is paused along with its watch while the
-+			 * pool is full, but is never held back by that.
- 			 */
--			if (target_contained_by(&req->r_t, m->begin, m->end)) {
-+			if (target_contained_by(&req->r_t, m->begin, m->end) &&
-+			    (!req->r_t.paused || req->r_linger)) {
- 				/*
- 				 * If no other installed backoff applies,
- 				 * resend.
-@@ -5418,6 +5504,43 @@ void ceph_osdc_flush_completions(struct ceph_osd_client *osdc)
- }
- EXPORT_SYMBOL(ceph_osdc_flush_completions);
- 
+ / {
+ 	model = "Firefly-RK3399 Board";
+ 	compatible = "firefly,firefly-rk3399", "rockchip,rk3399";
+-
+-	aliases {
+-		ethernet0 = &gmac;
+-		mmc0 = &sdio0;
+-		mmc1 = &sdmmc;
+-		mmc2 = &sdhci;
+-	};
+-
+-	chosen {
+-		stdout-path = "serial2:1500000n8";
+-	};
+-
+-	backlight: backlight {
+-		compatible = "pwm-backlight";
+-		enable-gpios = <&gpio1 RK_PB5 GPIO_ACTIVE_HIGH>;
+-		pwms = <&pwm0 0 25000 0>;
+-		brightness-levels = <
+-			  0   1   2   3   4   5   6   7
+-			  8   9  10  11  12  13  14  15
+-			 16  17  18  19  20  21  22  23
+-			 24  25  26  27  28  29  30  31
+-			 32  33  34  35  36  37  38  39
+-			 40  41  42  43  44  45  46  47
+-			 48  49  50  51  52  53  54  55
+-			 56  57  58  59  60  61  62  63
+-			 64  65  66  67  68  69  70  71
+-			 72  73  74  75  76  77  78  79
+-			 80  81  82  83  84  85  86  87
+-			 88  89  90  91  92  93  94  95
+-			 96  97  98  99 100 101 102 103
+-			104 105 106 107 108 109 110 111
+-			112 113 114 115 116 117 118 119
+-			120 121 122 123 124 125 126 127
+-			128 129 130 131 132 133 134 135
+-			136 137 138 139 140 141 142 143
+-			144 145 146 147 148 149 150 151
+-			152 153 154 155 156 157 158 159
+-			160 161 162 163 164 165 166 167
+-			168 169 170 171 172 173 174 175
+-			176 177 178 179 180 181 182 183
+-			184 185 186 187 188 189 190 191
+-			192 193 194 195 196 197 198 199
+-			200 201 202 203 204 205 206 207
+-			208 209 210 211 212 213 214 215
+-			216 217 218 219 220 221 222 223
+-			224 225 226 227 228 229 230 231
+-			232 233 234 235 236 237 238 239
+-			240 241 242 243 244 245 246 247
+-			248 249 250 251 252 253 254 255>;
+-		default-brightness-level = <200>;
+-	};
+-
+-	clkin_gmac: external-gmac-clock {
+-		compatible = "fixed-clock";
+-		clock-frequency = <125000000>;
+-		clock-output-names = "clkin_gmac";
+-		#clock-cells = <0>;
+-	};
+-
+-	dc_12v: dc-12v {
+-		compatible = "regulator-fixed";
+-		regulator-name = "dc_12v";
+-		regulator-always-on;
+-		regulator-boot-on;
+-		regulator-min-microvolt = <12000000>;
+-		regulator-max-microvolt = <12000000>;
+-	};
+-
+-	gpio-keys {
+-		compatible = "gpio-keys";
+-		autorepeat;
+-		pinctrl-names = "default";
+-		pinctrl-0 = <&pwrbtn>;
+-
+-		key-power {
+-			debounce-interval = <100>;
+-			gpios = <&gpio0 RK_PA5 GPIO_ACTIVE_LOW>;
+-			label = "GPIO Key Power";
+-			linux,code = <KEY_POWER>;
+-			wakeup-source;
+-		};
+-	};
+-
+-	/* GPIO that enables the headphone output path */
+-	headphones_amp: headphones-amp {
+-		compatible = "simple-audio-amplifier";
+-		enable-gpios = <&gpio4 RK_PC5 GPIO_ACTIVE_HIGH>;
+-		pinctrl-names = "default";
+-		pinctrl-0 = <&rt5640_hpcon>;
+-		sound-name-prefix = "Headphone Amp";
+-	};
+-
+-	ir-receiver {
+-		compatible = "gpio-ir-receiver";
+-		gpios = <&gpio0 RK_PA6 GPIO_ACTIVE_LOW>;
+-		pinctrl-0 = <&ir_int>;
+-		pinctrl-names = "default";
+-	};
+-
+-	leds {
+-		compatible = "gpio-leds";
+-		pinctrl-names = "default";
+-		pinctrl-0 = <&work_led_pin>, <&diy_led_pin>;
+-
+-		work_led: led-0 {
+-			label = "work";
+-			default-state = "on";
+-			gpios = <&gpio2 RK_PD3 GPIO_ACTIVE_HIGH>;
+-		};
+-
+-		diy_led: led-1 {
+-			label = "diy";
+-			default-state = "off";
+-			gpios = <&gpio0 RK_PB5 GPIO_ACTIVE_HIGH>;
+-		};
+-	};
+-
+-	rt5640-sound {
+-		compatible = "simple-audio-card";
+-		simple-audio-card,name = "rockchip,rt5640-codec";
+-		simple-audio-card,format = "i2s";
+-		simple-audio-card,mclk-fs = <256>;
+-		simple-audio-card,widgets =
+-			"Microphone", "Mic Jack",
+-			"Headphone", "Headphone Jack";
+-		simple-audio-card,routing =
+-			"Mic Jack", "MICBIAS1",
+-			"IN1P", "Mic Jack",
+-			"Headphone Amp INL", "HPOL",
+-			"Headphone Amp INR", "HPOR",
+-			"Headphone Jack", "Headphone Amp OUTL",
+-			"Headphone Jack", "Headphone Amp OUTR";
+-		simple-audio-card,aux-devs = <&headphones_amp>;
+-
+-		simple-audio-card,cpu {
+-			sound-dai = <&i2s1>;
+-		};
+-
+-		simple-audio-card,codec {
+-			sound-dai = <&rt5640>;
+-		};
+-	};
+-
+-	sdio_pwrseq: sdio-pwrseq {
+-		compatible = "mmc-pwrseq-simple";
+-		clocks = <&rk808 1>;
+-		clock-names = "ext_clock";
+-		pinctrl-names = "default";
+-		pinctrl-0 = <&wifi_enable_h>;
+-
+-		/*
+-		 * On the module itself this is one of these (depending
+-		 * on the actual card populated):
+-		 * - SDIO_RESET_L_WL_REG_ON
+-		 * - PDN (power down when low)
+-		 */
+-		reset-gpios = <&gpio0 RK_PB2 GPIO_ACTIVE_LOW>;
+-	};
+-
+-	sound-dit {
+-		compatible = "audio-graph-card";
+-		label = "SPDIF";
+-		dais = <&spdif_p0>;
+-	};
+-
+-	spdif-dit {
+-		compatible = "linux,spdif-dit";
+-		#sound-dai-cells = <0>;
+-
+-		port {
+-			dit_p0_0: endpoint {
+-				remote-endpoint = <&spdif_p0_0>;
+-			};
+-		};
+-	};
+-
+-	/* switched by pmic_sleep */
+-	vcc1v8_s3: vcca1v8_s3: vcc1v8-s3 {
+-		compatible = "regulator-fixed";
+-		regulator-name = "vcc1v8_s3";
+-		regulator-always-on;
+-		regulator-boot-on;
+-		regulator-min-microvolt = <1800000>;
+-		regulator-max-microvolt = <1800000>;
+-		vin-supply = <&vcc_1v8>;
+-	};
+-
+-	vcc3v3_pcie: vcc3v3-pcie-regulator {
+-		compatible = "regulator-fixed";
+-		enable-active-high;
+-		gpio = <&gpio1 RK_PC1 GPIO_ACTIVE_HIGH>;
+-		pinctrl-names = "default";
+-		pinctrl-0 = <&pcie_pwr_en>;
+-		regulator-name = "vcc3v3_pcie";
+-		regulator-always-on;
+-		regulator-boot-on;
+-		vin-supply = <&dc_12v>;
+-	};
+-
+-	vcc3v3_sys: vcc3v3-sys {
+-		compatible = "regulator-fixed";
+-		regulator-name = "vcc3v3_sys";
+-		regulator-always-on;
+-		regulator-boot-on;
+-		regulator-min-microvolt = <3300000>;
+-		regulator-max-microvolt = <3300000>;
+-		vin-supply = <&vcc_sys>;
+-	};
+-
+-	/* Actually 3 regulators (host0, 1, 2) controlled by the same gpio */
+-	vcc5v0_host: vcc5v0-host-regulator {
+-		compatible = "regulator-fixed";
+-		enable-active-high;
+-		gpio = <&gpio1 RK_PA0 GPIO_ACTIVE_HIGH>;
+-		pinctrl-names = "default";
+-		pinctrl-0 = <&vcc5v0_host_en>;
+-		regulator-name = "vcc5v0_host";
+-		regulator-always-on;
+-		vin-supply = <&vcc_sys>;
+-	};
+-
+-	vcc5v0_typec: vcc5v0-typec-regulator {
+-		compatible = "regulator-fixed";
+-		enable-active-high;
+-		gpio = <&gpio1 RK_PA3 GPIO_ACTIVE_HIGH>;
+-		pinctrl-names = "default";
+-		pinctrl-0 = <&vcc5v0_typec_en>;
+-		regulator-name = "vcc5v0_typec";
+-		regulator-always-on;
+-		vin-supply = <&vcc_sys>;
+-	};
+-
+-	vcc_sys: vcc-sys {
+-		compatible = "regulator-fixed";
+-		regulator-name = "vcc_sys";
+-		regulator-always-on;
+-		regulator-boot-on;
+-		regulator-min-microvolt = <5000000>;
+-		regulator-max-microvolt = <5000000>;
+-		vin-supply = <&dc_12v>;
+-	};
+-
+-	vdd_log: vdd-log {
+-		compatible = "pwm-regulator";
+-		pwms = <&pwm2 0 25000 1>;
+-		pwm-supply = <&vcc_sys>;
+-		regulator-name = "vdd_log";
+-		regulator-always-on;
+-		regulator-boot-on;
+-		regulator-min-microvolt = <430000>;
+-		regulator-max-microvolt = <1400000>;
+-	};
+-};
+-
+-&cpu_l0 {
+-	cpu-supply = <&vdd_cpu_l>;
+-};
+-
+-&cpu_l1 {
+-	cpu-supply = <&vdd_cpu_l>;
+-};
+-
+-&cpu_l2 {
+-	cpu-supply = <&vdd_cpu_l>;
+-};
+-
+-&cpu_l3 {
+-	cpu-supply = <&vdd_cpu_l>;
+-};
+-
+-&cpu_b0 {
+-	cpu-supply = <&vdd_cpu_b>;
+-};
+-
+-&cpu_b1 {
+-	cpu-supply = <&vdd_cpu_b>;
+-};
+-
+-&emmc_phy {
+-	status = "okay";
+-};
+-
+-&gmac {
+-	assigned-clocks = <&cru SCLK_RMII_SRC>;
+-	assigned-clock-parents = <&clkin_gmac>;
+-	clock_in_out = "input";
+-	phy-supply = <&vcc_lan>;
+-	phy-mode = "rgmii";
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&rgmii_pins>;
+-	snps,reset-gpio = <&gpio3 RK_PB7 GPIO_ACTIVE_LOW>;
+-	snps,reset-active-low;
+-	snps,reset-delays-us = <0 10000 50000>;
+-	tx_delay = <0x28>;
+-	rx_delay = <0x11>;
+-	status = "okay";
+-};
+-
+-&gpu {
+-	mali-supply = <&vdd_gpu>;
+-	status = "okay";
+-};
+-
+-&hdmi {
+-	ddc-i2c-bus = <&i2c3>;
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&hdmi_cec>;
+-	status = "okay";
+-};
+-
+-&i2c0 {
+-	clock-frequency = <400000>;
+-	i2c-scl-rising-time-ns = <168>;
+-	i2c-scl-falling-time-ns = <4>;
+-	status = "okay";
+-
+-	rk808: pmic@1b {
+-		compatible = "rockchip,rk808";
+-		reg = <0x1b>;
+-		interrupt-parent = <&gpio1>;
+-		interrupts = <21 IRQ_TYPE_LEVEL_LOW>;
+-		#clock-cells = <1>;
+-		clock-output-names = "xin32k", "rk808-clkout2";
+-		pinctrl-names = "default";
+-		pinctrl-0 = <&pmic_int_l>;
+-		rockchip,system-power-controller;
+-		wakeup-source;
+-
+-		vcc1-supply = <&vcc_sys>;
+-		vcc2-supply = <&vcc_sys>;
+-		vcc3-supply = <&vcc_sys>;
+-		vcc4-supply = <&vcc_sys>;
+-		vcc6-supply = <&vcc_sys>;
+-		vcc7-supply = <&vcc_sys>;
+-		vcc8-supply = <&vcc3v3_sys>;
+-		vcc9-supply = <&vcc_sys>;
+-		vcc10-supply = <&vcc_sys>;
+-		vcc11-supply = <&vcc_sys>;
+-		vcc12-supply = <&vcc3v3_sys>;
+-		vddio-supply = <&vcc1v8_pmu>;
+-
+-		regulators {
+-			vdd_center: DCDC_REG1 {
+-				regulator-name = "vdd_center";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-min-microvolt = <750000>;
+-				regulator-max-microvolt = <1350000>;
+-				regulator-ramp-delay = <6001>;
+-				regulator-state-mem {
+-					regulator-off-in-suspend;
+-				};
+-			};
+-
+-			vdd_cpu_l: DCDC_REG2 {
+-				regulator-name = "vdd_cpu_l";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-min-microvolt = <750000>;
+-				regulator-max-microvolt = <1350000>;
+-				regulator-ramp-delay = <6001>;
+-				regulator-state-mem {
+-					regulator-off-in-suspend;
+-				};
+-			};
+-
+-			vcc_ddr: DCDC_REG3 {
+-				regulator-name = "vcc_ddr";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-state-mem {
+-					regulator-on-in-suspend;
+-				};
+-			};
+-
+-			vcc_1v8: DCDC_REG4 {
+-				regulator-name = "vcc_1v8";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-min-microvolt = <1800000>;
+-				regulator-max-microvolt = <1800000>;
+-				regulator-state-mem {
+-					regulator-on-in-suspend;
+-					regulator-suspend-microvolt = <1800000>;
+-				};
+-			};
+-
+-			vcc1v8_dvp: LDO_REG1 {
+-				regulator-name = "vcc1v8_dvp";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-min-microvolt = <1800000>;
+-				regulator-max-microvolt = <1800000>;
+-				regulator-state-mem {
+-					regulator-off-in-suspend;
+-				};
+-			};
+-
+-			vcc2v8_dvp: LDO_REG2 {
+-				regulator-name = "vcc2v8_dvp";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-min-microvolt = <2800000>;
+-				regulator-max-microvolt = <2800000>;
+-				regulator-state-mem {
+-					regulator-off-in-suspend;
+-				};
+-			};
+-
+-			vcc1v8_pmu: LDO_REG3 {
+-				regulator-name = "vcc1v8_pmu";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-min-microvolt = <1800000>;
+-				regulator-max-microvolt = <1800000>;
+-				regulator-state-mem {
+-					regulator-on-in-suspend;
+-					regulator-suspend-microvolt = <1800000>;
+-				};
+-			};
+-
+-			vcc_sdio: LDO_REG4 {
+-				regulator-name = "vcc_sdio";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-min-microvolt = <1800000>;
+-				regulator-max-microvolt = <3000000>;
+-				regulator-state-mem {
+-					regulator-on-in-suspend;
+-					regulator-suspend-microvolt = <3000000>;
+-				};
+-			};
+-
+-			vcca3v0_codec: LDO_REG5 {
+-				regulator-name = "vcca3v0_codec";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-min-microvolt = <3000000>;
+-				regulator-max-microvolt = <3000000>;
+-				regulator-state-mem {
+-					regulator-off-in-suspend;
+-				};
+-			};
+-
+-			vcc_1v5: LDO_REG6 {
+-				regulator-name = "vcc_1v5";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-min-microvolt = <1500000>;
+-				regulator-max-microvolt = <1500000>;
+-				regulator-state-mem {
+-					regulator-on-in-suspend;
+-					regulator-suspend-microvolt = <1500000>;
+-				};
+-			};
+-
+-			vcca1v8_codec: LDO_REG7 {
+-				regulator-name = "vcca1v8_codec";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-min-microvolt = <1800000>;
+-				regulator-max-microvolt = <1800000>;
+-				regulator-state-mem {
+-					regulator-off-in-suspend;
+-				};
+-			};
+-
+-			vcc_3v0: LDO_REG8 {
+-				regulator-name = "vcc_3v0";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-min-microvolt = <3000000>;
+-				regulator-max-microvolt = <3000000>;
+-				regulator-state-mem {
+-					regulator-on-in-suspend;
+-					regulator-suspend-microvolt = <3000000>;
+-				};
+-			};
+-
+-			vcc3v3_s3: vcc_lan: SWITCH_REG1 {
+-				regulator-name = "vcc3v3_s3";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-state-mem {
+-					regulator-off-in-suspend;
+-				};
+-			};
+-
+-			vcc3v3_s0: SWITCH_REG2 {
+-				regulator-name = "vcc3v3_s0";
+-				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-state-mem {
+-					regulator-off-in-suspend;
+-				};
+-			};
+-		};
+-	};
+-
+-	vdd_cpu_b: regulator@40 {
+-		compatible = "silergy,syr827";
+-		reg = <0x40>;
+-		fcs,suspend-voltage-selector = <0>;
+-		regulator-name = "vdd_cpu_b";
+-		regulator-min-microvolt = <712500>;
+-		regulator-max-microvolt = <1500000>;
+-		regulator-ramp-delay = <1000>;
+-		regulator-always-on;
+-		regulator-boot-on;
+-		vin-supply = <&vcc_sys>;
+-
+-		regulator-state-mem {
+-			regulator-off-in-suspend;
+-		};
+-	};
+-
+-	vdd_gpu: regulator@41 {
+-		compatible = "silergy,syr828";
+-		reg = <0x41>;
+-		fcs,suspend-voltage-selector = <1>;
+-		regulator-name = "vdd_gpu";
+-		regulator-min-microvolt = <712500>;
+-		regulator-max-microvolt = <1500000>;
+-		regulator-ramp-delay = <1000>;
+-		regulator-always-on;
+-		regulator-boot-on;
+-		vin-supply = <&vcc_sys>;
+-
+-		regulator-state-mem {
+-			regulator-off-in-suspend;
+-		};
+-	};
+-};
+-
+-&i2c1 {
+-	i2c-scl-rising-time-ns = <300>;
+-	i2c-scl-falling-time-ns = <15>;
+-	status = "okay";
+-
+-	rt5640: rt5640@1c {
+-		compatible = "realtek,rt5640";
+-		reg = <0x1c>;
+-		clocks = <&cru SCLK_I2S_8CH_OUT>;
+-		clock-names = "mclk";
+-		realtek,in1-differential;
+-		#sound-dai-cells = <0>;
+-	};
+-};
+-
+-&i2c3 {
+-	i2c-scl-rising-time-ns = <450>;
+-	i2c-scl-falling-time-ns = <15>;
+-	status = "okay";
+-};
+-
+-&i2c4 {
+-	i2c-scl-rising-time-ns = <600>;
+-	i2c-scl-falling-time-ns = <20>;
+-	status = "okay";
+-
+-	fusb0: typec-portc@22 {
+-		compatible = "fcs,fusb302";
+-		reg = <0x22>;
+-		interrupt-parent = <&gpio1>;
+-		interrupts = <RK_PA2 IRQ_TYPE_LEVEL_LOW>;
+-		pinctrl-names = "default";
+-		pinctrl-0 = <&fusb0_int>;
+-		vbus-supply = <&vcc5v0_typec>;
+-		status = "okay";
+-
+-		connector {
+-			compatible = "usb-c-connector";
+-			data-role = "host";
+-			label = "USB-C";
+-			op-sink-microwatt = <1000000>;
+-			power-role = "dual";
+-			sink-pdos =
+-				<PDO_FIXED(5000, 2500, PDO_FIXED_USB_COMM)>;
+-			source-pdos =
+-				<PDO_FIXED(5000, 1400, PDO_FIXED_USB_COMM)>;
+-			try-power-role = "sink";
+-
+-			ports {
+-				#address-cells = <1>;
+-				#size-cells = <0>;
+-
+-				port@0 {
+-					reg = <0>;
+-
+-					usbc_hs: endpoint {
+-						remote-endpoint =
+-							<&u2phy0_typec_hs>;
+-					};
+-				};
+-
+-				port@1 {
+-					reg = <1>;
+-
+-					usbc_ss: endpoint {
+-						remote-endpoint =
+-							<&tcphy0_typec_ss>;
+-					};
+-				};
+-			};
+-		};
+-	};
+-
+-	accelerometer@68 {
+-		compatible = "invensense,mpu6500";
+-		reg = <0x68>;
+-		interrupt-parent = <&gpio1>;
+-		interrupts = <RK_PC6 IRQ_TYPE_EDGE_RISING>;
+-	};
+-};
+-
+-&i2s1 {
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&i2s_8ch_mclk_pin>, <&i2s1_2ch_bus>;
+-	rockchip,playback-channels = <2>;
+-	rockchip,capture-channels = <2>;
+-	status = "okay";
+-};
+-
+-&i2s2 {
+-	status = "okay";
+-};
+-
+-&io_domains {
+-	status = "okay";
+-
+-	bt656-supply = <&vcc1v8_dvp>;
+-	audio-supply = <&vcca1v8_codec>;
+-	sdmmc-supply = <&vcc_sdio>;
+-	gpio1830-supply = <&vcc_3v0>;
+-};
+-
+-&pcie_phy {
+-	status = "okay";
+-};
+-
+-&pcie0 {
+-	ep-gpios = <&gpio4 RK_PD1 GPIO_ACTIVE_HIGH>;
+-	num-lanes = <4>;
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&pcie_clkreqn_cpm>;
+-	status = "okay";
+-};
+-
+-&pmu_io_domains {
+-	pmu1830-supply = <&vcc_3v0>;
+-	status = "okay";
+-};
+-
+-&pinctrl {
+-	buttons {
+-		pwrbtn: pwrbtn {
+-			rockchip,pins = <0 RK_PA5 RK_FUNC_GPIO &pcfg_pull_up>;
+-		};
+-	};
+-
+-	fusb302x {
+-		fusb0_int: fusb0-int {
+-			rockchip,pins = <1 RK_PA2 RK_FUNC_GPIO &pcfg_pull_up>;
+-		};
+-	};
+-
+-	ir {
+-		ir_int: ir-int {
+-			rockchip,pins = <0 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
+-		};
+-	};
+-
+-	i2s1 {
+-		i2s_8ch_mclk_pin: i2s-8ch-mclk-pin {
+-			rockchip,pins = <4 RK_PA0 1 &pcfg_pull_none>;
+-		};
+-	};
+-
+-	lcd-panel {
+-		lcd_panel_reset: lcd-panel-reset {
+-			rockchip,pins = <4 RK_PD6 RK_FUNC_GPIO &pcfg_pull_up>;
+-		};
+-	};
+-
+-	leds {
+-		work_led_pin: work-led-pin {
+-			rockchip,pins = <2 RK_PD3 RK_FUNC_GPIO &pcfg_pull_none>;
+-		};
+-
+-		diy_led_pin: diy-led-pin {
+-			rockchip,pins = <0 RK_PB5 RK_FUNC_GPIO &pcfg_pull_none>;
+-		};
+-	};
+-
+-	pcie {
+-		pcie_pwr_en: pcie-pwr-en {
+-			rockchip,pins = <1 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>;
+-		};
+-
+-		pcie_3g_drv: pcie-3g-drv {
+-			rockchip,pins = <0 RK_PA2 RK_FUNC_GPIO &pcfg_pull_up>;
+-		};
+-	};
+-
+-	pmic {
+-		pmic_int_l: pmic-int-l {
+-			rockchip,pins = <1 RK_PC5 RK_FUNC_GPIO &pcfg_pull_up>;
+-		};
+-
+-		vsel1_pin: vsel1-pin {
+-			rockchip,pins = <1 RK_PC2 RK_FUNC_GPIO &pcfg_pull_down>;
+-		};
+-
+-		vsel2_pin: vsel2-pin {
+-			rockchip,pins = <1 RK_PB6 RK_FUNC_GPIO &pcfg_pull_down>;
+-		};
+-	};
+-
+-	rt5640 {
+-		rt5640_hpcon: rt5640-hpcon {
+-			rockchip,pins = <4 RK_PC5 RK_FUNC_GPIO &pcfg_pull_none>;
+-		};
+-	};
+-
+-	sdio-pwrseq {
+-		wifi_enable_h: wifi-enable-h {
+-			rockchip,pins = <0 RK_PB2 RK_FUNC_GPIO &pcfg_pull_none>;
+-		};
+-	};
+-
+-	usb-typec {
+-		vcc5v0_typec_en: vcc5v0_typec_en {
+-			rockchip,pins = <1 RK_PA3 RK_FUNC_GPIO &pcfg_pull_up>;
+-		};
+-	};
+-
+-	usb2 {
+-		vcc5v0_host_en: vcc5v0-host-en {
+-			rockchip,pins = <1 RK_PA0 RK_FUNC_GPIO &pcfg_pull_none>;
+-		};
+-	};
+-
+-	wifi {
+-		wifi_host_wake_l: wifi-host-wake-l {
+-			rockchip,pins = <0 RK_PA3 RK_FUNC_GPIO &pcfg_pull_none>;
+-		};
+-	};
+-};
+-
+-&pwm0 {
+-	status = "okay";
+-};
+-
+-&pwm2 {
+-	status = "okay";
+-};
+-
+-&saradc {
+-	vref-supply = <&vcca1v8_s3>;
+-	status = "okay";
+-};
+-
+-&sdio0 {
+-	/* WiFi & BT combo module Ampak AP6356S */
+-	bus-width = <4>;
+-	cap-sdio-irq;
+-	cap-sd-highspeed;
+-	keep-power-in-suspend;
+-	mmc-pwrseq = <&sdio_pwrseq>;
+-	non-removable;
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&sdio0_bus4 &sdio0_cmd &sdio0_clk>;
+-	sd-uhs-sdr104;
+-
+-	/* Power supply */
+-	vqmmc-supply = <&vcc1v8_s3>;	/* IO line */
+-	vmmc-supply = <&vcc_sdio>;	/* card's power */
+-
+-	#address-cells = <1>;
+-	#size-cells = <0>;
+-	status = "okay";
+-
+-	brcmf: wifi@1 {
+-		reg = <1>;
+-		compatible = "brcm,bcm4329-fmac";
+-		interrupt-parent = <&gpio0>;
+-		interrupts = <RK_PA3 IRQ_TYPE_LEVEL_HIGH>;
+-		interrupt-names = "host-wake";
+-		brcm,drive-strength = <5>;
+-		pinctrl-names = "default";
+-		pinctrl-0 = <&wifi_host_wake_l>;
+-	};
+-};
+-
+-&sdmmc {
+-	bus-width = <4>;
+-	cap-mmc-highspeed;
+-	cap-sd-highspeed;
+-	cd-gpios = <&gpio0 7 GPIO_ACTIVE_LOW>;
+-	disable-wp;
+-	max-frequency = <150000000>;
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&sdmmc_clk &sdmmc_cmd &sdmmc_bus4>;
+-	status = "okay";
+-};
+-
+-&sdhci {
+-	bus-width = <8>;
+-	mmc-hs400-1_8v;
+-	mmc-hs400-enhanced-strobe;
+-	non-removable;
+-	status = "okay";
+-};
+-
+-&spdif {
+-	pinctrl-0 = <&spdif_bus_1>;
+-	status = "okay";
+-
+-	spdif_p0: port {
+-		spdif_p0_0: endpoint {
+-			remote-endpoint = <&dit_p0_0>;
+-		};
+-	};
+-};
+-
+-&tcphy0 {
+-	status = "okay";
+-};
+-
+-&tcphy0_usb3 {
+-	port {
+-		tcphy0_typec_ss: endpoint {
+-			remote-endpoint = <&usbc_ss>;
+-		};
+-	};
+-};
+-
+-&tcphy1 {
+-	status = "okay";
+-};
+-
+-&tsadc {
+-	/* tshut mode 0:CRU 1:GPIO */
+-	rockchip,hw-tshut-mode = <1>;
+-	/* tshut polarity 0:LOW 1:HIGH */
+-	rockchip,hw-tshut-polarity = <1>;
+-	status = "okay";
+-};
+-
+-&u2phy0 {
+-	status = "okay";
+-
+-	u2phy0_otg: otg-port {
+-		status = "okay";
+-	};
+-
+-	u2phy0_host: host-port {
+-		phy-supply = <&vcc5v0_host>;
+-		status = "okay";
+-	};
+-
+-	port {
+-		u2phy0_typec_hs: endpoint {
+-			remote-endpoint = <&usbc_hs>;
+-		};
+-	};
+-};
+-
+-&u2phy1 {
+-	status = "okay";
+-
+-	u2phy1_otg: otg-port {
+-		status = "okay";
+-	};
+-
+-	u2phy1_host: host-port {
+-		phy-supply = <&vcc5v0_host>;
+-		status = "okay";
+-	};
+-};
+-
+-&uart0 {
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&uart0_xfer &uart0_cts>;
+-	status = "okay";
+-};
+-
+-&uart2 {
+-	status = "okay";
+-};
+-
+-&usb_host0_ehci {
+-	status = "okay";
+-};
+-
+-&usb_host0_ohci {
+-	status = "okay";
+-};
+-
+-&usb_host1_ehci {
+-	status = "okay";
+-};
+-
+-&usb_host1_ohci {
+-	status = "okay";
+-};
+-
+-&usbdrd3_0 {
+-	status = "okay";
+-};
+-
+-&usbdrd_dwc3_0 {
+-	status = "okay";
+-	dr_mode = "otg";
+-};
+-
+-&usbdrd3_1 {
+-	status = "okay";
+-};
+-
+-&usbdrd_dwc3_1 {
+-	status = "okay";
+-	dr_mode = "host";
+-};
+-
+-&vopb {
+-	status = "okay";
+-};
+-
+-&vopb_mmu {
+-	status = "okay";
+-};
+-
+-&vopl {
+-	status = "okay";
+-};
+-
+-&vopl_mmu {
+-	status = "okay";
+ };
+diff --git a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dtsi b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dtsi
+new file mode 100644
+index 0000000..3ac2c4b
+--- /dev/null
++++ b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dtsi
+@@ -0,0 +1,953 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 +/*
-+ * Wait until the map is valid (see osdmap_invalid), i.e. until the full
-+ * map that replaces an invalid one is installed.  For those who decide
-+ * something from the map outside of a request: its pools and flags
-+ * cannot be trusted before.
-+ *
-+ * Returns 0 if the map is valid, the abort error if requests are being
-+ * aborted (see ceph_osdc_abort_requests()), -ETIMEDOUT or -ERESTARTSYS
-+ * otherwise.  The map can turn invalid again right after.
++ * Copyright (c) 2017 Fuzhou Rockchip Electronics Co., Ltd.
 + */
-+int ceph_osdc_wait_map_valid(struct ceph_osd_client *osdc,
-+			     unsigned long timeout,
-+			     struct ceph_abort_ctx *abort_ctx)
-+{
-+	long ret;
-+	int err;
 +
-+	might_sleep();
-+	ret = wait_event_interruptible_timeout(osdc->client->auth_wq,
-+					       !READ_ONCE(osdc->osdmap_invalid) ||
-+					       READ_ONCE(osdc->abort_err) ||
-+					       (abort_ctx &&
-+						READ_ONCE(abort_ctx->abort_err)),
-+					       ceph_timeout_jiffies(timeout));
-+	if (ret < 0)
-+		return ret;
++/dts-v1/;
++#include <dt-bindings/input/linux-event-codes.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++#include <dt-bindings/pwm/pwm.h>
++#include <dt-bindings/usb/pd.h>
++#include "rk3399.dtsi"
 +
-+	if (!READ_ONCE(osdc->osdmap_invalid))
-+		return 0;
++/ {
 +
-+	err = READ_ONCE(osdc->abort_err);
-+	if (!err && abort_ctx)
-+		err = READ_ONCE(abort_ctx->abort_err);
-+	return err ?: -ETIMEDOUT;
-+}
-+EXPORT_SYMBOL(ceph_osdc_wait_map_valid);
++	aliases {
++		ethernet0 = &gmac;
++		mmc0 = &sdio0;
++		mmc1 = &sdmmc;
++		mmc2 = &sdhci;
++	};
 +
- void ceph_osdc_maybe_request_map(struct ceph_osd_client *osdc)
- {
- 	down_read(&osdc->lock);
-
++	chosen {
++		stdout-path = "serial2:1500000n8";
++	};
++
++	backlight: backlight {
++		compatible = "pwm-backlight";
++		enable-gpios = <&gpio1 RK_PB5 GPIO_ACTIVE_HIGH>;
++		pwms = <&pwm0 0 25000 0>;
++		brightness-levels = <
++			  0   1   2   3   4   5   6   7
++			  8   9  10  11  12  13  14  15
++			 16  17  18  19  20  21  22  23
++			 24  25  26  27  28  29  30  31
++			 32  33  34  35  36  37  38  39
++			 40  41  42  43  44  45  46  47
++			 48  49  50  51  52  53  54  55
++			 56  57  58  59  60  61  62  63
++			 64  65  66  67  68  69  70  71
++			 72  73  74  75  76  77  78  79
++			 80  81  82  83  84  85  86  87
++			 88  89  90  91  92  93  94  95
++			 96  97  98  99 100 101 102 103
++			104 105 106 107 108 109 110 111
++			112 113 114 115 116 117 118 119
++			120 121 122 123 124 125 126 127
++			128 129 130 131 132 133 134 135
++			136 137 138 139 140 141 142 143
++			144 145 146 147 148 149 150 151
++			152 153 154 155 156 157 158 159
++			160 161 162 163 164 165 166 167
++			168 169 170 171 172 173 174 175
++			176 177 178 179 180 181 182 183
++			184 185 186 187 188 189 190 191
++			192 193 194 195 196 197 198 199
++			200 201 202 203 204 205 206 207
++			208 209 210 211 212 213 214 215
++			216 217 218 219 220 221 222 223
++			224 225 226 227 228 229 230 231
++			232 233 234 235 236 237 238 239
++			240 241 242 243 244 245 246 247
++			248 249 250 251 252 253 254 255>;
++		default-brightness-level = <200>;
++	};
++
++	clkin_gmac: external-gmac-clock {
++		compatible = "fixed-clock";
++		clock-frequency = <125000000>;
++		clock-output-names = "clkin_gmac";
++		#clock-cells = <0>;
++	};
++
++	dc_12v: dc-12v {
++		compatible = "regulator-fixed";
++		regulator-name = "dc_12v";
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <12000000>;
++		regulator-max-microvolt = <12000000>;
++	};
++
++	gpio-keys {
++		compatible = "gpio-keys";
++		autorepeat;
++		pinctrl-names = "default";
++		pinctrl-0 = <&pwrbtn>;
++
++		key-power {
++			debounce-interval = <100>;
++			gpios = <&gpio0 RK_PA5 GPIO_ACTIVE_LOW>;
++			label = "GPIO Key Power";
++			linux,code = <KEY_POWER>;
++			wakeup-source;
++		};
++	};
++
++	/* GPIO that enables the headphone output path */
++	headphones_amp: headphones-amp {
++		compatible = "simple-audio-amplifier";
++		enable-gpios = <&gpio4 RK_PC5 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&rt5640_hpcon>;
++		sound-name-prefix = "Headphone Amp";
++	};
++
++	ir-receiver {
++		compatible = "gpio-ir-receiver";
++		gpios = <&gpio0 RK_PA6 GPIO_ACTIVE_LOW>;
++		pinctrl-0 = <&ir_int>;
++		pinctrl-names = "default";
++	};
++
++	leds {
++		compatible = "gpio-leds";
++		pinctrl-names = "default";
++		pinctrl-0 = <&work_led_pin>, <&diy_led_pin>;
++
++		work_led: led-0 {
++			label = "work";
++			default-state = "on";
++			gpios = <&gpio2 RK_PD3 GPIO_ACTIVE_HIGH>;
++		};
++
++		diy_led: led-1 {
++			label = "diy";
++			default-state = "off";
++			gpios = <&gpio0 RK_PB5 GPIO_ACTIVE_HIGH>;
++		};
++	};
++
++	rt5640-sound {
++		compatible = "simple-audio-card";
++		simple-audio-card,name = "rockchip,rt5640-codec";
++		simple-audio-card,format = "i2s";
++		simple-audio-card,mclk-fs = <256>;
++		simple-audio-card,widgets =
++			"Microphone", "Mic Jack",
++			"Headphone", "Headphone Jack";
++		simple-audio-card,routing =
++			"Mic Jack", "MICBIAS1",
++			"IN1P", "Mic Jack",
++			"Headphone Amp INL", "HPOL",
++			"Headphone Amp INR", "HPOR",
++			"Headphone Jack", "Headphone Amp OUTL",
++			"Headphone Jack", "Headphone Amp OUTR";
++		simple-audio-card,aux-devs = <&headphones_amp>;
++
++		simple-audio-card,cpu {
++			sound-dai = <&i2s1>;
++		};
++
++		simple-audio-card,codec {
++			sound-dai = <&rt5640>;
++		};
++	};
++
++	sdio_pwrseq: sdio-pwrseq {
++		compatible = "mmc-pwrseq-simple";
++		clocks = <&rk808 1>;
++		clock-names = "ext_clock";
++		pinctrl-names = "default";
++		pinctrl-0 = <&wifi_enable_h>;
++
++		/*
++		 * On the module itself this is one of these (depending
++		 * on the actual card populated):
++		 * - SDIO_RESET_L_WL_REG_ON
++		 * - PDN (power down when low)
++		 */
++		reset-gpios = <&gpio0 RK_PB2 GPIO_ACTIVE_LOW>;
++	};
++
++	sound-dit {
++		compatible = "audio-graph-card";
++		label = "SPDIF";
++		dais = <&spdif_p0>;
++	};
++
++	spdif-dit {
++		compatible = "linux,spdif-dit";
++		#sound-dai-cells = <0>;
++
++		port {
++			dit_p0_0: endpoint {
++				remote-endpoint = <&spdif_p0_0>;
++			};
++		};
++	};
++
++	/* switched by pmic_sleep */
++	vcc1v8_s3: vcca1v8_s3: vcc1v8-s3 {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc1v8_s3";
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <1800000>;
++		regulator-max-microvolt = <1800000>;
++		vin-supply = <&vcc_1v8>;
++	};
++
++	vcc3v3_pcie: vcc3v3-pcie-regulator {
++		compatible = "regulator-fixed";
++		enable-active-high;
++		gpio = <&gpio1 RK_PC1 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&pcie_pwr_en>;
++		regulator-name = "vcc3v3_pcie";
++		regulator-always-on;
++		regulator-boot-on;
++		vin-supply = <&dc_12v>;
++	};
++
++	vcc3v3_sys: vcc3v3-sys {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc3v3_sys";
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&vcc_sys>;
++	};
++
++	/* Actually 3 regulators (host0, 1, 2) controlled by the same gpio */
++	vcc5v0_host: vcc5v0-host-regulator {
++		compatible = "regulator-fixed";
++		enable-active-high;
++		gpio = <&gpio1 RK_PA0 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&vcc5v0_host_en>;
++		regulator-name = "vcc5v0_host";
++		regulator-always-on;
++		vin-supply = <&vcc_sys>;
++	};
++
++	vcc5v0_typec: vcc5v0-typec-regulator {
++		compatible = "regulator-fixed";
++		enable-active-high;
++		gpio = <&gpio1 RK_PA3 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&vcc5v0_typec_en>;
++		regulator-name = "vcc5v0_typec";
++		regulator-always-on;
++		vin-supply = <&vcc_sys>;
++	};
++
++	vcc_sys: vcc-sys {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc_sys";
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		vin-supply = <&dc_12v>;
++	};
++
++	vdd_log: vdd-log {
++		compatible = "pwm-regulator";
++		pwms = <&pwm2 0 25000 1>;
++		pwm-supply = <&vcc_sys>;
++		regulator-name = "vdd_log";
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <430000>;
++		regulator-max-microvolt = <1400000>;
++	};
++};
++
++&cpu_l0 {
++	cpu-supply = <&vdd_cpu_l>;
++};
++
++&cpu_l1 {
++	cpu-supply = <&vdd_cpu_l>;
++};
++
++&cpu_l2 {
++	cpu-supply = <&vdd_cpu_l>;
++};
++
++&cpu_l3 {
++	cpu-supply = <&vdd_cpu_l>;
++};
++
++&cpu_b0 {
++	cpu-supply = <&vdd_cpu_b>;
++};
++
++&cpu_b1 {
++	cpu-supply = <&vdd_cpu_b>;
++};
++
++&emmc_phy {
++	status = "okay";
++};
++
++&gmac {
++	assigned-clocks = <&cru SCLK_RMII_SRC>;
++	assigned-clock-parents = <&clkin_gmac>;
++	clock_in_out = "input";
++	phy-supply = <&vcc_lan>;
++	phy-mode = "rgmii";
++	pinctrl-names = "default";
++	pinctrl-0 = <&rgmii_pins>;
++	snps,reset-gpio = <&gpio3 RK_PB7 GPIO_ACTIVE_LOW>;
++	snps,reset-active-low;
++	snps,reset-delays-us = <0 10000 50000>;
++	tx_delay = <0x28>;
++	rx_delay = <0x11>;
++	status = "okay";
++};
++
++&gpu {
++	mali-supply = <&vdd_gpu>;
++	status = "okay";
++};
++
++&hdmi {
++	ddc-i2c-bus = <&i2c3>;
++	pinctrl-names = "default";
++	pinctrl-0 = <&hdmi_cec>;
++	status = "okay";
++};
++
++&i2c0 {
++	clock-frequency = <400000>;
++	i2c-scl-rising-time-ns = <168>;
++	i2c-scl-falling-time-ns = <4>;
++	status = "okay";
++
++	rk808: pmic@1b {
++		compatible = "rockchip,rk808";
++		reg = <0x1b>;
++		interrupt-parent = <&gpio1>;
++		interrupts = <21 IRQ_TYPE_LEVEL_LOW>;
++		#clock-cells = <1>;
++		clock-output-names = "xin32k", "rk808-clkout2";
++		pinctrl-names = "default";
++		pinctrl-0 = <&pmic_int_l>;
++		rockchip,system-power-controller;
++		wakeup-source;
++
++		vcc1-supply = <&vcc_sys>;
++		vcc2-supply = <&vcc_sys>;
++		vcc3-supply = <&vcc_sys>;
++		vcc4-supply = <&vcc_sys>;
++		vcc6-supply = <&vcc_sys>;
++		vcc7-supply = <&vcc_sys>;
++		vcc8-supply = <&vcc3v3_sys>;
++		vcc9-supply = <&vcc_sys>;
++		vcc10-supply = <&vcc_sys>;
++		vcc11-supply = <&vcc_sys>;
++		vcc12-supply = <&vcc3v3_sys>;
++		vddio-supply = <&vcc1v8_pmu>;
++
++		regulators {
++			vdd_center: DCDC_REG1 {
++				regulator-name = "vdd_center";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <750000>;
++				regulator-max-microvolt = <1350000>;
++				regulator-ramp-delay = <6001>;
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_cpu_l: DCDC_REG2 {
++				regulator-name = "vdd_cpu_l";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <750000>;
++				regulator-max-microvolt = <1350000>;
++				regulator-ramp-delay = <6001>;
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc_ddr: DCDC_REG3 {
++				regulator-name = "vcc_ddr";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-state-mem {
++					regulator-on-in-suspend;
++				};
++			};
++
++			vcc_1v8: DCDC_REG4 {
++				regulator-name = "vcc_1v8";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <1800000>;
++				};
++			};
++
++			vcc1v8_dvp: LDO_REG1 {
++				regulator-name = "vcc1v8_dvp";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc2v8_dvp: LDO_REG2 {
++				regulator-name = "vcc2v8_dvp";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <2800000>;
++				regulator-max-microvolt = <2800000>;
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc1v8_pmu: LDO_REG3 {
++				regulator-name = "vcc1v8_pmu";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <1800000>;
++				};
++			};
++
++			vcc_sdio: LDO_REG4 {
++				regulator-name = "vcc_sdio";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <3000000>;
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <3000000>;
++				};
++			};
++
++			vcca3v0_codec: LDO_REG5 {
++				regulator-name = "vcca3v0_codec";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <3000000>;
++				regulator-max-microvolt = <3000000>;
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc_1v5: LDO_REG6 {
++				regulator-name = "vcc_1v5";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1500000>;
++				regulator-max-microvolt = <1500000>;
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <1500000>;
++				};
++			};
++
++			vcca1v8_codec: LDO_REG7 {
++				regulator-name = "vcca1v8_codec";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc_3v0: LDO_REG8 {
++				regulator-name = "vcc_3v0";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <3000000>;
++				regulator-max-microvolt = <3000000>;
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <3000000>;
++				};
++			};
++
++			vcc3v3_s3: vcc_lan: SWITCH_REG1 {
++				regulator-name = "vcc3v3_s3";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc3v3_s0: SWITCH_REG2 {
++				regulator-name = "vcc3v3_s0";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++		};
++	};
++
++	vdd_cpu_b: regulator@40 {
++		compatible = "silergy,syr827";
++		reg = <0x40>;
++		fcs,suspend-voltage-selector = <0>;
++		regulator-name = "vdd_cpu_b";
++		regulator-min-microvolt = <712500>;
++		regulator-max-microvolt = <1500000>;
++		regulator-ramp-delay = <1000>;
++		regulator-always-on;
++		regulator-boot-on;
++		vin-supply = <&vcc_sys>;
++
++		regulator-state-mem {
++			regulator-off-in-suspend;
++		};
++	};
++
++	vdd_gpu: regulator@41 {
++		compatible = "silergy,syr828";
++		reg = <0x41>;
++		fcs,suspend-voltage-selector = <1>;
++		regulator-name = "vdd_gpu";
++		regulator-min-microvolt = <712500>;
++		regulator-max-microvolt = <1500000>;
++		regulator-ramp-delay = <1000>;
++		regulator-always-on;
++		regulator-boot-on;
++		vin-supply = <&vcc_sys>;
++
++		regulator-state-mem {
++			regulator-off-in-suspend;
++		};
++	};
++};
++
++&i2c1 {
++	i2c-scl-rising-time-ns = <300>;
++	i2c-scl-falling-time-ns = <15>;
++	status = "okay";
++
++	rt5640: rt5640@1c {
++		compatible = "realtek,rt5640";
++		reg = <0x1c>;
++		clocks = <&cru SCLK_I2S_8CH_OUT>;
++		clock-names = "mclk";
++		realtek,in1-differential;
++		#sound-dai-cells = <0>;
++	};
++};
++
++&i2c3 {
++	i2c-scl-rising-time-ns = <450>;
++	i2c-scl-falling-time-ns = <15>;
++	status = "okay";
++};
++
++&i2c4 {
++	i2c-scl-rising-time-ns = <600>;
++	i2c-scl-falling-time-ns = <20>;
++	status = "okay";
++
++	fusb0: typec-portc@22 {
++		compatible = "fcs,fusb302";
++		reg = <0x22>;
++		interrupt-parent = <&gpio1>;
++		interrupts = <RK_PA2 IRQ_TYPE_LEVEL_LOW>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&fusb0_int>;
++		vbus-supply = <&vcc5v0_typec>;
++		status = "okay";
++
++		connector {
++			compatible = "usb-c-connector";
++			data-role = "host";
++			label = "USB-C";
++			op-sink-microwatt = <1000000>;
++			power-role = "dual";
++			sink-pdos =
++				<PDO_FIXED(5000, 2500, PDO_FIXED_USB_COMM)>;
++			source-pdos =
++				<PDO_FIXED(5000, 1400, PDO_FIXED_USB_COMM)>;
++			try-power-role = "sink";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					usbc_hs: endpoint {
++						remote-endpoint =
++							<&u2phy0_typec_hs>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					usbc_ss: endpoint {
++						remote-endpoint =
++							<&tcphy0_typec_ss>;
++					};
++				};
++			};
++		};
++	};
++
++	accelerometer@68 {
++		compatible = "invensense,mpu6500";
++		reg = <0x68>;
++		interrupt-parent = <&gpio1>;
++		interrupts = <RK_PC6 IRQ_TYPE_EDGE_RISING>;
++	};
++};
++
++&i2s1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&i2s_8ch_mclk_pin>, <&i2s1_2ch_bus>;
++	rockchip,playback-channels = <2>;
++	rockchip,capture-channels = <2>;
++	status = "okay";
++};
++
++&i2s2 {
++	status = "okay";
++};
++
++&io_domains {
++	status = "okay";
++
++	bt656-supply = <&vcc1v8_dvp>;
++	audio-supply = <&vcca1v8_codec>;
++	sdmmc-supply = <&vcc_sdio>;
++	gpio1830-supply = <&vcc_3v0>;
++};
++
++&pcie_phy {
++	status = "okay";
++};
++
++&pcie0 {
++	ep-gpios = <&gpio4 RK_PD1 GPIO_ACTIVE_HIGH>;
++	num-lanes = <4>;
++	pinctrl-names = "default";
++	pinctrl-0 = <&pcie_clkreqn_cpm>;
++	status = "okay";
++};
++
++&pmu_io_domains {
++	pmu1830-supply = <&vcc_3v0>;
++	status = "okay";
++};
++
++&pinctrl {
++	buttons {
++		pwrbtn: pwrbtn {
++			rockchip,pins = <0 RK_PA5 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++
++	fusb302x {
++		fusb0_int: fusb0-int {
++			rockchip,pins = <1 RK_PA2 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++
++	ir {
++		ir_int: ir-int {
++			rockchip,pins = <0 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	i2s1 {
++		i2s_8ch_mclk_pin: i2s-8ch-mclk-pin {
++			rockchip,pins = <4 RK_PA0 1 &pcfg_pull_none>;
++		};
++	};
++
++	lcd-panel {
++		lcd_panel_reset: lcd-panel-reset {
++			rockchip,pins = <4 RK_PD6 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++
++	leds {
++		work_led_pin: work-led-pin {
++			rockchip,pins = <2 RK_PD3 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		diy_led_pin: diy-led-pin {
++			rockchip,pins = <0 RK_PB5 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	pcie {
++		pcie_pwr_en: pcie-pwr-en {
++			rockchip,pins = <1 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		pcie_3g_drv: pcie-3g-drv {
++			rockchip,pins = <0 RK_PA2 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++
++	pmic {
++		pmic_int_l: pmic-int-l {
++			rockchip,pins = <1 RK_PC5 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++
++		vsel1_pin: vsel1-pin {
++			rockchip,pins = <1 RK_PC2 RK_FUNC_GPIO &pcfg_pull_down>;
++		};
++
++		vsel2_pin: vsel2-pin {
++			rockchip,pins = <1 RK_PB6 RK_FUNC_GPIO &pcfg_pull_down>;
++		};
++	};
++
++	rt5640 {
++		rt5640_hpcon: rt5640-hpcon {
++			rockchip,pins = <4 RK_PC5 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	sdio-pwrseq {
++		wifi_enable_h: wifi-enable-h {
++			rockchip,pins = <0 RK_PB2 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	usb-typec {
++		vcc5v0_typec_en: vcc5v0_typec_en {
++			rockchip,pins = <1 RK_PA3 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++
++	usb2 {
++		vcc5v0_host_en: vcc5v0-host-en {
++			rockchip,pins = <1 RK_PA0 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	wifi {
++		wifi_host_wake_l: wifi-host-wake-l {
++			rockchip,pins = <0 RK_PA3 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++};
++
++&pwm0 {
++	status = "okay";
++};
++
++&pwm2 {
++	status = "okay";
++};
++
++&saradc {
++	vref-supply = <&vcca1v8_s3>;
++	status = "okay";
++};
++
++&sdio0 {
++	/* WiFi & BT combo module Ampak AP6356S */
++	bus-width = <4>;
++	cap-sdio-irq;
++	cap-sd-highspeed;
++	keep-power-in-suspend;
++	mmc-pwrseq = <&sdio_pwrseq>;
++	non-removable;
++	pinctrl-names = "default";
++	pinctrl-0 = <&sdio0_bus4 &sdio0_cmd &sdio0_clk>;
++	sd-uhs-sdr104;
++
++	/* Power supply */
++	vqmmc-supply = <&vcc1v8_s3>;	/* IO line */
++	vmmc-supply = <&vcc_sdio>;	/* card's power */
++
++	#address-cells = <1>;
++	#size-cells = <0>;
++	status = "okay";
++
++	brcmf: wifi@1 {
++		reg = <1>;
++		compatible = "brcm,bcm4329-fmac";
++		interrupt-parent = <&gpio0>;
++		interrupts = <RK_PA3 IRQ_TYPE_LEVEL_HIGH>;
++		interrupt-names = "host-wake";
++		brcm,drive-strength = <5>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&wifi_host_wake_l>;
++	};
++};
++
++&sdmmc {
++	bus-width = <4>;
++	cap-mmc-highspeed;
++	cap-sd-highspeed;
++	cd-gpios = <&gpio0 7 GPIO_ACTIVE_LOW>;
++	disable-wp;
++	max-frequency = <150000000>;
++	pinctrl-names = "default";
++	pinctrl-0 = <&sdmmc_clk &sdmmc_cmd &sdmmc_bus4>;
++	status = "okay";
++};
++
++&sdhci {
++	bus-width = <8>;
++	mmc-hs400-1_8v;
++	mmc-hs400-enhanced-strobe;
++	non-removable;
++	status = "okay";
++};
++
++&spdif {
++	pinctrl-0 = <&spdif_bus_1>;
++	status = "okay";
++
++	spdif_p0: port {
++		spdif_p0_0: endpoint {
++			remote-endpoint = <&dit_p0_0>;
++		};
++	};
++};
++
++&tcphy0 {
++	status = "okay";
++};
++
++&tcphy0_usb3 {
++	port {
++		tcphy0_typec_ss: endpoint {
++			remote-endpoint = <&usbc_ss>;
++		};
++	};
++};
++
++&tcphy1 {
++	status = "okay";
++};
++
++&tsadc {
++	/* tshut mode 0:CRU 1:GPIO */
++	rockchip,hw-tshut-mode = <1>;
++	/* tshut polarity 0:LOW 1:HIGH */
++	rockchip,hw-tshut-polarity = <1>;
++	status = "okay";
++};
++
++&u2phy0 {
++	status = "okay";
++
++	u2phy0_otg: otg-port {
++		status = "okay";
++	};
++
++	u2phy0_host: host-port {
++		phy-supply = <&vcc5v0_host>;
++		status = "okay";
++	};
++
++	port {
++		u2phy0_typec_hs: endpoint {
++			remote-endpoint = <&usbc_hs>;
++		};
++	};
++};
++
++&u2phy1 {
++	status = "okay";
++
++	u2phy1_otg: otg-port {
++		status = "okay";
++	};
++
++	u2phy1_host: host-port {
++		phy-supply = <&vcc5v0_host>;
++		status = "okay";
++	};
++};
++
++&uart0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart0_xfer &uart0_cts>;
++	status = "okay";
++};
++
++&uart2 {
++	status = "okay";
++};
++
++&usb_host0_ehci {
++	status = "okay";
++};
++
++&usb_host0_ohci {
++	status = "okay";
++};
++
++&usb_host1_ehci {
++	status = "okay";
++};
++
++&usb_host1_ohci {
++	status = "okay";
++};
++
++&usbdrd3_0 {
++	status = "okay";
++};
++
++&usbdrd_dwc3_0 {
++	status = "okay";
++	dr_mode = "otg";
++};
++
++&usbdrd3_1 {
++	status = "okay";
++};
++
++&usbdrd_dwc3_1 {
++	status = "okay";
++	dr_mode = "host";
++};
++
++&vopb {
++	status = "okay";
++};
++
++&vopb_mmu {
++	status = "okay";
++};
++
++&vopl {
++	status = "okay";
++};
++
++&vopl_mmu {
++	status = "okay";
++};
 -- 
-2.53.0
-
+2.43.0
 
