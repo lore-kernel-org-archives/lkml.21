@@ -1,65 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798879904;
-	b=mx5e9S69ls7D8+3bh2tkiSdAxci8nH7dArrjXUEVFQB2H9D6TtvC39ZWzDmRgC1LFY87
-	 vkfl2z4XU9kgF0o0ViUpdMOJKTbIv9dRjEpYTWoK5dW3Er7YCD746jGMIBdoGFKXUOhtS
-	 2gDIh9e75Kbqz/DoWmcl2a60Xo4yROibnYm18LSWycjQhnkmuK+yGGc0F1VciH2cuFK1I
-	 SFtNACpm/Y3rtS/7gWMMhC+CM4Bdfl56nVbpCzi1HaSyVzLCQCjSnOHXZR5dKNqrCQ4Dl
-	 KQta7keL8mQ/xbtZ4vQPaaQNcA+5YGRBb+GbjSfgiQvULbrmCSDZ7M3cu4kLg2YRe5A==
+	t=1798880068;
+	b=ve9STcbD/ZsId3axcmGxf1N/GMOSG7oRPFnUkqJpeUM5E/NQqjrzfoVtiPvY547WPMt+
+	 SUhnENU0Ain2Jg1fHXZbnILvyhFmauc97FNUhvVEJ0Rn3snTh6KPchAjAf0lvHob4mgkh
+	 rdBYeQg+x7WxtXQ15fuEOga+b9ZPFlYURgqFmSxVY8G98H2VwWNVX7Dpysk6heM2ulsEE
+	 phZLUi9mqsUcgS9KBl3UeH1/FsXsSgNTUrK98Rh31vYDZ5MWwVntjs3AI5EThVesx71np
+	 o71VsDLrZ0XfE7DxmCcj4WVR1+6lf0v3RCEot7XfaaemhgAkHgjTeqQywKml8k5+FNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798879904;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=5g7s0yngehiJgV3m1U/X3JPuiJ6D+15J45V27KmRjy8=;
-	b=GHr4e9olu9FHgLLnyF3WH2mjzq98Bcmmq2msPwO9u2dgg05EAfMgkWWDt6HZ15wkZhQv
-	 X6USYpXIMMRvEv8Rjn7ntd/OQ4kVneqYQRd4bKv/LST7OQTviGKq3VqXpmFitbKN/P2T5
-	 VUXIcmNkQCtMwty3IDpdVb4UFXkP8pEntDSUkP4PZENn63ZK7mgPecl5JteOOYAisej/m
-	 LLAue5X98hyuTSDa2wUfbvRvPTEwoG26CFwq7X8KjCH6wq1nnnQt9OSiwbR1Bs2OHcRvP
-	 otLmHE62u9B1h9MKXyQ1Ch8RA7dABevGAJXmyykjphm3zGIsHxrkCkFCOSqyIo5rHBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880068;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gTaVa6FiuWhts65LKkv/xEQNPGVSiIQXA9JzwxCWkLo=;
+	b=pTjS+iCmlZXvH9ns91PmbFF9a6BvIE/Bq8eDB3UAI3Hroo1XsAD9kg8d0BSnwLbAppAj
+	 cAJFXFxRVRFXpS+YJ396cp0gTcEseTS8eWdaRbTn0ohmzV9tY2l7z33Y793jqoqKi98Sb
+	 UOnxzpp/oeDsZROyby3SJMkBkpsNVmX+Rt1trku3wR8Bjq9pTwpIxBLkkC5Hgy9NxdZs5
+	 kP6ULvjuLgMFNHQ12+FgscXJGZAAKpksmhx2V3e2d1uMwVdmltva4xQXo91ca8UF61SdE
+	 haT6vzkx/91cm77PkFgclGn6p1/D35ZMvNk3KpkiUMlY5ShD3g+QgeQD9bFdXdQGj9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XMPLmqAE;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YX+cquy7;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F85606A31F;
-	Sat,  2 Jan 2027 08:51:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1F85606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5ACA606A683
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 08:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5ACA606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XMPLmqAE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5g
-	7s0yngehiJgV3m1U/X3JPuiJ6D+15J45V27KmRjy8=; b=XMPLmqAEGeLA1Xp31o
-	+Oh5eiSy9f07vFbltjh9ea3Je/HjLRh6amENo2esNcJ4lx2ts+IzhEkFefoZbi2j
-	74N338nPeRafPUrWsTRazYKtKOcFPhL/IwquKVVDPDz3hh9n9CHh2xE/t0t1w2Dk
-	ZbKpSygRhvfrqWXTySnfZz9vg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3v9hjujhrSVWOUA--.41304S2;
-	Sat, 02 Jan 2027 16:50:45 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: pc@manguebit.org,
-	linkinjeon@kernel.org,
-	ronniesahlberg@gmail.com,
-	sprasad@microsoft.com,
-	tom@talpey.com,
-	bharathsm@microsoft.com
-Cc: rohiths@microsoft.com,
-	pshilov@microsoft.com,
-	stfrench@microsoft.com,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] smb: client: fix tree_name UAF in smb2_is_network_name_deleted()
-Date: Sat,  2 Jan 2027 16:50:41 +0800
-Message-ID: <20270102085041.3263237-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YX+cquy7
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1c00498b978so5372104c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 02 Jan 2027 00:54:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798880067; x=1799484867; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gTaVa6FiuWhts65LKkv/xEQNPGVSiIQXA9JzwxCWkLo=;
+        b=YX+cquy7/X3Z02j9R0H9Za9uQR8jjcmsPWXb9I7ydYTbDZFysdZDg2mCwaFmeD74VR
+         vThm9WMjWoSRAnnNXDz/1ZE8VAiGAgPw6v2Jz8qCfDB7Gb4o2dNTJsaedEIelhxCVT3h
+         mwGUYpbamgw/FDPvO1O9d6HYETIpUWOwDsD6p8M3x2Mv0RJ68Zzft+wdhJrBnJJaiewD
+         sxy9UN0SPUpOZN7wxeGSWeLA+OdRH3Xiltom+YbUc15oQdI+9Fah6oTC7Dmy3JBnF7ou
+         8szxI9bqZDA7hu7CU6Zon4FoYQMHBFN2EYrY/3j27iYiWzAwdU5qo1zeS/gbJcnO+ah8
+         cqQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798880067; x=1799484867;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gTaVa6FiuWhts65LKkv/xEQNPGVSiIQXA9JzwxCWkLo=;
+        b=RyOKJhY3EzpD+jKZ8y/wMYahghWPgAnnRiqx6ghTSzw0Xb1vLZwyunjNh+8cPGk4zU
+         DOEaSzf80jiZK4dZ3RwONMEzpCxEhlWfkwXDqQo5qscuR6D96kQaVt9IIOMyu0vMg+fr
+         fnZPOH26vlbD+V4xPT7fCBPsnEq5zB4UpyZrwnrDchXKK3QrgL7eCNRIgy0pwvJZ6aNx
+         YQkC7w5Dj6mg5dduTGikvrjfjA0uMEF8QmCvMSW6Cudl2cTN2evj6M7zMm6YZxCG6v6T
+         Q+Zs9vUH9ffVs/uJ9h/pzm8dobS+hVHKygFFCQN8gfclvPhz6Gq5oNdU3l8FLgcM/x4L
+         iykg==
+X-Forwarded-Encrypted: i=1; AL+hErE1RcGnnUrVqcariZlAiNXRbODe2yHf/FeYooaCZne/AM3aW6FhQlGrZzdBnzTim8l1GrvJpmfn0i+Psfc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFf+SbXjJcU/vUBYo1ev6gAEPCY4jlYTjQfxTehhN8QAVSx2NG1
+	pP49u9NlJyxt7M4OlA2iFhOgX0rlZokvZTk1XEfaDLyEeFuLiuc1VHZa
+X-Gm-Gg: AZFdTZc81XKpiC/aGEfh5XfdWuy9hLtlWAPgpC5yA+hFghXGpW7U+UiKwaZU7wJD1Wf
+	xjiEf4TFnB7GVVsw4uRi327LiWNls+2Qg4iF0Bsevebgelu3gaWdJCV05OIDcM4dQhhBJrpnLLE
+	o2U2rk6iCqutgG1IXmhkL8YyHpN+zwKFK3t1/3rnwOv7w8zwqfpl4/SCli/Q5C88752hza2Riwf
+	PBd3gpsoQwo55WpAorAF13Z/T+mNqszXWVjkr1FAUr0HmLwGfhKCRx2X+Ze9/ItnsntP1P4PCf0
+	UaTHunuNFKTxWhTDEbXYACIJUbvNePz8PTP23uW1ov0epCRZ1XegiSsrS2NUG5AmGyUqNXUVIn+
+	OMlvMjw60J4nEvJztxQfB2TbDlNPv9CJABXg2P9Ye4RgI6ZVQPDOOugUU/bGy0Fd199uSkHcPo8
+	LSBvzU9Dns9qDqVVWX9BErlxz0CZzGj3f2orgWZf3YEq9vM0Hv1OG61m82L+ypFFvgs29yael4S
+	sOYV9wJ+YSa+YUiawkvR2nJ7yiNKQojBb30eaimSf9mZhRaqXjqCZUr9uNMDs/Y8vnHNKXf0is9
+	KJL4jR0T1xTv8WCIhbeThCYTKdPo2dzotQlVowAo0/8N7glPMnhuo+m1Cxw=
+X-Received: by 2002:a05:7023:e4b:20b0:1c4:8bae:3c88 with SMTP id a92af1059eb24-1c8b5463ab3mr35862363c88.4.1798880066461;
+        Sat, 02 Jan 2027 00:54:26 -0800 (PST)
+Received: from [192.168.1.199] ([167.179.65.117])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm138877253c88.11.2027.01.02.00.54.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 00:54:26 -0800 (PST)
+From: Taiqi Ding <yinshibai114@gmail.com>
+To: Carlos Maiolino <cem@kernel.org>
+Cc: linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] xfs: initialize bb_crc in __xfs_btree_init_block()
+Date: Sat, 02 Jan 2027 08:54:16 -0000
+Message-ID: <179888005643.26716.17721733321251015775@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,55 +95,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v9hjujhrSVWOUA--.41304S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uF1DXFy5Zw18Jw4fuFW7Jwb_yoW8Ww47pF
-	WUWrWjkFWrWwnaka1kWa1Sga4UZw4kur1kCrs3Cw1xuFy7Aa1IqF4qkr9F9F1ayFW8trs8
-	GrsFvF109FyUA37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UffHbUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QawAWs4umaIXQAA3A
 
-smb2_is_network_name_deleted() walks pserver->smb_ses_list and
-ses->tcon_list under cifs_tcp_ses_lock without taking a reference on
-tcon. After dropping cifs_tcp_ses_lock, it passes tcon->tree_name to
-pr_warn_once().
+When initializing a CRC-enabled btree block header,
+__xfs_btree_init_block() zeroes adjacent fields such as bb_pad and
+bb_lsn but leaves bb_u.l.bb_crc and bb_u.s.bb_crc uninitialized.
 
-A concurrent cifs_put_tcon() can remove tcon from ses->tcon_list once
-cifs_tcp_ses_lock is released and free it via tconInfoFree(), causing
-a use-after-free read when formatting tcon->tree_name on the first
-pr_warn_once() call on default SMB2/3 mounts.
+For xfs_buf-backed blocks the write verifier fills bb_crc later, but
+in-core inode fork btree roots allocated by xfs_broot_alloc() and
+xfs_broot_realloc() are not zeroed and never pass through a buffer
+verifier.  During xfs_bmap_extents_to_btree(), the uninitialized
+4-byte bb_crc field is logged via xfs_inode_item_format_attr_fork(),
+triggering KMSAN uninit-value reports in xlog_cksum() and a
+kernel-infoleak when reading back the log through filemap_read().
 
-Move pr_warn_once() before spin_unlock(&cifs_tcp_ses_lock).
-cifs_put_tcon() acquires cifs_tcp_ses_lock before unlinking and
-freeing tcon, and tree_name is a fixed-size array in struct cifs_tcon.
+Zero bb_u.l.bb_crc and bb_u.s.bb_crc in __xfs_btree_init_block() for
+CRC-enabled filesystems.
 
-Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64; not tested on real hardware.
-
-Fixes: 9e550b085206 ("TCON Reconnect during STATUS_NETWORK_NAME_DELETED")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Fixes: ee1a47ab0e77 ("xfs: add support for large btree blocks")
+Reported-by: syzbot+2fdbe744a0798c3d3a14@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/6b32904b.cb0b2b3a.6cf20.0076.GAE@google.com/T/
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
 ---
- fs/smb/client/smb2ops.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+AI assistance: Antigravity/Gemini assisted with root-cause analysis,
+reproducing the KMSAN infoleak in QEMU x86_64 with the syzbot C
+reproducer, writing the fix and changelog, and verifying the patch
+before and after the change.
 
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 298f549bd7ed..fc1759396dfc 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -2822,9 +2822,9 @@ smb2_is_network_name_deleted(char *buf, struct TCP_Server_Info *server)
- 				spin_lock(&tcon->tc_lock);
- 				tcon->need_reconnect = true;
- 				spin_unlock(&tcon->tc_lock);
--				spin_unlock(&cifs_tcp_ses_lock);
- 				pr_warn_once("Server share %s deleted.\n",
- 					     tcon->tree_name);
-+				spin_unlock(&cifs_tcp_ses_lock);
- 				return true;
- 			}
+ fs/xfs/libxfs/xfs_btree.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/fs/xfs/libxfs/xfs_btree.c b/fs/xfs/libxfs/xfs_btree.c
+index 5d1d73f99..476f51bf0 100644
+--- a/fs/xfs/libxfs/xfs_btree.c
++++ b/fs/xfs/libxfs/xfs_btree.c
+@@ -1256,6 +1256,7 @@ __xfs_btree_init_block(
+ 			uuid_copy(&buf->bb_u.l.bb_uuid, &mp->m_sb.sb_meta_uuid);
+ 			buf->bb_u.l.bb_pad = 0;
+ 			buf->bb_u.l.bb_lsn = 0;
++			buf->bb_u.l.bb_crc = 0;
  		}
+ 	} else {
+ 		buf->bb_u.s.bb_leftsib = cpu_to_be32(NULLAGBLOCK);
+@@ -1266,6 +1267,7 @@ __xfs_btree_init_block(
+ 			buf->bb_u.s.bb_owner = cpu_to_be32((__u32)owner);
+ 			uuid_copy(&buf->bb_u.s.bb_uuid, &mp->m_sb.sb_meta_uuid);
+ 			buf->bb_u.s.bb_lsn = 0;
++			buf->bb_u.s.bb_crc = 0;
+ 		}
+ 	}
+ }
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-2.43.0
+2.47.3
 
